@@ -1,7 +1,7 @@
 """Quickstart: prove that the square of a real number cannot be negative."""
 
-from std.testing import assert_true
-from z3_mojo import Context, Real, Solver
+from std.testing import assert_equal
+from z3_mojo import Context, Real, Solver, unsat
 
 
 def main() raises:
@@ -11,5 +11,5 @@ def main() raises:
     var neg_sq = x * x < 0
     solver.add(neg_sq)
     var res = solver.check()
-    assert_true(res.is_unsat())
+    assert_equal(res, unsat)
     print(neg_sq, "is", res)

@@ -1,8 +1,9 @@
 """Pythonic theory helpers for Strings/Regex, Arrays/Sets, BitVectors, IEEE-754 FPA, and Datatypes."""
 
+from apn_mojo import Integer, Rational
 from ._c.ffi import null
 from ._c.raw import Z3_sort
-from .api import App, Ast, Constructor, Context, FuncDecl, Sort, Symbol
+from .api import App, Ast, Constructor, ConstructorList, Context, FuncDecl, Sort, Symbol
 from .pythonic import _check_all_same_ctx, _split_names
 
 
@@ -785,10 +786,46 @@ struct DatatypeResult(Movable):
         raise Error(String("z3_mojo: unknown field '", field_name, "' on constructor '", ctor_name, "'"))
 
 
-struct Datatype(Movable):
-    """Builder for single (optionally self-recursive) algebraic datatypes.
+struct DatatypeField(Copyable, Movable):
+    """Field descriptor for `Datatype` and mutually recursive `CreateDatatypes`."""
 
-    Pass `None` as a field sort in `declare` to reference the datatype itself.
+    var name: String
+    var sort: Optional[Sort]
+    var sort_ref: UInt32
+
+    def __init__(out self, name: String, sort: Optional[Sort], sort_ref: UInt32 = UInt32(0)):
+        self.name = name
+        self.sort = sort
+        self.sort_ref = sort_ref
+
+    def __init__(out self, *, copy: Self):
+        self.name = copy.name
+        self.sort = copy.sort
+        self.sort_ref = copy.sort_ref
+
+    @staticmethod
+    def of(name: String, sort: Sort) -> DatatypeField:
+        """Create a field with an ordinary existing `Sort`."""
+        return DatatypeField(name, Optional[Sort](sort), UInt32(0))
+
+    @staticmethod
+    def self_ref(name: String) -> DatatypeField:
+        """Create a self-recursive field referencing this datatype (index 0)."""
+        return DatatypeField(name, Optional[Sort](None), UInt32(0))
+
+    @staticmethod
+    def mutual_ref(name: String, datatype_index: Int) raises -> DatatypeField:
+        """Create a field referencing datatype `datatype_index` in a `CreateDatatypes` group."""
+        if datatype_index < 0:
+            raise Error("z3_mojo: DatatypeField.mutual_ref index must be non-negative")
+        return DatatypeField(name, Optional[Sort](None), UInt32(datatype_index))
+
+
+struct Datatype(Copyable, Movable):
+    """Builder for single (optionally self-recursive) or mutually recursive algebraic datatypes.
+
+    Pass `None` as a field sort in `declare`, or use `DatatypeField.self_ref` /
+    `DatatypeField.mutual_ref`, to express self- or mutual recursion.
     """
 
     var _ctx: Context
@@ -796,6 +833,7 @@ struct Datatype(Movable):
     var _ctor_names: List[String]
     var _field_names: List[List[String]]
     var _field_sorts: List[List[Optional[Sort]]]
+    var _field_refs: List[List[UInt32]]
 
     def __init__(out self, name: String, ctx: Context):
         self._ctx = ctx.copy()
@@ -803,23 +841,51 @@ struct Datatype(Movable):
         self._ctor_names = List[String]()
         self._field_names = List[List[String]]()
         self._field_sorts = List[List[Optional[Sort]]]()
+        self._field_refs = List[List[UInt32]]()
+
+    def __init__(out self, *, copy: Self):
+        self._ctx = copy._ctx.copy()
+        self.name = copy.name
+        self._ctor_names = copy._ctor_names.copy()
+        self._field_names = copy._field_names.copy()
+        self._field_sorts = copy._field_sorts.copy()
+        self._field_refs = copy._field_refs.copy()
 
     def declare(mut self, ctor_name: String):
         """Declare a nullary constructor (e.g. `dt.declare("nil")`)."""
         self._ctor_names.append(ctor_name)
         self._field_names.append(List[String]())
         self._field_sorts.append(List[Optional[Sort]]())
+        self._field_refs.append(List[UInt32]())
 
     def declare(mut self, ctor_name: String, field_names: List[String], field_sorts: List[Optional[Sort]]) raises:
         """Declare a constructor with named fields (`None` sort denotes self-recursion)."""
         if len(field_names) != len(field_sorts):
             raise Error("z3_mojo: Datatype.declare requires equal-length field_names and field_sorts")
+        var refs = List[UInt32](capacity=len(field_names))
+        for _ in range(len(field_names)):
+            refs.append(UInt32(0))
         self._ctor_names.append(ctor_name)
         self._field_names.append(field_names.copy())
         self._field_sorts.append(field_sorts.copy())
+        self._field_refs.append(refs^)
 
-    def create(self) raises -> DatatypeResult:
-        """Finalize the datatype in Z3 and return its sort, constructors, recognizers, and accessors."""
+    def declare(mut self, ctor_name: String, fields: List[DatatypeField]):
+        """Declare a constructor from `DatatypeField` descriptors (supports mutual recursion)."""
+        var nf = len(fields)
+        var fnames = List[String](capacity=nf)
+        var fsorts = List[Optional[Sort]](capacity=nf)
+        var frefs = List[UInt32](capacity=nf)
+        for i in range(nf):
+            fnames.append(fields[i].name)
+            fsorts.append(fields[i].sort)
+            frefs.append(fields[i].sort_ref)
+        self._ctor_names.append(ctor_name)
+        self._field_names.append(fnames^)
+        self._field_sorts.append(fsorts^)
+        self._field_refs.append(frefs^)
+
+    def _build_constructors(self) raises -> List[Constructor]:
         var nc = len(self._ctor_names)
         if nc == 0:
             raise Error("z3_mojo: Datatype requires at least one declared constructor")
@@ -829,17 +895,16 @@ struct Datatype(Movable):
             var cname = self._ctor_names[i]
             var fnames = self._field_names[i].copy()
             var fsorts_opt = self._field_sorts[i].copy()
+            var frefs = self._field_refs[i].copy()
             var nf = len(fnames)
             var fsym = List[Symbol](capacity=nf)
             var fsort = List[Sort](capacity=nf)
-            var frefs = List[UInt32](capacity=nf)
             for j in range(nf):
                 fsym.append(self._ctx.mk_symbol(fnames[j]))
                 if fsorts_opt[j]:
                     fsort.append(fsorts_opt[j].value())
                 else:
                     fsort.append(null_sort)
-                frefs.append(UInt32(0))
             ctors.append(
                 self._ctx.mk_constructor(
                     self._ctx.mk_symbol(cname),
@@ -849,8 +914,10 @@ struct Datatype(Movable):
                     frefs,
                 )
             )
+        return ctors^
 
-        var sort = self._ctx.mk_datatype(self._ctx.mk_symbol(self.name), ctors)
+    def _query_result(self, sort: Sort, ctors: List[Constructor]) raises -> DatatypeResult:
+        var nc = len(self._ctor_names)
         var c_decls = List[FuncDecl](capacity=nc)
         var r_decls = List[FuncDecl](capacity=nc)
         var a_decls = List[List[FuncDecl]](capacity=nc)
@@ -867,6 +934,35 @@ struct Datatype(Movable):
             self._field_names.copy(),
             a_decls^,
         )
+
+    def create(self) raises -> DatatypeResult:
+        """Finalize this single datatype in Z3 and return its sort, constructors, recognizers, and accessors."""
+        var ctors = self._build_constructors()
+        var sort = self._ctx.mk_datatype(self._ctx.mk_symbol(self.name), ctors)
+        return self._query_result(sort, ctors)
+
+
+def CreateDatatypes(datatypes: List[Datatype]) raises -> List[DatatypeResult]:
+    """Finalize a mutually recursive group of `Datatype` builders in one `Z3_mk_datatypes` call."""
+    var n = len(datatypes)
+    if n == 0:
+        raise Error("z3_mojo: CreateDatatypes requires at least one Datatype")
+    var ctx = datatypes[0]._ctx.copy()
+    var names = List[Symbol](capacity=n)
+    var all_ctors = List[List[Constructor]](capacity=n)
+    var clists = List[ConstructorList](capacity=n)
+    for i in range(n):
+        if datatypes[i]._ctx._owner[].ctx != ctx._owner[].ctx:
+            raise Error("z3_mojo: CreateDatatypes requires all Datatypes to share one Context")
+        names.append(ctx.mk_symbol(datatypes[i].name))
+        var cs = datatypes[i]._build_constructors()
+        clists.append(ctx.mk_constructor_list(cs))
+        all_ctors.append(cs^)
+    var sorts = ctx.mk_datatypes(names, clists)
+    var results = List[DatatypeResult](capacity=n)
+    for i in range(n):
+        results.append(datatypes[i]._query_result(sorts[i], all_ctors[i]))
+    return results^
 
 
 def EnumSort(name: String, values: List[String], ctx: Context) raises -> Tuple[Sort, List[Ast]]:
@@ -922,3 +1018,423 @@ def RecAddDefinition(f: FuncDecl, arg: Ast, body: Ast) raises:
 def RecAddDefinition(f: FuncDecl, args: List[Ast], body: Ast) raises:
     """Add the defining equation `f(args...) = body` for recursive function `f`."""
     f.ctx().add_rec_def(f, args, body)
+
+
+# ---------------------------------------------------------------------------
+# Finite Fields (GF(p))
+# ---------------------------------------------------------------------------
+
+
+def FiniteFieldSort(prime: Int, ctx: Context) raises -> Sort:
+    """Create the prime finite field sort `GF(prime)`."""
+    return ctx.mk_finite_field_sort(String(prime))
+
+
+def FiniteFieldSort(prime: Integer, ctx: Context) raises -> Sort:
+    """Create the prime finite field sort `GF(prime)` for an arbitrary-precision prime."""
+    return ctx.mk_finite_field_sort(String(prime))
+
+
+def FiniteFieldSort(prime: String, ctx: Context) raises -> Sort:
+    """Create the prime finite field sort `GF(prime)` from a decimal string."""
+    return ctx.mk_finite_field_sort(prime)
+
+
+def FiniteFieldElem(name: String, sort: Sort) raises -> Ast:
+    """Create a finite-field variable of `sort` named `name`."""
+    return sort.ctx().mk_const(name, sort)
+
+
+def FiniteFieldElems(names: String, sort: Sort) raises -> List[Ast]:
+    """Create whitespace-separated finite-field variables of `sort`."""
+    var c = sort.ctx()
+    var parts = _split_names(names)
+    var out = List[Ast](capacity=len(parts))
+    for i in range(len(parts)):
+        out.append(c.mk_const(parts[i], sort))
+    return out^
+
+
+def FiniteFieldVal(val: Int, sort: Sort) raises -> Ast:
+    """Create a finite-field numeral of `sort` from `Int`."""
+    return sort.ctx().mk_numeral(String(val), sort)
+
+
+def FiniteFieldVal(val: Integer, sort: Sort) raises -> Ast:
+    """Create a finite-field numeral of `sort` from `apn_mojo.Integer`."""
+    return sort.ctx().mk_numeral(String(val), sort)
+
+
+def FiniteFieldVal(val: String, sort: Sort) raises -> Ast:
+    """Create a finite-field numeral of `sort` from a decimal string."""
+    return sort.ctx().mk_numeral(val, sort)
+
+
+def FiniteFieldBitsum(bits: List[Ast]) raises -> Ast:
+    """Compute `sum(2^i * bits[i])` in a finite field (`Z3_mk_ff_bitsum`)."""
+    var c = _check_all_same_ctx(bits)
+    return c.mk_ff_bitsum(bits)
+
+
+# ---------------------------------------------------------------------------
+# Finite Sets (with exact cardinality)
+# ---------------------------------------------------------------------------
+
+
+def FiniteSetSort(elem_sort: Sort) raises -> Sort:
+    """Create a Z3 finite-set sort over `elem_sort` (supports `FiniteSetSize`)."""
+    return elem_sort.ctx().mk_finite_set_sort(elem_sort)
+
+
+def FiniteSetEmpty(set_sort: Sort) raises -> Ast:
+    """Create the empty finite set of `set_sort`."""
+    return set_sort.ctx().mk_finite_set_empty(set_sort)
+
+
+def FiniteSetSingleton(elem: Ast) raises -> Ast:
+    """Create the singleton finite set `{elem}`."""
+    return elem.ctx().mk_finite_set_singleton(elem)
+
+
+def FiniteSetUnion(s1: Ast, s2: Ast) raises -> Ast:
+    """Return the union of two finite sets."""
+    s1._check_same_ctx(s2)
+    return s1.ctx().mk_finite_set_union(s1, s2)
+
+
+def FiniteSetIntersect(s1: Ast, s2: Ast) raises -> Ast:
+    """Return the intersection of two finite sets."""
+    s1._check_same_ctx(s2)
+    return s1.ctx().mk_finite_set_intersect(s1, s2)
+
+
+def FiniteSetDifference(s1: Ast, s2: Ast) raises -> Ast:
+    """Return the difference `s1 \\ s2` of two finite sets."""
+    s1._check_same_ctx(s2)
+    return s1.ctx().mk_finite_set_difference(s1, s2)
+
+
+def FiniteSetMember(elem: Ast, s: Ast) raises -> Ast:
+    """Predicate asserting `elem in s` for a finite set `s`."""
+    elem._check_same_ctx(s)
+    return s.ctx().mk_finite_set_member(elem, s)
+
+
+def FiniteSetSubset(s1: Ast, s2: Ast) raises -> Ast:
+    """Predicate asserting `s1 subseteq s2` for finite sets."""
+    s1._check_same_ctx(s2)
+    return s1.ctx().mk_finite_set_subset(s1, s2)
+
+
+def FiniteSetSize(s: Ast) raises -> Ast:
+    """Return the exact cardinality `|s|` as an `Int` AST."""
+    return s.ctx().mk_finite_set_size(s)
+
+
+def FiniteSetRange(low: Ast, high: Ast) raises -> Ast:
+    """Create the finite integer interval set `{low, ..., high}`."""
+    low._check_same_ctx(high)
+    return low.ctx().mk_finite_set_range(low, high)
+
+
+def FiniteSetMap(f: Ast, s: Ast) raises -> Ast:
+    """Map array/lambda function `f` over finite set `s`."""
+    f._check_same_ctx(s)
+    return s.ctx().mk_finite_set_map(f, s)
+
+
+def FiniteSetFilter(f: Ast, s: Ast) raises -> Ast:
+    """Filter finite set `s` by predicate array/lambda `f`."""
+    f._check_same_ctx(s)
+    return s.ctx().mk_finite_set_filter(f, s)
+
+
+# ---------------------------------------------------------------------------
+# Complex Numbers
+# ---------------------------------------------------------------------------
+
+
+def ComplexSort(ctx: Context) raises -> Sort:
+    """Return Z3's built-in Complex number sort."""
+    return ctx.mk_complex_sort()
+
+
+def Complex(name: String, ctx: Context) raises -> Ast:
+    """Create a Complex variable named `name`."""
+    return ctx.mk_const(name, ctx.mk_complex_sort())
+
+
+def Complexes(names: String, ctx: Context) raises -> List[Ast]:
+    """Create whitespace-separated Complex variables."""
+    var s = ctx.mk_complex_sort()
+    var parts = _split_names(names)
+    var out = List[Ast](capacity=len(parts))
+    for i in range(len(parts)):
+        out.append(ctx.mk_const(parts[i], s))
+    return out^
+
+
+def ComplexVal(re: Ast, im: Ast) raises -> Ast:
+    """Build complex number `re + im * i` from two `Real` ASTs."""
+    re._check_same_ctx(im)
+    return re.ctx().mk_complex(re, im)
+
+
+def ComplexVal(re: Int, im: Int, ctx: Context) raises -> Ast:
+    """Build complex numeral `re + im * i` from integers."""
+    return ctx.mk_complex(ctx.mk_real(re), ctx.mk_real(im))
+
+
+def ComplexVal(re: Rational, im: Rational, ctx: Context) raises -> Ast:
+    """Build exact complex numeral `re + im * i` from `apn_mojo.Rational`s."""
+    return ctx.mk_complex(ctx.mk_real(re), ctx.mk_real(im))
+
+
+def RealPart(z: Ast) raises -> Ast:
+    """Extract the real part `Re(z)` of a Complex AST."""
+    return z.ctx().mk_real_part(z)
+
+
+def ImagPart(z: Ast) raises -> Ast:
+    """Extract the imaginary part `Im(z)` of a Complex AST."""
+    return z.ctx().mk_imag_part(z)
+
+
+# ---------------------------------------------------------------------------
+# Special Order and Graph Relations
+# ---------------------------------------------------------------------------
+
+
+def LinearOrder(sort: Sort, id: Int = 0) raises -> FuncDecl:
+    """Create a built-in linear-order relation over `sort`."""
+    if id < 0:
+        raise Error("z3_mojo: LinearOrder id must be non-negative")
+    return sort.ctx().mk_linear_order(sort, UInt32(id))
+
+
+def PartialOrder(sort: Sort, id: Int = 0) raises -> FuncDecl:
+    """Create a built-in partial-order relation over `sort`."""
+    if id < 0:
+        raise Error("z3_mojo: PartialOrder id must be non-negative")
+    return sort.ctx().mk_partial_order(sort, UInt32(id))
+
+
+def TreeOrder(sort: Sort, id: Int = 0) raises -> FuncDecl:
+    """Create a built-in tree-order relation over `sort`."""
+    if id < 0:
+        raise Error("z3_mojo: TreeOrder id must be non-negative")
+    return sort.ctx().mk_tree_order(sort, UInt32(id))
+
+
+def PiecewiseLinearOrder(sort: Sort, id: Int = 0) raises -> FuncDecl:
+    """Create a built-in piecewise-linear-order relation over `sort`."""
+    if id < 0:
+        raise Error("z3_mojo: PiecewiseLinearOrder id must be non-negative")
+    return sort.ctx().mk_piecewise_linear_order(sort, UInt32(id))
+
+
+def TransitiveClosure(rel: FuncDecl) raises -> FuncDecl:
+    """Create the transitive closure of binary predicate `rel`."""
+    return rel.ctx().mk_transitive_closure(rel)
+
+
+# ---------------------------------------------------------------------------
+# Additional Python Z3 theory helpers (BV, Seq/Char/Re, FPA, FiniteDomain)
+# ---------------------------------------------------------------------------
+
+
+def BvNand(a: Ast, b: Ast) raises -> Ast:
+    """BitVector bitwise NAND (`Z3_mk_bvnand`)."""
+    a._check_same_ctx(b)
+    return a.ctx().mk_bvnand(a, b)
+
+
+def BvNor(a: Ast, b: Ast) raises -> Ast:
+    """BitVector bitwise NOR (`Z3_mk_bvnor`)."""
+    a._check_same_ctx(b)
+    return a.ctx().mk_bvnor(a, b)
+
+
+def BvXnor(a: Ast, b: Ast) raises -> Ast:
+    """BitVector bitwise XNOR (`Z3_mk_bvxnor`)."""
+    a._check_same_ctx(b)
+    return a.ctx().mk_bvxnor(a, b)
+
+
+def LastIndexOf(s: Ast, sub: Ast) raises -> Ast:
+    """Return the last index of `sub` in `s` (or `-1`)."""
+    s._check_same_ctx(sub)
+    return s.ctx().mk_seq_last_index(s, sub)
+
+
+def LastIndexOf(s: Ast, sub: String) raises -> Ast:
+    return LastIndexOf(s, s.ctx().mk_string(sub))
+
+
+def SubSeq(s: Ast, offset: Ast, length: Ast) raises -> Ast:
+    """Extract a subsequence of `s` starting at `offset` with `length`."""
+    return SubString(s, offset, length)
+
+
+def SubSeq(s: Ast, offset: Int, length: Int) raises -> Ast:
+    return SubString(s, offset, length)
+
+
+def Unit(elem: Ast) raises -> Ast:
+    """Create a singleton sequence `[elem]` (`Z3_mk_seq_unit`)."""
+    return elem.ctx().mk_seq_unit(elem)
+
+
+def Empty(sort: Sort) raises -> Ast:
+    """Create an empty sequence or empty regex of `sort`."""
+    var c = sort.ctx()
+    var sk = c.get_sort_kind(sort)
+    if sk.value == 12:  # RE_SORT
+        return c.mk_re_empty(sort)
+    return c.mk_seq_empty(sort)
+
+
+def Full(re_sort: Sort) raises -> Ast:
+    """Create the universal regex matching all strings/sequences of `re_sort`."""
+    return re_sort.ctx().mk_re_full(re_sort)
+
+
+def AllChar(re_sort: Sort) raises -> Ast:
+    """Create the wildcard regex matching any single character of `re_sort`."""
+    return re_sort.ctx().mk_re_allchar(re_sort)
+
+
+def Diff(r1: Ast, r2: Ast) raises -> Ast:
+    """Regular-expression difference `r1 \\ r2` (`Z3_mk_re_diff`)."""
+    r1._check_same_ctx(r2)
+    return r1.ctx().mk_re_diff(r1, r2)
+
+
+def ReSort(seq_sort: Sort) raises -> Sort:
+    """Create the regular-expression sort over `seq_sort`."""
+    return seq_sort.ctx().mk_re_sort(seq_sort)
+
+
+def StrToCode(s: Ast) raises -> Ast:
+    """Return the Unicode code point of a 1-character string `s` (`-1` otherwise)."""
+    return s.ctx().mk_string_to_code(s)
+
+
+def StrFromCode(n: Ast) raises -> Ast:
+    """Convert Unicode code point `Int` `n` to a 1-character string."""
+    return n.ctx().mk_string_from_code(n)
+
+
+def SeqMap(f: Ast, s: Ast) raises -> Ast:
+    """Map array/lambda function `f` over sequence `s` (`Z3_mk_seq_map`)."""
+    f._check_same_ctx(s)
+    return s.ctx().mk_seq_map(f, s)
+
+
+def SeqMapI(f: Ast, i: Ast, s: Ast) raises -> Ast:
+    """Map indexed function `f` over sequence `s` starting at index `i` (`Z3_mk_seq_mapi`)."""
+    f._check_same_ctx(i)
+    f._check_same_ctx(s)
+    return s.ctx().mk_seq_mapi(f, i, s)
+
+
+def SeqFoldLeft(f: Ast, init: Ast, s: Ast) raises -> Ast:
+    """Left-fold sequence `s` with binary function `f` and initial accumulator `init`."""
+    f._check_same_ctx(init)
+    f._check_same_ctx(s)
+    return s.ctx().mk_seq_foldl(f, init, s)
+
+
+def SeqFoldLeftI(f: Ast, i: Ast, init: Ast, s: Ast) raises -> Ast:
+    """Indexed left-fold over sequence `s`."""
+    f._check_same_ctx(i)
+    f._check_same_ctx(init)
+    f._check_same_ctx(s)
+    return s.ctx().mk_seq_foldli(f, i, init, s)
+
+
+def SeqPower(s: Ast, n: Ast) raises -> Ast:
+    """Repeat sequence `s` `n` times (`Z3_mk_seq_power`)."""
+    s._check_same_ctx(n)
+    return s.ctx().mk_seq_power(s, n)
+
+
+def CharSort(ctx: Context) raises -> Sort:
+    """Return Z3's Unicode Character sort."""
+    return ctx.mk_char_sort()
+
+
+def CharVal(code_point: Int, ctx: Context) raises -> Ast:
+    """Create a Character literal from Unicode `code_point`."""
+    if code_point < 0:
+        raise Error("z3_mojo: CharVal code_point must be non-negative")
+    return ctx.mk_char(UInt32(code_point))
+
+
+def CharToInt(ch: Ast) raises -> Ast:
+    """Convert Character AST `ch` to its `Int` Unicode code point."""
+    return ch.ctx().mk_char_to_int(ch)
+
+
+def CharToBv(ch: Ast) raises -> Ast:
+    """Convert Character AST `ch` to a BitVector."""
+    return ch.ctx().mk_char_to_bv(ch)
+
+
+def CharFromBv(bv: Ast) raises -> Ast:
+    """Convert BitVector AST `bv` to a Character."""
+    return bv.ctx().mk_char_from_bv(bv)
+
+
+def CharIsDigit(ch: Ast) raises -> Ast:
+    """Predicate asserting Character AST `ch` is an ASCII decimal digit."""
+    return ch.ctx().mk_char_is_digit(ch)
+
+
+def RoundNearestTiesToEven(ctx: Context) raises -> Ast:
+    return RNE(ctx)
+
+
+def RoundNearestTiesToAway(ctx: Context) raises -> Ast:
+    return RNA(ctx)
+
+
+def RoundTowardPositive(ctx: Context) raises -> Ast:
+    return RTP(ctx)
+
+
+def RoundTowardNegative(ctx: Context) raises -> Ast:
+    return RTN(ctx)
+
+
+def RoundTowardZero(ctx: Context) raises -> Ast:
+    return RTZ(ctx)
+
+
+def fpFP(sgn: Ast, exp: Ast, sig: Ast) raises -> Ast:
+    """Assemble an IEEE-754 float from sign (1-bit BV), exponent BV, and significand BV."""
+    sgn._check_same_ctx(exp)
+    sgn._check_same_ctx(sig)
+    return sgn.ctx().mk_fpa_fp(sgn, exp, sig)
+
+
+def fpInfinity(sort: Sort, negative: Bool) raises -> Ast:
+    """Create `+oo` (`negative=False`) or `-oo` (`negative=True`) of `sort`."""
+    return sort.ctx().mk_fpa_inf(sort, negative)
+
+
+def fpZero(sort: Sort, negative: Bool) raises -> Ast:
+    """Create `+0.0` (`negative=False`) or `-0.0` (`negative=True`) of `sort`."""
+    return sort.ctx().mk_fpa_zero(sort, negative)
+
+
+def FiniteDomainSort(name: String, size: Int, ctx: Context) raises -> Sort:
+    """Create a finite-domain sort of cardinality `size`."""
+    if size <= 0:
+        raise Error("z3_mojo: FiniteDomainSort size must be positive")
+    return ctx.mk_finite_domain_sort(ctx.mk_symbol(name), UInt64(size))
+
+
+def FiniteDomainVal(val: Int, sort: Sort) raises -> Ast:
+    """Create a finite-domain numeral of `sort`."""
+    return sort.ctx().mk_numeral(String(val), sort)

@@ -66,9 +66,13 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | Helper | Overloads |
 |---|---:|
 | `Abs` | 1 |
+| `AllChar` | 1 |
 | `And` | 2 |
+| `AndThen` | 1 |
+| `Array` | 1 |
 | `ArraySort` | 1 |
 | `ArrayVar` | 1 |
+| `AsArray` | 1 |
 | `AtLeast` | 1 |
 | `AtMost` | 1 |
 | `BV2Int` | 1 |
@@ -92,27 +96,65 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `BoolVar` | 1 |
 | `BoolVector` | 1 |
 | `Bools` | 1 |
+| `BvNand` | 1 |
+| `BvNor` | 1 |
+| `BvXnor` | 1 |
+| `Cbrt` | 1 |
+| `CharFromBv` | 1 |
+| `CharIsDigit` | 1 |
+| `CharSort` | 1 |
+| `CharToBv` | 1 |
+| `CharToInt` | 1 |
+| `CharVal` | 1 |
 | `Complement` | 1 |
+| `Complex` | 1 |
+| `ComplexSort` | 1 |
+| `ComplexVal` | 3 |
+| `Complexes` | 1 |
 | `Concat` | 2 |
 | `Cond` | 1 |
 | `Const` | 1 |
 | `Consts` | 1 |
 | `Contains` | 2 |
+| `CreateDatatypes` | 1 |
 | `Datatype` | 1 |
+| `DatatypeField` | 1 |
 | `DatatypeResult` | 1 |
 | `DeclareSort` | 1 |
 | `Default` | 1 |
+| `Diff` | 1 |
 | `Distinct` | 2 |
+| `Empty` | 1 |
 | `EmptySet` | 1 |
 | `EnumSort` | 1 |
 | `Eq` | 6 |
-| `Exists` | 2 |
+| `Exists` | 5 |
+| `Ext` | 1 |
 | `Extract` | 1 |
 | `FP` | 1 |
 | `FPSort` | 1 |
 | `FPVal` | 3 |
 | `FPs` | 1 |
 | `FailIf` | 1 |
+| `FiniteDomainSort` | 1 |
+| `FiniteDomainVal` | 1 |
+| `FiniteFieldBitsum` | 1 |
+| `FiniteFieldElem` | 1 |
+| `FiniteFieldElems` | 1 |
+| `FiniteFieldSort` | 3 |
+| `FiniteFieldVal` | 3 |
+| `FiniteSetDifference` | 1 |
+| `FiniteSetEmpty` | 1 |
+| `FiniteSetFilter` | 1 |
+| `FiniteSetIntersect` | 1 |
+| `FiniteSetMap` | 1 |
+| `FiniteSetMember` | 1 |
+| `FiniteSetRange` | 1 |
+| `FiniteSetSingleton` | 1 |
+| `FiniteSetSize` | 1 |
+| `FiniteSetSort` | 1 |
+| `FiniteSetSubset` | 1 |
+| `FiniteSetUnion` | 1 |
 | `Float128Sort` | 1 |
 | `Float16Sort` | 1 |
 | `Float32Sort` | 1 |
@@ -121,14 +163,17 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `FloatHalf` | 1 |
 | `FloatQuadruple` | 1 |
 | `FloatSingle` | 1 |
-| `ForAll` | 2 |
+| `ForAll` | 5 |
 | `FreshBool` | 1 |
 | `FreshConst` | 1 |
+| `FreshFunction` | 2 |
 | `FreshInt` | 1 |
 | `FreshReal` | 1 |
+| `Full` | 1 |
 | `FullSet` | 1 |
 | `Function` | 4 |
 | `If` | 13 |
+| `ImagPart` | 1 |
 | `Implies` | 1 |
 | `InRe` | 1 |
 | `IndexOf` | 3 |
@@ -146,18 +191,25 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `K` | 1 |
 | `LShR` | 2 |
 | `Lambda` | 2 |
+| `LastIndexOf` | 2 |
 | `Length` | 1 |
+| `LinearOrder` | 1 |
 | `Loop` | 1 |
+| `Map` | 2 |
+| `MultiPattern` | 2 |
 | `Ne` | 6 |
 | `Not` | 1 |
 | `Option` | 1 |
 | `Or` | 2 |
 | `OrElse` | 2 |
+| `ParAndThen` | 1 |
 | `ParOr` | 2 |
 | `ParThen` | 1 |
+| `PartialOrder` | 1 |
 | `PbEq` | 1 |
 | `PbGe` | 1 |
 | `PbLe` | 1 |
+| `PiecewiseLinearOrder` | 1 |
 | `Plus` | 1 |
 | `PrefixOf` | 2 |
 | `Product` | 2 |
@@ -168,8 +220,11 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `RTP` | 1 |
 | `RTZ` | 1 |
 | `Range` | 2 |
+| `RatVal` | 2 |
 | `Re` | 2 |
+| `ReSort` | 1 |
 | `Real` | 1 |
+| `RealPart` | 1 |
 | `RealSort` | 1 |
 | `RealVal` | 5 |
 | `RealVar` | 1 |
@@ -182,8 +237,18 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `Replace` | 2 |
 | `RotateLeft` | 1 |
 | `RotateRight` | 1 |
+| `RoundNearestTiesToAway` | 1 |
+| `RoundNearestTiesToEven` | 1 |
+| `RoundTowardNegative` | 1 |
+| `RoundTowardPositive` | 1 |
+| `RoundTowardZero` | 1 |
 | `SRem` | 2 |
 | `Select` | 2 |
+| `SeqFoldLeft` | 1 |
+| `SeqFoldLeftI` | 1 |
+| `SeqMap` | 1 |
+| `SeqMapI` | 1 |
+| `SeqPower` | 1 |
 | `SeqSort` | 1 |
 | `SetAdd` | 1 |
 | `SetComplement` | 1 |
@@ -196,13 +261,17 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `SimpleSolver` | 1 |
 | `Simplify` | 1 |
 | `SolverFor` | 1 |
+| `Sqrt` | 1 |
 | `Star` | 1 |
 | `Store` | 7 |
+| `StrFromCode` | 1 |
+| `StrToCode` | 1 |
 | `StrToInt` | 1 |
 | `StringSort` | 1 |
 | `StringVal` | 1 |
 | `StringVar` | 1 |
 | `Strings` | 1 |
+| `SubSeq` | 2 |
 | `SubString` | 4 |
 | `Substitute` | 2 |
 | `SuffixOf` | 2 |
@@ -210,6 +279,8 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `Then` | 2 |
 | `ToInt` | 1 |
 | `ToReal` | 1 |
+| `TransitiveClosure` | 1 |
+| `TreeOrder` | 1 |
 | `TryFor` | 1 |
 | `TupleSort` | 1 |
 | `UDiv` | 2 |
@@ -219,18 +290,24 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `ULT` | 3 |
 | `URem` | 2 |
 | `Union` | 2 |
+| `Unit` | 1 |
+| `Var` | 1 |
 | `When` | 1 |
 | `With` | 1 |
+| `WithParams` | 1 |
 | `Xor` | 1 |
 | `ZeroExt` | 1 |
+| `eq` | 1 |
 | `fpAbs` | 1 |
 | `fpAdd` | 1 |
 | `fpBVToFP` | 1 |
 | `fpDiv` | 1 |
 | `fpEQ` | 1 |
 | `fpFMA` | 1 |
+| `fpFP` | 1 |
 | `fpGEQ` | 1 |
 | `fpGT` | 1 |
+| `fpInfinity` | 1 |
 | `fpIsInf` | 1 |
 | `fpIsNaN` | 1 |
 | `fpIsNegative` | 1 |
@@ -262,8 +339,71 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `fpToSBV` | 1 |
 | `fpToUBV` | 1 |
 | `fpUnsignedToFP` | 1 |
+| `fpZero` | 1 |
+| `get_param` | 1 |
+| `get_var_index` | 1 |
+| `get_version_string` | 1 |
+| `is_add` | 1 |
+| `is_algebraic_value` | 1 |
+| `is_and` | 1 |
+| `is_app` | 1 |
+| `is_app_of` | 1 |
+| `is_arith` | 1 |
+| `is_array` | 1 |
+| `is_bool` | 1 |
+| `is_bv` | 1 |
+| `is_bv_value` | 1 |
+| `is_complex` | 1 |
+| `is_const` | 1 |
+| `is_distinct` | 1 |
+| `is_div` | 1 |
+| `is_eq` | 1 |
+| `is_false` | 1 |
+| `is_finite_field` | 1 |
+| `is_finite_set` | 1 |
+| `is_fp` | 1 |
+| `is_ge` | 1 |
+| `is_gt` | 1 |
+| `is_idiv` | 1 |
+| `is_implies` | 1 |
+| `is_int` | 1 |
+| `is_int_value` | 1 |
+| `is_is_int` | 1 |
+| `is_le` | 1 |
+| `is_lt` | 1 |
+| `is_mod` | 1 |
+| `is_mul` | 1 |
+| `is_not` | 1 |
+| `is_or` | 1 |
+| `is_quantifier` | 1 |
+| `is_rational_value` | 1 |
+| `is_re` | 1 |
+| `is_real` | 1 |
+| `is_select` | 1 |
+| `is_seq` | 1 |
+| `is_store` | 1 |
+| `is_string` | 1 |
+| `is_string_value` | 1 |
+| `is_sub` | 1 |
+| `is_to_int` | 1 |
+| `is_to_real` | 1 |
+| `is_true` | 1 |
+| `is_var` | 1 |
 | `parse_smt2_file` | 1 |
 | `parse_smt2_string` | 1 |
+| `probe_description` | 1 |
+| `probes` | 1 |
+| `prove` | 1 |
+| `reset_params` | 1 |
+| `set_option` | 3 |
+| `set_param` | 3 |
+| `simplify` | 1 |
+| `solve` | 2 |
+| `solve_using` | 2 |
+| `substitute` | 2 |
+| `substitute_vars` | 1 |
+| `tactic_description` | 1 |
+| `tactics` | 1 |
 
 ## `Context`
 
@@ -795,7 +935,7 @@ Exposes **2** Z3 C API bindings.
 
 ## `Solver`
 
-Ergonomic helpers: `add`, `from_tactic`, `is_null`, `model`, `set_param_bool`, `set_param_uint`, `set_rlimit`, `set_seed`, `set_timeout_ms`, `set_unsat_core`.
+Ergonomic helpers: `add`, `assert_exprs`, `consequences`, `cube_vars`, `dimacs`, `from_tactic`, `help`, `is_null`, `model`, `non_units`, `num_scopes`, `param_descrs`, `proof`, `set`, `set_param_bool`, `set_param_uint`, `set_rlimit`, `set_seed`, `set_timeout_ms`, `set_unsat_core`, `sexpr`, `statistics`, `to_smt2`, `trail`, `trail_levels`, `units`, `unsat_core`.
 
 Exposes **40** Z3 C API bindings.
 
@@ -844,7 +984,7 @@ Exposes **40** Z3 C API bindings.
 
 ## `Model`
 
-Ergonomic helpers: `get_bool`, `get_integer`, `get_rational`, `is_null`.
+Ergonomic helpers: `consts`, `decls`, `evaluate`, `func_interp`, `funcs`, `get_bool`, `get_integer`, `get_rational`, `get_universe`, `is_null`, `num_sorts`, `sexpr`, `sorts`.
 
 Exposes **14** Z3 C API bindings.
 
@@ -867,7 +1007,7 @@ Exposes **14** Z3 C API bindings.
 
 ## `Optimize`
 
-Ergonomic helpers: `add`, `is_null`, `model`, `set_timeout_ms`.
+Ergonomic helpers: `add`, `add_soft`, `assert_exprs`, `assertions`, `help`, `is_null`, `lower`, `lower_values`, `model`, `objectives`, `param_descrs`, `reason_unknown`, `set`, `set_timeout_ms`, `sexpr`, `statistics`, `unsat_core`, `upper`, `upper_values`.
 
 Exposes **27** Z3 C API bindings.
 
@@ -903,7 +1043,7 @@ Exposes **27** Z3 C API bindings.
 
 ## `Fixedpoint`
 
-Ergonomic helpers: `is_null`.
+Ergonomic helpers: `add`, `assertions`, `create`, `fact`, `help`, `is_null`, `param_descrs`, `parse_file`, `parse_string`, `query_check`, `reason_unknown`, `rule`, `set`, `sexpr`, `statistics`.
 
 Exposes **29** Z3 C API bindings.
 
@@ -941,7 +1081,7 @@ Exposes **29** Z3 C API bindings.
 
 ## `Tactic`
 
-Ergonomic helpers: `ctx`, `is_null`.
+Ergonomic helpers: `ctx`, `help`, `is_null`, `param_descrs`, `solver`.
 
 Exposes **12** Z3 C API bindings.
 
@@ -962,7 +1102,7 @@ Exposes **12** Z3 C API bindings.
 
 ## `Goal`
 
-Ergonomic helpers: `add`, `is_null`.
+Ergonomic helpers: `add`, `as_expr`, `assert_exprs`, `dimacs`, `is_null`, `prec`, `sexpr`, `simplify`.
 
 Exposes **15** Z3 C API bindings.
 
@@ -1059,7 +1199,7 @@ Exposes **5** Z3 C API bindings.
 
 ## `Stats`
 
-Ergonomic helpers: `is_null`.
+Ergonomic helpers: `entries`, `get_double`, `get_uint`, `is_null`.
 
 Exposes **7** Z3 C API bindings.
 
@@ -1075,13 +1215,13 @@ Exposes **7** Z3 C API bindings.
 
 ## `Ast`
 
-Ergonomic helpers: `arg`, `as_bool`, `as_integer`, `as_rational`, `children`, `ctx`, `decl`, `decl_kind`, `eq`, `hash_code`, `implies`, `is_algebraic_number`, `is_app`, `is_array`, `is_bool`, `is_bv`, `is_const`, `is_false`, `is_fp`, `is_int`, `is_null`, `is_numeral`, `is_quantifier`, `is_real`, `is_string`, `is_true`, `kind`, `ne`, `num_args`, `simplify`, `sort`, `substitute`, `to_string`, `write_to`.
+Ergonomic helpers: `arg`, `as_bool`, `as_integer`, `as_rational`, `children`, `ctx`, `decl`, `decl_kind`, `eq`, `get_id`, `hash`, `hash_code`, `implies`, `is_algebraic_number`, `is_app`, `is_array`, `is_bool`, `is_bv`, `is_complex`, `is_const`, `is_false`, `is_finite_field`, `is_finite_set`, `is_fp`, `is_int`, `is_null`, `is_numeral`, `is_quantifier`, `is_real`, `is_string`, `is_true`, `kind`, `ne`, `num_args`, `sexpr`, `simplify`, `sort`, `sort_kind`, `substitute`, `to_string`, `translate`, `write_to`.
 
 Value/handle wrapper managed by `Context`; see `Context` methods.
 
 ## `Sort`
 
-Ergonomic helpers: `ctx`, `is_null`, `kind`, `to_string`, `write_to`.
+Ergonomic helpers: `ctx`, `get_id`, `is_null`, `kind`, `name`, `sexpr`, `to_string`, `write_to`.
 
 Value/handle wrapper managed by `Context`; see `Context` methods.
 
@@ -1093,7 +1233,7 @@ Value/handle wrapper managed by `Context`; see `Context` methods.
 
 ## `FuncDecl`
 
-Ergonomic helpers: `arity`, `ctx`, `is_null`, `name`, `range`.
+Ergonomic helpers: `arity`, `ctx`, `domain`, `get_id`, `hash`, `is_null`, `kind`, `name`, `range`, `sexpr`.
 
 Value/handle wrapper managed by `Context`; see `Context` methods.
 
@@ -1144,7 +1284,7 @@ Exposes **8** Z3 C API bindings.
 
 ## `FuncInterp`
 
-Ergonomic helpers: `is_null`.
+Ergonomic helpers: `else_value`, `entries`, `is_null`.
 
 Exposes **6** Z3 C API bindings.
 

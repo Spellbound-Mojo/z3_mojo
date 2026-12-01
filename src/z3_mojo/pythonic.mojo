@@ -7,8 +7,11 @@ to avoid shadowing Mojo's built-in `Int`, `Bool`, and `String` types.
 """
 
 from apn_mojo import Integer, Rational
-from .api import Ast, Context, FuncDecl, Params, Probe, Solver, Sort, Symbol, Tactic
-from .enums import SortKind
+from .api import (
+    App, Ast, CheckResult, Context, FuncDecl, Model, Params, Pattern, Probe, Solver, Sort, Symbol, Tactic,
+    get_full_version, global_param_get, global_param_reset_all, global_param_set,
+)
+from .enums import AstKind, DeclKind, SortKind
 
 
 def _split_names(names: String) -> List[String]:
@@ -457,8 +460,46 @@ def Product(args: List[Ast]) raises -> Ast:
 
 
 # ---------------------------------------------------------------------------
-# Quantifiers
+# Quantifiers, patterns, weights, and one-shot prove / solve
 # ---------------------------------------------------------------------------
+
+
+def MultiPattern(*terms: Ast) raises -> Pattern:
+    """Create a quantifier E-matching trigger pattern from one or more ASTs."""
+    var lst = List[Ast](capacity=len(terms))
+    for i in range(len(terms)):
+        lst.append(terms[i])
+    return MultiPattern(lst)
+
+
+def MultiPattern(terms: List[Ast]) raises -> Pattern:
+    """Create a quantifier E-matching trigger pattern from a non-empty list of ASTs."""
+    var c = _check_all_same_ctx(terms)
+    return c.mk_pattern(terms)
+
+
+def _mk_quant_ex(
+    is_forall: Bool,
+    bounds: List[Ast],
+    body: Ast,
+    patterns: List[Pattern],
+    no_patterns: List[Ast],
+    weight: Int,
+    qid: String,
+    skolem_id: String,
+) raises -> Ast:
+    if weight < 0:
+        raise Error("z3_mojo: quantifier weight must be non-negative")
+    var c = _check_all_same_ctx(bounds)
+    bounds[0]._check_same_ctx(body)
+    var apps = List[App](capacity=len(bounds))
+    for i in range(len(bounds)):
+        apps.append(c.to_app(bounds[i]))
+    var qsym = c.mk_symbol(qid)
+    var ssym = c.mk_symbol(skolem_id)
+    return c.mk_quantifier_const_ex(
+        is_forall, UInt32(weight), qsym, ssym, apps, patterns, no_patterns, body
+    )
 
 
 def ForAll(bound: Ast, body: Ast) raises -> Ast:
@@ -475,6 +516,44 @@ def ForAll(bounds: List[Ast], body: Ast) raises -> Ast:
     return c.mk_forall(bounds, body)
 
 
+def ForAll(
+    bound: Ast,
+    body: Ast,
+    patterns: List[Pattern],
+    weight: Int = 0,
+    qid: String = "",
+    skolem_id: String = "",
+) raises -> Ast:
+    """Build a universally quantified formula with explicit E-matching `patterns`, `weight`, and `qid`."""
+    var vars: List[Ast] = [bound]
+    return _mk_quant_ex(True, vars, body, patterns, List[Ast](), weight, qid, skolem_id)
+
+
+def ForAll(
+    bounds: List[Ast],
+    body: Ast,
+    patterns: List[Pattern],
+    weight: Int = 0,
+    qid: String = "",
+    skolem_id: String = "",
+) raises -> Ast:
+    """Build a universally quantified formula over `bounds` with `patterns`, `weight`, and `qid`."""
+    return _mk_quant_ex(True, bounds, body, patterns, List[Ast](), weight, qid, skolem_id)
+
+
+def ForAll(
+    bounds: List[Ast],
+    body: Ast,
+    patterns: List[Pattern],
+    no_patterns: List[Ast],
+    weight: Int = 0,
+    qid: String = "",
+    skolem_id: String = "",
+) raises -> Ast:
+    """Build a universally quantified formula with both `patterns` and `no_patterns`."""
+    return _mk_quant_ex(True, bounds, body, patterns, no_patterns, weight, qid, skolem_id)
+
+
 def Exists(bound: Ast, body: Ast) raises -> Ast:
     """Build an existentially quantified formula `exists bound. body`."""
     bound._check_same_ctx(body)
@@ -487,6 +566,73 @@ def Exists(bounds: List[Ast], body: Ast) raises -> Ast:
     var c = _check_all_same_ctx(bounds)
     bounds[0]._check_same_ctx(body)
     return c.mk_exists(bounds, body)
+
+
+def Exists(
+    bound: Ast,
+    body: Ast,
+    patterns: List[Pattern],
+    weight: Int = 0,
+    qid: String = "",
+    skolem_id: String = "",
+) raises -> Ast:
+    """Build an existentially quantified formula with explicit E-matching `patterns`, `weight`, and `qid`."""
+    var vars: List[Ast] = [bound]
+    return _mk_quant_ex(False, vars, body, patterns, List[Ast](), weight, qid, skolem_id)
+
+
+def Exists(
+    bounds: List[Ast],
+    body: Ast,
+    patterns: List[Pattern],
+    weight: Int = 0,
+    qid: String = "",
+    skolem_id: String = "",
+) raises -> Ast:
+    """Build an existentially quantified formula over `bounds` with `patterns`, `weight`, and `qid`."""
+    return _mk_quant_ex(False, bounds, body, patterns, List[Ast](), weight, qid, skolem_id)
+
+
+def Exists(
+    bounds: List[Ast],
+    body: Ast,
+    patterns: List[Pattern],
+    no_patterns: List[Ast],
+    weight: Int = 0,
+    qid: String = "",
+    skolem_id: String = "",
+) raises -> Ast:
+    """Build an existentially quantified formula with both `patterns` and `no_patterns`."""
+    return _mk_quant_ex(False, bounds, body, patterns, no_patterns, weight, qid, skolem_id)
+
+
+def prove(claim: Ast) raises -> CheckResult:
+    """Check validity of `claim` by testing `Not(claim)`.
+
+    Returns `CHECK_UNSAT` when `claim` is proved valid, `CHECK_SAT` when a
+    counterexample exists, or `CHECK_UNKNOWN` if the solver could not decide.
+    """
+    var s = Solver(claim.ctx())
+    s.add(Not(claim))
+    return s.check()
+
+
+def solve(*constraints: Ast) raises -> Optional[Model]:
+    """Check one or more constraints in a fresh `Solver` and return a `Model` if satisfiable."""
+    var lst = List[Ast](capacity=len(constraints))
+    for i in range(len(constraints)):
+        lst.append(constraints[i])
+    return solve(lst)
+
+
+def solve(constraints: List[Ast]) raises -> Optional[Model]:
+    """Check a non-empty list of constraints in a fresh `Solver` and return a `Model` if satisfiable."""
+    var c = _check_all_same_ctx(constraints)
+    var s = Solver(c)
+    s.add(constraints)
+    if s.check().is_sat():
+        return s.get_model()
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -1028,3 +1174,396 @@ def parse_smt2_file(path: String, ctx: Context) raises -> List[Ast]:
     """Parse an SMT-LIB2 file and return its asserted formulas."""
     var vec = ctx.parse_smtlib2_file(path, List[Symbol](), List[Sort](), List[Symbol](), List[FuncDecl]())
     return vec.to_list()
+
+
+# ---------------------------------------------------------------------------
+# Python Z3 aliases, lowercase core functions, and AST `is_*` predicates
+# ---------------------------------------------------------------------------
+
+
+def Array(name: String, domain: Sort, range_: Sort) raises -> Ast:
+    """Python Z3 alias for `ArrayVar(name, domain, range_)`."""
+    return ArrayVar(name, domain, range_)
+
+
+def AsArray(f: FuncDecl) raises -> Ast:
+    """Lift function declaration `f` into an array AST (`Z3_mk_as_array`)."""
+    return f.ctx().mk_as_array(f)
+
+
+def Map(f: FuncDecl, *arrays: Ast) raises -> Ast:
+    """Apply `f` elementwise across one or more arrays (`Z3_mk_map`)."""
+    var lst = List[Ast](capacity=len(arrays))
+    for i in range(len(arrays)):
+        lst.append(arrays[i])
+    return Map(f, lst)
+
+
+def Map(f: FuncDecl, arrays: List[Ast]) raises -> Ast:
+    """Apply `f` elementwise across a non-empty list of arrays (`Z3_mk_map`)."""
+    var c = _check_all_same_ctx(arrays)
+    return c.mk_map(f, arrays)
+
+
+def Ext(a: Ast, b: Ast) raises -> Ast:
+    """Array extensionality witness index where `a[idx] != b[idx]` if `a != b` (`Z3_mk_array_ext`)."""
+    a._check_same_ctx(b)
+    return a.ctx().mk_array_ext(a, b)
+
+
+def FreshFunction(domain: Sort, range_: Sort, prefix: String = "f") raises -> FuncDecl:
+    """Declare a fresh unary uninterpreted function."""
+    var dom: List[Sort] = [domain]
+    return domain.ctx().mk_fresh_func_decl(prefix, dom, range_)
+
+
+def FreshFunction(domain: List[Sort], range_: Sort, prefix: String = "f") raises -> FuncDecl:
+    """Declare a fresh n-ary uninterpreted function."""
+    return range_.ctx().mk_fresh_func_decl(prefix, domain, range_)
+
+
+def Var(index: Int, sort: Sort) raises -> Ast:
+    """Create a de Bruijn bound variable of `sort` at `index` (`Z3_mk_bound`)."""
+    if index < 0:
+        raise Error("z3_mojo: Var de Bruijn index must be non-negative")
+    return sort.ctx().mk_bound(UInt32(index), sort)
+
+
+def get_var_index(a: Ast) raises -> Int:
+    """Return the de Bruijn index of a bound variable AST (`Z3_get_index_value`)."""
+    return Int(a.ctx().get_index_value(a))
+
+
+def RatVal(num: Int, den: Int, ctx: Context) raises -> Ast:
+    """Python Z3 alias for exact rational `Q(num, den, ctx)`."""
+    return Q(num, den, ctx)
+
+
+def RatVal(num: Integer, den: Integer, ctx: Context) raises -> Ast:
+    """Python Z3 alias for arbitrary-precision exact rational `Q(num, den, ctx)`."""
+    return Q(num, den, ctx)
+
+
+def Sqrt(a: Ast) raises -> Ast:
+    """Symbolic square root `a ** (1/2)` for `Real` ASTs."""
+    return a ** Rational(1, 2)
+
+
+def Cbrt(a: Ast) raises -> Ast:
+    """Symbolic cube root `a ** (1/3)` for `Real` ASTs."""
+    return a ** Rational(1, 3)
+
+
+def AndThen(*tactics: Tactic) raises -> Tactic:
+    """Python Z3 alias for `Then(*tactics)`."""
+    var lst = List[Tactic](capacity=len(tactics))
+    for i in range(len(tactics)):
+        lst.append(tactics[i].copy())
+    return Then(lst)
+
+
+def ParAndThen(t1: Tactic, t2: Tactic) raises -> Tactic:
+    """Python Z3 alias for `ParThen(t1, t2)`."""
+    return ParThen(t1, t2)
+
+
+def WithParams(t: Tactic, params: Params) raises -> Tactic:
+    """Python Z3 alias for `With(t, params)`."""
+    return With(t, params)
+
+
+def simplify(a: Ast) raises -> Ast:
+    """Python Z3 lowercase alias for `Simplify(a)`."""
+    return a.simplify()
+
+
+def substitute(a: Ast, from_ast: Ast, to_ast: Ast) raises -> Ast:
+    """Python Z3 lowercase alias for `Substitute(a, from_ast, to_ast)`."""
+    return a.substitute(from_ast, to_ast)
+
+
+def substitute(a: Ast, from_asts: List[Ast], to_asts: List[Ast]) raises -> Ast:
+    """Python Z3 lowercase alias for `Substitute(a, from_asts, to_asts)`."""
+    return a.substitute(from_asts, to_asts)
+
+
+def substitute_vars(a: Ast, to_asts: List[Ast]) raises -> Ast:
+    """Substitute de Bruijn bound variables `Var(0), Var(1), ...` in `a` with `to_asts`."""
+    return a.ctx().substitute_vars(a, to_asts)
+
+
+def eq(a: Ast, b: Ast) -> Bool:
+    """Python Z3 structural AST identity check (`a == b`)."""
+    return a == b
+
+
+def set_param(key: String, value: String) raises:
+    """Set a Z3 global parameter (`Z3_global_param_set`)."""
+    global_param_set(key, value)
+
+
+def set_param(key: String, value: Bool) raises:
+    global_param_set(key, "true" if value else "false")
+
+
+def set_param(key: String, value: Int) raises:
+    global_param_set(key, String(value))
+
+
+def set_option(key: String, value: String) raises:
+    """Python Z3 alias for `set_param(key, value)`."""
+    global_param_set(key, value)
+
+
+def set_option(key: String, value: Bool) raises:
+    global_param_set(key, "true" if value else "false")
+
+
+def set_option(key: String, value: Int) raises:
+    global_param_set(key, String(value))
+
+
+def get_param(key: String) raises -> Optional[String]:
+    """Read a Z3 global parameter (`Z3_global_param_get`)."""
+    return global_param_get(key)
+
+
+def reset_params() raises:
+    """Reset all Z3 global parameters to defaults (`Z3_global_param_reset_all`)."""
+    global_param_reset_all()
+
+
+def get_version_string() raises -> String:
+    """Return Z3's full version string."""
+    return get_full_version()
+
+
+def tactics(ctx: Context) raises -> List[String]:
+    """Return the names of all built-in Z3 tactics."""
+    var n = Int(ctx.get_num_tactics())
+    var out = List[String](capacity=n)
+    for i in range(n):
+        out.append(ctx.get_tactic_name(UInt32(i)))
+    return out^
+
+
+def probes(ctx: Context) raises -> List[String]:
+    """Return the names of all built-in Z3 probes."""
+    var n = Int(ctx.get_num_probes())
+    var out = List[String](capacity=n)
+    for i in range(n):
+        out.append(ctx.get_probe_name(UInt32(i)))
+    return out^
+
+
+def tactic_description(name: String, ctx: Context) raises -> String:
+    """Return the Z3 description string for tactic `name`."""
+    return ctx.tactic_get_descr(name)
+
+
+def probe_description(name: String, ctx: Context) raises -> String:
+    """Return the Z3 description string for probe `name`."""
+    return ctx.probe_get_descr(name)
+
+
+def solve_using(tactic: Tactic, *constraints: Ast) raises -> Optional[Model]:
+    """Check constraints using `tactic.solver()` and return a `Model` if satisfiable."""
+    var s = tactic.solver()
+    for i in range(len(constraints)):
+        s.assert_formula(constraints[i])
+    if s.check().is_sat():
+        return s.get_model()
+    return None
+
+
+def solve_using(tactic: Tactic, constraints: List[Ast]) raises -> Optional[Model]:
+    """Check a list of constraints using `tactic.solver()` and return a `Model` if satisfiable."""
+    var s = tactic.solver()
+    s.add(constraints)
+    if s.check().is_sat():
+        return s.get_model()
+    return None
+
+
+def is_app(a: Ast) raises -> Bool:
+    return a.is_app()
+
+
+def is_app_of(a: Ast, k: DeclKind) raises -> Bool:
+    return a.is_app() and a.decl_kind() == k
+
+
+def is_const(a: Ast) raises -> Bool:
+    return a.is_const()
+
+
+def is_var(a: Ast) raises -> Bool:
+    return a.kind() == AstKind.VAR_AST
+
+
+def is_quantifier(a: Ast) raises -> Bool:
+    return a.is_quantifier()
+
+
+def is_bool(a: Ast) raises -> Bool:
+    return a.is_bool()
+
+
+def is_true(a: Ast) raises -> Bool:
+    return a.is_true()
+
+
+def is_false(a: Ast) raises -> Bool:
+    return a.is_false()
+
+
+def is_int(a: Ast) raises -> Bool:
+    return a.is_int()
+
+
+def is_real(a: Ast) raises -> Bool:
+    return a.is_real()
+
+
+def is_arith(a: Ast) raises -> Bool:
+    return a.is_int() or a.is_real()
+
+
+def is_bv(a: Ast) raises -> Bool:
+    return a.is_bv()
+
+
+def is_string(a: Ast) raises -> Bool:
+    return a.is_string()
+
+
+def is_seq(a: Ast) raises -> Bool:
+    return a.sort_kind() == SortKind.SEQ_SORT
+
+
+def is_re(a: Ast) raises -> Bool:
+    return a.sort_kind() == SortKind.RE_SORT
+
+
+def is_array(a: Ast) raises -> Bool:
+    return a.is_array()
+
+
+def is_fp(a: Ast) raises -> Bool:
+    return a.is_fp()
+
+
+def is_finite_field(a: Ast) raises -> Bool:
+    return a.is_finite_field()
+
+
+def is_finite_set(a: Ast) raises -> Bool:
+    return a.is_finite_set()
+
+
+def is_complex(a: Ast) raises -> Bool:
+    return a.is_complex()
+
+
+def is_int_value(a: Ast) raises -> Bool:
+    return a.is_int() and a.is_numeral()
+
+
+def is_rational_value(a: Ast) raises -> Bool:
+    return a.is_real() and a.is_numeral() and not a.is_algebraic_number()
+
+
+def is_algebraic_value(a: Ast) raises -> Bool:
+    return a.is_algebraic_number()
+
+
+def is_bv_value(a: Ast) raises -> Bool:
+    return a.is_bv() and a.is_numeral()
+
+
+def is_string_value(a: Ast) raises -> Bool:
+    return a.ctx().is_string(a)
+
+
+def is_and(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.AND)
+
+
+def is_or(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.OR)
+
+
+def is_not(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.NOT)
+
+
+def is_eq(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.EQ)
+
+
+def is_distinct(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.DISTINCT)
+
+
+def is_implies(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.IMPLIES)
+
+
+def is_add(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.ADD)
+
+
+def is_sub(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.SUB)
+
+
+def is_mul(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.MUL)
+
+
+def is_div(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.DIV)
+
+
+def is_idiv(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.IDIV)
+
+
+def is_mod(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.MOD)
+
+
+def is_lt(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.LT)
+
+
+def is_le(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.LE)
+
+
+def is_gt(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.GT)
+
+
+def is_ge(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.GE)
+
+
+def is_select(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.SELECT)
+
+
+def is_store(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.STORE)
+
+
+def is_to_real(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.TO_REAL)
+
+
+def is_to_int(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.TO_INT)
+
+
+def is_is_int(a: Ast) raises -> Bool:
+    return is_app_of(a, DeclKind.IS_INT)

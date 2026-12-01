@@ -50,6 +50,11 @@ struct CheckResult(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
             writer.write("unknown")
 
 
+comptime sat = CheckResult(CHECK_SAT)
+comptime unsat = CheckResult(CHECK_UNSAT)
+comptime unknown = CheckResult(CHECK_UNKNOWN)
+
+
 def _lbool_to_check(v: Lbool) -> CheckResult:
     if v == Lbool.TRUE:
         return CheckResult(CHECK_SAT)
@@ -269,6 +274,18 @@ struct Sort(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
     def to_string(self) raises -> String:
         return to_string(self._owner[].api[].Z3_sort_to_string(self._owner[].ctx, self._raw))
 
+    def sexpr(self) raises -> String:
+        return self.to_string()
+
+    def name(self) raises -> String:
+        """Return the name of this sort."""
+        var sym = self._owner[].api[].Z3_get_sort_name(self._owner[].ctx, self._raw)
+        return Symbol(self._owner, sym).to_string()
+
+    def get_id(self) raises -> UInt32:
+        """Return the unique Z3 sort identifier."""
+        return self._owner[].api[].Z3_get_sort_id(self._owner[].ctx, self._raw)
+
     def ctx(self) -> Context:
         """Return a `Context` handle referencing this sort's owning Z3 context."""
         return Context(self._owner)
@@ -309,6 +326,27 @@ struct FuncDecl(Copyable, ImplicitlyCopyable, Movable, Equatable):
 
     def range(self) raises -> Sort:
         return Sort(self._owner, self._owner[].api[].Z3_get_range(self._owner[].ctx, self._raw))
+
+    def domain(self, index: Int) raises -> Sort:
+        """Return the `Sort` of parameter `index` of this function declaration."""
+        return Sort(self._owner, self._owner[].api[].Z3_get_domain(self._owner[].ctx, self._raw, to_c_uint32(index)))
+
+    def kind(self) raises -> DeclKind:
+        """Return the `DeclKind` of this function declaration."""
+        return self._owner[].api[].Z3_get_decl_kind(self._owner[].ctx, self._raw)
+
+    def sexpr(self) raises -> String:
+        """Return the SMT-LIB2 string representation of this function declaration."""
+        return to_string(self._owner[].api[].Z3_func_decl_to_string(self._owner[].ctx, self._raw))
+
+    def get_id(self) raises -> UInt32:
+        """Return the unique Z3 identifier of this function declaration."""
+        return self._owner[].api[].Z3_get_func_decl_id(self._owner[].ctx, self._raw)
+
+    def hash(self) raises -> UInt32:
+        """Return the Z3 AST hash of this function declaration."""
+        var ast = self._owner[].api[].Z3_func_decl_to_ast(self._owner[].ctx, self._raw)
+        return self._owner[].api[].Z3_get_ast_hash(self._owner[].ctx, ast)
 
     def ctx(self) -> Context:
         """Return a `Context` handle referencing this declaration's owning Z3 context."""
@@ -447,17 +485,37 @@ struct Ast(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
     def hash_code(self) raises -> UInt32:
         return self._owner[].api[].Z3_get_ast_hash(self._owner[].ctx, self._raw)
 
+    def hash(self) raises -> UInt32:
+        """Python Z3 alias for `hash_code()`."""
+        return self.hash_code()
+
+    def get_id(self) raises -> UInt32:
+        """Return the unique Z3 AST identifier."""
+        return self._owner[].api[].Z3_get_ast_id(self._owner[].ctx, self._raw)
+
     def kind(self) raises -> AstKind:
         return self._owner[].api[].Z3_get_ast_kind(self._owner[].ctx, self._raw)
 
     def sort(self) raises -> Sort:
         return Sort(self._owner, self._owner[].api[].Z3_get_sort(self._owner[].ctx, self._raw))
 
+    def sort_kind(self) raises -> SortKind:
+        """Return the `SortKind` of this AST's sort."""
+        return self._sort_kind()
+
     def simplify(self) raises -> Ast:
         return Ast(self._owner, self._owner[].api[].Z3_simplify(self._owner[].ctx, self._raw))
 
     def to_string(self) raises -> String:
         return to_string(self._owner[].api[].Z3_ast_to_string(self._owner[].ctx, self._raw))
+
+    def sexpr(self) raises -> String:
+        """Python Z3 alias for `to_string()`."""
+        return self.to_string()
+
+    def translate(self, target: Context) raises -> Ast:
+        """Translate this AST into `target` `Context`."""
+        return Ast(target._owner, self._owner[].api[].Z3_translate(self._owner[].ctx, self._raw, target._owner[].ctx))
 
     def is_numeral(self) raises -> Bool:
         return self._owner[].api[].Z3_is_numeral_ast(self._owner[].ctx, self._raw)
@@ -543,6 +601,18 @@ struct Ast(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
         """Return `True` if this AST has IEEE-754 `FloatingPoint` sort."""
         return self._sort_kind() == SortKind.FLOATING_POINT_SORT
 
+    def is_finite_field(self) raises -> Bool:
+        """Return `True` if this AST has `FiniteField` sort."""
+        return self._sort_kind() == SortKind.FINITE_FIELD_SORT
+
+    def is_finite_set(self) raises -> Bool:
+        """Return `True` if this AST has `FiniteSet` sort."""
+        return self._owner[].api[].Z3_is_finite_set_sort(self._owner[].ctx, self.sort()._raw)
+
+    def is_complex(self) raises -> Bool:
+        """Return `True` if this AST has `Complex` sort."""
+        return self._sort_kind() == SortKind.COMPLEX_SORT
+
     def decl(self) raises -> FuncDecl:
         """Return the top-level `FuncDecl` of an application AST (raises if not an app)."""
         if not self.is_app():
@@ -602,6 +672,11 @@ struct Ast(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
             return self.ctx().mk_real(val)
         if sk == SortKind.BV_SORT:
             return Ast(self._owner, self._owner[].api[].Z3_mk_int64(self._owner[].ctx, Int64(val), s._raw))
+        if sk == SortKind.FINITE_FIELD_SORT:
+            return self.ctx().mk_numeral(String(val), s)
+        if sk == SortKind.COMPLEX_SORT:
+            var c = self.ctx()
+            return c.mk_complex(c.mk_real(val), c.mk_real(0))
         raise Error("z3_mojo: cannot coerce Int literal to this Ast sort")
 
     def _coerce_integer(self, val: Integer) raises -> Ast:
@@ -616,6 +691,11 @@ struct Ast(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
                 var pos = self.ctx().mk_numeral(String(-val), s)
                 return Ast(self._owner, self._owner[].api[].Z3_mk_bvneg(self._owner[].ctx, pos._raw))
             return self.ctx().mk_numeral(String(val), s)
+        if sk == SortKind.FINITE_FIELD_SORT:
+            return self.ctx().mk_numeral(String(val), s)
+        if sk == SortKind.COMPLEX_SORT:
+            var c = self.ctx()
+            return c.mk_complex(c.mk_real(Rational(val)), c.mk_real(0))
         raise Error("z3_mojo: cannot coerce Integer literal to this Ast sort")
 
     def _coerce_rational(self, val: Rational) raises -> Ast:
@@ -626,6 +706,9 @@ struct Ast(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
             if val.denominator() == Integer(1):
                 return self.ctx().mk_integer(val.numerator())
             raise Error("z3_mojo: cannot coerce non-integer Rational to Int sort")
+        if sk == SortKind.COMPLEX_SORT:
+            var c = self.ctx()
+            return c.mk_complex(c.mk_real(val), c.mk_real(0))
         raise Error("z3_mojo: cannot coerce Rational literal to this Ast sort")
 
     def _coerce_bool(self, val: Bool) raises -> Ast:
@@ -639,22 +722,24 @@ struct Ast(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
         return self.ctx().mk_string(val)
 
     def __neg__(self) raises -> Ast:
-        """Unary negation for `Int`, `Real`, `BitVec`, and `FloatingPoint` ASTs."""
+        """Unary negation for `Int`, `Real`, `BitVec`, `FloatingPoint`, `FiniteField`, and `Complex` ASTs."""
         var sk = self._sort_kind()
         if sk == SortKind.BV_SORT:
             return Ast(self._owner, self._owner[].api[].Z3_mk_bvneg(self._owner[].ctx, self._raw))
-        if sk == SortKind.INT_SORT or sk == SortKind.REAL_SORT:
+        if sk == SortKind.INT_SORT or sk == SortKind.REAL_SORT or sk == SortKind.COMPLEX_SORT:
             return Ast(self._owner, self._owner[].api[].Z3_mk_unary_minus(self._owner[].ctx, self._raw))
         if sk == SortKind.FLOATING_POINT_SORT:
             return Ast(self._owner, self._owner[].api[].Z3_mk_fpa_neg(self._owner[].ctx, self._raw))
-        raise Error("z3_mojo: unary '-' requires Int, Real, BitVec, or FloatingPoint sort")
+        if sk == SortKind.FINITE_FIELD_SORT:
+            return Ast(self._owner, self._owner[].api[].Z3_mk_ff_neg(self._owner[].ctx, self._raw))
+        raise Error("z3_mojo: unary '-' requires Int, Real, BitVec, FloatingPoint, FiniteField, or Complex sort")
 
     def __pos__(self) raises -> Ast:
         """Unary plus for numeric ASTs."""
         var sk = self._sort_kind()
-        if sk == SortKind.INT_SORT or sk == SortKind.REAL_SORT or sk == SortKind.BV_SORT or sk == SortKind.FLOATING_POINT_SORT:
+        if sk == SortKind.INT_SORT or sk == SortKind.REAL_SORT or sk == SortKind.BV_SORT or sk == SortKind.FLOATING_POINT_SORT or sk == SortKind.FINITE_FIELD_SORT or sk == SortKind.COMPLEX_SORT:
             return self
-        raise Error("z3_mojo: unary '+' requires Int, Real, BitVec, or FloatingPoint sort")
+        raise Error("z3_mojo: unary '+' requires numeric sort")
 
     def __invert__(self) raises -> Ast:
         """Logical negation (`Bool`) or bitwise NOT (`BitVec`)."""
@@ -666,7 +751,7 @@ struct Ast(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
         raise Error("z3_mojo: '~' requires Bool or BitVec sort")
 
     def __add__(self, other: Ast) raises -> Ast:
-        """Addition (`Int`/`Real`/`BitVec`) or sequence concatenation (`String`/`Seq`)."""
+        """Addition (`Int`/`Real`/`BitVec`/`FiniteField`/`Complex`) or concatenation (`String`/`Seq`/`Re`)."""
         self._check_same_ctx(other)
         var sk = self._sort_kind()
         if sk == SortKind.BV_SORT:
@@ -674,10 +759,16 @@ struct Ast(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
         if sk == SortKind.SEQ_SORT:
             var arr: List[Z3_ast] = [self._raw, other._raw]
             return Ast(self._owner, self._owner[].api[].Z3_mk_seq_concat(self._owner[].ctx, UInt32(2), arr.unsafe_ptr()))
-        if sk == SortKind.INT_SORT or sk == SortKind.REAL_SORT:
+        if sk == SortKind.RE_SORT:
+            var arr: List[Z3_ast] = [self._raw, other._raw]
+            return Ast(self._owner, self._owner[].api[].Z3_mk_re_concat(self._owner[].ctx, UInt32(2), arr.unsafe_ptr()))
+        if sk == SortKind.FINITE_FIELD_SORT:
+            var arr: List[Z3_ast] = [self._raw, other._raw]
+            return Ast(self._owner, self._owner[].api[].Z3_mk_ff_add(self._owner[].ctx, UInt32(2), arr.unsafe_ptr()))
+        if sk == SortKind.INT_SORT or sk == SortKind.REAL_SORT or sk == SortKind.COMPLEX_SORT:
             var arr: List[Z3_ast] = [self._raw, other._raw]
             return Ast(self._owner, self._owner[].api[].Z3_mk_add(self._owner[].ctx, UInt32(2), arr.unsafe_ptr()))
-        raise Error("z3_mojo: '+' requires Int, Real, BitVec, or Seq/String sort")
+        raise Error("z3_mojo: '+' requires Int, Real, BitVec, FiniteField, Complex, Seq/String, or Re sort")
 
     def __add__(self, other: Int) raises -> Ast:
         return self + self._coerce_int(other)
@@ -704,15 +795,19 @@ struct Ast(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
         return self._coerce_string(other) + self
 
     def __sub__(self, other: Ast) raises -> Ast:
-        """Subtraction (`Int`/`Real`/`BitVec`)."""
+        """Subtraction (`Int`/`Real`/`BitVec`/`FiniteField`/`Complex`)."""
         self._check_same_ctx(other)
         var sk = self._sort_kind()
         if sk == SortKind.BV_SORT:
             return Ast(self._owner, self._owner[].api[].Z3_mk_bvsub(self._owner[].ctx, self._raw, other._raw))
-        if sk == SortKind.INT_SORT or sk == SortKind.REAL_SORT:
+        if sk == SortKind.FINITE_FIELD_SORT:
+            var neg = self._owner[].api[].Z3_mk_ff_neg(self._owner[].ctx, other._raw)
+            var arr: List[Z3_ast] = [self._raw, neg]
+            return Ast(self._owner, self._owner[].api[].Z3_mk_ff_add(self._owner[].ctx, UInt32(2), arr.unsafe_ptr()))
+        if sk == SortKind.INT_SORT or sk == SortKind.REAL_SORT or sk == SortKind.COMPLEX_SORT:
             var arr: List[Z3_ast] = [self._raw, other._raw]
             return Ast(self._owner, self._owner[].api[].Z3_mk_sub(self._owner[].ctx, UInt32(2), arr.unsafe_ptr()))
-        raise Error("z3_mojo: '-' requires Int, Real, or BitVec sort")
+        raise Error("z3_mojo: '-' requires Int, Real, BitVec, FiniteField, or Complex sort")
 
     def __sub__(self, other: Int) raises -> Ast:
         return self - self._coerce_int(other)
@@ -733,15 +828,18 @@ struct Ast(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
         return self._coerce_rational(other) - self
 
     def __mul__(self, other: Ast) raises -> Ast:
-        """Multiplication (`Int`/`Real`/`BitVec`)."""
+        """Multiplication (`Int`/`Real`/`BitVec`/`FiniteField`/`Complex`)."""
         self._check_same_ctx(other)
         var sk = self._sort_kind()
         if sk == SortKind.BV_SORT:
             return Ast(self._owner, self._owner[].api[].Z3_mk_bvmul(self._owner[].ctx, self._raw, other._raw))
-        if sk == SortKind.INT_SORT or sk == SortKind.REAL_SORT:
+        if sk == SortKind.FINITE_FIELD_SORT:
+            var arr: List[Z3_ast] = [self._raw, other._raw]
+            return Ast(self._owner, self._owner[].api[].Z3_mk_ff_mul(self._owner[].ctx, UInt32(2), arr.unsafe_ptr()))
+        if sk == SortKind.INT_SORT or sk == SortKind.REAL_SORT or sk == SortKind.COMPLEX_SORT:
             var arr: List[Z3_ast] = [self._raw, other._raw]
             return Ast(self._owner, self._owner[].api[].Z3_mk_mul(self._owner[].ctx, UInt32(2), arr.unsafe_ptr()))
-        raise Error("z3_mojo: '*' requires Int, Real, or BitVec sort")
+        raise Error("z3_mojo: '*' requires Int, Real, BitVec, FiniteField, or Complex sort")
 
     def __mul__(self, other: Int) raises -> Ast:
         return self * self._coerce_int(other)
@@ -762,14 +860,14 @@ struct Ast(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
         return self._coerce_rational(other) * self
 
     def __truediv__(self, other: Ast) raises -> Ast:
-        """Division (`Real`/`Int` division, or signed `BitVec` division)."""
+        """Division (`Real`/`Int`/`Complex` division, or signed `BitVec` division)."""
         self._check_same_ctx(other)
         var sk = self._sort_kind()
         if sk == SortKind.BV_SORT:
             return Ast(self._owner, self._owner[].api[].Z3_mk_bvsdiv(self._owner[].ctx, self._raw, other._raw))
-        if sk == SortKind.INT_SORT or sk == SortKind.REAL_SORT:
+        if sk == SortKind.INT_SORT or sk == SortKind.REAL_SORT or sk == SortKind.COMPLEX_SORT:
             return Ast(self._owner, self._owner[].api[].Z3_mk_div(self._owner[].ctx, self._raw, other._raw))
-        raise Error("z3_mojo: '/' requires Int, Real, or BitVec sort")
+        raise Error("z3_mojo: '/' requires Int, Real, Complex, or BitVec sort")
 
     def __truediv__(self, other: Int) raises -> Ast:
         return self / self._coerce_int(other)
@@ -3738,7 +3836,7 @@ struct Params(Movable):
         self._owner[].api[].Z3_params_validate(self._owner[].ctx, self._raw, d._raw)
 
 
-struct Goal(Movable):
+struct Goal(Movable, Sized):
     """RAII Z3 goal for applying tactics and simplifiers."""
 
     var _owner: ArcPointer[_ContextOwner]
@@ -3786,6 +3884,54 @@ struct Goal(Movable):
 
     def to_string(self) raises -> String:
         return to_string(self._owner[].api[].Z3_goal_to_string(self._owner[].ctx, self._raw))
+
+    def __len__(self) -> Int:
+        try:
+            return self.size()
+        except:
+            return 0
+
+    def __getitem__(self, index: Int) raises -> Ast:
+        return self.formula(index)
+
+    def assert_exprs(self, *formulas: Ast) raises:
+        """Python Z3 alias for `add(*formulas)`."""
+        for i in range(len(formulas)):
+            self.assert_formula(formulas[i])
+
+    def assert_exprs(self, formulas: List[Ast]) raises:
+        """Python Z3 alias for `add(formulas)`."""
+        self.add(formulas)
+
+    def as_expr(self) raises -> Ast:
+        """Return the conjunction of all formulas in this goal."""
+        var c = Context(self._owner)
+        var n = self.size()
+        if n == 0:
+            return c.mk_true()
+        if n == 1:
+            return self.formula(0)
+        var fs = List[Ast](capacity=n)
+        for i in range(n):
+            fs.append(self.formula(i))
+        return c.mk_and(fs)
+
+    def sexpr(self) raises -> String:
+        return self.to_string()
+
+    def dimacs(self, include_names: Bool = True) raises -> String:
+        return self.to_dimacs_string(include_names)
+
+    def prec(self) raises -> GoalPrec:
+        return self.precision()
+
+    def simplify(self) raises -> Goal:
+        """Apply Z3's default `simplify` tactic to this goal and return the simplified subgoal."""
+        var t = Tactic.create(Context(self._owner), "simplify")
+        var res = t.apply(self)
+        if res.num_subgoals() == 0:
+            return Goal.create(Context(self._owner))
+        return res.subgoal(0)
 
     def convert_model(self, m: Model) raises -> Model:
         """Auto-generated wrapper for `Z3_goal_convert_model`."""
@@ -3921,6 +4067,16 @@ struct Tactic(Copyable, Movable):
         var raw = self._owner[].api[].Z3_mk_solver_from_tactic(self._owner[].ctx, self._raw)
         return Solver(self._owner, raw, is_tactic=True)
 
+    def solver(self) raises -> Solver:
+        """Python Z3 alias for `to_solver()`."""
+        return self.to_solver()
+
+    def help(self) raises -> String:
+        return self.get_help()
+
+    def param_descrs(self) raises -> ParamDescrs:
+        return self.get_param_descrs()
+
     def apply_ex(self, g: Goal, p: Params) raises -> ApplyResult:
         """Auto-generated wrapper for `Z3_tactic_apply_ex`."""
         return ApplyResult(self._owner, self._owner[].api[].Z3_tactic_apply_ex(self._owner[].ctx, self._raw, g._raw, p._raw))
@@ -3972,6 +4128,10 @@ struct Model(Movable):
             return None
         return Ast(self._owner, out_raw)
 
+    def evaluate(self, ast: Ast, model_completion: Bool = False) raises -> Optional[Ast]:
+        """Python Z3 alias for `eval(ast, model_completion)` (defaults `model_completion=False`)."""
+        return self.eval(ast, model_completion)
+
     def __getitem__(self, ast: Ast) raises -> Optional[Ast]:
         """Evaluate `ast` in this model with model completion enabled."""
         return self.eval(ast, model_completion=True)
@@ -4000,8 +4160,60 @@ struct Model(Movable):
     def const_decl(self, index: Int) raises -> FuncDecl:
         return FuncDecl(self._owner, self._owner[].api[].Z3_model_get_const_decl(self._owner[].ctx, self._raw, to_c_uint32(index)))
 
+    def consts(self) raises -> List[FuncDecl]:
+        """Return all constant declarations interpreted in this model."""
+        var n = self.num_consts()
+        var out = List[FuncDecl](capacity=n)
+        for i in range(n):
+            out.append(self.const_decl(i))
+        return out^
+
+    def funcs(self) raises -> List[FuncDecl]:
+        """Return all non-constant function declarations interpreted in this model."""
+        var n = Int(self.get_num_funcs())
+        var out = List[FuncDecl](capacity=n)
+        for i in range(n):
+            out.append(self.get_func_decl(UInt32(i)))
+        return out^
+
+    def decls(self) raises -> List[FuncDecl]:
+        """Return all constant and function declarations interpreted in this model."""
+        var out = self.consts()
+        var fs = self.funcs()
+        for i in range(len(fs)):
+            out.append(fs[i])
+        return out^
+
+    def func_interp(self, f: FuncDecl) raises -> Optional[FuncInterp]:
+        """Return the `FuncInterp` for `f` if present in this model."""
+        if not self.has_interp(f):
+            return None
+        var fi = self.get_func_interp(f)
+        if fi.is_null():
+            return None
+        return fi^
+
     def to_string(self) raises -> String:
         return to_string(self._owner[].api[].Z3_model_to_string(self._owner[].ctx, self._raw))
+
+    def sexpr(self) raises -> String:
+        return self.to_string()
+
+    def num_sorts(self) raises -> Int:
+        """Return the number of uninterpreted sorts with finite universes in this model."""
+        return Int(self.get_num_sorts())
+
+    def sorts(self) raises -> List[Sort]:
+        """Return all uninterpreted sorts with finite universes in this model."""
+        var n = self.num_sorts()
+        var out = List[Sort](capacity=n)
+        for i in range(n):
+            out.append(self.get_sort(UInt32(i)))
+        return out^
+
+    def get_universe(self, s: Sort) raises -> List[Ast]:
+        """Return the finite universe of uninterpreted sort `s` in this model."""
+        return self.get_sort_universe(s).to_list()
 
     def extrapolate(self, fml: Ast) raises -> Ast:
         """Auto-generated wrapper for `Z3_model_extrapolate`."""
@@ -4203,6 +4415,111 @@ struct Solver(Movable):
     def reason_unknown(self) raises -> String:
         return to_string(self._owner[].api[].Z3_solver_get_reason_unknown(self._owner[].ctx, self._raw))
 
+    def unsat_core(self) raises -> List[Ast]:
+        """Python Z3 alias for `get_unsat_core()`."""
+        return self.get_unsat_core()
+
+    def to_smt2(self) raises -> String:
+        """Python Z3 alias for `to_string()` (SMT-LIB2 format)."""
+        return self.to_string()
+
+    def sexpr(self) raises -> String:
+        """Python Z3 alias for `to_string()`."""
+        return self.to_string()
+
+    def dimacs(self, include_names: Bool = True) raises -> String:
+        """Return DIMACS CNF representation of the solver's assertions."""
+        return self.to_dimacs_string(include_names)
+
+    def help(self) raises -> String:
+        return self.get_help()
+
+    def param_descrs(self) raises -> ParamDescrs:
+        return self.get_param_descrs()
+
+    def num_scopes(self) raises -> Int:
+        """Return the number of active `push()` scopes."""
+        return Int(self.get_num_scopes())
+
+    def units(self) raises -> List[Ast]:
+        """Return unit literals derived by the solver."""
+        return self.get_units().to_list()
+
+    def non_units(self) raises -> List[Ast]:
+        """Return non-unit clauses in the solver."""
+        return self.get_non_units().to_list()
+
+    def trail(self) raises -> List[Ast]:
+        """Return the current decision/propagation trail."""
+        return self.get_trail().to_list()
+
+    def trail_levels(self) raises -> List[UInt32]:
+        """Return decision levels corresponding to `trail()`."""
+        var t = self.get_trail()
+        return self.get_levels(t)
+
+    def assert_exprs(self, *formulas: Ast) raises:
+        """Python Z3 alias for `add(*formulas)`."""
+        for i in range(len(formulas)):
+            self.assert_formula(formulas[i])
+
+    def assert_exprs(self, formulas: List[Ast]) raises:
+        """Python Z3 alias for `add(formulas)`."""
+        self.add(formulas)
+
+    def set(self, key: String, val: Bool) raises:
+        """Set a Boolean solver parameter (Python Z3 `s.set(key, val)`)."""
+        self.set_param_bool(key, val)
+
+    def set(self, key: String, val: Int) raises:
+        """Set an unsigned-integer solver parameter (Python Z3 `s.set(key, val)`)."""
+        self.set_param_uint(key, val)
+
+    def set(self, key: String, val: Float64) raises:
+        """Set a floating-point solver parameter (Python Z3 `s.set(key, val)`)."""
+        var p = Params.create(Context(self._owner))
+        p.set_double(key, val)
+        self.set_params(p)
+
+    def set(self, key: String, val: String) raises:
+        """Set a symbol solver parameter (Python Z3 `s.set(key, val)`)."""
+        var p = Params.create(Context(self._owner))
+        p.set_symbol(key, val)
+        self.set_params(p)
+
+    def proof(self) raises -> Optional[Ast]:
+        """Return the unsatisfiability proof AST if proof generation was enabled via `Config`."""
+        var p = self._owner[].api[].Z3_solver_get_proof(self._owner[].ctx, self._raw)
+        if p.is_null():
+            return None
+        return Ast(self._owner, p)
+
+    def statistics(self) raises -> Stats:
+        """Return solver statistics for this solver."""
+        return self.get_statistics()
+
+    def consequences(self, assumptions: List[Ast], variables: List[Ast]) raises -> Tuple[CheckResult, List[Ast]]:
+        """Compute implied equations/values for `variables` under `assumptions`."""
+        var c = Context(self._owner)
+        var a_vec = c.mk_ast_vector()
+        for i in range(len(assumptions)):
+            a_vec.push(assumptions[i])
+        var v_vec = c.mk_ast_vector()
+        for i in range(len(variables)):
+            v_vec.push(variables[i])
+        var out_vec = c.mk_ast_vector()
+        var res = self.get_consequences(a_vec, v_vec, out_vec)
+        return (_lbool_to_check(res), out_vec.to_list())
+
+    def cube_vars(self, vars: List[Ast], backtrack_level: Int = 0) raises -> List[Ast]:
+        """Generate a cube for cube-and-conquer partitioning over `vars`."""
+        var c = Context(self._owner)
+        var v_vec = c.mk_ast_vector()
+        for i in range(len(vars)):
+            v_vec.push(vars[i])
+        var out_vec = self.cube(v_vec, to_c_uint32(backtrack_level))
+        return out_vec.to_list()
+
     def get_levels(self, literals: AstVector) raises -> List[UInt32]:
         """Return decision levels for each literal in `literals`."""
         var n = Int(self._owner[].api[].Z3_ast_vector_size(self._owner[].ctx, literals._raw))
@@ -4403,6 +4720,87 @@ struct Optimize(Movable):
 
     def to_string(self) raises -> String:
         return to_string(self._owner[].api[].Z3_optimize_to_string(self._owner[].ctx, self._raw))
+
+    def sexpr(self) raises -> String:
+        return self.to_string()
+
+    def assert_exprs(self, *formulas: Ast) raises:
+        """Python Z3 alias for `add(*formulas)`."""
+        for i in range(len(formulas)):
+            self.assert_formula(formulas[i])
+
+    def assert_exprs(self, formulas: List[Ast]) raises:
+        """Python Z3 alias for `add(formulas)`."""
+        self.add(formulas)
+
+    def add_soft(self, formula: Ast, weight: String = "1", id: String = "") raises -> Int:
+        """Python Z3 alias for `assert_soft(formula, weight, id)`."""
+        return self.assert_soft(formula, weight, id)
+
+    def add_soft(self, formula: Ast, weight: Int, id: String = "") raises -> Int:
+        """Assert a soft constraint with integer `weight`."""
+        return self.assert_soft(formula, String(weight), id)
+
+    def lower(self, handle: Int) raises -> Ast:
+        """Python Z3 alias for `get_lower(handle)`."""
+        return self.get_lower(handle)
+
+    def upper(self, handle: Int) raises -> Ast:
+        """Python Z3 alias for `get_upper(handle)`."""
+        return self.get_upper(handle)
+
+    def lower_values(self, handle: Int) raises -> List[Ast]:
+        """Return `(inf, val, eps)` lower-bound vector for objective `handle`."""
+        return self.get_lower_as_vector(to_c_uint32(handle)).to_list()
+
+    def upper_values(self, handle: Int) raises -> List[Ast]:
+        """Return `(inf, val, eps)` upper-bound vector for objective `handle`."""
+        return self.get_upper_as_vector(to_c_uint32(handle)).to_list()
+
+    def assertions(self) raises -> List[Ast]:
+        """Return all asserted hard constraints."""
+        return self.get_assertions().to_list()
+
+    def objectives(self) raises -> List[Ast]:
+        """Return all registered optimization objectives."""
+        return self.get_objectives().to_list()
+
+    def unsat_core(self) raises -> List[Ast]:
+        """Return the unsatisfiable core of tracked assertions."""
+        return self.get_unsat_core().to_list()
+
+    def reason_unknown(self) raises -> String:
+        return self.get_reason_unknown()
+
+    def help(self) raises -> String:
+        return self.get_help()
+
+    def param_descrs(self) raises -> ParamDescrs:
+        return self.get_param_descrs()
+
+    def set(self, key: String, val: Bool) raises:
+        var p = Params.create(Context(self._owner))
+        p.set_bool(key, val)
+        self.set_params(p)
+
+    def set(self, key: String, val: Int) raises:
+        var p = Params.create(Context(self._owner))
+        p.set_uint(key, val)
+        self.set_params(p)
+
+    def set(self, key: String, val: Float64) raises:
+        var p = Params.create(Context(self._owner))
+        p.set_double(key, val)
+        self.set_params(p)
+
+    def set(self, key: String, val: String) raises:
+        var p = Params.create(Context(self._owner))
+        p.set_symbol(key, val)
+        self.set_params(p)
+
+    def statistics(self) raises -> Stats:
+        """Return solver statistics for this optimizer."""
+        return self.get_statistics()
 
     def assert_and_track(self, a: Ast, t: Ast) raises:
         """Auto-generated wrapper for `Z3_optimize_assert_and_track`."""
@@ -4808,52 +5206,6 @@ struct Simplifier(Movable):
     def using_params(self, p: Params) raises -> Simplifier:
         """Auto-generated wrapper for `Z3_simplifier_using_params`."""
         return Simplifier(self._owner, self._owner[].api[].Z3_simplifier_using_params(self._owner[].ctx, self._raw, p._raw))
-struct Stats(Movable):
-    """RAII Z3 solver/optimizer statistics snapshot."""
-
-    var _owner: ArcPointer[_ContextOwner]
-    var _raw: Z3_stats
-
-    def __init__(out self, owner: ArcPointer[_ContextOwner], raw: Z3_stats) raises:
-        self._owner = owner
-        self._raw = raw
-        if not self._raw.is_null():
-            self._owner[].api[].Z3_stats_inc_ref(self._owner[].ctx, self._raw)
-
-    def __deinit__(deinit self):
-        if not self._raw.is_null():
-            self._owner[].api[].Z3_stats_dec_ref(self._owner[].ctx, self._raw)
-
-    def is_null(self) -> Bool:
-        return self._raw.is_null()
-
-    def get_double_value(self, idx: UInt32) raises -> Float64:
-        """Auto-generated wrapper for `Z3_stats_get_double_value`."""
-        return self._owner[].api[].Z3_stats_get_double_value(self._owner[].ctx, self._raw, idx)
-
-    def get_key(self, idx: UInt32) raises -> String:
-        """Auto-generated wrapper for `Z3_stats_get_key`."""
-        return to_string(self._owner[].api[].Z3_stats_get_key(self._owner[].ctx, self._raw, idx))
-
-    def get_uint_value(self, idx: UInt32) raises -> UInt32:
-        """Auto-generated wrapper for `Z3_stats_get_uint_value`."""
-        return self._owner[].api[].Z3_stats_get_uint_value(self._owner[].ctx, self._raw, idx)
-
-    def is_double(self, idx: UInt32) raises -> Bool:
-        """Auto-generated wrapper for `Z3_stats_is_double`."""
-        return self._owner[].api[].Z3_stats_is_double(self._owner[].ctx, self._raw, idx)
-
-    def is_uint(self, idx: UInt32) raises -> Bool:
-        """Auto-generated wrapper for `Z3_stats_is_uint`."""
-        return self._owner[].api[].Z3_stats_is_uint(self._owner[].ctx, self._raw, idx)
-
-    def size(self) raises -> UInt32:
-        """Auto-generated wrapper for `Z3_stats_size`."""
-        return self._owner[].api[].Z3_stats_size(self._owner[].ctx, self._raw)
-
-    def to_string(self) raises -> String:
-        """Auto-generated wrapper for `Z3_stats_to_string`."""
-        return to_string(self._owner[].api[].Z3_stats_to_string(self._owner[].ctx, self._raw))
 struct AstMap(Movable):
     """RAII Z3 AST-to-AST hash map."""
 
@@ -4904,48 +5256,6 @@ struct AstMap(Movable):
     def to_string(self) raises -> String:
         """Auto-generated wrapper for `Z3_ast_map_to_string`."""
         return to_string(self._owner[].api[].Z3_ast_map_to_string(self._owner[].ctx, self._raw))
-struct FuncInterp(Movable):
-    """RAII Z3 model function interpretation."""
-
-    var _owner: ArcPointer[_ContextOwner]
-    var _raw: Z3_func_interp
-
-    def __init__(out self, owner: ArcPointer[_ContextOwner], raw: Z3_func_interp) raises:
-        self._owner = owner
-        self._raw = raw
-        if not self._raw.is_null():
-            self._owner[].api[].Z3_func_interp_inc_ref(self._owner[].ctx, self._raw)
-
-    def __deinit__(deinit self):
-        if not self._raw.is_null():
-            self._owner[].api[].Z3_func_interp_dec_ref(self._owner[].ctx, self._raw)
-
-    def is_null(self) -> Bool:
-        return self._raw.is_null()
-
-    def add_entry(self, args: AstVector, value: Ast) raises:
-        """Auto-generated wrapper for `Z3_func_interp_add_entry`."""
-        self._owner[].api[].Z3_func_interp_add_entry(self._owner[].ctx, self._raw, args._raw, value._raw)
-
-    def get_arity(self) raises -> UInt32:
-        """Auto-generated wrapper for `Z3_func_interp_get_arity`."""
-        return self._owner[].api[].Z3_func_interp_get_arity(self._owner[].ctx, self._raw)
-
-    def get_else(self) raises -> Ast:
-        """Auto-generated wrapper for `Z3_func_interp_get_else`."""
-        return Ast(self._owner, self._owner[].api[].Z3_func_interp_get_else(self._owner[].ctx, self._raw))
-
-    def get_entry(self, i: UInt32) raises -> FuncEntry:
-        """Auto-generated wrapper for `Z3_func_interp_get_entry`."""
-        return FuncEntry(self._owner, self._owner[].api[].Z3_func_interp_get_entry(self._owner[].ctx, self._raw, i))
-
-    def get_num_entries(self) raises -> UInt32:
-        """Auto-generated wrapper for `Z3_func_interp_get_num_entries`."""
-        return self._owner[].api[].Z3_func_interp_get_num_entries(self._owner[].ctx, self._raw)
-
-    def set_else(self, else_value: Ast) raises:
-        """Auto-generated wrapper for `Z3_func_interp_set_else`."""
-        self._owner[].api[].Z3_func_interp_set_else(self._owner[].ctx, self._raw, else_value._raw)
 struct FuncEntry(Movable):
     """RAII Z3 function interpretation entry."""
 
@@ -4976,6 +5286,146 @@ struct FuncEntry(Movable):
     def get_value(self) raises -> Ast:
         """Auto-generated wrapper for `Z3_func_entry_get_value`."""
         return Ast(self._owner, self._owner[].api[].Z3_func_entry_get_value(self._owner[].ctx, self._raw))
+struct Stats(Movable):
+    """RAII Z3 solver/optimizer statistics snapshot."""
+
+    var _owner: ArcPointer[_ContextOwner]
+    var _raw: Z3_stats
+
+    def __init__(out self, owner: ArcPointer[_ContextOwner], raw: Z3_stats) raises:
+        self._owner = owner
+        self._raw = raw
+        if not self._raw.is_null():
+            self._owner[].api[].Z3_stats_inc_ref(self._owner[].ctx, self._raw)
+
+    def __deinit__(deinit self):
+        if not self._raw.is_null():
+            self._owner[].api[].Z3_stats_dec_ref(self._owner[].ctx, self._raw)
+
+    def is_null(self) -> Bool:
+        return self._raw.is_null()
+
+    def entries(self) raises -> List[Tuple[String, String]]:
+        """Return all `(key, value_string)` pairs in this statistics snapshot."""
+        var n = Int(self.size())
+        var out = List[Tuple[String, String]](capacity=n)
+        for i in range(n):
+            var idx = UInt32(i)
+            var k = self.get_key(idx)
+            var v: String
+            if self.is_uint(idx):
+                v = String(self.get_uint_value(idx))
+            elif self.is_double(idx):
+                v = String(self.get_double_value(idx))
+            else:
+                v = ""
+            out.append((k, v))
+        return out^
+
+    def get_uint(self, key: String) raises -> Optional[UInt32]:
+        """Look up an unsigned integer statistic by `key`."""
+        var n = Int(self.size())
+        for i in range(n):
+            var idx = UInt32(i)
+            if self.get_key(idx) == key and self.is_uint(idx):
+                return self.get_uint_value(idx)
+        return None
+
+    def get_double(self, key: String) raises -> Optional[Float64]:
+        """Look up a floating-point statistic by `key`."""
+        var n = Int(self.size())
+        for i in range(n):
+            var idx = UInt32(i)
+            if self.get_key(idx) == key and self.is_double(idx):
+                return self.get_double_value(idx)
+        return None
+
+    def get_double_value(self, idx: UInt32) raises -> Float64:
+        """Auto-generated wrapper for `Z3_stats_get_double_value`."""
+        return self._owner[].api[].Z3_stats_get_double_value(self._owner[].ctx, self._raw, idx)
+
+    def get_key(self, idx: UInt32) raises -> String:
+        """Auto-generated wrapper for `Z3_stats_get_key`."""
+        return to_string(self._owner[].api[].Z3_stats_get_key(self._owner[].ctx, self._raw, idx))
+
+    def get_uint_value(self, idx: UInt32) raises -> UInt32:
+        """Auto-generated wrapper for `Z3_stats_get_uint_value`."""
+        return self._owner[].api[].Z3_stats_get_uint_value(self._owner[].ctx, self._raw, idx)
+
+    def is_double(self, idx: UInt32) raises -> Bool:
+        """Auto-generated wrapper for `Z3_stats_is_double`."""
+        return self._owner[].api[].Z3_stats_is_double(self._owner[].ctx, self._raw, idx)
+
+    def is_uint(self, idx: UInt32) raises -> Bool:
+        """Auto-generated wrapper for `Z3_stats_is_uint`."""
+        return self._owner[].api[].Z3_stats_is_uint(self._owner[].ctx, self._raw, idx)
+
+    def size(self) raises -> UInt32:
+        """Auto-generated wrapper for `Z3_stats_size`."""
+        return self._owner[].api[].Z3_stats_size(self._owner[].ctx, self._raw)
+
+    def to_string(self) raises -> String:
+        """Auto-generated wrapper for `Z3_stats_to_string`."""
+        return to_string(self._owner[].api[].Z3_stats_to_string(self._owner[].ctx, self._raw))
+struct FuncInterp(Movable):
+    """RAII Z3 model function interpretation."""
+
+    var _owner: ArcPointer[_ContextOwner]
+    var _raw: Z3_func_interp
+
+    def __init__(out self, owner: ArcPointer[_ContextOwner], raw: Z3_func_interp) raises:
+        self._owner = owner
+        self._raw = raw
+        if not self._raw.is_null():
+            self._owner[].api[].Z3_func_interp_inc_ref(self._owner[].ctx, self._raw)
+
+    def __deinit__(deinit self):
+        if not self._raw.is_null():
+            self._owner[].api[].Z3_func_interp_dec_ref(self._owner[].ctx, self._raw)
+
+    def is_null(self) -> Bool:
+        return self._raw.is_null()
+
+    def else_value(self) raises -> Ast:
+        """Return the default (`else`) value of this function interpretation."""
+        return self.get_else()
+
+    def entries(self) raises -> List[Tuple[List[Ast], Ast]]:
+        """Return all finite table rows as `(args, value)` pairs."""
+        var n = Int(self.get_num_entries())
+        var out = List[Tuple[List[Ast], Ast]](capacity=n)
+        for i in range(n):
+            var e = self.get_entry(UInt32(i))
+            var arity = Int(e.get_num_args())
+            var args = List[Ast](capacity=arity)
+            for j in range(arity):
+                args.append(e.get_arg(UInt32(j)))
+            out.append((args^, e.get_value()))
+        return out^
+
+    def add_entry(self, args: AstVector, value: Ast) raises:
+        """Auto-generated wrapper for `Z3_func_interp_add_entry`."""
+        self._owner[].api[].Z3_func_interp_add_entry(self._owner[].ctx, self._raw, args._raw, value._raw)
+
+    def get_arity(self) raises -> UInt32:
+        """Auto-generated wrapper for `Z3_func_interp_get_arity`."""
+        return self._owner[].api[].Z3_func_interp_get_arity(self._owner[].ctx, self._raw)
+
+    def get_else(self) raises -> Ast:
+        """Auto-generated wrapper for `Z3_func_interp_get_else`."""
+        return Ast(self._owner, self._owner[].api[].Z3_func_interp_get_else(self._owner[].ctx, self._raw))
+
+    def get_entry(self, i: UInt32) raises -> FuncEntry:
+        """Auto-generated wrapper for `Z3_func_interp_get_entry`."""
+        return FuncEntry(self._owner, self._owner[].api[].Z3_func_interp_get_entry(self._owner[].ctx, self._raw, i))
+
+    def get_num_entries(self) raises -> UInt32:
+        """Auto-generated wrapper for `Z3_func_interp_get_num_entries`."""
+        return self._owner[].api[].Z3_func_interp_get_num_entries(self._owner[].ctx, self._raw)
+
+    def set_else(self, else_value: Ast) raises:
+        """Auto-generated wrapper for `Z3_func_interp_set_else`."""
+        self._owner[].api[].Z3_func_interp_set_else(self._owner[].ctx, self._raw, else_value._raw)
 struct Fixedpoint(Movable):
     """RAII Z3 fixedpoint / Horn / Spacer solver."""
 
@@ -4994,6 +5444,90 @@ struct Fixedpoint(Movable):
 
     def is_null(self) -> Bool:
         return self._raw.is_null()
+
+    @staticmethod
+    def create(ctx: Context) raises -> Fixedpoint:
+        """Create a new Z3 Fixedpoint / Horn / Spacer solver."""
+        return Fixedpoint(ctx._owner, ctx._owner[].api[].Z3_mk_fixedpoint(ctx._owner[].ctx))
+
+    def add_rule(self, rule: Ast, name: String) raises:
+        """Add a Horn rule with string label `name`."""
+        var sym = Context(self._owner).mk_symbol(name)
+        self._owner[].api[].Z3_fixedpoint_add_rule(self._owner[].ctx, self._raw, rule._raw, sym._raw)
+
+    def rule(self, rule: Ast, name: String = "") raises:
+        """Python Z3 alias for `add_rule(rule, name)`."""
+        self.add_rule(rule, name)
+
+    def fact(self, fact: Ast) raises:
+        """Add a ground or universally quantified fact rule."""
+        self.add_rule(fact, "")
+
+    def add(self, *axioms: Ast) raises:
+        """Assert one or more background axioms into this fixedpoint engine."""
+        for i in range(len(axioms)):
+            self.assert_(axioms[i])
+
+    def add(self, axioms: List[Ast]) raises:
+        """Assert a list of background axioms into this fixedpoint engine."""
+        for i in range(len(axioms)):
+            self.assert_(axioms[i])
+
+    def parse_string(self, smt2: String) raises -> List[Ast]:
+        """Parse Datalog / Horn SMT-LIB2 rules from a string and return queries."""
+        return self.from_string(smt2).to_list()
+
+    def parse_file(self, path: String) raises -> List[Ast]:
+        """Parse Datalog / Horn SMT-LIB2 rules from a file and return queries."""
+        return self.from_file(path).to_list()
+
+    def assertions(self) raises -> List[Ast]:
+        """Return all asserted formulas in this fixedpoint engine."""
+        return self.get_assertions().to_list()
+
+    def reason_unknown(self) raises -> String:
+        """Return the reason the last query returned `unknown`."""
+        return self.get_reason_unknown()
+
+    def help(self) raises -> String:
+        """Return Z3 parameter help text for Fixedpoint."""
+        return self.get_help()
+
+    def param_descrs(self) raises -> ParamDescrs:
+        """Return parameter descriptions for Fixedpoint."""
+        return self.get_param_descrs()
+
+    def sexpr(self) raises -> String:
+        """Return the SMT-LIB2 string representation of this fixedpoint engine."""
+        return self.to_string(List[Ast]())
+
+    def set(self, key: String, val: Bool) raises:
+        var p = Params.create(Context(self._owner))
+        p.set_bool(key, val)
+        self.set_params(p)
+
+    def set(self, key: String, val: Int) raises:
+        var p = Params.create(Context(self._owner))
+        p.set_uint(key, val)
+        self.set_params(p)
+
+    def set(self, key: String, val: Float64) raises:
+        var p = Params.create(Context(self._owner))
+        p.set_double(key, val)
+        self.set_params(p)
+
+    def set(self, key: String, val: String) raises:
+        var p = Params.create(Context(self._owner))
+        p.set_symbol(key, val)
+        self.set_params(p)
+
+    def query_check(self, query: Ast) raises -> CheckResult:
+        """Run `Z3_fixedpoint_query` and return a `CheckResult` (`sat`/`unsat`/`unknown`)."""
+        return _lbool_to_check(self.query(query))
+
+    def statistics(self) raises -> Stats:
+        """Return solver statistics for this fixedpoint engine."""
+        return self.get_statistics()
 
     def add_constraint(self, e: Ast, lvl: UInt32) raises:
         """Auto-generated wrapper for `Z3_fixedpoint_add_constraint`."""

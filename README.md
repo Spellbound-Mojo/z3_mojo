@@ -14,8 +14,8 @@ numbers.
 This program asks Z3 whether the square of a real number can be negative:
 
 ```mojo
-from std.testing import assert_true
-from z3_mojo import Context, Real, Solver
+from std.testing import assert_equal
+from z3_mojo import Context, Real, Solver, unsat
 
 def main() raises:
     var ctx = Context()
@@ -24,7 +24,7 @@ def main() raises:
     var neg_sq = x * x < 0
     solver.add(neg_sq)
     var res = solver.check()
-    assert_true(res.is_unsat())
+    assert_equal(res, unsat)
     print(neg_sq, "is", res)   # (< (* x x) 0.0) is unsat
 ```
 
@@ -63,21 +63,27 @@ pixi run mojo run -I src docs/examples/quickstart.mojo
 See [Installation](docs/content/start/installation.md) for how `libz3` is
 located at runtime.
 
-## What the bindings cover
+## Two API layers
 
-- **The full C API.** Every function declared in Z3's nine C headers (817 in
-  Z3 5.3.3) is bound one to one in `z3_mojo._c.raw` and checked against `z3.h`
-  with the C compiler.
-- **Typed Mojo wrappers and operators.** 759 public methods and functions (618
-  generated directly from Z3's headers and 141 hand-written for overloads, exact
-  numbers, and multi-output calls) cover all 29 Z3 handle types and all 10
-  enums. On top of that, `Ast` supports arithmetic, bitwise, Boolean, ordering,
-  and array-indexing operators (`+`, `-`, `*`, `/`, `<`, `&`, `|`, `~`, `arr[i]`),
-  paired with Pythonic helpers (`Real`, `Ints`, `And`, `Or`, `Not`, `Implies`,
-  `If`, `Eq`, `Ne`, `ForAll`, `Exists`, `Sum`, `Distinct`, `solver.add(...)`,
-  `solver.model()`). The remaining 58 C functions are automatic
-  `inc_ref`/`dec_ref`/`del` calls (40) or low-level C callback hooks and manual
-  AST refcounting (18), which stay reachable through `z3_mojo.c_api()`.
+`z3_mojo` gives you both the high-level Python Z3 style API and direct access to
+Z3's low-level C API, and you can mix them in the same program:
+
+- **Ported Python Z3 API (`from z3_mojo import ...`).** Covers Z3's solver,
+  optimizer, model, tactic, probe, goal, fixedpoint, and datatype classes with
+  familiar method names (`add`, `check() == sat`, `model()`, `unsat_core()`,
+  `to_smt2()`, `sexpr()`, `set(...)`, `add_soft`, `lower`/`upper`, `evaluate`,
+  `t.solver()`, `g.as_expr()`), operators on `Ast`, `Probe`, and `RcfNum`, and
+  over 320 `z3.z3` free functions (`Real`, `Ints`, `And`, `Or`, `Not`, `Implies`,
+  `If`, `Eq`, `Ne`, `ForAll`, `Exists`, `MultiPattern`, `AtMost`, `PbEq`,
+  `simplify`, `substitute`, `is_*` predicates, Strings/Regex/Chars, Sets,
+  FiniteSets, FiniteFields, Complex, FPA, BitVectors, and Datatypes). All 759
+  safe C-API methods on `Context` and handle structs also remain directly
+  callable.
+- **Low-level C API (`from z3_mojo.c import c_api, ...`).** Binds all 817
+  functions declared in Z3's nine C headers one to one (verified against `z3.h`
+  with `cc -Werror`), plus all 29 raw `Z3_*` handle types and 10 enums. Use it
+  directly when you need C callbacks (user propagators, clause listeners) or
+  manual `Z3_mk_context_rc` refcounting.
 - **Numbers of any size.** Integers and rationals convert to and from
   `apn_mojo`'s `Integer` and `Rational`. Real algebraic roots, `pi`, `e`, and
   infinitesimals are available through Z3's `RcfNum` API.

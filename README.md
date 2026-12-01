@@ -99,8 +99,9 @@ workflow.
 
 ## Documentation
 
-The documentation lives under [`docs/content/`](docs/content/index.md). To
-browse it locally:
+Read the published documentation at
+[spellbound-mojo.github.io/z3_mojo](https://spellbound-mojo.github.io/z3_mojo/),
+or browse [`docs/content/`](docs/content/index.md) locally:
 
 ```sh
 pixi run -e docs docs-serve
@@ -128,7 +129,7 @@ pixi run check-api             # check that every Z3 C function and override is 
 pixi run test                  # run bindgen, raw C API, and Mojo public API tests
 pixi run docs-test             # compile and run every example in docs/examples/
 pixi run -e oracle oracle-test # compare Mojo results against Python z3-solver 5.3.3.0
-pixi run -e docs docs-build    # build the docs site in strict mode
+pixi run -e docs docs-check    # build the docs site in strict mode and audit links/search
 pixi run package               # precompile build/z3_mojo.mojoc with --Werror
 ```
 

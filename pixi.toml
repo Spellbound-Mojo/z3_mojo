@@ -61,6 +61,7 @@ pygments = ">=2.18,<2.20"
 [feature.docs.tasks]
 docs-build = "python -m mkdocs build --strict"
 docs-serve = "python -m mkdocs serve"
+docs-check = "python scripts/check_docs.py"
 
 [environments]
 oracle = { features = ["oracle"], no-default-feature = true }

@@ -15,14 +15,14 @@ This program asks Z3 whether the square of a real number can be negative:
 
 ```mojo
 from std.testing import assert_true
-from z3_mojo import Context, Solver
+from z3_mojo import Context, Real, Solver
 
 def main() raises:
     var ctx = Context()
     var solver = Solver.from_tactic(ctx, "qfnra-nlsat")
-    var x = ctx.mk_real_const("x")
-    var neg_sq = ctx.mk_lt(ctx.mk_mul(x, x), ctx.mk_real(0))
-    solver.assert_formula(neg_sq)
+    var x = Real("x", ctx)
+    var neg_sq = x * x < 0
+    solver.add(neg_sq)
     var res = solver.check()
     assert_true(res.is_unsat())
     print(neg_sq, "is", res)   # (< (* x x) 0.0) is unsat
@@ -68,12 +68,16 @@ located at runtime.
 - **The full C API.** Every function declared in Z3's nine C headers (817 in
   Z3 5.3.3) is bound one to one in `z3_mojo._c.raw` and checked against `z3.h`
   with the C compiler.
-- **Typed Mojo wrappers.** 759 public methods and functions (618 generated
-  directly from Z3's headers and 141 hand-written for overloads, exact numbers,
-  and multi-output calls) cover all 29 Z3 handle types and all 10 enums. The
-  other 58 C functions are either automatic `inc_ref`/`dec_ref`/`del` calls
-  (40) or low-level C callback hooks and manual AST refcounting (18), which
-  stay reachable through `z3_mojo.c_api()`.
+- **Typed Mojo wrappers and operators.** 759 public methods and functions (618
+  generated directly from Z3's headers and 141 hand-written for overloads, exact
+  numbers, and multi-output calls) cover all 29 Z3 handle types and all 10
+  enums. On top of that, `Ast` supports arithmetic, bitwise, Boolean, ordering,
+  and array-indexing operators (`+`, `-`, `*`, `/`, `<`, `&`, `|`, `~`, `arr[i]`),
+  paired with Pythonic helpers (`Real`, `Ints`, `And`, `Or`, `Not`, `Implies`,
+  `If`, `Eq`, `Ne`, `ForAll`, `Exists`, `Sum`, `Distinct`, `solver.add(...)`,
+  `solver.model()`). The remaining 58 C functions are automatic
+  `inc_ref`/`dec_ref`/`del` calls (40) or low-level C callback hooks and manual
+  AST refcounting (18), which stay reachable through `z3_mojo.c_api()`.
 - **Numbers of any size.** Integers and rationals convert to and from
   `apn_mojo`'s `Integer` and `Rational`. Real algebraic roots, `pi`, `e`, and
   infinitesimals are available through Z3's `RcfNum` API.

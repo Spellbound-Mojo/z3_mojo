@@ -59,7 +59,215 @@ Re-exported at the package root (`from z3_mojo import ...`).
 | `reset_memory` | `Z3_reset_memory` | `z3_api.h` | `auto` |
 | `toggle_warning_messages` | `Z3_toggle_warning_messages` | `z3_api.h` | `auto` |
 
+## Pythonic Helpers
+
+Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exported at the package root (`from z3_mojo import ...`). `Ast` also supports arithmetic (`+`, `-`, `*`, `/`, `//`, `%`, `**`), bitwise/Boolean (`&`, `|`, `^`, `~`, `<<`, `>>`), ordering (`<`, `<=`, `>`, `>=`), array indexing (`arr[i]`), and fluent methods (`eq`, `ne`, `implies`, `substitute`).
+
+| Helper | Overloads |
+|---|---:|
+| `Abs` | 1 |
+| `And` | 2 |
+| `ArraySort` | 1 |
+| `ArrayVar` | 1 |
+| `AtLeast` | 1 |
+| `AtMost` | 1 |
+| `BV2Int` | 1 |
+| `BVAddNoOverflow` | 1 |
+| `BVAddNoUnderflow` | 1 |
+| `BVMulNoOverflow` | 1 |
+| `BVMulNoUnderflow` | 1 |
+| `BVRedAnd` | 1 |
+| `BVRedOr` | 1 |
+| `BVSDivNoOverflow` | 1 |
+| `BVSNegNoOverflow` | 1 |
+| `BVSubNoOverflow` | 1 |
+| `BVSubNoUnderflow` | 1 |
+| `BitVec` | 1 |
+| `BitVecSort` | 1 |
+| `BitVecVal` | 2 |
+| `BitVecVector` | 1 |
+| `BitVecs` | 1 |
+| `BoolSort` | 1 |
+| `BoolVal` | 1 |
+| `BoolVar` | 1 |
+| `BoolVector` | 1 |
+| `Bools` | 1 |
+| `Complement` | 1 |
+| `Concat` | 2 |
+| `Cond` | 1 |
+| `Const` | 1 |
+| `Consts` | 1 |
+| `Contains` | 2 |
+| `Datatype` | 1 |
+| `DatatypeResult` | 1 |
+| `DeclareSort` | 1 |
+| `Default` | 1 |
+| `Distinct` | 2 |
+| `EmptySet` | 1 |
+| `EnumSort` | 1 |
+| `Eq` | 6 |
+| `Exists` | 2 |
+| `Extract` | 1 |
+| `FP` | 1 |
+| `FPSort` | 1 |
+| `FPVal` | 3 |
+| `FPs` | 1 |
+| `FailIf` | 1 |
+| `Float128Sort` | 1 |
+| `Float16Sort` | 1 |
+| `Float32Sort` | 1 |
+| `Float64Sort` | 1 |
+| `FloatDouble` | 1 |
+| `FloatHalf` | 1 |
+| `FloatQuadruple` | 1 |
+| `FloatSingle` | 1 |
+| `ForAll` | 2 |
+| `FreshBool` | 1 |
+| `FreshConst` | 1 |
+| `FreshInt` | 1 |
+| `FreshReal` | 1 |
+| `FullSet` | 1 |
+| `Function` | 4 |
+| `If` | 13 |
+| `Implies` | 1 |
+| `InRe` | 1 |
+| `IndexOf` | 3 |
+| `Int2BV` | 1 |
+| `IntSort` | 1 |
+| `IntToStr` | 1 |
+| `IntVal` | 2 |
+| `IntVar` | 1 |
+| `IntVector` | 1 |
+| `Intersect` | 2 |
+| `Ints` | 1 |
+| `IsInt` | 1 |
+| `IsMember` | 1 |
+| `IsSubset` | 1 |
+| `K` | 1 |
+| `LShR` | 2 |
+| `Lambda` | 2 |
+| `Length` | 1 |
+| `Loop` | 1 |
+| `Ne` | 6 |
+| `Not` | 1 |
+| `Option` | 1 |
+| `Or` | 2 |
+| `OrElse` | 2 |
+| `ParOr` | 2 |
+| `ParThen` | 1 |
+| `PbEq` | 1 |
+| `PbGe` | 1 |
+| `PbLe` | 1 |
+| `Plus` | 1 |
+| `PrefixOf` | 2 |
+| `Product` | 2 |
+| `Q` | 2 |
+| `RNA` | 1 |
+| `RNE` | 1 |
+| `RTN` | 1 |
+| `RTP` | 1 |
+| `RTZ` | 1 |
+| `Range` | 2 |
+| `Re` | 2 |
+| `Real` | 1 |
+| `RealSort` | 1 |
+| `RealVal` | 5 |
+| `RealVar` | 1 |
+| `RealVector` | 1 |
+| `Reals` | 1 |
+| `RecAddDefinition` | 2 |
+| `RecFunction` | 3 |
+| `Repeat` | 1 |
+| `RepeatBitVec` | 1 |
+| `Replace` | 2 |
+| `RotateLeft` | 1 |
+| `RotateRight` | 1 |
+| `SRem` | 2 |
+| `Select` | 2 |
+| `SeqSort` | 1 |
+| `SetAdd` | 1 |
+| `SetComplement` | 1 |
+| `SetDel` | 1 |
+| `SetDifference` | 1 |
+| `SetIntersect` | 2 |
+| `SetSort` | 1 |
+| `SetUnion` | 2 |
+| `SignExt` | 1 |
+| `SimpleSolver` | 1 |
+| `Simplify` | 1 |
+| `SolverFor` | 1 |
+| `Star` | 1 |
+| `Store` | 7 |
+| `StrToInt` | 1 |
+| `StringSort` | 1 |
+| `StringVal` | 1 |
+| `StringVar` | 1 |
+| `Strings` | 1 |
+| `SubString` | 4 |
+| `Substitute` | 2 |
+| `SuffixOf` | 2 |
+| `Sum` | 2 |
+| `Then` | 2 |
+| `ToInt` | 1 |
+| `ToReal` | 1 |
+| `TryFor` | 1 |
+| `TupleSort` | 1 |
+| `UDiv` | 2 |
+| `UGE` | 3 |
+| `UGT` | 3 |
+| `ULE` | 3 |
+| `ULT` | 3 |
+| `URem` | 2 |
+| `Union` | 2 |
+| `When` | 1 |
+| `With` | 1 |
+| `Xor` | 1 |
+| `ZeroExt` | 1 |
+| `fpAbs` | 1 |
+| `fpAdd` | 1 |
+| `fpBVToFP` | 1 |
+| `fpDiv` | 1 |
+| `fpEQ` | 1 |
+| `fpFMA` | 1 |
+| `fpGEQ` | 1 |
+| `fpGT` | 1 |
+| `fpIsInf` | 1 |
+| `fpIsNaN` | 1 |
+| `fpIsNegative` | 1 |
+| `fpIsNormal` | 1 |
+| `fpIsPositive` | 1 |
+| `fpIsSubnormal` | 1 |
+| `fpIsZero` | 1 |
+| `fpLEQ` | 1 |
+| `fpLT` | 1 |
+| `fpMax` | 1 |
+| `fpMin` | 1 |
+| `fpMinusInfinity` | 1 |
+| `fpMinusZero` | 1 |
+| `fpMul` | 1 |
+| `fpNEQ` | 1 |
+| `fpNaN` | 1 |
+| `fpNeg` | 1 |
+| `fpPlusInfinity` | 1 |
+| `fpPlusZero` | 1 |
+| `fpRealToFP` | 1 |
+| `fpRem` | 1 |
+| `fpRoundToIntegral` | 1 |
+| `fpSignedToFP` | 1 |
+| `fpSqrt` | 1 |
+| `fpSub` | 1 |
+| `fpToFP` | 1 |
+| `fpToIEEEBV` | 1 |
+| `fpToReal` | 1 |
+| `fpToSBV` | 1 |
+| `fpToUBV` | 1 |
+| `fpUnsignedToFP` | 1 |
+| `parse_smt2_file` | 1 |
+| `parse_smt2_string` | 1 |
+
 ## `Context`
+
+Ergonomic helpers: `from_config`, `mk_bool`, `mk_bool_const`, `mk_bv`, `mk_bv_const`, `mk_int_const`, `mk_integer`, `mk_real_const`, `version`.
 
 Exposes **510** Z3 C API bindings.
 
@@ -587,6 +795,8 @@ Exposes **2** Z3 C API bindings.
 
 ## `Solver`
 
+Ergonomic helpers: `add`, `from_tactic`, `is_null`, `model`, `set_param_bool`, `set_param_uint`, `set_rlimit`, `set_seed`, `set_timeout_ms`, `set_unsat_core`.
+
 Exposes **40** Z3 C API bindings.
 
 | Method | C API | Header | Binding |
@@ -634,6 +844,8 @@ Exposes **40** Z3 C API bindings.
 
 ## `Model`
 
+Ergonomic helpers: `get_bool`, `get_integer`, `get_rational`, `is_null`.
+
 Exposes **14** Z3 C API bindings.
 
 | Method | C API | Header | Binding |
@@ -654,6 +866,8 @@ Exposes **14** Z3 C API bindings.
 | `translate` | `Z3_model_translate` | `z3_api.h` | `auto` |
 
 ## `Optimize`
+
+Ergonomic helpers: `add`, `is_null`, `model`, `set_timeout_ms`.
 
 Exposes **27** Z3 C API bindings.
 
@@ -688,6 +902,8 @@ Exposes **27** Z3 C API bindings.
 | `translate` | `Z3_optimize_translate` | `z3_optimization.h` | `auto` |
 
 ## `Fixedpoint`
+
+Ergonomic helpers: `is_null`.
 
 Exposes **29** Z3 C API bindings.
 
@@ -725,6 +941,8 @@ Exposes **29** Z3 C API bindings.
 
 ## `Tactic`
 
+Ergonomic helpers: `ctx`, `is_null`.
+
 Exposes **12** Z3 C API bindings.
 
 | Method | C API | Header | Binding |
@@ -743,6 +961,8 @@ Exposes **12** Z3 C API bindings.
 | `with_params` | `Z3_tactic_using_params` | `z3_api.h` | `manual` |
 
 ## `Goal`
+
+Ergonomic helpers: `add`, `is_null`.
 
 Exposes **15** Z3 C API bindings.
 
@@ -766,6 +986,8 @@ Exposes **15** Z3 C API bindings.
 
 ## `ApplyResult`
 
+Ergonomic helpers: `is_null`.
+
 Exposes **3** Z3 C API bindings.
 
 | Method | C API | Header | Binding |
@@ -775,6 +997,8 @@ Exposes **3** Z3 C API bindings.
 | `to_string` | `Z3_apply_result_to_string` | `z3_api.h` | `auto` |
 
 ## `Probe`
+
+Ergonomic helpers: `const`, `create`, `ctx`, `is_null`.
 
 Exposes **9** Z3 C API bindings.
 
@@ -792,6 +1016,8 @@ Exposes **9** Z3 C API bindings.
 
 ## `Simplifier`
 
+Ergonomic helpers: `is_null`.
+
 Exposes **4** Z3 C API bindings.
 
 | Method | C API | Header | Binding |
@@ -802,6 +1028,8 @@ Exposes **4** Z3 C API bindings.
 | `using_params` | `Z3_simplifier_using_params` | `z3_api.h` | `auto` |
 
 ## `Params`
+
+Ergonomic helpers: `is_null`.
 
 Exposes **7** Z3 C API bindings.
 
@@ -817,6 +1045,8 @@ Exposes **7** Z3 C API bindings.
 
 ## `ParamDescrs`
 
+Ergonomic helpers: `is_null`.
+
 Exposes **5** Z3 C API bindings.
 
 | Method | C API | Header | Binding |
@@ -828,6 +1058,8 @@ Exposes **5** Z3 C API bindings.
 | `to_string` | `Z3_param_descrs_to_string` | `z3_api.h` | `auto` |
 
 ## `Stats`
+
+Ergonomic helpers: `is_null`.
 
 Exposes **7** Z3 C API bindings.
 
@@ -843,35 +1075,43 @@ Exposes **7** Z3 C API bindings.
 
 ## `Ast`
 
-Ergonomic helpers: `write_to`.
+Ergonomic helpers: `arg`, `as_bool`, `as_integer`, `as_rational`, `children`, `ctx`, `decl`, `decl_kind`, `eq`, `hash_code`, `implies`, `is_algebraic_number`, `is_app`, `is_array`, `is_bool`, `is_bv`, `is_const`, `is_false`, `is_fp`, `is_int`, `is_null`, `is_numeral`, `is_quantifier`, `is_real`, `is_string`, `is_true`, `kind`, `ne`, `num_args`, `simplify`, `sort`, `substitute`, `to_string`, `write_to`.
 
 Value/handle wrapper managed by `Context`; see `Context` methods.
 
 ## `Sort`
 
-Ergonomic helpers: `write_to`.
+Ergonomic helpers: `ctx`, `is_null`, `kind`, `to_string`, `write_to`.
 
 Value/handle wrapper managed by `Context`; see `Context` methods.
 
 ## `Symbol`
 
-Ergonomic helpers: `write_to`.
+Ergonomic helpers: `is_null`, `kind`, `to_string`, `write_to`.
 
 Value/handle wrapper managed by `Context`; see `Context` methods.
 
 ## `FuncDecl`
 
+Ergonomic helpers: `arity`, `ctx`, `is_null`, `name`, `range`.
+
 Value/handle wrapper managed by `Context`; see `Context` methods.
 
 ## `App`
+
+Ergonomic helpers: `is_null`.
 
 Value/handle wrapper managed by `Context`; see `Context` methods.
 
 ## `Pattern`
 
+Ergonomic helpers: `is_null`.
+
 Value/handle wrapper managed by `Context`; see `Context` methods.
 
 ## `AstVector`
+
+Ergonomic helpers: `is_null`, `to_list`.
 
 Exposes **7** Z3 C API bindings.
 
@@ -886,6 +1126,8 @@ Exposes **7** Z3 C API bindings.
 | `translate` | `Z3_ast_vector_translate` | `z3_ast_containers.h` | `auto` |
 
 ## `AstMap`
+
+Ergonomic helpers: `is_null`.
 
 Exposes **8** Z3 C API bindings.
 
@@ -902,6 +1144,8 @@ Exposes **8** Z3 C API bindings.
 
 ## `FuncInterp`
 
+Ergonomic helpers: `is_null`.
+
 Exposes **6** Z3 C API bindings.
 
 | Method | C API | Header | Binding |
@@ -915,6 +1159,8 @@ Exposes **6** Z3 C API bindings.
 
 ## `FuncEntry`
 
+Ergonomic helpers: `is_null`.
+
 Exposes **3** Z3 C API bindings.
 
 | Method | C API | Header | Binding |
@@ -924,6 +1170,8 @@ Exposes **3** Z3 C API bindings.
 | `get_value` | `Z3_func_entry_get_value` | `z3_api.h` | `auto` |
 
 ## `ParserContext`
+
+Ergonomic helpers: `is_null`.
 
 Exposes **3** Z3 C API bindings.
 
@@ -935,6 +1183,8 @@ Exposes **3** Z3 C API bindings.
 
 ## `Constructor`
 
+Ergonomic helpers: `is_null`.
+
 Exposes **1** Z3 C API bindings.
 
 | Method | C API | Header | Binding |
@@ -943,9 +1193,13 @@ Exposes **1** Z3 C API bindings.
 
 ## `ConstructorList`
 
+Ergonomic helpers: `is_null`.
+
 Value/handle wrapper managed by `Context`; see `Context` methods.
 
 ## `RcfNum`
+
+Ergonomic helpers: `is_null`.
 
 Exposes **31** Z3 C API bindings.
 

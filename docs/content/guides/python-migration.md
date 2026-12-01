@@ -1,27 +1,59 @@
 # Python to Mojo migration
 
 If you already know Z3's Python API (`z3-solver`), this table maps the common
-calls to `z3_mojo`.
+calls to `z3_mojo`. Both the Pythonic helpers (`Real`, `And`, `x * x < 0`,
+`s.add`, `s.model`) and the direct `Context.mk_*` methods work on the same
+`Ast` values, so you can mix them freely.
 
 | Python (`z3`) | Mojo (`z3_mojo`) | Notes |
 |---|---|---|
 | `ctx = z3.Context()` | `var ctx = Context()` | Always explicit; there is no hidden global context. |
-| `x = z3.Real('x', ctx)` | `var x = ctx.mk_real_const("x")` | Also `mk_int_const`, `mk_bool_const`, `mk_bv_const`. |
-| `z3.Q(217, 100, ctx)` | `ctx.mk_real(Rational(Integer(217), Integer(100)))` | Exact rational via `apn_mojo`. |
-| `x + y`, `x * y`, `x <= y` | `ctx.mk_add(x, y)`, `ctx.mk_mul(x, y)`, `ctx.mk_le(x, y)` | List overloads like `ctx.mk_add([a, b, c])` work too. |
-| `z3.And(a, b, c)` | `ctx.mk_and([a, b, c])` | Binary `ctx.mk_and(a, b)` works too. |
-| `z3.ForAll([x], body)` | `ctx.mk_forall([x], body)` | `x` is a normal constant from `mk_real_const`. |
-| `z3.Solver(ctx=ctx)` | `var s = Solver(ctx)` | General solver, including quantified `NRA`. |
+| `x = z3.Real('x', ctx)` | `var x = Real("x", ctx)` | Also `IntVar`, `BoolVar`, `BitVec`, `StringVar`, `ArrayVar`, `Const`. |
+| `x, y = z3.Reals('x y', ctx)` | `var rs = Reals("x y", ctx)` | Also `Ints`, `Bools`, `BitVecs`, `Strings`, `Consts`, and `*Vector` (`IntVector`, `RealVector`, `BoolVector`, `BitVecVector`). |
+| `z3.FreshInt('x', ctx)` | `FreshInt(ctx, "x")` | Also `FreshBool`, `FreshReal`, `FreshConst`. |
+| `z3.Q(217, 100, ctx)` | `Q(217, 100, ctx)` or `Rational(217, 100)` | Exact rational via `apn_mojo`; literals coerce in `Ast` operators. |
+| `x + y`, `x * y`, `x <= y` | `x + y`, `x * y`, `x <= y` | Also `-`, `/`, `//`, `%`, `**`, `&`, `|`, `^`, `~`, `<<`, `>>`, `arr[i]`, `Abs(x)`, `IsInt(x)`. |
+| `x == y`, `x != y` | `Eq(x, y)` / `x.eq(y)`, `Ne(x, y)` / `x.ne(y)` | `==` on `Ast` stays Mojo `Equatable` structural equality (`Bool`). |
+| `z3.And(a, b, c)` | `And(a, b, c)` or `a & b & c` | Also `Or`, `Not`, `Implies`, `Xor`, `If`, `Distinct`, `Sum`, `Product`. |
+| `z3.AtMost(*bs, 2)` / `z3.PbEq(...)` | `AtMost(bs, 2)` / `PbEq(bs, weights, k)` | Also `AtLeast`, `PbLe`, `PbGe`. |
+| `z3.ForAll([x], body)` | `ForAll(x, body)` or `ForAll([x, y], body)` | Also `Exists`, `Lambda`, `K(dom, val)`, `Default(arr)`. |
+| `f = z3.Function('f', I, I); f(x)` | `var f = Function("f", I, I); f(x)` | `FuncDecl` is callable directly; `RecFunction` / `RecAddDefinition` for recursion. |
+| `e.decl()`, `e.children()` | `e.decl()`, `e.decl_kind()`, `e.children()` | Also `e.num_args()`, `e.arg(i)`, `e.is_app()`, `e.is_const()`, `e.is_real()`, etc. |
+| `z3.Then(t1, t2)` / `z3.Probe('num-consts') > 5` | `Then(t1, t2)` / `Probe.create(ctx, "num-consts") > 5` | Also `OrElse`, `TryFor`, `With`, `FailIf`, `When`, `Cond`, `Repeat`, `ParOr`, `ParThen`. |
+| `z3.Float64(ctx)` / `z3.fpAdd(...)` | `Float64Sort(ctx)` (or `FloatDouble(ctx)`) / `fpAdd(...)` | `Float16Sort`..`Float128Sort`, `RNE`..`RTZ`, `FP`, `FPVal`, and all `fp*` ops. |
+| `z3.Length`, `z3.InRe`, `z3.SetUnion` | `Length`, `InRe`, `SetUnion` | Full Strings/Regex (`Re`, `Range`, `Loop`, `Star`, `Plus`) and Sets helpers. |
+| `z3.Datatype` / `z3.EnumSort` / `z3.TupleSort` | `Datatype` / `EnumSort` / `TupleSort` | Self-recursive fields pass `Optional[Sort](None)` to `Datatype.declare`. |
+| `z3.Solver(ctx=ctx)` | `var s = Solver(ctx)` | Also `SolverFor("QF_NRA", ctx)`, `SimpleSolver(ctx)`, `parse_smt2_string`. |
 | `z3.SolverFor('QF_NRA', ctx)` | `var s = Solver.for_logic(ctx, "QF_NRA")` | Uses `nlsat` and supports unsat cores. |
 | `z3.Tactic('qfnra-nlsat', ctx).solver()` | `var s = Solver.from_tactic(ctx, "qfnra-nlsat")` | Fastest for pure `QF_NRA` checks. |
 | `s.set('timeout', 500)` | `s.set_timeout_ms(500)` | Timeout in milliseconds. |
 | `s.set('random_seed', 0)` / `seed=0` | `s.set_seed(0)` | Picks `"seed"` or `"random_seed"` automatically. |
-| `s.add(f)` | `s.assert_formula(f)` | |
-| `s.assert_and_track(f, 'p1')` | `s.assert_and_track(f, ctx.mk_bool_const("p1"))` | Pass a `Bool` `Ast` as the tracker. |
+| `s.add(f1, f2)` | `s.add(f1, f2)` | Variadic alias for `s.assert_formula(...)`. |
+| `s.assert_and_track(f, 'p1')` | `s.assert_and_track(f, BoolVar("p1", ctx))` | Pass a `Bool` `Ast` as the tracker. |
 | `s.check() == z3.unsat` | `s.check().is_unsat()` | Also `.is_sat()` and `.is_unknown()`. |
-| `m = s.model(); m.eval(x, True)` | `var m = s.get_model(); m.value().eval(x)` | `Model` is `Movable`; use `get_rational` / `get_integer` for exact values. |
-| `z3.Optimize(ctx=ctx)` | `var opt = Optimize.create(ctx)` | `maximize`, `minimize`, `get_lower`, `get_upper`. |
-| `z3.z3rcf.Pi(ctx)` | `ctx.mk_rcf_pi()` | Full `RcfNum` API (`mk_roots`, `interval`, `to_decimal`). |
+| `m = s.model(); m[x]` | `var m = s.model(); m[x]` | Use `m.get_rational(x)` / `m.get_integer(x)` for exact `apn_mojo` values. |
+| `z3.Optimize(ctx=ctx)` | `var opt = Optimize.create(ctx)` | Supports `opt.add(...)`, `maximize`, `minimize`, `opt.model()`. |
+| `z3.z3rcf.Pi(ctx)` | `ctx.mk_rcf_pi()` | `RcfNum` also supports `+`, `-`, `*`, `/`, `**`, `<`, `<=`, `>`, `>=`. |
+
+## Differences from Python `z3`
+
+1. **No hidden global context.** Every variable and numeral constructor takes an
+   explicit `Context` (such as `Real("x", ctx)`). Formula combinators like
+   `And(a, b)`, `Not(a)`, and `ForAll(x, body)` infer the context from their
+   `Ast` arguments and raise if you mix two different contexts.
+2. **Avoid shadowing Mojo built-ins.** Single integer, Boolean, and string
+   variables are named `IntVar`, `BoolVar`, and `StringVar` rather than `Int`,
+   `Bool`, and `String`, and IEEE-754 sorts are named `Float16Sort`..`Float128Sort`
+   (or `FloatHalf`, `FloatSingle`, `FloatDouble`, `FloatQuadruple`) so importing
+   them from `z3_mojo` never shadows Mojo's built-in types.
+3. **`==` stays structural equality.** In Mojo, `Equatable` requires `==` to
+   return `Bool`, so `a == b` compares AST identity (making `assert_equal` work
+   as expected). Build Z3 equality and disequality formulas with `Eq(a, b)` /
+   `a.eq(b)` and `Ne(a, b)` / `a.ne(b)`.
+4. **Put the `Ast` on the left of `<`, `<=`, `>`, `>=`.** Arithmetic and
+   bitwise operators work with literals on either side (`2 * x + 1`, `10 - x`),
+   but Mojo 1.2 dispatches comparison operators on the left operand only. Write
+   `x > 0` instead of `0 < x`.
 
 ## Three Z3 quirks worth knowing
 

@@ -1,0 +1,1030 @@
+"""Pythonic convenience constructors and formula combinators on top of `z3_mojo.api`.
+
+All variable and numeral constructors take an explicit `Context` (or infer it
+from their `Sort` / `Ast` arguments) so there is no hidden global context.
+Single `Int`/`Bool`/`String` constructors use `IntVar`/`BoolVar`/`StringVar`
+to avoid shadowing Mojo's built-in `Int`, `Bool`, and `String` types.
+"""
+
+from apn_mojo import Integer, Rational
+from .api import Ast, Context, FuncDecl, Params, Probe, Solver, Sort, Symbol, Tactic
+from .enums import SortKind
+
+
+def _split_names(names: String) -> List[String]:
+    var out = List[String]()
+    for part in names.split():
+        var s = String(part)
+        if s.byte_length() > 0:
+            out.append(s)
+    return out^
+
+
+def _check_all_same_ctx(args: List[Ast]) raises -> Context:
+    if len(args) == 0:
+        raise Error("z3_mojo: expected at least one Ast argument")
+    var c = args[0].ctx()
+    for i in range(1, len(args)):
+        args[0]._check_same_ctx(args[i])
+    return c^
+
+
+def _coerce_for_sort(ctx: Context, sort: Sort, val: Int) raises -> Ast:
+    var sk = ctx.get_sort_kind(sort)
+    if sk == SortKind.INT_SORT:
+        return ctx.mk_int(val)
+    if sk == SortKind.REAL_SORT:
+        return ctx.mk_real(val)
+    if sk == SortKind.BV_SORT:
+        return ctx.mk_bv(val, Int(ctx.get_bv_sort_size(sort)))
+    raise Error("z3_mojo: cannot coerce Int literal to target Sort")
+
+
+def _coerce_for_sort(ctx: Context, sort: Sort, val: Integer) raises -> Ast:
+    var sk = ctx.get_sort_kind(sort)
+    if sk == SortKind.INT_SORT:
+        return ctx.mk_integer(val)
+    if sk == SortKind.REAL_SORT:
+        return ctx.mk_real(Rational(val))
+    if sk == SortKind.BV_SORT:
+        if val < Integer(0):
+            return -ctx.mk_numeral(String(-val), sort)
+        return ctx.mk_numeral(String(val), sort)
+    raise Error("z3_mojo: cannot coerce Integer literal to target Sort")
+
+
+def _coerce_for_sort(ctx: Context, sort: Sort, val: Rational) raises -> Ast:
+    var sk = ctx.get_sort_kind(sort)
+    if sk == SortKind.REAL_SORT:
+        return ctx.mk_real(val)
+    if sk == SortKind.INT_SORT:
+        if val.denominator() == Integer(1):
+            return ctx.mk_integer(val.numerator())
+        raise Error("z3_mojo: cannot coerce non-integer Rational to Int sort")
+    raise Error("z3_mojo: cannot coerce Rational literal to target Sort")
+
+
+def _coerce_for_sort(ctx: Context, sort: Sort, val: Bool) raises -> Ast:
+    if ctx.get_sort_kind(sort) != SortKind.BOOL_SORT:
+        raise Error("z3_mojo: cannot coerce Bool literal to non-Bool sort")
+    return ctx.mk_bool(val)
+
+
+# ---------------------------------------------------------------------------
+# Variables, constants, and function declarations
+# ---------------------------------------------------------------------------
+
+
+def BoolVar(name: String, ctx: Context) raises -> Ast:
+    """Create a Boolean constant (variable) named `name`."""
+    return ctx.mk_bool_const(name)
+
+
+def Bools(names: String, ctx: Context) raises -> List[Ast]:
+    """Create whitespace-separated Boolean variables (e.g. `Bools("p q r", ctx)`)."""
+    var parts = _split_names(names)
+    var out = List[Ast](capacity=len(parts))
+    for i in range(len(parts)):
+        out.append(ctx.mk_bool_const(parts[i]))
+    return out^
+
+
+def IntVar(name: String, ctx: Context) raises -> Ast:
+    """Create an Int constant (variable) named `name`."""
+    return ctx.mk_int_const(name)
+
+
+def Ints(names: String, ctx: Context) raises -> List[Ast]:
+    """Create whitespace-separated Int variables (e.g. `Ints("x y z", ctx)`)."""
+    var parts = _split_names(names)
+    var out = List[Ast](capacity=len(parts))
+    for i in range(len(parts)):
+        out.append(ctx.mk_int_const(parts[i]))
+    return out^
+
+
+def Real(name: String, ctx: Context) raises -> Ast:
+    """Create a Real constant (variable) named `name`."""
+    return ctx.mk_real_const(name)
+
+
+def RealVar(name: String, ctx: Context) raises -> Ast:
+    """Alias for `Real(name, ctx)`."""
+    return ctx.mk_real_const(name)
+
+
+def Reals(names: String, ctx: Context) raises -> List[Ast]:
+    """Create whitespace-separated Real variables (e.g. `Reals("x y z", ctx)`)."""
+    var parts = _split_names(names)
+    var out = List[Ast](capacity=len(parts))
+    for i in range(len(parts)):
+        out.append(ctx.mk_real_const(parts[i]))
+    return out^
+
+
+def BitVec(name: String, bits: Int, ctx: Context) raises -> Ast:
+    """Create a BitVector constant of width `bits` named `name`."""
+    return ctx.mk_bv_const(name, bits)
+
+
+def BitVecs(names: String, bits: Int, ctx: Context) raises -> List[Ast]:
+    """Create whitespace-separated BitVector variables of width `bits`."""
+    var parts = _split_names(names)
+    var out = List[Ast](capacity=len(parts))
+    for i in range(len(parts)):
+        out.append(ctx.mk_bv_const(parts[i], bits))
+    return out^
+
+
+def StringVar(name: String, ctx: Context) raises -> Ast:
+    """Create a String constant (variable) named `name`."""
+    return ctx.mk_const(name, ctx.string_sort())
+
+
+def ArrayVar(name: String, domain: Sort, range_: Sort) raises -> Ast:
+    """Create an Array constant mapping `domain` to `range_`."""
+    var c = domain.ctx()
+    return c.mk_const(name, c.array_sort(domain, range_))
+
+
+def Const(name: String, sort: Sort) raises -> Ast:
+    """Create a constant of arbitrary `sort`."""
+    return sort.ctx().mk_const(name, sort)
+
+
+def Function(name: String, domain: Sort, range_: Sort) raises -> FuncDecl:
+    """Declare a unary uninterpreted function `name: domain -> range_`."""
+    var dom: List[Sort] = [domain]
+    return domain.ctx().mk_func_decl(name, dom, range_)
+
+
+def Function(name: String, d1: Sort, d2: Sort, range_: Sort) raises -> FuncDecl:
+    """Declare a binary uninterpreted function `name: (d1, d2) -> range_`."""
+    var dom: List[Sort] = [d1, d2]
+    return d1.ctx().mk_func_decl(name, dom, range_)
+
+
+def Function(name: String, d1: Sort, d2: Sort, d3: Sort, range_: Sort) raises -> FuncDecl:
+    """Declare a ternary uninterpreted function `name: (d1, d2, d3) -> range_`."""
+    var dom: List[Sort] = [d1, d2, d3]
+    return d1.ctx().mk_func_decl(name, dom, range_)
+
+
+def Function(name: String, domain: List[Sort], range_: Sort) raises -> FuncDecl:
+    """Declare an n-ary uninterpreted function `name: domain -> range_`."""
+    return range_.ctx().mk_func_decl(name, domain, range_)
+
+
+# ---------------------------------------------------------------------------
+# Exact numerals and literals
+# ---------------------------------------------------------------------------
+
+
+def BoolVal(v: Bool, ctx: Context) raises -> Ast:
+    """Create a Boolean literal (`true` or `false`)."""
+    return ctx.mk_bool(v)
+
+
+def IntVal(v: Int, ctx: Context) raises -> Ast:
+    """Create an Int numeral from `Int`."""
+    return ctx.mk_int(v)
+
+
+def IntVal(v: Integer, ctx: Context) raises -> Ast:
+    """Create an arbitrary-precision Int numeral from `apn_mojo.Integer`."""
+    return ctx.mk_integer(v)
+
+
+def RealVal(v: Int, ctx: Context) raises -> Ast:
+    """Create a Real numeral from `Int`."""
+    return ctx.mk_real(v)
+
+
+def RealVal(num: Int, den: Int, ctx: Context) raises -> Ast:
+    """Create an exact Real rational numeral `num / den`."""
+    return ctx.mk_real(Rational(num, den))
+
+
+def RealVal(v: Integer, ctx: Context) raises -> Ast:
+    """Create an exact Real numeral from `apn_mojo.Integer`."""
+    return ctx.mk_real(Rational(v))
+
+
+def RealVal(v: Rational, ctx: Context) raises -> Ast:
+    """Create an exact Real numeral from `apn_mojo.Rational`."""
+    return ctx.mk_real(v)
+
+
+def RealVal(s: String, ctx: Context) raises -> Ast:
+    """Create an exact Real numeral from a decimal or fraction string (e.g. `'1/3'` or `'0.25'`)."""
+    return ctx.mk_numeral(s, ctx.real_sort())
+
+
+def BitVecVal(v: Int, bits: Int, ctx: Context) raises -> Ast:
+    """Create a BitVector numeral of width `bits` from `Int`."""
+    return ctx.mk_bv(v, bits)
+
+
+def BitVecVal(v: Integer, bits: Int, ctx: Context) raises -> Ast:
+    """Create a BitVector numeral of width `bits` from `apn_mojo.Integer`."""
+    var s = ctx.bv_sort(bits)
+    if v < Integer(0):
+        return -ctx.mk_numeral(String(-v), s)
+    return ctx.mk_numeral(String(v), s)
+
+
+def StringVal(s: String, ctx: Context) raises -> Ast:
+    """Create a Z3 String literal."""
+    return ctx.mk_string(s)
+
+
+# ---------------------------------------------------------------------------
+# Logical combinators, equality, and arithmetic aggregates
+# ---------------------------------------------------------------------------
+
+
+def And(*args: Ast) raises -> Ast:
+    """Build a conjunction `(and a1 a2 ...)` from one or more Boolean ASTs."""
+    var lst = List[Ast](capacity=len(args))
+    for i in range(len(args)):
+        lst.append(args[i])
+    return And(lst)
+
+
+def And(args: List[Ast]) raises -> Ast:
+    """Build a conjunction `(and ...)` from a non-empty list of Boolean ASTs."""
+    var c = _check_all_same_ctx(args)
+    if len(args) == 1:
+        return args[0]
+    return c.mk_and(args)
+
+
+def Or(*args: Ast) raises -> Ast:
+    """Build a disjunction `(or a1 a2 ...)` from one or more Boolean ASTs."""
+    var lst = List[Ast](capacity=len(args))
+    for i in range(len(args)):
+        lst.append(args[i])
+    return Or(lst)
+
+
+def Or(args: List[Ast]) raises -> Ast:
+    """Build a disjunction `(or ...)` from a non-empty list of Boolean ASTs."""
+    var c = _check_all_same_ctx(args)
+    if len(args) == 1:
+        return args[0]
+    return c.mk_or(args)
+
+
+def Not(a: Ast) raises -> Ast:
+    """Build logical negation `(not a)`."""
+    return a.ctx().mk_not(a)
+
+
+def Implies(a: Ast, b: Ast) raises -> Ast:
+    """Build logical implication `(=> a b)`."""
+    return a.implies(b)
+
+
+def Xor(a: Ast, b: Ast) raises -> Ast:
+    """Build logical exclusive-OR `(xor a b)`."""
+    a._check_same_ctx(b)
+    return a.ctx().mk_xor(a, b)
+
+
+def If(cond: Ast, then_ast: Ast, else_ast: Ast) raises -> Ast:
+    """Build an if-then-else expression `(ite cond then_ast else_ast)`."""
+    cond._check_same_ctx(then_ast)
+    cond._check_same_ctx(else_ast)
+    return cond.ctx().mk_ite(cond, then_ast, else_ast)
+
+
+def If(cond: Ast, then_ast: Ast, else_val: Int) raises -> Ast:
+    return If(cond, then_ast, then_ast._coerce_int(else_val))
+
+
+def If(cond: Ast, then_val: Int, else_ast: Ast) raises -> Ast:
+    return If(cond, else_ast._coerce_int(then_val), else_ast)
+
+
+def If(cond: Ast, then_ast: Ast, else_val: Integer) raises -> Ast:
+    return If(cond, then_ast, then_ast._coerce_integer(else_val))
+
+
+def If(cond: Ast, then_val: Integer, else_ast: Ast) raises -> Ast:
+    return If(cond, else_ast._coerce_integer(then_val), else_ast)
+
+
+def If(cond: Ast, then_ast: Ast, else_val: Rational) raises -> Ast:
+    return If(cond, then_ast, then_ast._coerce_rational(else_val))
+
+
+def If(cond: Ast, then_val: Rational, else_ast: Ast) raises -> Ast:
+    return If(cond, else_ast._coerce_rational(then_val), else_ast)
+
+
+def If(cond: Ast, then_ast: Ast, else_val: Bool) raises -> Ast:
+    return If(cond, then_ast, then_ast._coerce_bool(else_val))
+
+
+def If(cond: Ast, then_val: Bool, else_ast: Ast) raises -> Ast:
+    return If(cond, else_ast._coerce_bool(then_val), else_ast)
+
+
+def If(cond: Ast, then_val: Int, else_val: Int) raises -> Ast:
+    var c = cond.ctx()
+    return c.mk_ite(cond, c.mk_int(then_val), c.mk_int(else_val))
+
+
+def If(cond: Ast, then_val: Integer, else_val: Integer) raises -> Ast:
+    var c = cond.ctx()
+    return c.mk_ite(cond, c.mk_integer(then_val), c.mk_integer(else_val))
+
+
+def If(cond: Ast, then_val: Rational, else_val: Rational) raises -> Ast:
+    var c = cond.ctx()
+    return c.mk_ite(cond, c.mk_real(then_val), c.mk_real(else_val))
+
+
+def If(cond: Ast, then_val: Bool, else_val: Bool) raises -> Ast:
+    var c = cond.ctx()
+    return c.mk_ite(cond, c.mk_bool(then_val), c.mk_bool(else_val))
+
+
+def Eq(a: Ast, b: Ast) raises -> Ast:
+    """Build a Z3 equality formula `(= a b)`."""
+    return a.eq(b)
+
+
+def Eq(a: Ast, b: Int) raises -> Ast:
+    return a.eq(b)
+
+
+def Eq(a: Ast, b: Integer) raises -> Ast:
+    return a.eq(b)
+
+
+def Eq(a: Ast, b: Rational) raises -> Ast:
+    return a.eq(b)
+
+
+def Eq(a: Ast, b: Bool) raises -> Ast:
+    return a.eq(b)
+
+
+def Eq(a: Ast, b: String) raises -> Ast:
+    return a.eq(b)
+
+
+def Ne(a: Ast, b: Ast) raises -> Ast:
+    """Build a Z3 disequality formula `(distinct a b)`."""
+    return a.ne(b)
+
+
+def Ne(a: Ast, b: Int) raises -> Ast:
+    return a.ne(b)
+
+
+def Ne(a: Ast, b: Integer) raises -> Ast:
+    return a.ne(b)
+
+
+def Ne(a: Ast, b: Rational) raises -> Ast:
+    return a.ne(b)
+
+
+def Ne(a: Ast, b: Bool) raises -> Ast:
+    return a.ne(b)
+
+
+def Ne(a: Ast, b: String) raises -> Ast:
+    return a.ne(b)
+
+
+def Distinct(*args: Ast) raises -> Ast:
+    """Build a pairwise-distinctness constraint `(distinct a1 a2 ...)`."""
+    var lst = List[Ast](capacity=len(args))
+    for i in range(len(args)):
+        lst.append(args[i])
+    return Distinct(lst)
+
+
+def Distinct(args: List[Ast]) raises -> Ast:
+    """Build a pairwise-distinctness constraint from a non-empty list of ASTs."""
+    var c = _check_all_same_ctx(args)
+    return c.mk_distinct(args)
+
+
+def Sum(*args: Ast) raises -> Ast:
+    """Sum one or more `Int`/`Real` (or `BitVec`) ASTs."""
+    var lst = List[Ast](capacity=len(args))
+    for i in range(len(args)):
+        lst.append(args[i])
+    return Sum(lst)
+
+
+def Sum(args: List[Ast]) raises -> Ast:
+    """Sum a non-empty list of `Int`/`Real` (or `BitVec`) ASTs."""
+    var c = _check_all_same_ctx(args)
+    if len(args) == 1:
+        return args[0]
+    if args[0]._sort_kind() == SortKind.BV_SORT:
+        var acc = args[0]
+        for i in range(1, len(args)):
+            acc = acc + args[i]
+        return acc
+    return c.mk_add(args)
+
+
+def Product(*args: Ast) raises -> Ast:
+    """Multiply one or more `Int`/`Real` (or `BitVec`) ASTs."""
+    var lst = List[Ast](capacity=len(args))
+    for i in range(len(args)):
+        lst.append(args[i])
+    return Product(lst)
+
+
+def Product(args: List[Ast]) raises -> Ast:
+    """Multiply a non-empty list of `Int`/`Real` (or `BitVec`) ASTs."""
+    var c = _check_all_same_ctx(args)
+    if len(args) == 1:
+        return args[0]
+    if args[0]._sort_kind() == SortKind.BV_SORT:
+        var acc = args[0]
+        for i in range(1, len(args)):
+            acc = acc * args[i]
+        return acc
+    return c.mk_mul(args)
+
+
+# ---------------------------------------------------------------------------
+# Quantifiers
+# ---------------------------------------------------------------------------
+
+
+def ForAll(bound: Ast, body: Ast) raises -> Ast:
+    """Build a universally quantified formula `forall bound. body`."""
+    bound._check_same_ctx(body)
+    var vars: List[Ast] = [bound]
+    return bound.ctx().mk_forall(vars, body)
+
+
+def ForAll(bounds: List[Ast], body: Ast) raises -> Ast:
+    """Build a universally quantified formula over all variables in `bounds`."""
+    var c = _check_all_same_ctx(bounds)
+    bounds[0]._check_same_ctx(body)
+    return c.mk_forall(bounds, body)
+
+
+def Exists(bound: Ast, body: Ast) raises -> Ast:
+    """Build an existentially quantified formula `exists bound. body`."""
+    bound._check_same_ctx(body)
+    var vars: List[Ast] = [bound]
+    return bound.ctx().mk_exists(vars, body)
+
+
+def Exists(bounds: List[Ast], body: Ast) raises -> Ast:
+    """Build an existentially quantified formula over all variables in `bounds`."""
+    var c = _check_all_same_ctx(bounds)
+    bounds[0]._check_same_ctx(body)
+    return c.mk_exists(bounds, body)
+
+
+# ---------------------------------------------------------------------------
+# Arrays, numeric conversions, and unsigned / structural BitVector operations
+# ---------------------------------------------------------------------------
+
+
+def Select(arr: Ast, idx: Ast) raises -> Ast:
+    """Array select `arr[idx]`."""
+    return arr[idx]
+
+
+def Select(arr: Ast, idx: Int) raises -> Ast:
+    """Array select `arr[idx]` with `Int` index coerced to the array domain."""
+    return arr[idx]
+
+
+def Store(arr: Ast, idx: Ast, val: Ast) raises -> Ast:
+    """Array store returning an updated array with `arr[idx] = val`."""
+    arr._check_same_ctx(idx)
+    arr._check_same_ctx(val)
+    return arr.ctx().mk_store(arr, idx, val)
+
+
+def Store(arr: Ast, idx: Int, val: Ast) raises -> Ast:
+    var c = arr.ctx()
+    var dom = c.get_array_sort_domain(arr.sort())
+    return Store(arr, _coerce_for_sort(c, dom, idx), val)
+
+
+def Store(arr: Ast, idx: Ast, val: Int) raises -> Ast:
+    var c = arr.ctx()
+    var rng = c.get_array_sort_range(arr.sort())
+    return Store(arr, idx, _coerce_for_sort(c, rng, val))
+
+
+def Store(arr: Ast, idx: Int, val: Int) raises -> Ast:
+    var c = arr.ctx()
+    var dom = c.get_array_sort_domain(arr.sort())
+    var rng = c.get_array_sort_range(arr.sort())
+    return Store(arr, _coerce_for_sort(c, dom, idx), _coerce_for_sort(c, rng, val))
+
+
+def Store(arr: Ast, idx: Ast, val: Integer) raises -> Ast:
+    var c = arr.ctx()
+    var rng = c.get_array_sort_range(arr.sort())
+    return Store(arr, idx, _coerce_for_sort(c, rng, val))
+
+
+def Store(arr: Ast, idx: Ast, val: Rational) raises -> Ast:
+    var c = arr.ctx()
+    var rng = c.get_array_sort_range(arr.sort())
+    return Store(arr, idx, _coerce_for_sort(c, rng, val))
+
+
+def Store(arr: Ast, idx: Ast, val: Bool) raises -> Ast:
+    var c = arr.ctx()
+    var rng = c.get_array_sort_range(arr.sort())
+    return Store(arr, idx, _coerce_for_sort(c, rng, val))
+
+
+def ToReal(a: Ast) raises -> Ast:
+    """Convert an `Int` AST to `Real` (`Z3_mk_int2real`)."""
+    return a.ctx().mk_int2real(a)
+
+
+def ToInt(a: Ast) raises -> Ast:
+    """Convert a `Real` AST to `Int` via floor (`Z3_mk_real2int`)."""
+    return a.ctx().mk_real2int(a)
+
+
+def ULT(a: Ast, b: Ast) raises -> Ast:
+    """Unsigned BitVector less-than (`Z3_mk_bvult`)."""
+    a._check_same_ctx(b)
+    return a.ctx().mk_bvult(a, b)
+
+
+def ULT(a: Ast, b: Int) raises -> Ast:
+    return ULT(a, a._coerce_int(b))
+
+
+def ULT(a: Ast, b: Integer) raises -> Ast:
+    return ULT(a, a._coerce_integer(b))
+
+
+def ULE(a: Ast, b: Ast) raises -> Ast:
+    """Unsigned BitVector less-than-or-equal (`Z3_mk_bvule`)."""
+    a._check_same_ctx(b)
+    return a.ctx().mk_bvule(a, b)
+
+
+def ULE(a: Ast, b: Int) raises -> Ast:
+    return ULE(a, a._coerce_int(b))
+
+
+def ULE(a: Ast, b: Integer) raises -> Ast:
+    return ULE(a, a._coerce_integer(b))
+
+
+def UGT(a: Ast, b: Ast) raises -> Ast:
+    """Unsigned BitVector greater-than (`Z3_mk_bvugt`)."""
+    a._check_same_ctx(b)
+    return a.ctx().mk_bvugt(a, b)
+
+
+def UGT(a: Ast, b: Int) raises -> Ast:
+    return UGT(a, a._coerce_int(b))
+
+
+def UGT(a: Ast, b: Integer) raises -> Ast:
+    return UGT(a, a._coerce_integer(b))
+
+
+def UGE(a: Ast, b: Ast) raises -> Ast:
+    """Unsigned BitVector greater-than-or-equal (`Z3_mk_bvuge`)."""
+    a._check_same_ctx(b)
+    return a.ctx().mk_bvuge(a, b)
+
+
+def UGE(a: Ast, b: Int) raises -> Ast:
+    return UGE(a, a._coerce_int(b))
+
+
+def UGE(a: Ast, b: Integer) raises -> Ast:
+    return UGE(a, a._coerce_integer(b))
+
+
+def UDiv(a: Ast, b: Ast) raises -> Ast:
+    """Unsigned BitVector division (`Z3_mk_bvudiv`)."""
+    a._check_same_ctx(b)
+    return a.ctx().mk_bvudiv(a, b)
+
+
+def UDiv(a: Ast, b: Int) raises -> Ast:
+    return UDiv(a, a._coerce_int(b))
+
+
+def URem(a: Ast, b: Ast) raises -> Ast:
+    """Unsigned BitVector remainder (`Z3_mk_bvurem`)."""
+    a._check_same_ctx(b)
+    return a.ctx().mk_bvurem(a, b)
+
+
+def URem(a: Ast, b: Int) raises -> Ast:
+    return URem(a, a._coerce_int(b))
+
+
+def LShR(a: Ast, b: Ast) raises -> Ast:
+    """Unsigned (logical) BitVector shift right (`Z3_mk_bvlshr`)."""
+    a._check_same_ctx(b)
+    return a.ctx().mk_bvlshr(a, b)
+
+
+def LShR(a: Ast, b: Int) raises -> Ast:
+    return LShR(a, a._coerce_int(b))
+
+
+def Concat(*args: Ast) raises -> Ast:
+    """Concatenate one or more BitVectors (or Sequences/Strings)."""
+    var lst = List[Ast](capacity=len(args))
+    for i in range(len(args)):
+        lst.append(args[i])
+    return Concat(lst)
+
+
+def Concat(args: List[Ast]) raises -> Ast:
+    """Concatenate a non-empty list of BitVectors, Sequences/Strings, or Regular Expressions."""
+    var c = _check_all_same_ctx(args)
+    if len(args) == 1:
+        return args[0]
+    var sk = args[0]._sort_kind()
+    if sk == SortKind.SEQ_SORT:
+        return c.mk_seq_concat(args)
+    if sk == SortKind.RE_SORT:
+        return c.mk_re_concat(args)
+    var acc = args[0]
+    for i in range(1, len(args)):
+        acc = c.mk_concat(acc, args[i])
+    return acc
+
+
+def Extract(high: Int, low: Int, a: Ast) raises -> Ast:
+    """Extract bits `[high:low]` (inclusive) from BitVector `a`."""
+    return a.ctx().mk_extract(high, low, a)
+
+
+def ZeroExt(n: Int, a: Ast) raises -> Ast:
+    """Zero-extend BitVector `a` by `n` bits."""
+    if n < 0:
+        raise Error("z3_mojo: ZeroExt width must be non-negative")
+    return a.ctx().mk_zero_ext(UInt32(n), a)
+
+
+def SignExt(n: Int, a: Ast) raises -> Ast:
+    """Sign-extend BitVector `a` by `n` bits."""
+    if n < 0:
+        raise Error("z3_mojo: SignExt width must be non-negative")
+    return a.ctx().mk_sign_ext(UInt32(n), a)
+
+
+# ---------------------------------------------------------------------------
+# Simplification and substitution
+# ---------------------------------------------------------------------------
+
+
+def Simplify(a: Ast) raises -> Ast:
+    """Simplify `a` using Z3's default simplifier."""
+    return a.simplify()
+
+
+def Substitute(a: Ast, from_ast: Ast, to_ast: Ast) raises -> Ast:
+    """Substitute `from_ast` with `to_ast` in `a`."""
+    return a.substitute(from_ast, to_ast)
+
+
+def Substitute(a: Ast, from_asts: List[Ast], to_asts: List[Ast]) raises -> Ast:
+    """Simultaneously substitute `from_asts[i]` with `to_asts[i]` in `a`."""
+    return a.substitute(from_asts, to_asts)
+
+
+# ---------------------------------------------------------------------------
+# Vectors, fresh variables, plural constructors, and sort helpers
+# ---------------------------------------------------------------------------
+
+
+def BoolVector(prefix: String, n: Int, ctx: Context) raises -> List[Ast]:
+    """Create `n` Boolean variables named `<prefix>__0`, ..., `<prefix>__<n-1>`."""
+    if n < 0:
+        raise Error("z3_mojo: BoolVector size must be non-negative")
+    var out = List[Ast](capacity=n)
+    for i in range(n):
+        out.append(ctx.mk_bool_const(String(prefix, "__", i)))
+    return out^
+
+
+def IntVector(prefix: String, n: Int, ctx: Context) raises -> List[Ast]:
+    """Create `n` Int variables named `<prefix>__0`, ..., `<prefix>__<n-1>`."""
+    if n < 0:
+        raise Error("z3_mojo: IntVector size must be non-negative")
+    var out = List[Ast](capacity=n)
+    for i in range(n):
+        out.append(ctx.mk_int_const(String(prefix, "__", i)))
+    return out^
+
+
+def RealVector(prefix: String, n: Int, ctx: Context) raises -> List[Ast]:
+    """Create `n` Real variables named `<prefix>__0`, ..., `<prefix>__<n-1>`."""
+    if n < 0:
+        raise Error("z3_mojo: RealVector size must be non-negative")
+    var out = List[Ast](capacity=n)
+    for i in range(n):
+        out.append(ctx.mk_real_const(String(prefix, "__", i)))
+    return out^
+
+
+def BitVecVector(prefix: String, n: Int, bits: Int, ctx: Context) raises -> List[Ast]:
+    """Create `n` BitVector variables of width `bits` named `<prefix>__0`, ..."""
+    if n < 0:
+        raise Error("z3_mojo: BitVecVector size must be non-negative")
+    var out = List[Ast](capacity=n)
+    for i in range(n):
+        out.append(ctx.mk_bv_const(String(prefix, "__", i), bits))
+    return out^
+
+
+def FreshBool(ctx: Context, prefix: String = "b") raises -> Ast:
+    """Create a fresh Boolean constant guaranteed unique in `ctx`."""
+    return ctx.mk_fresh_const(prefix, ctx.bool_sort())
+
+
+def FreshInt(ctx: Context, prefix: String = "x") raises -> Ast:
+    """Create a fresh Int constant guaranteed unique in `ctx`."""
+    return ctx.mk_fresh_const(prefix, ctx.int_sort())
+
+
+def FreshReal(ctx: Context, prefix: String = "r") raises -> Ast:
+    """Create a fresh Real constant guaranteed unique in `ctx`."""
+    return ctx.mk_fresh_const(prefix, ctx.real_sort())
+
+
+def FreshConst(sort: Sort, prefix: String = "c") raises -> Ast:
+    """Create a fresh constant of arbitrary `sort` guaranteed unique in its context."""
+    return sort.ctx().mk_fresh_const(prefix, sort)
+
+
+def Consts(names: String, sort: Sort) raises -> List[Ast]:
+    """Create whitespace-separated constants of `sort`."""
+    var c = sort.ctx()
+    var parts = _split_names(names)
+    var out = List[Ast](capacity=len(parts))
+    for i in range(len(parts)):
+        out.append(c.mk_const(parts[i], sort))
+    return out^
+
+
+def Strings(names: String, ctx: Context) raises -> List[Ast]:
+    """Create whitespace-separated String variables."""
+    var s = ctx.string_sort()
+    var parts = _split_names(names)
+    var out = List[Ast](capacity=len(parts))
+    for i in range(len(parts)):
+        out.append(ctx.mk_const(parts[i], s))
+    return out^
+
+
+def Q(num: Int, den: Int, ctx: Context) raises -> Ast:
+    """Shorthand for exact rational `num / den` (`RealVal(num, den, ctx)`)."""
+    return ctx.mk_real(Rational(num, den))
+
+
+def Q(num: Integer, den: Integer, ctx: Context) raises -> Ast:
+    """Shorthand for arbitrary-precision exact rational `num / den`."""
+    return ctx.mk_real(Rational(num, den))
+
+
+def Abs(a: Ast) raises -> Ast:
+    """Absolute value `If(a >= 0, a, -a)` for `Int`, `Real`, or signed `BitVec`."""
+    return If(a >= 0, a, -a)
+
+
+def IsInt(a: Ast) raises -> Ast:
+    """Predicate asserting that `Real` expression `a` has an integer value."""
+    return a.ctx().mk_is_int(a)
+
+
+def BoolSort(ctx: Context) raises -> Sort:
+    """Return the `Bool` sort."""
+    return ctx.bool_sort()
+
+
+def IntSort(ctx: Context) raises -> Sort:
+    """Return the `Int` sort."""
+    return ctx.int_sort()
+
+
+def RealSort(ctx: Context) raises -> Sort:
+    """Return the `Real` sort."""
+    return ctx.real_sort()
+
+
+def BitVecSort(bits: Int, ctx: Context) raises -> Sort:
+    """Return the `BitVec` sort of width `bits`."""
+    return ctx.bv_sort(bits)
+
+
+def StringSort(ctx: Context) raises -> Sort:
+    """Return the `String` sort."""
+    return ctx.string_sort()
+
+
+def ArraySort(domain: Sort, range_: Sort) raises -> Sort:
+    """Return the `Array[domain, range_]` sort."""
+    return domain.ctx().array_sort(domain, range_)
+
+
+def SeqSort(elem: Sort) raises -> Sort:
+    """Return the `Seq[elem]` sort."""
+    return elem.ctx().mk_seq_sort(elem)
+
+
+def SetSort(elem: Sort) raises -> Sort:
+    """Return the `Set[elem]` sort (`Array[elem, Bool]`)."""
+    return elem.ctx().mk_set_sort(elem)
+
+
+def DeclareSort(name: String, ctx: Context) raises -> Sort:
+    """Declare an uninterpreted sort named `name`."""
+    return ctx.uninterpreted_sort(name)
+
+
+# ---------------------------------------------------------------------------
+# Cardinality and Pseudo-Boolean constraints
+# ---------------------------------------------------------------------------
+
+
+def AtMost(args: List[Ast], k: Int) raises -> Ast:
+    """Cardinality constraint: at most `k` Boolean ASTs in `args` are true."""
+    if k < 0:
+        raise Error("z3_mojo: AtMost bound k must be non-negative")
+    var c = _check_all_same_ctx(args)
+    return c.mk_atmost(args, UInt32(k))
+
+
+def AtLeast(args: List[Ast], k: Int) raises -> Ast:
+    """Cardinality constraint: at least `k` Boolean ASTs in `args` are true."""
+    if k < 0:
+        raise Error("z3_mojo: AtLeast bound k must be non-negative")
+    var c = _check_all_same_ctx(args)
+    return c.mk_atleast(args, UInt32(k))
+
+
+def _to_i32_weights(weights: List[Int]) raises -> List[Int32]:
+    var out = List[Int32](capacity=len(weights))
+    for i in range(len(weights)):
+        out.append(Int32(weights[i]))
+    return out^
+
+
+def PbEq(terms: List[Ast], weights: List[Int], k: Int) raises -> Ast:
+    """Pseudo-Boolean equality: `sum(weights[i] * terms[i]) == k`."""
+    if len(terms) != len(weights):
+        raise Error("z3_mojo: PbEq requires equal-length terms and weights")
+    var c = _check_all_same_ctx(terms)
+    return c.mk_pbeq(terms, _to_i32_weights(weights), Int32(k))
+
+
+def PbLe(terms: List[Ast], weights: List[Int], k: Int) raises -> Ast:
+    """Pseudo-Boolean upper bound: `sum(weights[i] * terms[i]) <= k`."""
+    if len(terms) != len(weights):
+        raise Error("z3_mojo: PbLe requires equal-length terms and weights")
+    var c = _check_all_same_ctx(terms)
+    return c.mk_pble(terms, _to_i32_weights(weights), Int32(k))
+
+
+def PbGe(terms: List[Ast], weights: List[Int], k: Int) raises -> Ast:
+    """Pseudo-Boolean lower bound: `sum(weights[i] * terms[i]) >= k`."""
+    if len(terms) != len(weights):
+        raise Error("z3_mojo: PbGe requires equal-length terms and weights")
+    var c = _check_all_same_ctx(terms)
+    return c.mk_pbge(terms, _to_i32_weights(weights), Int32(k))
+
+
+# ---------------------------------------------------------------------------
+# Tactic & Probe combinators and solver / SMT-LIB2 shortcuts
+# ---------------------------------------------------------------------------
+
+
+def Then(*tactics: Tactic) raises -> Tactic:
+    """Compose one or more tactics sequentially (`t1`, then `t2`, ...)."""
+    if len(tactics) == 0:
+        raise Error("z3_mojo: Then() requires at least one Tactic")
+    var acc = tactics[0].copy()
+    for i in range(1, len(tactics)):
+        acc = acc.and_then(tactics[i])
+    return acc^
+
+
+def Then(tactics: List[Tactic]) raises -> Tactic:
+    """Compose a non-empty list of tactics sequentially."""
+    if len(tactics) == 0:
+        raise Error("z3_mojo: Then() requires at least one Tactic")
+    var acc = tactics[0].copy()
+    for i in range(1, len(tactics)):
+        acc = acc.and_then(tactics[i])
+    return acc^
+
+
+def OrElse(*tactics: Tactic) raises -> Tactic:
+    """Try tactics in order until one succeeds."""
+    if len(tactics) == 0:
+        raise Error("z3_mojo: OrElse() requires at least one Tactic")
+    var acc = tactics[0].copy()
+    for i in range(1, len(tactics)):
+        acc = acc.or_else(tactics[i])
+    return acc^
+
+
+def OrElse(tactics: List[Tactic]) raises -> Tactic:
+    """Try a non-empty list of tactics in order until one succeeds."""
+    if len(tactics) == 0:
+        raise Error("z3_mojo: OrElse() requires at least one Tactic")
+    var acc = tactics[0].copy()
+    for i in range(1, len(tactics)):
+        acc = acc.or_else(tactics[i])
+    return acc^
+
+
+def TryFor(t: Tactic, ms: Int) raises -> Tactic:
+    """Run tactic `t` with a timeout of `ms` milliseconds."""
+    return t.try_for(ms)
+
+
+def With(t: Tactic, params: Params) raises -> Tactic:
+    """Configure tactic `t` with `params`."""
+    return t.with_params(params)
+
+
+def FailIf(p: Probe) raises -> Tactic:
+    """Tactic that fails if probe `p` evaluates to true (non-zero)."""
+    return p.ctx().tactic_fail_if(p)
+
+
+def When(p: Probe, t: Tactic) raises -> Tactic:
+    """Apply tactic `t` only when probe `p` evaluates to true."""
+    return p.ctx().tactic_when(p, t)
+
+
+def Cond(p: Probe, t1: Tactic, t2: Tactic) raises -> Tactic:
+    """Apply `t1` if probe `p` is true, otherwise `t2`."""
+    return p.ctx().tactic_cond(p, t1, t2)
+
+
+def Repeat(t: Tactic, max: Int = 0) raises -> Tactic:
+    """Repeat tactic `t` up to `max` times (0 means until fixed point)."""
+    if max < 0:
+        raise Error("z3_mojo: Repeat max must be non-negative")
+    return t.repeat(UInt32(max))
+
+
+def ParOr(*tactics: Tactic) raises -> Tactic:
+    """Run tactics in parallel and return the first result."""
+    if len(tactics) == 0:
+        raise Error("z3_mojo: ParOr() requires at least one Tactic")
+    var lst = List[Tactic](capacity=len(tactics))
+    for i in range(len(tactics)):
+        lst.append(tactics[i].copy())
+    return lst[0].ctx().tactic_par_or(lst)
+
+
+def ParOr(tactics: List[Tactic]) raises -> Tactic:
+    """Run a non-empty list of tactics in parallel."""
+    if len(tactics) == 0:
+        raise Error("z3_mojo: ParOr() requires at least one Tactic")
+    return tactics[0].ctx().tactic_par_or(tactics)
+
+
+def ParThen(t1: Tactic, t2: Tactic) raises -> Tactic:
+    """Apply `t1` and then apply `t2` in parallel to each generated subgoal."""
+    return t1.par_and_then(t2)
+
+
+def SolverFor(logic: String, ctx: Context) raises -> Solver:
+    """Create a solver specialized for SMT-LIB2 `logic` (e.g. `'QF_NRA'`, `'QF_BV'`)."""
+    return Solver.for_logic(ctx, logic)
+
+
+def SimpleSolver(ctx: Context) raises -> Solver:
+    """Create an incremental solver without tactic preprocessing."""
+    return ctx.mk_simple_solver()
+
+
+def parse_smt2_string(smt2: String, ctx: Context) raises -> List[Ast]:
+    """Parse an SMT-LIB2 script string and return its asserted formulas."""
+    var vec = ctx.parse_smtlib2_string(smt2, List[Symbol](), List[Sort](), List[Symbol](), List[FuncDecl]())
+    return vec.to_list()
+
+
+def parse_smt2_file(path: String, ctx: Context) raises -> List[Ast]:
+    """Parse an SMT-LIB2 file and return its asserted formulas."""
+    var vec = ctx.parse_smtlib2_file(path, List[Symbol](), List[Sort](), List[Symbol](), List[FuncDecl]())
+    return vec.to_list()

@@ -1,5 +1,34 @@
 # User guide
 
+## Expressions, operators, and helpers
+
+Every expression is an `Ast` bound to its `Context`. You can build terms either
+with the Pythonic helpers and operators or with the 1-to-1 `Context.mk_*`
+methods; both produce the same `Ast` values:
+
+```mojo
+from apn_mojo import Rational
+from z3_mojo import And, Context, Eq, Real, Solver
+
+var ctx = Context()
+var s = Solver.from_tactic(ctx, "qfnra-nlsat")
+var x = Real("x", ctx)
+var y = Real("y", ctx)
+
+s.add(Eq(x * x + y * y, 1), x > Rational(1, 2), y > 0)
+if s.check().is_sat():
+    var m = s.model()
+    var xv = m.get_rational(x)  # Optional[Rational]; None if irrational algebraic
+```
+
+`Ast` supports `+`, `-`, `*`, `/`, `//`, `%`, `**`, `&`, `|`, `^`, `~`, `<<`,
+`>>`, `<`, `<=`, `>`, `>=`, and `arr[i]`, coercing `Int`, `apn_mojo.Integer`,
+`apn_mojo.Rational`, `Bool`, and `String` literals to the AST's sort. Because
+`==` on `Ast` is Mojo `Equatable` structural equality (`Bool`), use `Eq(a, b)`
+or `a.eq(b)` (and `Ne(a, b)` / `a.ne(b)`) for Z3 equality formulas, and place
+the `Ast` on the left side of `<`, `<=`, `>`, `>=` (write `x > 0` rather than
+`0 < x`).
+
 ## Nonlinear real arithmetic (`QF_NRA` and `qfnra-nlsat`)
 
 For quantifier-free polynomial constraints over the reals, Z3's `qfnra-nlsat`
@@ -7,22 +36,20 @@ tactic is usually much faster than the default solver:
 
 ```mojo
 from apn_mojo import Integer, Rational
-from z3_mojo import Context, Solver
+from z3_mojo import Context, Eq, Real, Solver
 
 var ctx = Context()
 var s = Solver.from_tactic(ctx, "qfnra-nlsat")
 s.set_timeout_ms(1000)
 s.set_seed(0)
 
-var x = ctx.mk_real_const("x")
-var y = ctx.mk_real_const("y")
-s.assert_formula(ctx.mk_eq(ctx.mk_add(ctx.mk_mul(x, x), ctx.mk_mul(y, y)), ctx.mk_real(1)))
-s.assert_formula(ctx.mk_gt(x, ctx.mk_real(Rational(Integer(1), Integer(2)))))
+var x = Real("x", ctx)
+var y = Real("y", ctx)
+s.add(Eq(x * x + y * y, 1), x > Rational(Integer(1), Integer(2)))
 
 if s.check().is_sat():
-    var m = s.get_model()
-    if m:
-        var xv = m.value().get_rational(x)  # Optional[Rational]; None if irrational algebraic
+    var m = s.model()
+    var xv = m.get_rational(x)  # Optional[Rational]; None if irrational algebraic
 ```
 
 !!! tip "Timeouts and resource limits"

@@ -28,17 +28,28 @@ def _extract_mojo_signatures(api_text):
             continue
         if line.startswith("def "):
             current = "__global__"
-            dm = re.match(r"^def\s+(\w+)\s*(\(.*\)):", line)
+            dm = re.match(r"^def\s+(\w+)\s*\(", line)
             if dm:
                 sigs["__global__"][dm.group(1)].append(line.rstrip(":"))
             continue
-        mm = re.match(r"^    def\s+(\w+)\s*(\(.*\)):", line)
+        mm = re.match(r"^    def\s+(\w+)\s*\(", line)
         if mm and not mm.group(1).startswith("_"):
-            sigs[current][mm.group(1)].append(mm.group(0).strip().rstrip(":"))
+            sigs[current][mm.group(1)].append(line.strip().rstrip(":"))
     return sigs
 
 
-def render_api_md(snap, sigs):
+def _extract_pythonic_helpers(py_texts):
+    """Parse `{name: [sig_line, ...]}` for public functions/structs in Pythonic helper modules."""
+    helpers = defaultdict(list)
+    for text in py_texts:
+        for line in text.splitlines():
+            dm = re.match(r"^(?:def|struct)\s+([A-Za-z]\w*)\s*\(", line)
+            if dm and not dm.group(1).startswith("_"):
+                helpers[dm.group(1)].append(line.rstrip(":"))
+    return helpers
+
+
+def render_api_md(snap, sigs, py_helpers):
     version = snap["z3"]["version"]
     by_owner = defaultdict(list)
     for fn_name, fn in sorted(snap["c_functions"].items()):
@@ -90,6 +101,21 @@ def render_api_md(snap, sigs):
     ]
     for method, fn_name, hdr, status in sorted(by_owner["__global__"]):
         lines.append(f"| `{method}` | `{fn_name}` | `{hdr}` | `{status}` |")
+
+    if py_helpers:
+        lines += [
+            "",
+            "## Pythonic Helpers",
+            "",
+            "Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exported at the package root (`from z3_mojo import ...`). "
+            "`Ast` also supports arithmetic (`+`, `-`, `*`, `/`, `//`, `%`, `**`), bitwise/Boolean (`&`, `|`, `^`, `~`, `<<`, `>>`), ordering (`<`, `<=`, `>`, `>=`), "
+            "array indexing (`arr[i]`), and fluent methods (`eq`, `ne`, `implies`, `substitute`).",
+            "",
+            "| Helper | Overloads |",
+            "|---|---:|",
+        ]
+        for name in sorted(py_helpers):
+            lines.append(f"| `{name}` | {len(py_helpers[name])} |")
 
     ordered_owners = [
         "Context", "Config", "Solver", "Model", "Optimize", "Fixedpoint",
@@ -213,9 +239,15 @@ def render_coverage_md(snap):
 def main():
     snap = json.loads(config.SNAPSHOT_FILE.read_text(encoding="utf-8"))
     api_text = (config.PACKAGE_DIR / "api.mojo").read_text(encoding="utf-8")
+    py_texts = []
+    for fname in ("pythonic.mojo", "theories.mojo"):
+        p = config.PACKAGE_DIR / fname
+        if p.exists():
+            py_texts.append(p.read_text(encoding="utf-8"))
+    py_helpers = _extract_pythonic_helpers(py_texts)
     sigs = _extract_mojo_signatures(api_text)
     REF_DIR.mkdir(parents=True, exist_ok=True)
-    (REF_DIR / "api.md").write_text(render_api_md(snap, sigs), encoding="utf-8")
+    (REF_DIR / "api.md").write_text(render_api_md(snap, sigs, py_helpers), encoding="utf-8")
     (REF_DIR / "enums.md").write_text(render_enums_md(snap), encoding="utf-8")
     (REF_DIR / "coverage.md").write_text(render_coverage_md(snap), encoding="utf-8")
     print(f"Wrote generated reference docs in {REF_DIR.relative_to(config.ROOT)}")

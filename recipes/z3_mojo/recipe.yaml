@@ -69,6 +69,7 @@ tests:
   - files:
       source:
         - z3_mojo/tests/test_z3.mojo
+        - z3_mojo/tests/test_pythonic.mojo
     script:
       interpreter: bash
       content:
@@ -81,6 +82,7 @@ tests:
           esac
           export CONDA_PREFIX="${CONDA_PREFIX:-${PREFIX}}"
           mojo run z3_mojo/tests/test_z3.mojo
+          mojo run z3_mojo/tests/test_pythonic.mojo
 
 about:
   homepage: https://spellbound-mojo.github.io/z3_mojo/

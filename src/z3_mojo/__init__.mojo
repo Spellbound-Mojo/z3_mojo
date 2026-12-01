@@ -8,4 +8,33 @@ from .api import (
     get_full_version, get_version, global_param_get, append_log, close_log, disable_trace, enable_trace, finalize_memory, get_estimated_alloc_size, global_param_reset_all, global_param_set, open_log, reset_memory, toggle_warning_messages,
 )
 from .enums import AstKind, AstPrintMode, DeclKind, ErrorCode, GoalPrec, Lbool, ParamKind, ParameterKind, SortKind, SymbolKind
+from .pythonic import (
+    BoolVar, Bools, BoolVector, IntVar, Ints, IntVector, Real, RealVar, Reals, RealVector,
+    BitVec, BitVecs, BitVecVector, StringVar, Strings, ArrayVar, Const, Consts, Function,
+    FreshBool, FreshInt, FreshReal, FreshConst,
+    BoolVal, IntVal, RealVal, Q, BitVecVal, StringVal,
+    BoolSort, IntSort, RealSort, BitVecSort, StringSort, ArraySort, SeqSort, SetSort, DeclareSort,
+    And, Or, Not, Implies, Xor, If, Eq, Ne, Distinct,
+    Sum, Product, Abs, IsInt, AtMost, AtLeast, PbEq, PbLe, PbGe,
+    ForAll, Exists,
+    Select, Store, ToReal, ToInt,
+    ULT, ULE, UGT, UGE, UDiv, URem, LShR, Concat, Extract, ZeroExt, SignExt,
+    Simplify, Substitute,
+    Then, OrElse, TryFor, With, FailIf, When, Cond, Repeat, ParOr, ParThen,
+    SolverFor, SimpleSolver, parse_smt2_string, parse_smt2_file,
+)
+from .theories import (
+    Length, Contains, PrefixOf, SuffixOf, IndexOf, SubString, Replace, StrToInt, IntToStr,
+    Re, InRe, Union, Intersect, Star, Plus, Option, Complement, Range, Loop,
+    K, Default, Lambda, EmptySet, FullSet, SetAdd, SetDel, SetUnion, SetIntersect, SetDifference, SetComplement, IsMember, IsSubset,
+    BV2Int, Int2BV, RotateLeft, RotateRight, RepeatBitVec, SRem, BVRedAnd, BVRedOr,
+    BVAddNoOverflow, BVAddNoUnderflow, BVSubNoOverflow, BVSubNoUnderflow, BVMulNoOverflow, BVMulNoUnderflow, BVSDivNoOverflow, BVSNegNoOverflow,
+    Float16Sort, Float32Sort, Float64Sort, Float128Sort, FloatHalf, FloatSingle, FloatDouble, FloatQuadruple, FPSort, RNE, RNA, RTP, RTN, RTZ, FP, FPs, FPVal,
+    fpNaN, fpPlusInfinity, fpMinusInfinity, fpPlusZero, fpMinusZero,
+    fpAdd, fpSub, fpMul, fpDiv, fpSqrt, fpFMA, fpRem, fpAbs, fpNeg, fpMin, fpMax, fpRoundToIntegral,
+    fpEQ, fpNEQ, fpLT, fpLEQ, fpGT, fpGEQ,
+    fpIsNaN, fpIsInf, fpIsZero, fpIsNormal, fpIsSubnormal, fpIsPositive, fpIsNegative,
+    fpToReal, fpToFP, fpRealToFP, fpSignedToFP, fpUnsignedToFP, fpBVToFP, fpToIEEEBV, fpToSBV, fpToUBV,
+    Datatype, DatatypeResult, EnumSort, TupleSort, RecFunction, RecAddDefinition,
+)
 from ._c.raw import c_api, CApiPtr

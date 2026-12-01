@@ -3,12 +3,12 @@
 ## Expressions, operators, and helpers
 
 Every expression is an `Ast` bound to its `Context`. You can build terms either
-with the Pythonic helpers and operators or with the 1-to-1 `Context.mk_*`
+with the ported Python Z3 helpers and operators or with the 1-to-1 `Context.mk_*`
 methods; both produce the same `Ast` values:
 
 ```mojo
 from apn_mojo import Rational
-from z3_mojo import And, Context, Eq, Real, Solver
+from z3_mojo import Context, Eq, Real, Solver, sat
 
 var ctx = Context()
 var s = Solver.from_tactic(ctx, "qfnra-nlsat")
@@ -16,7 +16,7 @@ var x = Real("x", ctx)
 var y = Real("y", ctx)
 
 s.add(Eq(x * x + y * y, 1), x > Rational(1, 2), y > 0)
-if s.check().is_sat():
+if s.check() == sat:
     var m = s.model()
     var xv = m.get_rational(x)  # Optional[Rational]; None if irrational algebraic
 ```
@@ -36,7 +36,7 @@ tactic is usually much faster than the default solver:
 
 ```mojo
 from apn_mojo import Integer, Rational
-from z3_mojo import Context, Eq, Real, Solver
+from z3_mojo import Context, Eq, Real, Solver, sat
 
 var ctx = Context()
 var s = Solver.from_tactic(ctx, "qfnra-nlsat")
@@ -47,7 +47,7 @@ var x = Real("x", ctx)
 var y = Real("y", ctx)
 s.add(Eq(x * x + y * y, 1), x > Rational(Integer(1), Integer(2)))
 
-if s.check().is_sat():
+if s.check() == sat:
     var m = s.model()
     var xv = m.get_rational(x)  # Optional[Rational]; None if irrational algebraic
 ```
@@ -56,26 +56,31 @@ if s.check().is_sat():
     Z3 enforces `set_timeout_ms(ms)` to millisecond precision. For
     machine-independent bounds, use `set_rlimit(limit)`.
 
-## Quantified real arithmetic (`NRA`)
+## Quantified formulas, patterns, and `prove` / `solve`
 
-For formulas with `mk_forall` or `mk_exists`, use the default `Solver(ctx)`:
+For quantified formulas (`ForAll` / `Exists`, optionally with `patterns` /
+`MultiPattern`, `no_patterns`, `weight`, and `qid`), use the default
+`Solver(ctx)`:
 
 ```mojo
+from z3_mojo import Context, ForAll, Implies, Real, Solver, unsat
+
 var ctx = Context()
 var s = Solver(ctx)
 s.set_timeout_ms(2000)
 
-var x = ctx.mk_real_const("x")
-var y = ctx.mk_real_const("y")
-var body = ctx.mk_implies(
-    ctx.mk_gt(x, ctx.mk_real(0)),
-    ctx.mk_le(ctx.mk_add([ctx.mk_real(1), x, ctx.mk_mul(x, x)]), ctx.mk_mul(y, x)),
-)
-s.assert_formula(ctx.mk_forall([x], body))
-assert_true(s.check().is_unsat())
+var x = Real("x", ctx)
+var y = Real("y", ctx)
+var body = Implies(x > 0, 1 + x + x * x <= y * x)
+s.add(ForAll(x, body))
+assert_equal(s.check(), unsat)
 ```
 
-## Unsat cores and incremental solving
+For quick validity or satisfiability checks, `prove(formula)` checks whether
+`Not(formula)` is unsatisfiable and `solve(*constraints)` returns
+`Optional[Model]`.
+
+## Unsat cores, incremental solving, and solution enumeration
 
 When you need an unsat core, create the solver with `Solver.for_logic` rather
 than `Solver.from_tactic` (tactic-wrapped solvers return an empty core for
@@ -85,55 +90,58 @@ tracked assertions):
 var s = Solver.for_logic(ctx, "QF_NRA")
 s.set_unsat_core(True)
 
-var x = ctx.mk_real_const("x")
-var p1 = ctx.mk_bool_const("p1")
-var p2 = ctx.mk_bool_const("p2")
-s.assert_and_track(ctx.mk_gt(x, ctx.mk_real(2)), p1)
-s.assert_and_track(ctx.mk_lt(ctx.mk_mul(x, x), ctx.mk_real(4)), p2)
+var x = Real("x", ctx)
+var p1 = BoolVar("p1", ctx)
+var p2 = BoolVar("p2", ctx)
+s.assert_and_track(x > 2, p1)
+s.assert_and_track(x * x < 4, p2)
 
-if s.check().is_unsat():
-    var core = s.get_unsat_core()  # List[Ast] of the tracked Bool constants
+if s.check() == unsat:
+    var core = s.unsat_core()  # List[Ast] of the tracked Bool constants
 ```
 
-For incremental solving, use `s.push()`, `s.pop(n=1)`, and `s.reset()`.
+For incremental solving, use `s.push()`, `s.pop(n=1)`, and `s.reset()`. To
+enumerate distinct satisfying values for a term or tuple of terms, use
+`s.solutions(x)` or `s.solutions([x, y])`.
 
-## Tactics and goals
+## Tactics, probes, and goals
 
-You can chain tactics with `and_then`, `or_else`, `try_for`, and `with_params`,
-then turn the pipeline into a `Solver`:
+Chain tactics with `Then`, `OrElse`, `TryFor`, `With`, `When`, `Cond`,
+`Repeat`, `ParOr`, and `ParThen`, or compose `Probe` predicates with `<`, `<=`,
+`>`, `>=`, `&`, `|`, and `~`:
 
 ```mojo
-var p = Params.create(ctx)
+var p = Params(ctx)
 p.set_uint("max_conflicts", 5)
 p.set_bool("factor", True)
-var tac = Tactic.create(ctx, "simplify").and_then(
-    Tactic.create(ctx, "qfnra-nlsat").with_params(p)
-)
-var solver = tac.to_solver()
+var tac = Then(Tactic("simplify", ctx), With(Tactic("qfnra-nlsat", ctx), p))
+var solver = tac.solver()
 ```
 
 Or apply a tactic directly to a `Goal`:
 
 ```mojo
-var g = Goal.create(ctx)
-g.assert_formula(ctx.mk_eq(ctx.mk_add(ctx.mk_int(2), ctx.mk_int(3)), ctx.mk_int(5)))
-var ar = Tactic.create(ctx, "simplify").apply(g)
+var g = Goal(ctx)
+g.add(Eq(IntVal(2, ctx) + 3, 5))
+var ar = Tactic("simplify", ctx).apply(g)
 var subgoal0 = ar.subgoal(0)
 ```
 
 ## Optimization (`Optimize`)
 
 ```mojo
-var opt = Optimize.create(ctx)
-var x = ctx.mk_int_const("x")
-var y = ctx.mk_int_const("y")
-opt.assert_formula(ctx.mk_ge(x, ctx.mk_int(0)))
-opt.assert_formula(ctx.mk_ge(y, ctx.mk_int(0)))
-opt.assert_formula(ctx.mk_le(ctx.mk_add(x, y), ctx.mk_int(10)))
-var obj = opt.maximize(ctx.mk_add(ctx.mk_mul(ctx.mk_int(3), x), y))
-if opt.check().is_sat():
-    print("max =", opt.get_upper(obj))
+var opt = Optimize(ctx)
+var x = IntVar("x", ctx)
+var y = IntVar("y", ctx)
+opt.add(x >= 0, y >= 0, x + y <= 10)
+var obj = opt.maximize(3 * x + y)
+if opt.check() == sat:
+    print("max =", opt.upper(obj))
 ```
+
+Use `opt.add_soft(formula, weight, id)` for weighted MaxSMT and
+`opt.set_on_model(handler)` to observe each improving model (see
+[Callbacks](callbacks.md)).
 
 ## Real closed fields (`RcfNum`)
 
@@ -143,33 +151,55 @@ rationals, real algebraic roots, `pi`, `e`, and infinitesimals:
 ```mojo
 var pi = ctx.mk_rcf_pi()
 var e = ctx.mk_rcf_e()
-assert_true(e.lt(pi))
+assert_true(e < pi)
 
-var coeffs = List[RcfNum]()
-coeffs.append(ctx.mk_rcf_int(-2))
-coeffs.append(ctx.mk_rcf_int(0))
-coeffs.append(ctx.mk_rcf_int(1))
+var coeffs: List[RcfNum] = [ctx.mk_rcf_int(-2), ctx.mk_rcf_int(0), ctx.mk_rcf_int(1)]
 var roots = RcfNum.mk_roots(ctx, coeffs)  # [-sqrt(2), +sqrt(2)]
-assert_true(roots[1].mul(roots[1]).eq(ctx.mk_rcf_int(2)))
+assert_true((roots[1] * roots[1]).eq(ctx.mk_rcf_int(2)))
 ```
 
-## Other theories
+## Theories supported out of the box
 
-The rest of Z3's C API is exposed on `Context` and the corresponding handle
-structs:
+Both Pythonic free functions and 1-to-1 `Context.mk_*` methods are available for
+all Z3 5.3.3 theories:
 
-- **IEEE-754 floating point:** `mk_fpa_sort_64`, `mk_fpa_rne`, `mk_fpa_add`,
-  `mk_fpa_fma`, `mk_fpa_eq`, `mk_fpa_is_nan`.
-- **Bitvectors:** `mk_bv_const`, `mk_bvadd`, `mk_bvshl`, `mk_sign_ext`,
-  `mk_extract`, `mk_concat`.
-- **Strings and regular expressions:** `string_sort`, `mk_string`,
-  `mk_seq_concat`, `mk_seq_contains`, `mk_re_star`, `mk_seq_in_re`,
-  `get_string`.
-- **Arrays and sets:** `array_sort`, `mk_select`, `mk_store`,
-  `mk_const_array`, `mk_set_sort`.
-- **Tuples, enums, and datatypes:** `mk_tuple_sort`, `mk_enumeration_sort`,
-  `mk_list_sort`, `mk_constructor`, `mk_datatype`, `mk_datatypes`.
-- **Polynomials and algebraic numbers:** `polynomial_subresultants`,
-  `algebraic_roots`, `algebraic_add`.
-- **Fixedpoint / Horn / Spacer:** `var fp = ctx.mk_fixedpoint()`,
+- **IEEE-754 floating point:** `Float16Sort`..`Float128Sort` (`FloatHalf`,
+  `FloatSingle`, `FloatDouble`, `FloatQuadruple`), `FPSort`, `RNE`..`RTZ`,
+  `FP`, `FPVal`, `fpAdd`..`fpFMA`, `fpEQ`..`fpGEQ`, `fpIsNaN`..`fpIsNegative`,
+  and conversions (`fpToReal`, `fpToFP`, `fpToSBV`, `fpToUBV`, `fpToIEEEBV`).
+- **Bitvectors:** `BitVec`, `BitVecVal`, `ULT`..`UGE`, `UDiv`, `URem`, `SRem`,
+  `LShR`, `Concat`, `Extract`, `ZeroExt`, `SignExt`, `RotateLeft`,
+  `RotateRight`, `BV2Int`, `Int2BV`, and overflow/underflow checks.
+- **Strings, sequences, characters, and regex:** `StringVar`, `StringVal`,
+  `Length`, `Contains`, `PrefixOf`, `SuffixOf`, `IndexOf`, `LastIndexOf`,
+  `SubString`, `Replace`, `StrToInt`, `IntToStr`, `StrToCode`, `StrFromCode`,
+  `SeqMap`, `SeqFoldLeft`, `CharSort`, `CharVal`, `Re`, `InRe`, `Union`,
+  `Intersect`, `Star`, `Plus`, `Option`, `Complement`, `Range`, `Loop`, `Diff`.
+- **Arrays and sets:** `Array`, `Select`, `Store`, `Update`, `K`, `Default`,
+  `Lambda`, `AsArray`, `Map`, `Ext`, `EmptySet`, `FullSet`, `SetAdd`, `SetDel`,
+  `SetUnion`, `SetIntersect`, `SetDifference`, `SetComplement`, `IsMember`,
+  `IsSubset`.
+- **Algebraic & polymorphic datatypes and recursive functions:** `Datatype`,
+  `DatatypeField` (`.of`, `.self_ref`, `.mutual_ref`), `CreateDatatypes`,
+  `DeclareTypeVar`, `DatatypeSort`, `CreatePolymorphicDatatype`, `EnumSort`,
+  `TupleSort`, `RecFunction`, `RecAddDefinition`.
+- **Z3 5.x theories:** Finite Fields (`FiniteFieldSort`, `FiniteFieldElem`,
+  `FiniteFieldVal`, `FiniteFieldBitsum`), Finite Sets with cardinality
+  (`FiniteSetSort`, `FiniteSetSingleton` / `Singleton`, `FiniteSetSize`,
+  `FiniteSetRange`, `FiniteSetMap`, `FiniteSetFilter`), Finite Domains
+  (`FiniteDomainSort`, `FiniteDomainVal`), Complex numbers (`ComplexSort`,
+  `Complex`, `ComplexVal`, `RealPart`, `ImagPart`), and Order / Graph relations
+  (`LinearOrder`, `PartialOrder`, `TreeOrder`, `PiecewiseLinearOrder`,
+  `TransitiveClosure`).
+- **Polynomials, algebraic numbers, and Fixedpoint / Horn / Spacer:**
+  `ctx.polynomial_subresultants`, `ctx.algebraic_*`, `Fixedpoint(ctx)`,
   `fp.register_relation`, `fp.add_rule`, `fp.query`.
+
+## Next steps
+
+- Need custom theory propagation, clause logging, or optimizer progress hooks?
+  Read [User propagators and callbacks](callbacks.md).
+- Need direct 1-to-1 `Z3_*` C functions or `Z3_mk_context_rc` manual
+  refcounting? Read [Low-level C API (`z3_mojo.c`)](c-api.md).
+- Coming from Python `z3-solver`? See
+  [Python to Mojo migration](python-migration.md).

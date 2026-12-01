@@ -2,7 +2,7 @@
 
 # Enums Reference (Z3 5.3.3)
 
-All **10** Z3 C enumerations (**370** entries) are extracted by compiling and running a probe against `z3.h`. Every enum implements `ImplicitlyCopyable`, `Equatable`, `Hashable`, and `Writable`.
+All **10** Z3 C enumerations (**370** entries) are extracted by compiling and running a probe against `z3.h`. Every enum implements `ImplicitlyCopyable`, `Equatable`, `Hashable`, and `Writable`, and is exported from both `z3_mojo` and `z3_mojo.c`.
 
 ## `AstKind` (`Z3_ast_kind`)
 

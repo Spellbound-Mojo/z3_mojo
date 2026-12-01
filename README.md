@@ -1,17 +1,19 @@
 # Z3 Mojo
 
-Z3 Mojo lets Mojo programs use the [Z3](https://github.com/Z3Prover/z3) SMT
-solver directly in process through `libz3`. You build expressions on a
-`Context`, assert them on a `Solver` (or `Optimize` / `Fixedpoint`), and ask
-for satisfiability, exact models, unsat cores, tactics, or real-closed-field
-numbers.
+In-process Mojo 1.2 bindings for the [Z3](https://github.com/Z3Prover/z3) SMT
+solver, built directly on `libz3`. No shelling out to a `z3` binary, no
+serializing formulas to SMT-LIB2 text and parsing answers back, and no losing
+precision on big integers or rationals.
 
 ![Mojo 1.2.0](https://img.shields.io/badge/Mojo-1.2.0-orange)
 ![Z3 5.3.3](https://img.shields.io/badge/Z3-5.3.3-blue)
 ![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20Apple%20Silicon-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0%20with%20LLVM%20exceptions-green)
 
-This program asks Z3 whether the square of a real number can be negative:
+## A quick taste
+
+If you have used Z3 from Python (`z3-solver`), this should look familiar right
+away:
 
 ```mojo
 from std.testing import assert_equal
@@ -19,24 +21,82 @@ from z3_mojo import Context, Real, Solver, unsat
 
 def main() raises:
     var ctx = Context()
-    var solver = Solver.from_tactic(ctx, "qfnra-nlsat")
+    var s = Solver.from_tactic(ctx, "qfnra-nlsat")
     var x = Real("x", ctx)
-    var neg_sq = x * x < 0
-    solver.add(neg_sq)
-    var res = solver.check()
-    assert_equal(res, unsat)
-    print(neg_sq, "is", res)   # (< (* x x) 0.0) is unsat
+    s.add(x * x < 0)
+    assert_equal(s.check(), unsat)
 ```
 
-Release **5.3.3.0** targets **Mojo 1.2.0**, **Z3 5.3.3**, and **APN Mojo 1.0.2**.
-Channel publication is pending; use the checkout instructions below for now.
+Everything is tied to an explicit `Context` (no hidden global state). Child
+handles keep their context alive automatically, and Z3 API errors raise a
+normal Mojo `Error` instead of aborting your process.
 
-## Install
+## Two APIs, side by side
 
-Once published to the
-[modular-community channel](https://prefix.dev/channels/modular-community),
-install it with [Pixi](https://pixi.sh/) on Linux x86-64 (`linux-64`), Linux
-ARM64 (`linux-aarch64`), or macOS 15+ Apple Silicon (`osx-arm64`):
+People use Z3 in two very different ways, so `z3_mojo` gives you both layers
+and lets you mix them freely:
+
+### 1. Ported Python Z3 API (`from z3_mojo import ...`)
+
+Most users start here. It mirrors `z3-solver` 5.3.3 closely:
+
+- Familiar classes (`Solver`, `Optimize`, `Model`, `Goal`, `Tactic`, `Probe`,
+  `Fixedpoint`, `Datatype`) with the method names you expect (`add`, `check()
+  == sat`, `model()`, `solutions`, `unsat_core`, `to_smt2`, `set`, `evaluate`,
+  `project`, `t.solver()`, `g.as_expr()`).
+- Operator overloading on `Ast`, `Probe`, and `RcfNum`, plus over 370 free
+  functions covering arithmetic, bitvectors, IEEE-754 floating point, strings,
+  regex, arrays, sets, algebraic and polymorphic datatypes, finite fields,
+  finite sets, complex numbers, and order relations.
+- Exact arbitrary-precision `Integer` and `Rational` conversions through
+  [`apn_mojo`](https://github.com/Spellbound-Mojo/apn_mojo), plus Z3's native
+  real-closed-field numbers (`RcfNum`) for algebraic roots, `pi`, and `e`.
+- Safe Mojo traits for Z3 callbacks (`UserPropagator`, `ClauseHandler` /
+  `OnClause`, and `ModelHandler` / `Optimize.set_on_model`) with heap-pinned
+  state and exception safety across the C boundary.
+- All 769 safe 1-to-1 `Context` and handle methods are also right there on the
+  same types whenever you want to call them directly.
+
+### 2. Low-level C API (`from z3_mojo.c import c_api, ...`)
+
+Nothing is hidden. If you are porting C/C++ code, want manual AST reference
+counting via `Z3_mk_context_rc`, or need one of the raw C callbacks, you can
+call every single one of Z3's 817 exported `Z3_*` functions directly:
+
+```mojo
+from z3_mojo.c import c_api, c_bytes, to_string, null, Lbool
+
+var api = c_api()
+var cfg = api[].Z3_mk_config()
+var ctx = api[].Z3_mk_context_rc(cfg)
+api[].Z3_del_config(cfg)
+api[].Z3_set_error_handler(ctx, null[NoneType]())
+# ... build ASTs with Z3_inc_ref / Z3_dec_ref and solve ...
+api[].Z3_del_context(ctx)
+```
+
+## Getting started
+
+Release **5.3.3.0** targets **Mojo 1.2.0**, **Z3 5.3.3**, and **APN Mojo 1.0.2**
+on Linux (`linux-64`, `linux-aarch64`) and macOS 15+ Apple Silicon (`osx-arm64`).
+
+### From a checkout (recommended right now)
+
+Channel publication to `modular-community` is pending; until then, clone and
+run directly with [Pixi](https://pixi.sh/):
+
+```sh
+git clone https://github.com/Spellbound-Mojo/z3_mojo.git
+cd z3_mojo
+pixi install --all
+pixi run fetch
+pixi run mojo run -I src docs/examples/quickstart.mojo
+```
+
+`pixi run fetch` downloads the pinned Z3 5.3.3 libraries and headers and
+verifies their SHA-256 hashes.
+
+### Installing via Pixi (once published)
 
 ```sh
 pixi init solver-project --platform linux-64 --platform linux-aarch64 \
@@ -46,107 +106,52 @@ cd solver-project
 pixi add "mojo==1.2.0" "z3_mojo==5.3.3.0"
 ```
 
-The package bundles the matching `libz3` shared library in a private directory
-beside `z3_mojo` and installs `apn_mojo` for arbitrary-precision integers and
-rationals. No `-I` flag or library path is needed.
-
-## Work from a checkout
-
-```sh
-git clone https://github.com/Spellbound-Mojo/z3_mojo.git
-cd z3_mojo
-pixi install --all
-pixi run fetch             # downloads and verifies Z3 5.3.3 binaries and headers
-pixi run mojo run -I src docs/examples/quickstart.mojo
-```
-
-See [Installation](docs/content/start/installation.md) for how `libz3` is
-located at runtime.
-
-## Two API layers
-
-`z3_mojo` gives you both the high-level Python Z3 style API and direct access to
-Z3's low-level C API, and you can mix them in the same program:
-
-- **Ported Python Z3 API (`from z3_mojo import ...`).** Covers Z3's solver,
-  optimizer, model, tactic, probe, goal, fixedpoint, and datatype classes with
-  familiar method names (`add`, `check() == sat`, `model()`, `solutions(...)`,
-  `unsat_core()`, `to_smt2()`, `sexpr()`, `set(...)`, `add_soft`, `lower`/`upper`,
-  `evaluate`, `project`, `t.solver()`, `g.as_expr()`), operators on `Ast`,
-  `Probe`, and `RcfNum`, safe callback traits (`UserPropagator`, `ClauseHandler`
-  / `OnClause`, `ModelHandler` / `Optimize.set_on_model`), and over 360 `z3.z3`
-  free functions (`Real`, `Ints`, `And`, `Or`, `Not`, `Implies`, `If`, `Eq`,
-  `Ne`, `ForAll`, `Exists`, `MultiPattern`, `AtMost`, `PbEq`, `simplify`,
-  `substitute`, `substitute_funs`, `is_*` predicates, Strings/Regex/Chars, Sets,
-  FiniteSets, FiniteFields, Complex, FPA, BitVectors, and mono/polymorphic
-  Datatypes). All 769 safe C-API methods on `Context` and handle structs also
-  remain directly callable.
-- **Low-level C API (`from z3_mojo.c import c_api, ...`).** Binds all 817
-  functions declared in Z3's nine C headers one to one (verified against `z3.h`
-  with `cc -Werror`), plus all 29 raw `Z3_*` handle types and 10 enums. Use it
-  directly when you need raw C callbacks or manual `Z3_mk_context_rc`
-  refcounting.
-- **Numbers of any size.** Integers and rationals convert to and from
-  `apn_mojo`'s `Integer` and `Rational`. Real algebraic roots, `pi`, `e`, and
-  infinitesimals are available through Z3's `RcfNum` API.
-- **Safe lifetimes and catchable errors.** Child handles keep their `Context`
-  alive until Mojo destroys them. Z3's default aborting error handler is
-  disabled on every `Context`, so API errors raise a Mojo `Error("z3: ...")`
-  instead of killing the process.
-- **Checked against Python Z3.** Differential tests run the same problems in
-  Mojo and in the official `z3-solver` Python package at the exact same Z3
-  version.
-
-## How the bindings are made
-
-`z3-version.toml` pins a single Z3 release. The generator in `bindgen/` parses
-Z3's headers, verifies every prototype and ABI assumption with `cc -Werror`,
-checks symbol exports across all three platforms with LLVM tools, and writes
-the enums, raw C layer, public Mojo wrappers, and reference pages. Fixes go
-into the generator so they carry over when Z3 releases a new version.
-
-See [Architecture](docs/content/architecture/overview.md) for the layout and
-[Upgrading Z3](docs/content/architecture/upgrades.md) for the release update
-workflow.
+The package bundles the matching `libz3` beside `z3_mojo` and installs
+`apn_mojo`, so no `-I` flags or library paths are needed.
 
 ## Documentation
 
-Read the published documentation at
-[spellbound-mojo.github.io/z3_mojo](https://spellbound-mojo.github.io/z3_mojo/),
-or browse [`docs/content/`](docs/content/index.md) locally:
+Browse the full site at
+[spellbound-mojo.github.io/z3_mojo](https://spellbound-mojo.github.io/z3_mojo/)
+or run it locally with `pixi run -e docs docs-serve`.
 
-```sh
-pixi run -e docs docs-serve
-```
-
-| Start with | For |
+| Guide or reference | What is inside |
 |---|---|
-| [Installation](docs/content/start/installation.md) | Package setup, checkout workflow, and library discovery |
-| [Ownership and errors](docs/content/start/ownership.md) | Lifetimes, cross-context translation, threads, and error handling |
-| [User guide](docs/content/guides/quickstart.md) | `qfnra-nlsat`, quantified `NRA`, unsat cores, tactics, `Optimize`, `RcfNum`, and other theories |
-| [Python to Mojo migration](docs/content/guides/python-migration.md) | Side-by-side mapping from `z3-solver` to `z3_mojo` |
-| [Example gallery](docs/content/examples/index.md) | Runnable Mojo programs in `docs/examples/` |
-| [API reference](docs/content/reference/api.md) | Every public struct, method, and global function |
-| [Enums reference](docs/content/reference/enums.md) | All 10 Z3 enums and their values |
-| [C API coverage](docs/content/reference/coverage.md) | Header-by-header accounting of all 817 C functions |
-| [Architecture](docs/content/architecture/overview.md) | How extraction, codegen, and the runtime work |
-| [Upgrading Z3](docs/content/architecture/upgrades.md) | Bumping to a new Z3 release |
-| [Release notes](docs/content/releases.md) | Version history |
+| [Installation](docs/content/start/installation.md) | Package setup, checkout workflow, and how `libz3` is located |
+| [Ownership and errors](docs/content/start/ownership.md) | Lifetimes, callback safety, cross-context translation, threads, and errors |
+| [User guide](docs/content/guides/quickstart.md) | Nonlinear reals, quantifiers, unsat cores, tactics, `Optimize`, `RcfNum`, and all theories |
+| [Callbacks and propagators](docs/content/guides/callbacks.md) | Writing custom `UserPropagator`, `OnClause`, and `Optimize.set_on_model` handlers |
+| [Low-level C API guide](docs/content/guides/c-api.md) | Working directly with `z3_mojo.c`, `Z3_mk_context_rc`, and FFI helpers |
+| [Python to Mojo migration](docs/content/guides/python-migration.md) | Side-by-side cheat sheet for `z3-solver` users |
+| [Example gallery](docs/content/examples/index.md) | Seven runnable Mojo examples covering both APIs |
+| [Ported Python Z3 API](docs/content/reference/python-api.md) | Full reference for Pythonic helpers, operators, callback traits, and class methods |
+| [Safe Handle & Context API](docs/content/reference/api.md) | All 29 safe handle structs and 769 C-API methods |
+| [Low-Level C API](docs/content/reference/c-api.md) | All 817 `Z3_*` functions in `z3_mojo.c`, raw handles, and FFI helpers |
+| [Enums](docs/content/reference/enums.md) & [Coverage](docs/content/reference/coverage.md) | All 10 enums (370 values) and header-by-header C API accounting |
+| [Architecture](docs/content/architecture/overview.md) & [Upgrading Z3](docs/content/architecture/upgrades.md) | How the header-verified generator works and how Z3 upgrades happen |
 
-## Development
+## How it stays accurate
+
+Everything is generated from a single pinned Z3 release in `z3-version.toml`.
+The generator in `bindgen/` parses Z3's nine headers, checks every prototype
+and type size against `z3.h` with `cc -Werror`, checks symbol exports across
+all three platforms with LLVM tools, and differential tests compare `z3_mojo`
+results directly against official Python `z3-solver==5.3.3.0`.
+
+Common development tasks:
 
 ```sh
 pixi run generate              # regenerate enums, snapshot, raw, api, and reference docs
-pixi run check-api             # check that every Z3 C function and override is accounted for
-pixi run test                  # run bindgen, raw C API, and Mojo public API tests
+pixi run check-api             # verify every Z3 C function and override is accounted for
+pixi run test                  # run bindgen, raw C, core Mojo, Pythonic, and callback tests
 pixi run docs-test             # compile and run every example in docs/examples/
-pixi run -e oracle oracle-test # compare Mojo results against Python z3-solver 5.3.3.0
-pixi run -e docs docs-check    # build the docs site in strict mode and audit links/search
+pixi run -e oracle oracle-test # differential tests against Python z3-solver 5.3.3.0
+pixi run -e docs docs-check    # strict MkDocs build + link, anchor, and search audit
 pixi run package               # precompile build/z3_mojo.mojoc with --Werror
 ```
 
 ## License
 
-Apache License 2.0 with LLVM Exceptions; see [LICENSE](LICENSE) and
-[NOTICE](NOTICE). Built packages bundle the official MIT-licensed Z3 shared
+Apache License 2.0 with LLVM Exceptions (see [LICENSE](LICENSE) and
+[NOTICE](NOTICE)). Built packages bundle the official MIT-licensed Z3 shared
 library (`libz3`).

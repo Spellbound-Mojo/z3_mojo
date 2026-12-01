@@ -50,10 +50,13 @@ and any API error Z3 reports raises a Mojo `Error`.
 | I want to... | Read |
 |---|---|
 | Install `z3_mojo` or work from a checkout | [Installation](start/installation.md) |
-| Understand lifetimes, threads, and error handling | [Ownership and errors](start/ownership.md) |
+| Understand lifetimes, callback safety, threads, and errors | [Ownership and errors](start/ownership.md) |
 | Solve nonlinear reals, quantified formulas, optimization, FPA, or strings | [User guide](guides/quickstart.md) |
+| Write a custom `UserPropagator`, `OnClause`, or `Optimize.set_on_model` callback | [User propagators and callbacks](guides/callbacks.md) |
+| Call `Z3_*` C functions directly (`Z3_mk_context_rc`, raw handles) | [Low-level C API guide](guides/c-api.md) |
 | Port Python `z3-solver` code to Mojo | [Python to Mojo migration](guides/python-migration.md) |
-| Run complete Mojo examples | [Example gallery](examples/index.md) |
-| Look up a struct, method, or enum | [Public API](reference/api.md) and [Enums](reference/enums.md) |
-| Check what is covered and what stays raw-only | [C API coverage](reference/coverage.md) |
+| Run complete Mojo examples (both Pythonic and C API) | [Example gallery](examples/index.md) |
+| Look up Pythonic helpers, operators, traits, and class methods | [Ported Python Z3 API](reference/python-api.md) |
+| Look up safe handle structs, `Context.mk_*` methods, or enums | [Safe Handle & Context API](reference/api.md) and [Enums](reference/enums.md) |
+| Look up any of the 817 raw `Z3_*` C functions in `z3_mojo.c` | [Low-Level C API](reference/c-api.md) and [C API coverage](reference/coverage.md) |
 | Understand the generator or bump Z3 | [Architecture](architecture/overview.md) and [Upgrading Z3](architecture/upgrades.md) |

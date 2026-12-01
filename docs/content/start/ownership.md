@@ -69,3 +69,27 @@ except e:
 Errors reported by Z3 itself start with `"z3: "`. Checks performed by the
 binding layer (such as embedded NUL bytes in a string argument or mismatched
 list lengths) start with `"z3_mojo: "`.
+
+## Callback lifetimes and error propagation
+
+`UserPropagator`, `ClauseHandler` (`OnClause`), and `ModelHandler`
+(`Optimize.set_on_model`) store their heap-pinned state in an internal
+`_CallbackRegistry` owned by the `Solver` or `Optimize` handle:
+
+- When the `Solver` or `Optimize` handle is destroyed, `Z3_solver_dec_ref` /
+  `Z3_optimize_dec_ref` runs before the callback registry frees its state, so
+  Z3 never dereferences a destroyed handler.
+- Every `abi("C")` trampoline catches Mojo `Error`s instead of unwinding across
+  C and stores the error on the registry. `Solver.check()`,
+  `Solver.check_assumptions()`, and `Optimize.check()` re-raise any captured
+  callback error immediately after the Z3 call returns.
+- Foreign `Z3_context` handles created internally by Z3 during `fresh_eh` are
+  wrapped with `owns_ctx=False` so Mojo never calls `Z3_del_context` on them.
+
+## Manual ownership in `z3_mojo.c`
+
+The low-level C API (`from z3_mojo.c import c_api, ...`) does not wrap handles
+in RAII destructors. You are responsible for calling `Z3_set_error_handler(ctx,
+null[NoneType]())`, pairing `*_inc_ref`/`*_dec_ref` (and `Z3_inc_ref` /
+`Z3_dec_ref` under `Z3_mk_context_rc`), and calling `Z3_del_context(ctx)` last.
+See the [Low-level C API guide](../guides/c-api.md).

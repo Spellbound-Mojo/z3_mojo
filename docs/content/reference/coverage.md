@@ -9,10 +9,10 @@ Every exported function across Z3's nine C headers is checked against `z3.h` wit
 | Status | Count | Meaning |
 |---|---:|---|
 | `auto` | **618** | Generated public Mojo method or global function |
-| `manual` | **151** | Hand-written public wrapper (`apn_mojo`, overloads, multi-output calls) |
+| `manual` | **151** | Hand-written public wrapper (`apn_mojo`, overloads, multi-output calls, safe callbacks) |
 | `lifecycle` | **40** | Automatic RAII `inc_ref`, `dec_ref`, `del`, or error-handler setup |
-| `excluded` | **8** | Kept raw-only (C callbacks or manual AST refcounting; callable via `c_api()`) |
-| **Total** | **817** | **All 817 bound in `_c/raw.mojo`, 0 unresolved** |
+| `excluded` | **8** | Kept raw-only (callable via `from z3_mojo.c import c_api`) |
+| **Total** | **817** | **All 817 bound in `z3_mojo.c`, 0 unresolved** |
 
 ## Breakdown by Header
 
@@ -30,7 +30,7 @@ Every exported function across Z3's nine C headers is checked against `z3.h` wit
 
 ## Explicit Raw-Only Exclusions (`bindgen/overrides.toml`)
 
-These functions are fully bound in `z3_mojo._c.raw` (`from z3_mojo import c_api`) and intentionally omitted from the safe high-level wrappers:
+These functions are fully bound in [Low-Level C API](c-api.md) (`from z3_mojo.c import c_api`) and intentionally omitted from the safe high-level wrappers:
 
 | Z3 C Function | Reason |
 |---|---|

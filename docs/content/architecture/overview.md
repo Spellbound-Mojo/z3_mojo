@@ -5,12 +5,13 @@
 edits go into `bindgen/` (not the generated `.mojo` files) so fixes survive
 future Z3 upgrades.
 
-## Three layers
+## Four layers
 
 | Layer | Files | Role |
 |---|---|---|
-| Public Mojo API | `src/z3_mojo/api.mojo`, `src/z3_mojo/__init__.mojo`, `src/z3_mojo/enums.mojo` | Typed handle structs with RAII cleanup, public methods across all theories, `apn_mojo` number conversions, and generated enums. |
-| Raw C bindings | `src/z3_mojo/_c/ffi.mojo`, `src/z3_mojo/_c/raw.mojo` | Loads `libz3` once per process, resolves every C function into a cached `_DLCallable`, converts C `bool` via `UInt8`, and raises Mojo errors from `Z3_get_error_code`. |
+| Ported Python Z3 API | `src/z3_mojo/pythonic.mojo`, `src/z3_mojo/theories.mojo`, `src/z3_mojo/callbacks.mojo` | Python Z3 free functions, theory builders, operators, and callback helpers re-exported from `z3_mojo`. |
+| Safe Handle & Context API | `src/z3_mojo/api.mojo`, `src/z3_mojo/__init__.mojo`, `src/z3_mojo/enums.mojo` | Typed handle structs with RAII cleanup, 769 safe C-API bindings, safe callback traits (`UserPropagator`, `ClauseHandler`, `ModelHandler`), `apn_mojo` number conversions, and generated enums. |
+| Low-level C API | `src/z3_mojo/c.mojo`, `src/z3_mojo/_c/ffi.mojo`, `src/z3_mojo/_c/raw.mojo` | Public 1-to-1 C API (`z3_mojo.c`) over all 817 `Z3_*` functions; loads `libz3` once per process, resolves every C function into a cached `_DLCallable`, converts C `bool` via `UInt8`, and raises Mojo errors from `Z3_get_error_code`. |
 | Native Z3 | `libz3.so` / `libz3.dylib` | The official MIT-licensed Z3 shared library pinned by SHA-256 in `z3-version.toml`. |
 
 ## How generation works
@@ -39,8 +40,11 @@ future Z3 upgrades.
    `src/z3_mojo/api.mojo`, `src/z3_mojo/__init__.mojo`, and the reference pages
    under `docs/content/reference/`.
 
-## Direct access to the raw layer
+## Direct access to the low-level C API
 
-If you need one of the 18 raw-only C functions (such as user-propagator
-callbacks or manual AST refcounting via `Z3_mk_context_rc`), call them through
-`from z3_mojo import c_api` and `z3_mojo._c.raw`.
+All 817 C functions, 29 raw handle structs, 10 enums, and FFI helpers (including
+the 8 raw-only functions such as `Z3_mk_context_rc`, `Z3_inc_ref`/`Z3_dec_ref`,
+`Z3_set_proof_check_callback`, and raw `Z3_fixedpoint_*` callbacks) are exposed
+publicly via `from z3_mojo.c import c_api, ...`. See the
+[Low-level C API guide](../guides/c-api.md) and
+[Low-Level C API Reference](../reference/c-api.md).

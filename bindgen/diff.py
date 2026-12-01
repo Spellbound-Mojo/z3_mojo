@@ -47,6 +47,14 @@ def diff(old, new):
         "C functions newly deprecated",
         [f"- `{n}`" for n in nc if nc[n].get("deprecated") and not oc.get(n, {}).get("deprecated")],
     )
+    block(
+        "Public API binding changes",
+        [
+            f"- `{n}`: {oc[n].get('public_binding')} -> {nc[n].get('public_binding')}"
+            for n in nc
+            if n in oc and oc[n].get("public_binding") != nc[n].get("public_binding")
+        ],
+    )
 
     oh, nh = old.get("handles", {}), new.get("handles", {})
     block(

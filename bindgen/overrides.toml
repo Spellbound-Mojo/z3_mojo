@@ -3,7 +3,9 @@
 # Checked by `pixi run check-api`:
 #   - Every Z3 handle type in the headers must have an ownership policy (inferred
 #     from `*_inc_ref`/`*_dec_ref` or `Z3_del_*`, or explicitly listed below).
-#   - Any entry referencing a symbol or handle no longer in Z3 fails the gate as stale.
+#   - Every Z3 C API function must be accounted for in the public API (auto,
+#     manual, lifecycle, or listed in `[public_exclude]`).
+#   - Any entry referencing a symbol or handle no longer in Z3 fails as stale.
 
 [handles]
 # Context-managed handles: lifetime is bound to `Z3_context` (Z3_mk_context).
@@ -21,7 +23,7 @@ Z3_rcf_num = { ownership = "explicit_del", del_fn = "Z3_rcf_del" }
 Z3_solver_callback = { ownership = "borrowed" }
 
 [raw_error_skip]
-# Functions that take `Z3_context` as param 0 where the raw layer MUST NOT call
+# Functions taking `Z3_context` as param 0 where raw.mojo MUST NOT call
 # `Z3_get_error_code(c)` afterwards (destructor, error API itself, or dec_ref).
 functions = [
     "Z3_del_context",
@@ -55,3 +57,26 @@ functions = [
 [raw_exclude]
 # Functions intentionally omitted from the auto-generated raw layer (empty = 100% bound).
 functions = {}
+
+[public_exclude]
+# Functions intentionally kept raw-only (accessible via `z3_mojo.c_api()` / `z3_mojo._c.raw`)
+# because they accept raw C function pointers / `void*` user-context pointers or manage
+# manual AST reference counts incompatible with `Z3_mk_context`.
+Z3_mk_context_rc = "Public Context uses Z3_mk_context; manual AST RC is available via c_api()"
+Z3_inc_ref = "Manual AST refcounting for Z3_mk_context_rc; available via c_api()"
+Z3_dec_ref = "Manual AST refcounting for Z3_mk_context_rc; available via c_api()"
+Z3_set_proof_check_callback = "Raw C callback registration (`void*` + `Z3_proof_check_eh`); available via c_api()"
+Z3_solver_register_on_clause = "Raw C callback registration (`void*` + `Z3_on_clause_eh`); available via c_api()"
+Z3_solver_propagate_init = "Raw C user-propagator callback registration; available via c_api()"
+Z3_solver_propagate_fixed = "Raw C user-propagator callback registration; available via c_api()"
+Z3_solver_propagate_final = "Raw C user-propagator callback registration; available via c_api()"
+Z3_solver_propagate_eq = "Raw C user-propagator callback registration; available via c_api()"
+Z3_solver_propagate_diseq = "Raw C user-propagator callback registration; available via c_api()"
+Z3_solver_propagate_created = "Raw C user-propagator callback registration; available via c_api()"
+Z3_solver_propagate_decide = "Raw C user-propagator callback registration; available via c_api()"
+Z3_solver_propagate_on_binding = "Raw C user-propagator callback registration; available via c_api()"
+Z3_fixedpoint_init = "Raw C `void*` state pointer for fixedpoint callbacks; available via c_api()"
+Z3_fixedpoint_set_reduce_assign_callback = "Raw C callback registration; available via c_api()"
+Z3_fixedpoint_set_reduce_app_callback = "Raw C callback registration; available via c_api()"
+Z3_fixedpoint_add_callback = "Raw C callback registration (`void*` + 3 handlers); available via c_api()"
+Z3_optimize_register_model_eh = "Raw C callback registration (`void*` + `Z3_model_eh`); available via c_api()"

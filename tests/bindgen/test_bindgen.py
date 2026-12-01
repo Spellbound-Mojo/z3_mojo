@@ -19,6 +19,13 @@ class TestBindgenPipeline(unittest.TestCase):
         self.assertEqual(set(snap["native_libraries"]), {"linux-64", "linux-aarch64", "osx-arm64"})
         for h, info in snap["handles"].items():
             self.assertIn(info["ownership"], ("refcounted", "explicit_del", "context_managed", "borrowed"), h)
+        for fn_name, fn in snap["c_functions"].items():
+            st = fn["public_binding"]["status"]
+            self.assertIn(st, ("auto", "manual", "lifecycle", "excluded"), fn_name)
+        public_exposed = sum(
+            1 for fn in snap["c_functions"].values() if fn["public_binding"]["status"] in ("auto", "manual")
+        )
+        self.assertGreaterEqual(public_exposed, 750)
 
     def test_diff_empty_on_identical_snapshots(self):
         snap = json.loads(config.SNAPSHOT_FILE.read_text(encoding="utf-8"))

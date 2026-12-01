@@ -17,7 +17,7 @@ import argparse
 import json
 import sys
 
-from . import c_headers, c_library, config, enums
+from . import c_headers, c_library, config, enums, gen_api
 
 
 def _classify_handles(c_types, c_functions, ov):
@@ -56,6 +56,10 @@ def _classify_handles(c_types, c_functions, ov):
     for fn in ov.get("raw_exclude", {}).get("functions", {}):
         if fn not in fn_names:
             errors.append(f"stale override in [raw_exclude]: `{fn}` is no longer in Z3 headers")
+
+    for fn in ov.get("public_exclude", {}):
+        if fn not in fn_names:
+            errors.append(f"stale override in [public_exclude]: `{fn}` is no longer in Z3 headers")
 
     return handles, errors
 
@@ -118,6 +122,11 @@ def build_snapshot():
         },
         "native_libraries": native_libraries,
     }
+    pub_bindings, _ = gen_api.classify_public(snap, ov)
+    for fn_name, binfo in pub_bindings.items():
+        snap["c_functions"][fn_name]["public_binding"] = binfo
+        if binfo["status"] == "unresolved":
+            errors.append(f"unresolved public binding for `{fn_name}`: {binfo.get('reason', '')}")
     return snap, errors
 
 
@@ -141,8 +150,13 @@ def main():
                     file=sys.stderr,
                 )
                 sys.exit(1)
+        counts = {}
+        for fn in snap["c_functions"].values():
+            st = fn["public_binding"]["status"]
+            counts[st] = counts.get(st, 0) + 1
+        cov = ", ".join(f"{k}={v}" for k, v in sorted(counts.items()))
         print(
-            f"OK: z3 {snap['z3']['version']} | {len(snap['c_functions'])} C functions | "
+            f"OK: z3 {snap['z3']['version']} | {len(snap['c_functions'])} C functions ({cov}) | "
             f"{len(snap['handles'])} handles | {len(snap['enums'])} enums | "
             f"{len(snap['native_libraries'])} platforms verified"
         )

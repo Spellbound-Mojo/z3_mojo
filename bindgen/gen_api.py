@@ -1,10 +1,17 @@
-"""Generate the idiomatic public Mojo API (`src/z3_mojo/api.mojo` and
-`src/z3_mojo/__init__.mojo`) from `api/z3-api.json`.
+"""Auto-generate the complete public Mojo API (`src/z3_mojo/api.mojo` and
+`src/z3_mojo/__init__.mojo`) directly from `api/z3-api.json`.
 
-Every Z3 C API symbol referenced by the generated wrappers is verified
-against `api/z3-api.json` during generation so upstream renames or removals
-fail loudly at `pixi run generate` time. Handle ownership (`inc_ref` /
-`dec_ref` / `del_fn`) is read directly from `snap["handles"]`.
+Design:
+  - Every one of Z3's 29 opaque handle types has a typed, memory-safe Mojo struct
+    (17 ref-counted RAII structs, 5 explicit-delete RAII structs, 6 context-managed
+    `ImplicitlyCopyable` handles, and 1 borrowed `SolverCallback`).
+  - `classify_public(snap, ov)` accounts for 100% (817/817) of the Z3 C API:
+      * `lifecycle` — automatic RAII `*_inc_ref` / `*_dec_ref` / `Z3_del_*` / `Z3_set_error_handler`
+      * `manual`    — ergonomic wrappers (exact `apn_mojo` `Integer`/`Rational`, `CheckResult`,
+                      overloaded arithmetic, tuple/enum/datatype/list constructors, `rcf_mk_roots`, etc.)
+      * `auto`      — auto-generated safe Mojo methods across `Context`, all handle structs, and globals
+      * `excluded`  — explicitly justified in `bindgen/overrides.toml` (raw C callbacks & manual RC)
+      * `unresolved`— fails `pixi run check-api` if a future Z3 release adds an unsupported signature!
 
 Usage: python -m bindgen.gen_api
 """
@@ -14,21 +21,677 @@ import re
 
 from . import config
 
+RESERVED = {
+    "and", "as", "assert", "async", "await", "break", "case", "class", "comptime",
+    "continue", "def", "del", "deinit", "elif", "else", "except", "finally", "fn",
+    "for", "from", "global", "if", "import", "in", "inout", "is", "lambda", "len",
+    "match", "mut", "nonlocal", "not", "or", "out", "owned", "pass", "raise", "raises",
+    "range", "read", "ref", "return", "self", "struct", "trait", "try", "type", "var",
+    "while", "with", "yield",
+}
 
-def _require(snap, *fn_names):
-    """Assert every referenced Z3 C function exists in the verified snapshot."""
-    missing = [n for n in fn_names if n not in snap["c_functions"]]
-    if missing:
-        raise RuntimeError(f"gen_api references Z3 C functions missing from snapshot: {', '.join(missing)}")
+HANDLE_STRUCTS = {
+    "Z3_config": "Config",
+    "Z3_context": "Context",
+    "Z3_symbol": "Symbol",
+    "Z3_sort": "Sort",
+    "Z3_func_decl": "FuncDecl",
+    "Z3_ast": "Ast",
+    "Z3_app": "App",
+    "Z3_pattern": "Pattern",
+    "Z3_model": "Model",
+    "Z3_constructor": "Constructor",
+    "Z3_constructor_list": "ConstructorList",
+    "Z3_params": "Params",
+    "Z3_param_descrs": "ParamDescrs",
+    "Z3_parser_context": "ParserContext",
+    "Z3_goal": "Goal",
+    "Z3_tactic": "Tactic",
+    "Z3_simplifier": "Simplifier",
+    "Z3_probe": "Probe",
+    "Z3_stats": "Stats",
+    "Z3_solver": "Solver",
+    "Z3_solver_callback": "SolverCallback",
+    "Z3_ast_vector": "AstVector",
+    "Z3_ast_map": "AstMap",
+    "Z3_apply_result": "ApplyResult",
+    "Z3_func_interp": "FuncInterp",
+    "Z3_func_entry": "FuncEntry",
+    "Z3_fixedpoint": "Fixedpoint",
+    "Z3_optimize": "Optimize",
+    "Z3_rcf_num": "RcfNum",
+}
+
+# Handle types that own dedicated receiver methods when appearing as param 1 after `Z3_context`
+# (matched by function name prefix `Z3_<stem>_`).
+RECEIVER_STEMS = {
+    "Z3_solver": ("Solver", "Z3_solver_"),
+    "Z3_model": ("Model", "Z3_model_"),
+    "Z3_optimize": ("Optimize", "Z3_optimize_"),
+    "Z3_fixedpoint": ("Fixedpoint", "Z3_fixedpoint_"),
+    "Z3_goal": ("Goal", "Z3_goal_"),
+    "Z3_tactic": ("Tactic", "Z3_tactic_"),
+    "Z3_probe": ("Probe", "Z3_probe_"),
+    "Z3_simplifier": ("Simplifier", "Z3_simplifier_"),
+    "Z3_params": ("Params", "Z3_params_"),
+    "Z3_param_descrs": ("ParamDescrs", "Z3_param_descrs_"),
+    "Z3_stats": ("Stats", "Z3_stats_"),
+    "Z3_ast_vector": ("AstVector", "Z3_ast_vector_"),
+    "Z3_ast_map": ("AstMap", "Z3_ast_map_"),
+    "Z3_apply_result": ("ApplyResult", "Z3_apply_result_"),
+    "Z3_func_interp": ("FuncInterp", "Z3_func_interp_"),
+    "Z3_func_entry": ("FuncEntry", "Z3_func_entry_"),
+    "Z3_parser_context": ("ParserContext", "Z3_parser_context_"),
+    "Z3_rcf_num": ("RcfNum", "Z3_rcf_"),
+    "Z3_constructor": ("Constructor", "Z3_constructor_"),
+    "Z3_solver_callback": ("SolverCallback", "Z3_solver_propagate_"),
+}
+
+# Hand-curated ergonomic bindings that provide exact `apn_mojo` interop, overloads,
+# `CheckResult`, or idiomatic multi-out-array return values.
+MANUAL_BINDINGS = {
+    "Z3_mk_config": "Config.__init__",
+    "Z3_set_param_value": "Config.set_param_value",
+    "Z3_mk_context": "Context.__init__",
+    "Z3_get_full_version": "get_full_version",
+    "Z3_get_version": "get_version",
+    "Z3_global_param_get": "global_param_get",
+    "Z3_mk_bool_sort": "Context.bool_sort",
+    "Z3_mk_int_sort": "Context.int_sort",
+    "Z3_mk_real_sort": "Context.real_sort",
+    "Z3_mk_string_sort": "Context.string_sort",
+    "Z3_mk_bv_sort": "Context.bv_sort",
+    "Z3_mk_array_sort": "Context.array_sort",
+    "Z3_mk_uninterpreted_sort": "Context.uninterpreted_sort",
+    "Z3_mk_string_symbol": "Context.mk_symbol",
+    "Z3_mk_int_symbol": "Context.mk_int_symbol",
+    "Z3_mk_func_decl": "Context.mk_func_decl",
+    "Z3_mk_app": "Context.mk_app",
+    "Z3_mk_true": "Context.mk_true",
+    "Z3_mk_false": "Context.mk_false",
+    "Z3_mk_const": "Context.mk_const",
+    "Z3_mk_int64": "Context.mk_int",
+    "Z3_mk_real_int64": "Context.mk_real",
+    "Z3_mk_real": "Context.mk_real_frac",
+    "Z3_mk_numeral": "Context.mk_numeral",
+    "Z3_mk_unary_minus": "Context.mk_neg",
+    "Z3_mk_add": "Context.mk_add",
+    "Z3_mk_sub": "Context.mk_sub",
+    "Z3_mk_mul": "Context.mk_mul",
+    "Z3_mk_div": "Context.mk_div",
+    "Z3_mk_mod": "Context.mk_mod",
+    "Z3_mk_rem": "Context.mk_rem",
+    "Z3_mk_power": "Context.mk_pow",
+    "Z3_mk_int2real": "Context.mk_int2real",
+    "Z3_mk_real2int": "Context.mk_real2int",
+    "Z3_mk_is_int": "Context.mk_is_int",
+    "Z3_mk_eq": "Context.mk_eq",
+    "Z3_mk_distinct": "Context.mk_distinct",
+    "Z3_mk_lt": "Context.mk_lt",
+    "Z3_mk_le": "Context.mk_le",
+    "Z3_mk_gt": "Context.mk_gt",
+    "Z3_mk_ge": "Context.mk_ge",
+    "Z3_mk_not": "Context.mk_not",
+    "Z3_mk_and": "Context.mk_and",
+    "Z3_mk_or": "Context.mk_or",
+    "Z3_mk_xor": "Context.mk_xor",
+    "Z3_mk_implies": "Context.mk_implies",
+    "Z3_mk_iff": "Context.mk_iff",
+    "Z3_mk_ite": "Context.mk_ite",
+    "Z3_mk_bvadd": "Context.mk_bvadd",
+    "Z3_mk_bvsub": "Context.mk_bvsub",
+    "Z3_mk_bvmul": "Context.mk_bvmul",
+    "Z3_mk_bvand": "Context.mk_bvand",
+    "Z3_mk_bvor": "Context.mk_bvor",
+    "Z3_mk_bvxor": "Context.mk_bvxor",
+    "Z3_mk_bvnot": "Context.mk_bvnot",
+    "Z3_mk_bvneg": "Context.mk_bvneg",
+    "Z3_mk_bvult": "Context.mk_bvult",
+    "Z3_mk_bvule": "Context.mk_bvule",
+    "Z3_mk_bvslt": "Context.mk_bvslt",
+    "Z3_mk_bvsle": "Context.mk_bvsle",
+    "Z3_mk_concat": "Context.mk_concat",
+    "Z3_mk_extract": "Context.mk_extract",
+    "Z3_mk_select": "Context.mk_select",
+    "Z3_mk_store": "Context.mk_store",
+    "Z3_mk_forall_const": "Context.mk_forall",
+    "Z3_mk_exists_const": "Context.mk_exists",
+    "Z3_update_param_value": "Context.update_param",
+    "Z3_mk_params": "Params.create",
+    "Z3_params_set_bool": "Params.set_bool",
+    "Z3_params_set_uint": "Params.set_uint",
+    "Z3_params_set_double": "Params.set_double",
+    "Z3_params_set_symbol": "Params.set_symbol",
+    "Z3_params_to_string": "Params.to_string",
+    "Z3_mk_goal": "Goal.create",
+    "Z3_goal_assert": "Goal.assert_formula",
+    "Z3_goal_size": "Goal.size",
+    "Z3_goal_formula": "Goal.formula",
+    "Z3_goal_to_string": "Goal.to_string",
+    "Z3_apply_result_get_num_subgoals": "ApplyResult.num_subgoals",
+    "Z3_apply_result_get_subgoal": "ApplyResult.subgoal",
+    "Z3_mk_tactic": "Tactic.create",
+    "Z3_tactic_and_then": "Tactic.and_then",
+    "Z3_tactic_or_else": "Tactic.or_else",
+    "Z3_tactic_try_for": "Tactic.try_for",
+    "Z3_tactic_using_params": "Tactic.with_params",
+    "Z3_tactic_apply": "Tactic.apply",
+    "Z3_mk_solver_from_tactic": "Tactic.to_solver",
+    "Z3_model_eval": "Model.eval",
+    "Z3_model_get_num_consts": "Model.num_consts",
+    "Z3_model_get_const_decl": "Model.const_decl",
+    "Z3_model_to_string": "Model.to_string",
+    "Z3_mk_solver": "Solver.__init__",
+    "Z3_mk_solver_for_logic": "Solver.for_logic",
+    "Z3_solver_set_params": "Solver.set_params",
+    "Z3_solver_push": "Solver.push",
+    "Z3_solver_pop": "Solver.pop",
+    "Z3_solver_reset": "Solver.reset",
+    "Z3_solver_assert": "Solver.assert_formula",
+    "Z3_solver_assert_and_track": "Solver.assert_and_track",
+    "Z3_solver_from_string": "Solver.from_string",
+    "Z3_solver_to_string": "Solver.to_string",
+    "Z3_solver_get_assertions": "Solver.assertions",
+    "Z3_solver_check": "Solver.check",
+    "Z3_solver_check_assumptions": "Solver.check_assumptions",
+    "Z3_solver_get_model": "Solver.get_model",
+    "Z3_solver_get_unsat_core": "Solver.get_unsat_core",
+    "Z3_solver_get_reason_unknown": "Solver.reason_unknown",
+    "Z3_mk_optimize": "Optimize.create",
+    "Z3_optimize_set_params": "Optimize.set_params",
+    "Z3_optimize_push": "Optimize.push",
+    "Z3_optimize_pop": "Optimize.pop",
+    "Z3_optimize_assert": "Optimize.assert_formula",
+    "Z3_optimize_assert_soft": "Optimize.assert_soft",
+    "Z3_optimize_maximize": "Optimize.maximize",
+    "Z3_optimize_minimize": "Optimize.minimize",
+    "Z3_optimize_check": "Optimize.check",
+    "Z3_optimize_get_model": "Optimize.get_model",
+    "Z3_optimize_get_lower": "Optimize.get_lower",
+    "Z3_optimize_get_upper": "Optimize.get_upper",
+    "Z3_optimize_to_string": "Optimize.to_string",
+    "Z3_rcf_mk_rational": "Context.mk_rcf_rational",
+    "Z3_rcf_mk_small_int": "Context.mk_rcf_int",
+    "Z3_rcf_mk_pi": "Context.mk_rcf_pi",
+    "Z3_rcf_mk_e": "Context.mk_rcf_e",
+    "Z3_rcf_mk_infinitesimal": "Context.mk_rcf_infinitesimal",
+    "Z3_rcf_mk_roots": "RcfNum.mk_roots",
+    "Z3_rcf_num_to_string": "RcfNum.to_string",
+    "Z3_rcf_num_to_decimal_string": "RcfNum.to_decimal",
+    "Z3_rcf_get_numerator_denominator": "RcfNum.numerator_denominator",
+    "Z3_rcf_interval": "RcfNum.interval",
+    "Z3_mk_list_sort": "Context.mk_list_sort",
+    "Z3_mk_tuple_sort": "Context.mk_tuple_sort",
+    "Z3_mk_enumeration_sort": "Context.mk_enumeration_sort",
+    "Z3_mk_datatype": "Context.mk_datatype",
+    "Z3_mk_polymorphic_datatype": "Context.mk_polymorphic_datatype",
+    "Z3_mk_datatypes": "Context.mk_datatypes",
+    "Z3_query_constructor": "Context.query_constructor",
+    "Z3_get_lstring": "Context.get_lstring",
+    "Z3_get_string_contents": "Context.get_string_contents",
+    "Z3_solver_get_levels": "Solver.get_levels",
+    "Z3_get_implied_equalities": "Solver.get_implied_equalities",
+}
+
+SCALAR_PUBLIC = {
+    "bool": ("Bool", "bool"),
+    "int": ("Int32", "plain"),
+    "signed": ("Int32", "plain"),
+    "unsigned": ("UInt32", "plain"),
+    "int64_t": ("Int64", "plain"),
+    "uint64_t": ("UInt64", "plain"),
+    "float": ("Float32", "plain"),
+    "double": ("Float64", "plain"),
+    "void": ("NoneType", "void"),
+}
 
 
-def _emit_rc_boilerplate(struct_name, c_handle, snap, doc):
+def _ident(name, idx=0):
+    if not name:
+        return f"arg{idx}"
+    return name + "_" if name in RESERVED else name
+
+
+def _lifecycle_functions(snap):
+    out = {"Z3_set_error_handler": "Context.__init__"}
+    for h, info in snap["handles"].items():
+        if info["ownership"] == "refcounted":
+            out[info["inc_ref"]] = f"{HANDLE_STRUCTS[h]}.__init__"
+            out[info["dec_ref"]] = f"{HANDLE_STRUCTS[h]}.__deinit__"
+        elif info["ownership"] == "explicit_del":
+            out[info["del_fn"]] = f"{HANDLE_STRUCTS[h]}.__deinit__"
+    return out
+
+
+def _base_ptr_type(ctype):
+    s = ctype.strip()
+    is_ptr = s.endswith("*")
+    base = re.sub(r"\bconst\b", "", s.rstrip("*")).strip()
+    return base, is_ptr
+
+
+def _public_value_type(ctype, c_types, enum_mojo):
+    """Map a non-pointer C value type to `(mojo_type, kind)` or `None` if unsupported."""
+    if ctype in ("Z3_string", "Z3_char_ptr"):
+        return ("String", "string")
+    if ctype in SCALAR_PUBLIC:
+        return SCALAR_PUBLIC[ctype]
+    if ctype in HANDLE_STRUCTS:
+        return (HANDLE_STRUCTS[ctype], "handle")
+    if ctype in enum_mojo:
+        return (enum_mojo[ctype], "enum")
+    return None
+
+
+def _plan_auto_method(name, fn, snap, enum_mojo):
+    """Attempt to plan an auto-generated public Mojo method/function for `name`.
+
+    Returns a dict describing `(owner, method_name, kind, ...)` or `None` if unsupported.
+    """
+    c_types = snap["c_types"]
+    params = fn["params"]
+    ret_c = fn["returns"]
+    ret_info = _public_value_type(ret_c, c_types, enum_mojo)
+    if ret_info is None:
+        return None
+
+    # Determine receiver struct & method name.
+    has_ctx = len(params) >= 1 and params[0]["type"] == "Z3_context"
+    if not has_ctx:
+        if len(params) >= 1 and params[0]["type"] == "Z3_config":
+            owner = "Config"
+            method_name = _ident(name.removeprefix("Z3_"))
+            skip_indices = {0}
+        else:
+            owner = "__global__"
+            method_name = _ident(name.removeprefix("Z3_"))
+            skip_indices = set()
+    else:
+        owner = "Context"
+        method_name = _ident(name.removeprefix("Z3_"))
+        skip_indices = {0}
+        if len(params) >= 2 and params[1]["type"] in RECEIVER_STEMS:
+            struct_name, prefix = RECEIVER_STEMS[params[1]["type"]]
+            if name.startswith(prefix):
+                owner = struct_name
+                method_name = _ident(name.removeprefix(prefix))
+                skip_indices = {0, 1}
+
+    # Check parameter directions.
+    pdirs = [p.get("dir", "in") for p in params]
+    if any(d in ("fnptr", "out_array", "inout_array") for d in pdirs):
+        return None
+
+    # Pattern 1: pure `in` + `in_array` (collapsing length params into Mojo `List[T]`).
+    out_indices = [i for i, d in enumerate(pdirs) if d == "out"]
+    if out_indices:
+        # Support Pattern A: `bool` return + 1 or 2 scalar/handle/string `_out` params -> Optional[T] / Optional[Tuple[T1, T2]]
+        if ret_c != "bool" or len(out_indices) > 2:
+            return None
+        out_specs = []
+        for oi in out_indices:
+            ot = params[oi]["type"]
+            if ot == "Z3_string_ptr":
+                out_specs.append((oi, "String", "string_out", "CChars"))
+            else:
+                base, is_ptr = _base_ptr_type(ot)
+                if not is_ptr:
+                    return None
+                vinfo = _public_value_type(base, c_types, enum_mojo)
+                if vinfo is None or vinfo[1] == "void":
+                    return None
+                if vinfo[1] == "bool":
+                    out_specs.append((oi, "Bool", "bool_out", "UInt8"))
+                elif vinfo[1] == "plain":
+                    out_specs.append((oi, vinfo[0], "scalar_out", vinfo[0]))
+                elif vinfo[1] == "handle":
+                    out_specs.append((oi, vinfo[0], "handle_out", base))
+                else:
+                    return None
+        # Remaining non-out, non-skipped params must be plain `in` values.
+        in_specs = []
+        for i, p in enumerate(params):
+            if i in skip_indices or i in out_indices:
+                continue
+            if p.get("dir", "in") != "in":
+                return None
+            vinfo = _public_value_type(p["type"], c_types, enum_mojo)
+            if vinfo is None:
+                return None
+            in_specs.append((i, _ident(p["name"], i), vinfo[0], vinfo[1], p["type"]))
+        return {
+            "owner": owner,
+            "method": method_name,
+            "pattern": "bool_out",
+            "has_ctx": has_ctx,
+            "skip_indices": sorted(skip_indices),
+            "in_specs": in_specs,
+            "out_specs": out_specs,
+            "ret_info": ret_info,
+        }
+
+    # Map `in_array` parameters to their length parameter index.
+    len_to_arrays = {}
+    arr_elem_specs = {}
+    for i, p in enumerate(params):
+        if p.get("dir") == "in_array":
+            lidx = p.get("len_idx")
+            if lidx is None or lidx >= len(params) or params[lidx]["type"] != "unsigned":
+                return None
+            base, is_ptr = _base_ptr_type(p["type"])
+            if not is_ptr:
+                return None
+            einfo = _public_value_type(base, c_types, enum_mojo)
+            if einfo is None or einfo[1] in ("void", "string"):
+                return None
+            len_to_arrays.setdefault(lidx, []).append(i)
+            arr_elem_specs[i] = (base, einfo[0], einfo[1])
+
+    # Build public parameter list (skipping receiver & auto-derived array length params).
+    pub_params = []
+    for i, p in enumerate(params):
+        if i in skip_indices or i in len_to_arrays:
+            continue
+        pname = _ident(p["name"], i)
+        if i in arr_elem_specs:
+            base, mtype, ekind = arr_elem_specs[i]
+            pub_params.append((i, pname, f"List[{mtype}]", "in_array", (base, mtype, ekind)))
+        else:
+            vinfo = _public_value_type(p["type"], c_types, enum_mojo)
+            if vinfo is None:
+                return None
+            pub_params.append((i, pname, vinfo[0], vinfo[1], p["type"]))
+
+    return {
+        "owner": owner,
+        "method": method_name,
+        "pattern": "direct",
+        "has_ctx": has_ctx,
+        "skip_indices": sorted(skip_indices),
+        "len_to_arrays": len_to_arrays,
+        "pub_params": pub_params,
+        "ret_info": ret_info,
+    }
+
+
+def classify_public(snap, ov):
+    """Classify all 817 C functions for public API coverage & completeness checking."""
+    lifecycle = _lifecycle_functions(snap)
+    excluded = ov.get("public_exclude", {})
+    enum_mojo = {c_enum: info["mojo_name"] for c_enum, info in snap["enums"].items()}
+
+    # Reserve manual method names per owner so auto-generated methods never collide.
+    used_names = {}
+    for fn_name, target in MANUAL_BINDINGS.items():
+        if "." in target:
+            o, m = target.split(".", 1)
+            used_names.setdefault(o, set()).add(m)
+        else:
+            used_names.setdefault("__global__", set()).add(target)
+
+    # Extra manual convenience methods that don't have a 1-to-1 C name.
+    for o, extras in [
+        ("Context", {"version", "mk_bool", "mk_bool_const", "mk_int_const", "mk_real_const", "mk_bv_const", "mk_integer", "mk_bv", "from_config"}),
+        ("Symbol", {"kind", "to_string"}),
+        ("Sort", {"kind", "to_string"}),
+        ("FuncDecl", {"name", "arity", "range"}),
+        ("Ast", {"hash_code", "kind", "sort", "simplify", "to_string", "is_numeral", "is_algebraic_number", "as_bool", "as_integer", "as_rational"}),
+        ("Model", {"get_bool", "get_integer", "get_rational"}),
+        ("Solver", {"set_param_uint", "set_param_bool", "set_timeout_ms", "set_rlimit", "set_seed", "set_unsat_core"}),
+        ("Optimize", {"set_timeout_ms"}),
+        ("RcfNum", {"to_string", "to_decimal"}),
+    ]:
+        used_names.setdefault(o, set()).update(extras)
+
+    result = {}
+    plans = {}
+    for name, fn in snap["c_functions"].items():
+        if name in lifecycle:
+            result[name] = {"status": "lifecycle", "target": lifecycle[name]}
+            continue
+        if name in excluded:
+            result[name] = {"status": "excluded", "reason": excluded[name]}
+            continue
+        if name in MANUAL_BINDINGS:
+            result[name] = {"status": "manual", "target": MANUAL_BINDINGS[name]}
+            continue
+        plan = _plan_auto_method(name, fn, snap, enum_mojo)
+        if plan is None:
+            result[name] = {"status": "unresolved", "reason": "signature pattern not handled by gen_api"}
+            continue
+        owner = plan["owner"]
+        mname = plan["method"]
+        if mname in used_names.setdefault(owner, set()):
+            mname = _ident(name.removeprefix("Z3_"))
+            if mname in used_names[owner]:
+                mname = name
+            plan["method"] = mname
+        used_names[owner].add(mname)
+        target = mname if owner == "__global__" else f"{owner}.{mname}"
+        result[name] = {"status": "auto", "target": target}
+        plans[name] = plan
+
+    return result, plans
+
+
+def _emit_auto_method(fn_name, fn, plan, snap):
+    """Emit one Mojo method or top-level function from `plan`."""
+    owner = plan["owner"]
+    method = plan["method"]
+    is_global = owner == "__global__"
+    indent = "" if is_global else "    "
+    body_ind = indent + "    "
+    ret_t, ret_kind = plan["ret_info"]
+    ret_c = fn["returns"]
+    params = fn["params"]
+    handles = snap["handles"]
+
+    if is_global:
+        ctx_expr = None
+        api_expr = "c_api()[]"
+        owner_expr = None
+    elif owner == "Config":
+        ctx_expr = None
+        api_expr = "self._api[]"
+        owner_expr = None
+    elif owner == "Context":
+        ctx_expr = "self._owner[].ctx"
+        api_expr = "self._owner[].api[]"
+        owner_expr = "self._owner"
+    else:
+        ctx_expr = "self._owner[].ctx"
+        api_expr = "self._owner[].api[]"
+        owner_expr = "self._owner"
+
+    # Deduplicate parameter names
+    if plan["pattern"] == "bool_out":
+        in_specs = plan["in_specs"]
+        out_specs = plan["out_specs"]
+        seen_p = set()
+        sig_parts = [] if is_global else ["self"]
+        in_name_map = {}
+        for idx, pname, mtype, vkind, ctype in in_specs:
+            while pname in seen_p:
+                pname += "_"
+            seen_p.add(pname)
+            in_name_map[idx] = (pname, mtype, vkind, ctype)
+            sig_parts.append(f"{pname}: {mtype}")
+        if len(out_specs) == 1:
+            ret_sig = f"Optional[{out_specs[0][1]}]"
+        else:
+            ret_sig = f"Optional[Tuple[{', '.join(o[1] for o in out_specs)}]]"
+
+        lines = [
+            f"{indent}def {method}({', '.join(sig_parts)}) raises -> {ret_sig}:",
+            f'{body_ind}"""Auto-generated wrapper for `{fn_name}`."""',
+        ]
+        # Declare string buffers and out locals
+        str_bufs = {}
+        for idx, (pname, mtype, vkind, _) in in_name_map.items():
+            if vkind == "string":
+                bvar = f"_sb_{idx}"
+                str_bufs[idx] = bvar
+                lines.append(f"{body_ind}var {bvar} = c_bytes({pname})")
+        out_vars = {}
+        for oi, mtype, okind, raw_t in out_specs:
+            ovar = f"_out_{oi}"
+            out_vars[oi] = (ovar, mtype, okind, raw_t)
+            if okind == "string_out":
+                lines.append(f"{body_ind}var {ovar}: CChars = null[Int8]()")
+            elif okind == "bool_out":
+                lines.append(f"{body_ind}var {ovar}: UInt8 = 0")
+            elif okind == "scalar_out":
+                lines.append(f"{body_ind}var {ovar}: {raw_t} = 0")
+            elif okind == "handle_out":
+                lines.append(f"{body_ind}var {ovar} = {raw_t}(null[NoneType]())")
+
+        call_args = []
+        for i in range(len(params)):
+            if i == 0 and plan["has_ctx"]:
+                call_args.append(ctx_expr)
+            elif i in plan["skip_indices"]:
+                call_args.append("self._raw")
+            elif i in out_vars:
+                call_args.append(f"Pointer(to={out_vars[i][0]})")
+            else:
+                pname, _, vkind, _ = in_name_map[i]
+                if vkind == "string":
+                    call_args.append(f"{str_bufs[i]}.unsafe_ptr()")
+                elif vkind == "handle":
+                    call_args.append(f"{pname}._raw")
+                else:
+                    call_args.append(pname)
+        lines.append(f"{body_ind}var _ok = {api_expr}.{fn_name}({', '.join(call_args)})")
+        lines.append(f"{body_ind}if not _ok:")
+        lines.append(f"{body_ind}    return None")
+        wrapped = []
+        for oi, _, okind, _ in out_specs:
+            ovar, mtype, _, _ = out_vars[oi]
+            if okind == "string_out":
+                wrapped.append(f"to_string({ovar})")
+            elif okind == "bool_out":
+                wrapped.append(f"({ovar} != 0)")
+            elif okind == "scalar_out":
+                wrapped.append(ovar)
+            elif okind == "handle_out":
+                wrapped.append(f"{mtype}({owner_expr}, {ovar})")
+        if len(wrapped) == 1:
+            lines.append(f"{body_ind}return {wrapped[0]}")
+        else:
+            lines.append(f"{body_ind}return ({', '.join(wrapped)})")
+        return "\n".join(lines)
+
+    # Pattern 2: direct (`in` + `in_array`)
+    seen_p = set()
+    sig_parts = [] if is_global else ["self"]
+    param_map = {}
+    for idx, pname, mtype, pkind, extra in plan["pub_params"]:
+        while pname in seen_p:
+            pname += "_"
+        seen_p.add(pname)
+        param_map[idx] = (pname, mtype, pkind, extra)
+        sig_parts.append(f"{pname}: {mtype}")
+
+    ret_ann = "" if ret_kind == "void" else f" -> {ret_t}"
+    lines = [
+        f"{indent}def {method}({', '.join(sig_parts)}) raises{ret_ann}:",
+        f'{body_ind}"""Auto-generated wrapper for `{fn_name}`."""',
+    ]
+
+    # Length consistency checks for shared array lengths
+    for lidx, aidxs in plan["len_to_arrays"].items():
+        first_p = param_map[aidxs[0]][0]
+        for other_i in aidxs[1:]:
+            other_p = param_map[other_i][0]
+            lines.append(f"{body_ind}if len({other_p}) != len({first_p}):")
+            lines.append(f'{body_ind}    raise Error("z3_mojo: mismatched array lengths in {fn_name}")')
+
+    # Prepare string buffers and raw arrays
+    str_bufs = {}
+    arr_bufs = {}
+    for idx, (pname, _, pkind, extra) in param_map.items():
+        if pkind == "string":
+            bvar = f"_sb_{idx}"
+            str_bufs[idx] = bvar
+            lines.append(f"{body_ind}var {bvar} = c_bytes({pname})")
+        elif pkind == "in_array":
+            base, mtype, ekind = extra
+            avar = f"_arr_{idx}"
+            arr_bufs[idx] = avar
+            if ekind == "handle":
+                lines.append(f"{body_ind}var {avar} = List[{base}](capacity=len({pname}))")
+                lines.append(f"{body_ind}for _i in range(len({pname})):")
+                lines.append(f"{body_ind}    {avar}.append({pname}[_i]._raw)")
+            elif ekind == "bool":
+                lines.append(f"{body_ind}var {avar} = List[UInt8](capacity=len({pname}))")
+                lines.append(f"{body_ind}for _i in range(len({pname})):")
+                lines.append(f"{body_ind}    {avar}.append(UInt8(1) if {pname}[_i] else UInt8(0))")
+            elif ekind == "enum":
+                lines.append(f"{body_ind}var {avar} = List[Int32](capacity=len({pname}))")
+                lines.append(f"{body_ind}for _i in range(len({pname})):")
+                lines.append(f"{body_ind}    {avar}.append({pname}[_i].value)")
+            else:
+                # Copy into a local mutable buffer when C declares non-const T* (e.g. unsigned args[]).
+                if "const" not in params[idx]["type"]:
+                    lines.append(f"{body_ind}var {avar} = {pname}.copy()")
+                else:
+                    arr_bufs[idx] = pname
+
+    # If a method takes a destination `Context` (e.g. `Z3_*_translate`), returned handles
+    # belong to that target Context's owner rather than `self._owner`!
+    ret_owner_expr = owner_expr
+    for idx, (pname, mtype, pkind, _) in param_map.items():
+        if pkind == "handle" and mtype == "Context":
+            ret_owner_expr = f"{pname}._owner"
+
+    call_args = []
+    for i in range(len(params)):
+        if i == 0 and plan["has_ctx"]:
+            call_args.append(ctx_expr)
+        elif i in plan["skip_indices"]:
+            call_args.append("self._raw")
+        elif i in plan["len_to_arrays"]:
+            first_p = param_map[plan["len_to_arrays"][i][0]][0]
+            call_args.append(f"to_c_uint32(len({first_p}))")
+        else:
+            pname, mtype, pkind, _ = param_map[i]
+            if pkind == "string":
+                call_args.append(f"{str_bufs[i]}.unsafe_ptr()")
+            elif pkind == "handle":
+                if mtype == "Context":
+                    call_args.append(f"{pname}._owner[].ctx")
+                else:
+                    call_args.append(f"{pname}._raw")
+            elif pkind == "in_array":
+                call_args.append(f"{arr_bufs[i]}.unsafe_ptr()")
+            else:
+                call_args.append(pname)
+
+    call_expr = f"{api_expr}.{fn_name}({', '.join(call_args)})"
+    if ret_kind == "void":
+        lines.append(f"{body_ind}{call_expr}")
+    elif ret_kind == "string":
+        lines.append(f"{body_ind}return to_string({call_expr})")
+    elif ret_kind == "handle":
+        if ret_c == "Z3_config":
+            lines.append(f"{body_ind}return Config(c_api(), {call_expr})")
+        elif ret_c == "Z3_context":
+            lines.append(f"{body_ind}var _ctx = {call_expr}")
+            lines.append(f"{body_ind}c_api()[].Z3_set_error_handler(_ctx, null[NoneType]())")
+            lines.append(f"{body_ind}return Context(ArcPointer(_ContextOwner(c_api(), _ctx)))")
+        else:
+            lines.append(f"{body_ind}return {ret_t}({ret_owner_expr}, {call_expr})")
+    else:
+        lines.append(f"{body_ind}return {call_expr}")
+    return "\n".join(lines)
+
+
+def _emit_rc_struct(struct_name, c_handle, snap, doc, extra_body):
     info = snap["handles"][c_handle]
     ownership = info["ownership"]
     if ownership == "refcounted":
         inc_fn, dec_fn = info["inc_ref"], info["dec_ref"]
-        _require(snap, inc_fn, dec_fn)
-        return f'''
+        hdr = f'''
 struct {struct_name}(Movable):
     """{doc}"""
 
@@ -44,11 +707,13 @@ struct {struct_name}(Movable):
     def __deinit__(deinit self):
         if not self._raw.is_null():
             self._owner[].api[].{dec_fn}(self._owner[].ctx, self._raw)
+
+    def is_null(self) -> Bool:
+        return self._raw.is_null()
 '''
-    if ownership == "explicit_del":
+    elif ownership == "explicit_del":
         del_fn = info["del_fn"]
-        _require(snap, del_fn)
-        return f'''
+        hdr = f'''
 struct {struct_name}(Movable):
     """{doc}"""
 
@@ -62,85 +727,336 @@ struct {struct_name}(Movable):
     def __deinit__(deinit self):
         if not self._raw.is_null():
             self._owner[].api[].{del_fn}(self._owner[].ctx, self._raw)
+
+    def is_null(self) -> Bool:
+        return self._raw.is_null()
 '''
-    raise RuntimeError(f"unexpected ownership {ownership} for {c_handle}")
+    else:
+        raise RuntimeError(f"unexpected ownership {ownership} for {c_handle}")
+    return hdr + ("\n" + extra_body if extra_body else "")
 
 
-def emit_api(snap):
+def emit_api(snap, ov):
     version = snap["z3"]["version"]
-    # Verify every C API symbol emitted in the public API exists in the snapshot.
-    required = [
-        "Z3_get_full_version", "Z3_mk_config", "Z3_del_config", "Z3_set_param_value",
-        "Z3_mk_context", "Z3_del_context", "Z3_set_error_handler", "Z3_update_param_value",
-        "Z3_mk_string_symbol", "Z3_mk_int_symbol", "Z3_get_symbol_kind", "Z3_get_symbol_string", "Z3_get_symbol_int",
-        "Z3_mk_bool_sort", "Z3_mk_int_sort", "Z3_mk_real_sort", "Z3_mk_bv_sort", "Z3_mk_array_sort",
-        "Z3_mk_string_sort", "Z3_mk_uninterpreted_sort", "Z3_get_sort_kind", "Z3_sort_to_string",
-        "Z3_mk_func_decl", "Z3_mk_app", "Z3_get_decl_name", "Z3_get_arity", "Z3_get_range",
-        "Z3_mk_true", "Z3_mk_false", "Z3_mk_const", "Z3_mk_int64", "Z3_mk_real_int64", "Z3_mk_numeral",
-        "Z3_is_eq_ast", "Z3_get_ast_hash", "Z3_ast_to_string", "Z3_get_ast_kind", "Z3_get_sort",
-        "Z3_is_numeral_ast", "Z3_is_algebraic_number", "Z3_get_numeral_string", "Z3_get_bool_value",
-        "Z3_simplify", "Z3_to_app",
-        "Z3_mk_unary_minus", "Z3_mk_add", "Z3_mk_sub", "Z3_mk_mul", "Z3_mk_div", "Z3_mk_mod", "Z3_mk_rem",
-        "Z3_mk_power", "Z3_mk_int2real", "Z3_mk_real2int", "Z3_mk_is_int",
-        "Z3_mk_eq", "Z3_mk_distinct", "Z3_mk_lt", "Z3_mk_le", "Z3_mk_gt", "Z3_mk_ge",
-        "Z3_mk_not", "Z3_mk_and", "Z3_mk_or", "Z3_mk_xor", "Z3_mk_implies", "Z3_mk_iff", "Z3_mk_ite",
-        "Z3_mk_bvadd", "Z3_mk_bvsub", "Z3_mk_bvmul", "Z3_mk_bvand", "Z3_mk_bvor", "Z3_mk_bvxor",
-        "Z3_mk_bvnot", "Z3_mk_bvneg", "Z3_mk_bvult", "Z3_mk_bvule", "Z3_mk_bvslt", "Z3_mk_bvsle",
-        "Z3_mk_concat", "Z3_mk_extract",
-        "Z3_mk_select", "Z3_mk_store",
-        "Z3_mk_forall_const", "Z3_mk_exists_const",
-        "Z3_mk_params", "Z3_params_set_bool", "Z3_params_set_uint", "Z3_params_set_double", "Z3_params_set_symbol", "Z3_params_to_string",
-        "Z3_mk_tactic", "Z3_tactic_and_then", "Z3_tactic_or_else", "Z3_tactic_try_for", "Z3_tactic_using_params", "Z3_tactic_apply",
-        "Z3_mk_goal", "Z3_goal_assert", "Z3_goal_size", "Z3_goal_formula", "Z3_goal_to_string",
-        "Z3_apply_result_get_num_subgoals", "Z3_apply_result_get_subgoal",
-        "Z3_model_eval", "Z3_model_to_string", "Z3_model_get_num_consts", "Z3_model_get_const_decl",
-        "Z3_mk_solver", "Z3_mk_solver_for_logic", "Z3_mk_solver_from_tactic", "Z3_solver_set_params",
-        "Z3_solver_push", "Z3_solver_pop", "Z3_solver_reset", "Z3_solver_assert", "Z3_solver_assert_and_track",
-        "Z3_solver_check", "Z3_solver_check_assumptions", "Z3_solver_get_model", "Z3_solver_get_unsat_core",
-        "Z3_solver_get_reason_unknown", "Z3_solver_to_string", "Z3_solver_from_string", "Z3_solver_get_assertions",
-        "Z3_ast_vector_size", "Z3_ast_vector_get",
-        "Z3_mk_optimize", "Z3_optimize_set_params", "Z3_optimize_push", "Z3_optimize_pop",
-        "Z3_optimize_assert", "Z3_optimize_assert_soft", "Z3_optimize_maximize", "Z3_optimize_minimize",
-        "Z3_optimize_check", "Z3_optimize_get_model", "Z3_optimize_get_lower", "Z3_optimize_get_upper",
-        "Z3_optimize_to_string",
-        "Z3_rcf_mk_rational", "Z3_rcf_mk_small_int", "Z3_rcf_mk_pi", "Z3_rcf_mk_e", "Z3_rcf_mk_infinitesimal",
-        "Z3_rcf_add", "Z3_rcf_sub", "Z3_rcf_mul", "Z3_rcf_div", "Z3_rcf_neg", "Z3_rcf_inv", "Z3_rcf_power",
-        "Z3_rcf_lt", "Z3_rcf_gt", "Z3_rcf_le", "Z3_rcf_ge", "Z3_rcf_eq", "Z3_rcf_neq",
-        "Z3_rcf_is_rational", "Z3_rcf_is_algebraic", "Z3_rcf_is_infinitesimal", "Z3_rcf_is_transcendental",
-        "Z3_rcf_num_to_string", "Z3_rcf_num_to_decimal_string", "Z3_rcf_mk_roots",
-    ]
-    _require(snap, *required)
+    bindings, plans = classify_public(snap, ov)
+    unresolved = [n for n, b in bindings.items() if b["status"] == "unresolved"]
+    if unresolved:
+        raise RuntimeError(f"unresolved Z3 C API functions in gen_api: {', '.join(unresolved)}")
 
-    params_hdr = _emit_rc_boilerplate("Params", "Z3_params", snap, "RAII Z3 parameter set for configuring solvers, tactics, and optimizers.")
-    tactic_hdr = _emit_rc_boilerplate("Tactic", "Z3_tactic", snap, "RAII Z3 tactic for composing custom solver pipelines (e.g. `qfnra-nlsat`).")
-    goal_hdr = _emit_rc_boilerplate("Goal", "Z3_goal", snap, "RAII Z3 goal for applying tactics directly.")
-    apply_res_hdr = _emit_rc_boilerplate("ApplyResult", "Z3_apply_result", snap, "RAII collection of subgoals produced by applying a `Tactic` to a `Goal`.")
-    model_hdr = _emit_rc_boilerplate("Model", "Z3_model", snap, "RAII Z3 satisfying model with exact `apn_mojo` `Integer`/`Rational` extraction.")
-    solver_hdr = _emit_rc_boilerplate("Solver", "Z3_solver", snap, "RAII Z3 SMT solver (`QF_NRA` / `qfnra-nlsat`, quantified `NRA`, incremental `push`/`pop`, unsat cores).")
-    optimize_hdr = _emit_rc_boilerplate("Optimize", "Z3_optimize", snap, "RAII Z3 optimization solver (`maximize`, `minimize`, soft assertions).")
-    rcf_hdr = _emit_rc_boilerplate("RcfNum", "Z3_rcf_num", snap, "RAII Z3 Real Closed Field number (rationals, real algebraic roots, `pi`, `e`, infinitesimals).")
+    # Group auto-generated methods by owner.
+    auto_by_owner = {}
+    for fn_name, plan in plans.items():
+        auto_by_owner.setdefault(plan["owner"], []).append(
+            _emit_auto_method(fn_name, snap["c_functions"][fn_name], plan, snap)
+        )
+
+    def auto_block(owner):
+        items = auto_by_owner.get(owner, [])
+        return "\n\n".join(items)
+
+    raw_handles = ", ".join(sorted(HANDLE_STRUCTS.keys()))
+    enum_imports = ", ".join(sorted(info["mojo_name"] for info in snap["enums"].values()))
+
+    # Build structs that only have auto-generated methods + minimal create/helpers
+    extra_structs = []
+    for c_h, sname, doc in [
+        ("Z3_constructor", "Constructor", "RAII Z3 datatype constructor descriptor."),
+        ("Z3_constructor_list", "ConstructorList", "RAII Z3 datatype constructor list."),
+        ("Z3_param_descrs", "ParamDescrs", "RAII Z3 parameter description metadata."),
+        ("Z3_parser_context", "ParserContext", "RAII Z3 incremental SMT-LIB2 parser context."),
+        ("Z3_simplifier", "Simplifier", "RAII Z3 goal simplifier pipeline."),
+        ("Z3_probe", "Probe", "RAII Z3 goal probe predicate/metric."),
+        ("Z3_stats", "Stats", "RAII Z3 solver/optimizer statistics snapshot."),
+        ("Z3_ast_vector", "AstVector", "RAII Z3 AST vector container."),
+        ("Z3_ast_map", "AstMap", "RAII Z3 AST-to-AST hash map."),
+        ("Z3_func_interp", "FuncInterp", "RAII Z3 model function interpretation."),
+        ("Z3_func_entry", "FuncEntry", "RAII Z3 function interpretation entry."),
+        ("Z3_fixedpoint", "Fixedpoint", "RAII Z3 fixedpoint / Horn / Spacer solver."),
+    ]:
+        extra_structs.append(_emit_rc_struct(sname, c_h, snap, doc, auto_block(sname)))
+
+    params_struct = _emit_rc_struct(
+        "Params", "Z3_params", snap,
+        "RAII Z3 parameter set for configuring solvers, tactics, and optimizers.",
+        f'''    @staticmethod
+    def create(ctx: Context) raises -> Params:
+        var raw = ctx._owner[].api[].Z3_mk_params(ctx._owner[].ctx)
+        return Params(ctx._owner, raw)
+
+    def set_bool(self, key: String, val: Bool) raises:
+        var kb = c_bytes(key)
+        var sym = self._owner[].api[].Z3_mk_string_symbol(self._owner[].ctx, kb.unsafe_ptr())
+        self._owner[].api[].Z3_params_set_bool(self._owner[].ctx, self._raw, sym, val)
+
+    def set_uint(self, key: String, val: Int) raises:
+        var kb = c_bytes(key)
+        var sym = self._owner[].api[].Z3_mk_string_symbol(self._owner[].ctx, kb.unsafe_ptr())
+        self._owner[].api[].Z3_params_set_uint(self._owner[].ctx, self._raw, sym, to_c_uint32(val))
+
+    def set_double(self, key: String, val: Float64) raises:
+        var kb = c_bytes(key)
+        var sym = self._owner[].api[].Z3_mk_string_symbol(self._owner[].ctx, kb.unsafe_ptr())
+        self._owner[].api[].Z3_params_set_double(self._owner[].ctx, self._raw, sym, val)
+
+    def set_symbol(self, key: String, val: String) raises:
+        var kb = c_bytes(key)
+        var vb = c_bytes(val)
+        var ksym = self._owner[].api[].Z3_mk_string_symbol(self._owner[].ctx, kb.unsafe_ptr())
+        var vsym = self._owner[].api[].Z3_mk_string_symbol(self._owner[].ctx, vb.unsafe_ptr())
+        self._owner[].api[].Z3_params_set_symbol(self._owner[].ctx, self._raw, ksym, vsym)
+
+    def to_string(self) raises -> String:
+        return to_string(self._owner[].api[].Z3_params_to_string(self._owner[].ctx, self._raw))
+
+{auto_block("Params")}''',
+    )
+
+    goal_struct = _emit_rc_struct(
+        "Goal", "Z3_goal", snap,
+        "RAII Z3 goal for applying tactics and simplifiers.",
+        f'''    @staticmethod
+    def create(ctx: Context, models: Bool = True, unsat_cores: Bool = False, proofs: Bool = False) raises -> Goal:
+        var raw = ctx._owner[].api[].Z3_mk_goal(ctx._owner[].ctx, models, unsat_cores, proofs)
+        return Goal(ctx._owner, raw)
+
+    def assert_formula(self, formula: Ast) raises:
+        self._owner[].api[].Z3_goal_assert(self._owner[].ctx, self._raw, formula._raw)
+
+    def size(self) raises -> Int:
+        return Int(self._owner[].api[].Z3_goal_size(self._owner[].ctx, self._raw))
+
+    def formula(self, index: Int) raises -> Ast:
+        return Ast(self._owner, self._owner[].api[].Z3_goal_formula(self._owner[].ctx, self._raw, to_c_uint32(index)))
+
+    def to_string(self) raises -> String:
+        return to_string(self._owner[].api[].Z3_goal_to_string(self._owner[].ctx, self._raw))
+
+{auto_block("Goal")}''',
+    )
+
+    apply_result_struct = _emit_rc_struct(
+        "ApplyResult", "Z3_apply_result", snap,
+        "RAII collection of subgoals produced by applying a `Tactic` to a `Goal`.",
+        f'''    def num_subgoals(self) raises -> Int:
+        return Int(self._owner[].api[].Z3_apply_result_get_num_subgoals(self._owner[].ctx, self._raw))
+
+    def subgoal(self, index: Int) raises -> Goal:
+        var raw = self._owner[].api[].Z3_apply_result_get_subgoal(self._owner[].ctx, self._raw, to_c_uint32(index))
+        return Goal(self._owner, raw)
+
+{auto_block("ApplyResult")}''',
+    )
+
+    tactic_struct = _emit_rc_struct(
+        "Tactic", "Z3_tactic", snap,
+        "RAII Z3 tactic for composing custom solver pipelines (e.g. `qfnra-nlsat`).",
+        f'''    @staticmethod
+    def create(ctx: Context, name: String) raises -> Tactic:
+        var nb = c_bytes(name)
+        var raw = ctx._owner[].api[].Z3_mk_tactic(ctx._owner[].ctx, nb.unsafe_ptr())
+        return Tactic(ctx._owner, raw)
+
+    def and_then(self, other: Tactic) raises -> Tactic:
+        var raw = self._owner[].api[].Z3_tactic_and_then(self._owner[].ctx, self._raw, other._raw)
+        return Tactic(self._owner, raw)
+
+    def or_else(self, other: Tactic) raises -> Tactic:
+        var raw = self._owner[].api[].Z3_tactic_or_else(self._owner[].ctx, self._raw, other._raw)
+        return Tactic(self._owner, raw)
+
+    def try_for(self, ms: Int) raises -> Tactic:
+        var raw = self._owner[].api[].Z3_tactic_try_for(self._owner[].ctx, self._raw, to_c_uint32(ms))
+        return Tactic(self._owner, raw)
+
+    def with_params(self, params: Params) raises -> Tactic:
+        var raw = self._owner[].api[].Z3_tactic_using_params(self._owner[].ctx, self._raw, params._raw)
+        return Tactic(self._owner, raw)
+
+    def apply(self, goal: Goal) raises -> ApplyResult:
+        var raw = self._owner[].api[].Z3_tactic_apply(self._owner[].ctx, self._raw, goal._raw)
+        return ApplyResult(self._owner, raw)
+
+    def to_solver(self) raises -> Solver:
+        var raw = self._owner[].api[].Z3_mk_solver_from_tactic(self._owner[].ctx, self._raw)
+        return Solver(self._owner, raw, is_tactic=True)
+
+{auto_block("Tactic")}''',
+    )
+
+    model_struct = _emit_rc_struct(
+        "Model", "Z3_model", snap,
+        "RAII Z3 satisfying model with exact `apn_mojo` `Integer`/`Rational` extraction.",
+        f'''    def eval(self, ast: Ast, model_completion: Bool = True) raises -> Optional[Ast]:
+        if self._raw.is_null():
+            return None
+        var out_raw = Z3_ast(null[NoneType]())
+        var ok = self._owner[].api[].Z3_model_eval(
+            self._owner[].ctx, self._raw, ast._raw, model_completion, Pointer(to=out_raw)
+        )
+        if not ok or out_raw.is_null():
+            return None
+        return Ast(self._owner, out_raw)
+
+    def get_bool(self, ast: Ast) raises -> Optional[Bool]:
+        var ev = self.eval(ast, model_completion=True)
+        if ev:
+            return ev.value().as_bool()
+        return None
+
+    def get_integer(self, ast: Ast) raises -> Optional[Integer]:
+        var ev = self.eval(ast, model_completion=True)
+        if ev:
+            return ev.value().as_integer()
+        return None
+
+    def get_rational(self, ast: Ast) raises -> Optional[Rational]:
+        var ev = self.eval(ast, model_completion=True)
+        if ev:
+            return ev.value().as_rational()
+        return None
+
+    def num_consts(self) raises -> Int:
+        return Int(self._owner[].api[].Z3_model_get_num_consts(self._owner[].ctx, self._raw))
+
+    def const_decl(self, index: Int) raises -> FuncDecl:
+        return FuncDecl(self._owner, self._owner[].api[].Z3_model_get_const_decl(self._owner[].ctx, self._raw, to_c_uint32(index)))
+
+    def to_string(self) raises -> String:
+        return to_string(self._owner[].api[].Z3_model_to_string(self._owner[].ctx, self._raw))
+
+{auto_block("Model")}''',
+    )
+
+    optimize_struct = _emit_rc_struct(
+        "Optimize", "Z3_optimize", snap,
+        "RAII Z3 optimization solver (`maximize`, `minimize`, soft assertions).",
+        f'''    @staticmethod
+    def create(ctx: Context) raises -> Optimize:
+        var raw = ctx._owner[].api[].Z3_mk_optimize(ctx._owner[].ctx)
+        return Optimize(ctx._owner, raw)
+
+    def set_params(self, params: Params) raises:
+        self._owner[].api[].Z3_optimize_set_params(self._owner[].ctx, self._raw, params._raw)
+
+    def set_timeout_ms(self, ms: Int) raises:
+        var p = Params(self._owner, self._owner[].api[].Z3_mk_params(self._owner[].ctx))
+        p.set_uint("timeout", ms)
+        self.set_params(p)
+
+    def push(self) raises:
+        self._owner[].api[].Z3_optimize_push(self._owner[].ctx, self._raw)
+
+    def pop(self) raises:
+        self._owner[].api[].Z3_optimize_pop(self._owner[].ctx, self._raw)
+
+    def assert_formula(self, formula: Ast) raises:
+        self._owner[].api[].Z3_optimize_assert(self._owner[].ctx, self._raw, formula._raw)
+
+    def assert_soft(self, formula: Ast, weight: String = "1", group: String = "") raises -> Int:
+        var wb = c_bytes(weight)
+        var gsym = self._owner[].api[].Z3_mk_string_symbol(self._owner[].ctx, c_bytes(group).unsafe_ptr())
+        return Int(self._owner[].api[].Z3_optimize_assert_soft(self._owner[].ctx, self._raw, formula._raw, wb.unsafe_ptr(), gsym))
+
+    def maximize(self, expr: Ast) raises -> Int:
+        return Int(self._owner[].api[].Z3_optimize_maximize(self._owner[].ctx, self._raw, expr._raw))
+
+    def minimize(self, expr: Ast) raises -> Int:
+        return Int(self._owner[].api[].Z3_optimize_minimize(self._owner[].ctx, self._raw, expr._raw))
+
+    def check(self) raises -> CheckResult:
+        var res = self._owner[].api[].Z3_optimize_check(self._owner[].ctx, self._raw, UInt32(0), null[Z3_ast]())
+        return _lbool_to_check(res)
+
+    def get_model(self) raises -> Optional[Model]:
+        var m = self._owner[].api[].Z3_optimize_get_model(self._owner[].ctx, self._raw)
+        if m.is_null():
+            return None
+        return Model(self._owner, m)
+
+    def get_lower(self, handle: Int) raises -> Ast:
+        return Ast(self._owner, self._owner[].api[].Z3_optimize_get_lower(self._owner[].ctx, self._raw, to_c_uint32(handle)))
+
+    def get_upper(self, handle: Int) raises -> Ast:
+        return Ast(self._owner, self._owner[].api[].Z3_optimize_get_upper(self._owner[].ctx, self._raw, to_c_uint32(handle)))
+
+    def to_string(self) raises -> String:
+        return to_string(self._owner[].api[].Z3_optimize_to_string(self._owner[].ctx, self._raw))
+
+{auto_block("Optimize")}''',
+    )
+
+    rcf_struct = _emit_rc_struct(
+        "RcfNum", "Z3_rcf_num", snap,
+        "RAII Z3 Real Closed Field number (rationals, real algebraic roots, `pi`, `e`, infinitesimals).",
+        f'''    def to_string(self, compact: Bool = True, html: Bool = False) raises -> String:
+        return to_string(self._owner[].api[].Z3_rcf_num_to_string(self._owner[].ctx, self._raw, compact, html))
+
+    def to_decimal(self, prec: Int = 15) raises -> String:
+        return to_string(self._owner[].api[].Z3_rcf_num_to_decimal_string(self._owner[].ctx, self._raw, to_c_uint32(prec)))
+
+    def numerator_denominator(self) raises -> Tuple[RcfNum, RcfNum]:
+        """Split a rational/extended RCF number into `(numerator, denominator)`."""
+        var n_raw = Z3_rcf_num(null[NoneType]())
+        var d_raw = Z3_rcf_num(null[NoneType]())
+        self._owner[].api[].Z3_rcf_get_numerator_denominator(
+            self._owner[].ctx, self._raw, Pointer(to=n_raw), Pointer(to=d_raw)
+        )
+        return (RcfNum(self._owner, n_raw), RcfNum(self._owner, d_raw))
+
+    def interval(self) raises -> Tuple[Int32, Bool, Bool, RcfNum, Bool, Bool, RcfNum]:
+        """Return isolating interval `(status, lo_inf, lo_open, lo, hi_inf, hi_open, hi)`."""
+        var lo_inf: UInt8 = 0
+        var lo_open: UInt8 = 0
+        var lo_raw = Z3_rcf_num(null[NoneType]())
+        var hi_inf: UInt8 = 0
+        var hi_open: UInt8 = 0
+        var hi_raw = Z3_rcf_num(null[NoneType]())
+        var st = self._owner[].api[].Z3_rcf_interval(
+            self._owner[].ctx, self._raw,
+            Pointer(to=lo_inf), Pointer(to=lo_open), Pointer(to=lo_raw),
+            Pointer(to=hi_inf), Pointer(to=hi_open), Pointer(to=hi_raw),
+        )
+        return (st, lo_inf != 0, lo_open != 0, RcfNum(self._owner, lo_raw), hi_inf != 0, hi_open != 0, RcfNum(self._owner, hi_raw))
+
+    @staticmethod
+    def mk_roots(ctx: Context, coeffs: List[RcfNum]) raises -> List[RcfNum]:
+        """Isolate all real roots of `coeffs[0] + coeffs[1]*x + ... + coeffs[n-1]*x^(n-1)`."""
+        var n = len(coeffs)
+        var raw_a = List[Z3_rcf_num](capacity=n)
+        var raw_roots = List[Z3_rcf_num](capacity=n)
+        for i in range(n):
+            raw_a.append(coeffs[i]._raw)
+            raw_roots.append(Z3_rcf_num(null[NoneType]()))
+        var count = Int(
+            ctx._owner[].api[].Z3_rcf_mk_roots(
+                ctx._owner[].ctx, to_c_uint32(n), raw_a.unsafe_ptr(), raw_roots.unsafe_ptr()
+            )
+        )
+        var out = List[RcfNum](capacity=count)
+        for i in range(count):
+            out.append(RcfNum(ctx._owner, raw_roots[i]))
+        return out^
+
+{auto_block("RcfNum")}''',
+    )
 
     code = f'''# Generated by bindgen.gen_api from the Z3 {version} API snapshot. Do not edit.
 # Regenerate with `pixi run generate`.
-"""Idiomatic Mojo 1.2 bindings to Z3 {version} (`libz3`) with exact `apn_mojo` interop.
+"""Complete idiomatic Mojo 1.2 bindings to Z3 {version} (`libz3`) with exact `apn_mojo` interop.
 
-Memory safety & error handling:
-  - `Context` registers `Z3_set_error_handler(ctx, NULL)` so API misuse never
-    aborts the process; every raw call checks `Z3_get_error_code` and raises a
-    Mojo `Error`.
-  - Every handle retains an `ArcPointer[_ContextOwner]`, guaranteeing that all
-    `*_dec_ref` / `Z3_rcf_del` destructors run strictly before `Z3_del_context`.
+Covers all 29 Z3 handle types and auto-generates safe Mojo methods across the
+entire Z3 C API (QF_NRA/nlsat, quantified NRA, FPA, BitVectors, Strings/Regex,
+Arrays, Datatypes, Algebraic numbers, Polynomials, Optimize, Fixedpoint/Spacer,
+Tactics, Probes, Simplifiers, and native Real Closed Fields `RcfNum`).
 """
 
 from std.memory import ArcPointer
 from apn_mojo import Integer, Rational
-from .enums import Lbool, SymbolKind, SortKind, AstKind, ErrorCode
-from ._c.ffi import c_bytes, to_string, null, is_null, to_c_int32, to_c_uint32
+from .enums import {enum_imports}
+from ._c.ffi import CChars, c_bytes, to_string, null, is_null, to_c_int32, to_c_uint32
 from ._c.raw import (
     CApiPtr, c_api,
-    Z3_context, Z3_symbol, Z3_sort, Z3_func_decl, Z3_ast, Z3_app,
-    Z3_params, Z3_tactic, Z3_goal, Z3_apply_result,
-    Z3_model, Z3_solver, Z3_optimize, Z3_rcf_num,
+    {raw_handles},
 )
 
 
@@ -215,6 +1131,62 @@ def _parse_rational_str(s: String) raises -> Optional[Rational]:
     return Rational(Integer(trimmed), Integer(1))
 
 
+# ---- Global Z3 functions ----
+
+def get_full_version() raises -> String:
+    """Return the full Z3 version string."""
+    return to_string(c_api()[].Z3_get_full_version())
+
+
+def get_version() raises -> Tuple[UInt32, UInt32, UInt32, UInt32]:
+    """Return Z3 `(major, minor, build_number, revision_number)`."""
+    var major: UInt32 = 0
+    var minor: UInt32 = 0
+    var build: UInt32 = 0
+    var rev: UInt32 = 0
+    c_api()[].Z3_get_version(Pointer(to=major), Pointer(to=minor), Pointer(to=build), Pointer(to=rev))
+    return (major, minor, build, rev)
+
+
+def global_param_get(param_id: String) raises -> Optional[String]:
+    """Read a global Z3 configuration parameter, or `None` if unset."""
+    var kb = c_bytes(param_id)
+    var out: CChars = null[Int8]()
+    var ok = c_api()[].Z3_global_param_get(kb.unsafe_ptr(), Pointer(to=out))
+    if not ok:
+        return None
+    return to_string(out)
+
+
+{auto_block("__global__")}
+
+
+struct Config(Movable):
+    """RAII Z3 configuration object passed to `Context.from_config`."""
+
+    var _api: CApiPtr
+    var _raw: Z3_config
+
+    def __init__(out self) raises:
+        self._api = c_api()
+        self._raw = self._api[].Z3_mk_config()
+
+    def __init__(out self, api: CApiPtr, raw: Z3_config):
+        self._api = api
+        self._raw = raw
+
+    def __deinit__(deinit self):
+        if not self._raw.is_null():
+            self._api[].Z3_del_config(self._raw)
+
+    def set_param_value(self, param_id: String, param_value: String) raises:
+        var kb = c_bytes(param_id)
+        var vb = c_bytes(param_value)
+        self._api[].Z3_set_param_value(self._raw, kb.unsafe_ptr(), vb.unsafe_ptr())
+
+{auto_block("Config")}
+
+
 struct _ContextOwner(Movable):
     """Reference-counted owner of a `Z3_context` and the process-wide `CApiPtr`."""
 
@@ -230,7 +1202,7 @@ struct _ContextOwner(Movable):
             self.api[].Z3_del_context(self.ctx)
 
 
-struct Symbol(Copyable, ImplicitlyCopyable, Movable, Equatable):
+struct Symbol(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
     """Z3 symbol handle (string or integer identifier)."""
 
     var _owner: ArcPointer[_ContextOwner]
@@ -247,6 +1219,9 @@ struct Symbol(Copyable, ImplicitlyCopyable, Movable, Equatable):
     def __eq__(self, other: Self) -> Bool:
         return self._raw == other._raw
 
+    def is_null(self) -> Bool:
+        return self._raw.is_null()
+
     def kind(self) raises -> SymbolKind:
         return self._owner[].api[].Z3_get_symbol_kind(self._owner[].ctx, self._raw)
 
@@ -255,9 +1230,15 @@ struct Symbol(Copyable, ImplicitlyCopyable, Movable, Equatable):
             return String(Int(self._owner[].api[].Z3_get_symbol_int(self._owner[].ctx, self._raw)))
         return to_string(self._owner[].api[].Z3_get_symbol_string(self._owner[].ctx, self._raw))
 
+    def write_to(self, mut writer: Some[Writer]):
+        try:
+            writer.write(self.to_string())
+        except:
+            writer.write("<Symbol>")
 
-struct Sort(Copyable, ImplicitlyCopyable, Movable, Equatable):
-    """Z3 sort handle (`Bool`, `Int`, `Real`, `BitVec`, `Array`, `String`, uninterpreted)."""
+
+struct Sort(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
+    """Z3 sort handle (`Bool`, `Int`, `Real`, `BitVec`, `Array`, `String`, `FPA`, datatypes)."""
 
     var _owner: ArcPointer[_ContextOwner]
     var _raw: Z3_sort
@@ -273,11 +1254,20 @@ struct Sort(Copyable, ImplicitlyCopyable, Movable, Equatable):
     def __eq__(self, other: Self) -> Bool:
         return self._raw == other._raw
 
+    def is_null(self) -> Bool:
+        return self._raw.is_null()
+
     def kind(self) raises -> SortKind:
         return self._owner[].api[].Z3_get_sort_kind(self._owner[].ctx, self._raw)
 
     def to_string(self) raises -> String:
         return to_string(self._owner[].api[].Z3_sort_to_string(self._owner[].ctx, self._raw))
+
+    def write_to(self, mut writer: Some[Writer]):
+        try:
+            writer.write(self.to_string())
+        except:
+            writer.write("<Sort>")
 
 
 struct FuncDecl(Copyable, ImplicitlyCopyable, Movable, Equatable):
@@ -297,6 +1287,9 @@ struct FuncDecl(Copyable, ImplicitlyCopyable, Movable, Equatable):
     def __eq__(self, other: Self) -> Bool:
         return self._raw == other._raw
 
+    def is_null(self) -> Bool:
+        return self._raw.is_null()
+
     def name(self) raises -> String:
         var sym = self._owner[].api[].Z3_get_decl_name(self._owner[].ctx, self._raw)
         return Symbol(self._owner, sym).to_string()
@@ -308,7 +1301,66 @@ struct FuncDecl(Copyable, ImplicitlyCopyable, Movable, Equatable):
         return Sort(self._owner, self._owner[].api[].Z3_get_range(self._owner[].ctx, self._raw))
 
 
-struct Ast(Copyable, ImplicitlyCopyable, Movable, Equatable):
+struct App(Copyable, ImplicitlyCopyable, Movable, Equatable):
+    """Z3 function application AST handle."""
+
+    var _owner: ArcPointer[_ContextOwner]
+    var _raw: Z3_app
+
+    def __init__(out self, owner: ArcPointer[_ContextOwner], raw: Z3_app):
+        self._owner = owner
+        self._raw = raw
+
+    def __init__(out self, *, copy: Self):
+        self._owner = copy._owner
+        self._raw = copy._raw
+
+    def __eq__(self, other: Self) -> Bool:
+        return self._raw == other._raw
+
+    def is_null(self) -> Bool:
+        return self._raw.is_null()
+
+
+struct Pattern(Copyable, ImplicitlyCopyable, Movable, Equatable):
+    """Z3 quantifier instantiation pattern handle."""
+
+    var _owner: ArcPointer[_ContextOwner]
+    var _raw: Z3_pattern
+
+    def __init__(out self, owner: ArcPointer[_ContextOwner], raw: Z3_pattern):
+        self._owner = owner
+        self._raw = raw
+
+    def __init__(out self, *, copy: Self):
+        self._owner = copy._owner
+        self._raw = copy._raw
+
+    def __eq__(self, other: Self) -> Bool:
+        return self._raw == other._raw
+
+    def is_null(self) -> Bool:
+        return self._raw.is_null()
+
+
+struct SolverCallback(Copyable, ImplicitlyCopyable, Movable):
+    """Borrowed handle passed by Z3 inside user-propagator callbacks."""
+
+    var _owner: ArcPointer[_ContextOwner]
+    var _raw: Z3_solver_callback
+
+    def __init__(out self, owner: ArcPointer[_ContextOwner], raw: Z3_solver_callback):
+        self._owner = owner
+        self._raw = raw
+
+    def __init__(out self, *, copy: Self):
+        self._owner = copy._owner
+        self._raw = copy._raw
+
+{auto_block("SolverCallback")}
+
+
+struct Ast(Copyable, ImplicitlyCopyable, Movable, Equatable, Writable):
     """Z3 AST term or formula handle."""
 
     var _owner: ArcPointer[_ContextOwner]
@@ -329,6 +1381,15 @@ struct Ast(Copyable, ImplicitlyCopyable, Movable, Equatable):
             return self._owner[].api[].Z3_is_eq_ast(self._owner[].ctx, self._raw, other._raw)
         except:
             return False
+
+    def is_null(self) -> Bool:
+        return self._raw.is_null()
+
+    def write_to(self, mut writer: Some[Writer]):
+        try:
+            writer.write(self.to_string())
+        except:
+            writer.write("<Ast>")
 
     def hash_code(self) raises -> UInt32:
         return self._owner[].api[].Z3_get_ast_hash(self._owner[].ctx, self._raw)
@@ -394,12 +1455,24 @@ struct Context(Copyable, Movable):
         api[].Z3_del_config(cfg)
         if ctx.is_null():
             raise Error("z3_mojo: Z3_mk_context returned NULL")
-        # Disable default aborting error handler; raw.mojo checks Z3_get_error_code.
         api[].Z3_set_error_handler(ctx, null[NoneType]())
         self._owner = ArcPointer(_ContextOwner(api, ctx))
 
+    def __init__(out self, owner: ArcPointer[_ContextOwner]):
+        self._owner = owner
+
     def __init__(out self, *, copy: Self):
         self._owner = copy._owner
+
+    @staticmethod
+    def from_config(cfg: Config) raises -> Context:
+        """Create a Context from an explicit `Config`."""
+        var api = c_api()
+        var ctx = api[].Z3_mk_context(cfg._raw)
+        if ctx.is_null():
+            raise Error("z3_mojo: Z3_mk_context returned NULL")
+        api[].Z3_set_error_handler(ctx, null[NoneType]())
+        return Context(ArcPointer(_ContextOwner(api, ctx)))
 
     def version(self) raises -> String:
         return to_string(self._owner[].api[].Z3_get_full_version())
@@ -419,7 +1492,7 @@ struct Context(Copyable, Movable):
     def mk_int_symbol(self, i: Int) raises -> Symbol:
         return Symbol(self._owner, self._owner[].api[].Z3_mk_int_symbol(self._owner[].ctx, to_c_int32(i)))
 
-    # ---- Sorts ----
+    # ---- Core Sorts & Constants ----
 
     def bool_sort(self) raises -> Sort:
         return Sort(self._owner, self._owner[].api[].Z3_mk_bool_sort(self._owner[].ctx))
@@ -441,8 +1514,6 @@ struct Context(Copyable, Movable):
 
     def uninterpreted_sort(self, name: String) raises -> Sort:
         return Sort(self._owner, self._owner[].api[].Z3_mk_uninterpreted_sort(self._owner[].ctx, self._mk_sym(name)))
-
-    # ---- Functions & Constants ----
 
     def mk_func_decl(self, name: String, domain: List[Sort], range_: Sort) raises -> FuncDecl:
         var dom = List[Z3_sort](capacity=len(domain))
@@ -495,8 +1566,15 @@ struct Context(Copyable, Movable):
         var sb = c_bytes(String(val))
         return Ast(self._owner, self._owner[].api[].Z3_mk_numeral(self._owner[].ctx, sb.unsafe_ptr(), isort))
 
+    def mk_numeral(self, numeral: String, sort: Sort) raises -> Ast:
+        var sb = c_bytes(numeral)
+        return Ast(self._owner, self._owner[].api[].Z3_mk_numeral(self._owner[].ctx, sb.unsafe_ptr(), sort._raw))
+
     def mk_real(self, val: Int) raises -> Ast:
         return Ast(self._owner, self._owner[].api[].Z3_mk_real_int64(self._owner[].ctx, Int64(val), Int64(1)))
+
+    def mk_real_frac(self, num: Int, den: Int) raises -> Ast:
+        return Ast(self._owner, self._owner[].api[].Z3_mk_real(self._owner[].ctx, to_c_int32(num), to_c_int32(den)))
 
     def mk_real(self, val: Rational) raises -> Ast:
         """Create an exact arbitrary-precision Z3 Real numeral from `apn_mojo.Rational`."""
@@ -515,7 +1593,7 @@ struct Context(Copyable, Movable):
         var bvs = self.bv_sort(width)
         return Ast(self._owner, self._owner[].api[].Z3_mk_int64(self._owner[].ctx, Int64(val), bvs._raw))
 
-    # ---- Arithmetic ----
+    # ---- Arithmetic, Relations, Boolean, BV, Arrays, Quantifiers ----
 
     def mk_neg(self, a: Ast) raises -> Ast:
         return Ast(self._owner, self._owner[].api[].Z3_mk_unary_minus(self._owner[].ctx, a._raw))
@@ -564,8 +1642,6 @@ struct Context(Copyable, Movable):
 
     def mk_is_int(self, a: Ast) raises -> Ast:
         return Ast(self._owner, self._owner[].api[].Z3_mk_is_int(self._owner[].ctx, a._raw))
-
-    # ---- Relations & Boolean Connectives ----
 
     def mk_eq(self, a: Ast, b: Ast) raises -> Ast:
         return Ast(self._owner, self._owner[].api[].Z3_mk_eq(self._owner[].ctx, a._raw, b._raw))
@@ -623,8 +1699,6 @@ struct Context(Copyable, Movable):
     def mk_ite(self, cond: Ast, then_t: Ast, else_t: Ast) raises -> Ast:
         return Ast(self._owner, self._owner[].api[].Z3_mk_ite(self._owner[].ctx, cond._raw, then_t._raw, else_t._raw))
 
-    # ---- BitVectors & Arrays ----
-
     def mk_bvadd(self, a: Ast, b: Ast) raises -> Ast:
         return Ast(self._owner, self._owner[].api[].Z3_mk_bvadd(self._owner[].ctx, a._raw, b._raw))
 
@@ -673,8 +1747,6 @@ struct Context(Copyable, Movable):
     def mk_store(self, arr: Ast, idx: Ast, val: Ast) raises -> Ast:
         return Ast(self._owner, self._owner[].api[].Z3_mk_store(self._owner[].ctx, arr._raw, idx._raw, val._raw))
 
-    # ---- Quantifiers ----
-
     def mk_forall(self, bound_consts: List[Ast], body: Ast) raises -> Ast:
         var apps = List[Z3_app](capacity=len(bound_consts))
         for i in range(len(bound_consts)):
@@ -695,6 +1767,152 @@ struct Context(Copyable, Movable):
         )
         return Ast(self._owner, raw)
 
+    # ---- Multi-out Datatype, Tuple, Enumeration, List, and String Helpers ----
+
+    def mk_list_sort(self, name: Symbol, elem_sort: Sort) raises -> Tuple[Sort, FuncDecl, FuncDecl, FuncDecl, FuncDecl, FuncDecl, FuncDecl]:
+        """Create a list sort returning `(sort, nil, is_nil, cons, is_cons, head, tail)`."""
+        var nil_d = Z3_func_decl(null[NoneType]())
+        var is_nil_d = Z3_func_decl(null[NoneType]())
+        var cons_d = Z3_func_decl(null[NoneType]())
+        var is_cons_d = Z3_func_decl(null[NoneType]())
+        var head_d = Z3_func_decl(null[NoneType]())
+        var tail_d = Z3_func_decl(null[NoneType]())
+        var s = self._owner[].api[].Z3_mk_list_sort(
+            self._owner[].ctx, name._raw, elem_sort._raw,
+            Pointer(to=nil_d), Pointer(to=is_nil_d), Pointer(to=cons_d),
+            Pointer(to=is_cons_d), Pointer(to=head_d), Pointer(to=tail_d),
+        )
+        return (
+            Sort(self._owner, s),
+            FuncDecl(self._owner, nil_d), FuncDecl(self._owner, is_nil_d),
+            FuncDecl(self._owner, cons_d), FuncDecl(self._owner, is_cons_d),
+            FuncDecl(self._owner, head_d), FuncDecl(self._owner, tail_d),
+        )
+
+    def mk_tuple_sort(self, name: Symbol, field_names: List[Symbol], field_sorts: List[Sort]) raises -> Tuple[Sort, FuncDecl, List[FuncDecl]]:
+        """Create a tuple sort returning `(sort, constructor_decl, projection_decls)`."""
+        if len(field_names) != len(field_sorts):
+            raise Error("z3_mojo: mismatched field_names and field_sorts lengths")
+        var n = len(field_names)
+        var fn_arr = List[Z3_symbol](capacity=n)
+        var fs_arr = List[Z3_sort](capacity=n)
+        var proj_arr = List[Z3_func_decl](capacity=n)
+        for i in range(n):
+            fn_arr.append(field_names[i]._raw)
+            fs_arr.append(field_sorts[i]._raw)
+            proj_arr.append(Z3_func_decl(null[NoneType]()))
+        var ctor = Z3_func_decl(null[NoneType]())
+        var s = self._owner[].api[].Z3_mk_tuple_sort(
+            self._owner[].ctx, name._raw, to_c_uint32(n),
+            fn_arr.unsafe_ptr(), fs_arr.unsafe_ptr(), Pointer(to=ctor), proj_arr.unsafe_ptr(),
+        )
+        var projs = List[FuncDecl](capacity=n)
+        for i in range(n):
+            projs.append(FuncDecl(self._owner, proj_arr[i]))
+        return (Sort(self._owner, s), FuncDecl(self._owner, ctor), projs^)
+
+    def mk_enumeration_sort(self, name: Symbol, enum_names: List[Symbol]) raises -> Tuple[Sort, List[FuncDecl], List[FuncDecl]]:
+        """Create an enumeration sort returning `(sort, const_decls, tester_decls)`."""
+        var n = len(enum_names)
+        var en_arr = List[Z3_symbol](capacity=n)
+        var const_arr = List[Z3_func_decl](capacity=n)
+        var test_arr = List[Z3_func_decl](capacity=n)
+        for i in range(n):
+            en_arr.append(enum_names[i]._raw)
+            const_arr.append(Z3_func_decl(null[NoneType]()))
+            test_arr.append(Z3_func_decl(null[NoneType]()))
+        var s = self._owner[].api[].Z3_mk_enumeration_sort(
+            self._owner[].ctx, name._raw, to_c_uint32(n),
+            en_arr.unsafe_ptr(), const_arr.unsafe_ptr(), test_arr.unsafe_ptr(),
+        )
+        var consts = List[FuncDecl](capacity=n)
+        var testers = List[FuncDecl](capacity=n)
+        for i in range(n):
+            consts.append(FuncDecl(self._owner, const_arr[i]))
+            testers.append(FuncDecl(self._owner, test_arr[i]))
+        return (Sort(self._owner, s), consts^, testers^)
+
+    def mk_datatype(self, name: Symbol, constructors: List[Constructor]) raises -> Sort:
+        """Create an algebraic datatype sort from a list of `Constructor`s."""
+        var n = len(constructors)
+        var arr = List[Z3_constructor](capacity=n)
+        for i in range(n):
+            arr.append(constructors[i]._raw)
+        return Sort(self._owner, self._owner[].api[].Z3_mk_datatype(self._owner[].ctx, name._raw, to_c_uint32(n), arr.unsafe_ptr()))
+
+    def mk_polymorphic_datatype(self, name: Symbol, parameters: List[Sort], constructors: List[Constructor]) raises -> Sort:
+        """Create a polymorphic algebraic datatype sort."""
+        var np = len(parameters)
+        var nc = len(constructors)
+        var parr = List[Z3_sort](capacity=np)
+        for i in range(np):
+            parr.append(parameters[i]._raw)
+        var carr = List[Z3_constructor](capacity=nc)
+        for i in range(nc):
+            carr.append(constructors[i]._raw)
+        return Sort(
+            self._owner,
+            self._owner[].api[].Z3_mk_polymorphic_datatype(
+                self._owner[].ctx, name._raw, to_c_uint32(np), parr.unsafe_ptr(), to_c_uint32(nc), carr.unsafe_ptr()
+            ),
+        )
+
+    def mk_datatypes(self, sort_names: List[Symbol], constructor_lists: List[ConstructorList]) raises -> List[Sort]:
+        """Create mutually recursive algebraic datatype sorts."""
+        if len(sort_names) != len(constructor_lists):
+            raise Error("z3_mojo: mismatched sort_names and constructor_lists lengths")
+        var n = len(sort_names)
+        var sn_arr = List[Z3_symbol](capacity=n)
+        var s_arr = List[Z3_sort](capacity=n)
+        var cl_arr = List[Z3_constructor_list](capacity=n)
+        for i in range(n):
+            sn_arr.append(sort_names[i]._raw)
+            s_arr.append(Z3_sort(null[NoneType]()))
+            cl_arr.append(constructor_lists[i]._raw)
+        self._owner[].api[].Z3_mk_datatypes(
+            self._owner[].ctx, to_c_uint32(n), sn_arr.unsafe_ptr(), s_arr.unsafe_ptr(), cl_arr.unsafe_ptr()
+        )
+        var out = List[Sort](capacity=n)
+        for i in range(n):
+            out.append(Sort(self._owner, s_arr[i]))
+        return out^
+
+    def query_constructor(self, constr: Constructor, num_fields: Int) raises -> Tuple[FuncDecl, FuncDecl, List[FuncDecl]]:
+        """Query a datatype `Constructor` returning `(constructor_decl, tester_decl, accessor_decls)`."""
+        var c_decl = Z3_func_decl(null[NoneType]())
+        var t_decl = Z3_func_decl(null[NoneType]())
+        var acc_arr = List[Z3_func_decl](capacity=num_fields)
+        for _ in range(num_fields):
+            acc_arr.append(Z3_func_decl(null[NoneType]()))
+        self._owner[].api[].Z3_query_constructor(
+            self._owner[].ctx, constr._raw, to_c_uint32(num_fields),
+            Pointer(to=c_decl), Pointer(to=t_decl), acc_arr.unsafe_ptr(),
+        )
+        var accs = List[FuncDecl](capacity=num_fields)
+        for i in range(num_fields):
+            accs.append(FuncDecl(self._owner, acc_arr[i]))
+        return (FuncDecl(self._owner, c_decl), FuncDecl(self._owner, t_decl), accs^)
+
+    def get_lstring(self, s: Ast) raises -> List[UInt8]:
+        """Extract raw byte contents (preserving embedded NULs) of a Z3 string numeral."""
+        var length: UInt32 = 0
+        var ptr = self._owner[].api[].Z3_get_lstring(self._owner[].ctx, s._raw, Pointer(to=length))
+        var out = List[UInt8](capacity=Int(length))
+        if not is_null(ptr):
+            for i in range(Int(length)):
+                out.append(UInt8(ptr[unsafe_offset=i]))
+        return out^
+
+    def get_string_contents(self, s: Ast) raises -> List[UInt32]:
+        """Extract Unicode code points of a Z3 string numeral."""
+        var length = Int(self._owner[].api[].Z3_get_string_length(self._owner[].ctx, s._raw))
+        var out = List[UInt32](capacity=length)
+        for _ in range(length):
+            out.append(UInt32(0))
+        if length > 0:
+            self._owner[].api[].Z3_get_string_contents(self._owner[].ctx, s._raw, to_c_uint32(length), out.unsafe_ptr())
+        return out^
+
     # ---- RCF Numerals ----
 
     def mk_rcf_rational(self, val: Rational) raises -> RcfNum:
@@ -712,128 +1930,20 @@ struct Context(Copyable, Movable):
 
     def mk_rcf_infinitesimal(self) raises -> RcfNum:
         return RcfNum(self._owner, self._owner[].api[].Z3_rcf_mk_infinitesimal(self._owner[].ctx))
-{params_hdr}
-    @staticmethod
-    def create(ctx: Context) raises -> Params:
-        var raw = ctx._owner[].api[].Z3_mk_params(ctx._owner[].ctx)
-        return Params(ctx._owner, raw)
 
-    def set_bool(self, key: String, val: Bool) raises:
-        var kb = c_bytes(key)
-        var sym = self._owner[].api[].Z3_mk_string_symbol(self._owner[].ctx, kb.unsafe_ptr())
-        self._owner[].api[].Z3_params_set_bool(self._owner[].ctx, self._raw, sym, val)
+    # ---- Auto-generated Context API (FPA, BV, Strings/Regex, Sets, Algebraic, Polynomials, AST inspection, QE) ----
 
-    def set_uint(self, key: String, val: Int) raises:
-        var kb = c_bytes(key)
-        var sym = self._owner[].api[].Z3_mk_string_symbol(self._owner[].ctx, kb.unsafe_ptr())
-        self._owner[].api[].Z3_params_set_uint(self._owner[].ctx, self._raw, sym, to_c_uint32(val))
+{auto_block("Context")}
 
-    def set_double(self, key: String, val: Float64) raises:
-        var kb = c_bytes(key)
-        var sym = self._owner[].api[].Z3_mk_string_symbol(self._owner[].ctx, kb.unsafe_ptr())
-        self._owner[].api[].Z3_params_set_double(self._owner[].ctx, self._raw, sym, val)
+{params_struct}
 
-    def set_symbol(self, key: String, val: String) raises:
-        var kb = c_bytes(key)
-        var vb = c_bytes(val)
-        var ksym = self._owner[].api[].Z3_mk_string_symbol(self._owner[].ctx, kb.unsafe_ptr())
-        var vsym = self._owner[].api[].Z3_mk_string_symbol(self._owner[].ctx, vb.unsafe_ptr())
-        self._owner[].api[].Z3_params_set_symbol(self._owner[].ctx, self._raw, ksym, vsym)
+{goal_struct}
 
-    def to_string(self) raises -> String:
-        return to_string(self._owner[].api[].Z3_params_to_string(self._owner[].ctx, self._raw))
-{goal_hdr}
-    @staticmethod
-    def create(ctx: Context, models: Bool = True, unsat_cores: Bool = False, proofs: Bool = False) raises -> Goal:
-        var raw = ctx._owner[].api[].Z3_mk_goal(ctx._owner[].ctx, models, unsat_cores, proofs)
-        return Goal(ctx._owner, raw)
+{apply_result_struct}
 
-    def assert_formula(self, formula: Ast) raises:
-        self._owner[].api[].Z3_goal_assert(self._owner[].ctx, self._raw, formula._raw)
+{tactic_struct}
 
-    def size(self) raises -> Int:
-        return Int(self._owner[].api[].Z3_goal_size(self._owner[].ctx, self._raw))
-
-    def formula(self, index: Int) raises -> Ast:
-        return Ast(self._owner, self._owner[].api[].Z3_goal_formula(self._owner[].ctx, self._raw, to_c_uint32(index)))
-
-    def to_string(self) raises -> String:
-        return to_string(self._owner[].api[].Z3_goal_to_string(self._owner[].ctx, self._raw))
-{apply_res_hdr}
-    def num_subgoals(self) raises -> Int:
-        return Int(self._owner[].api[].Z3_apply_result_get_num_subgoals(self._owner[].ctx, self._raw))
-
-    def subgoal(self, index: Int) raises -> Goal:
-        var raw = self._owner[].api[].Z3_apply_result_get_subgoal(self._owner[].ctx, self._raw, to_c_uint32(index))
-        return Goal(self._owner, raw)
-{tactic_hdr}
-    @staticmethod
-    def create(ctx: Context, name: String) raises -> Tactic:
-        var nb = c_bytes(name)
-        var raw = ctx._owner[].api[].Z3_mk_tactic(ctx._owner[].ctx, nb.unsafe_ptr())
-        return Tactic(ctx._owner, raw)
-
-    def and_then(self, other: Tactic) raises -> Tactic:
-        var raw = self._owner[].api[].Z3_tactic_and_then(self._owner[].ctx, self._raw, other._raw)
-        return Tactic(self._owner, raw)
-
-    def or_else(self, other: Tactic) raises -> Tactic:
-        var raw = self._owner[].api[].Z3_tactic_or_else(self._owner[].ctx, self._raw, other._raw)
-        return Tactic(self._owner, raw)
-
-    def try_for(self, ms: Int) raises -> Tactic:
-        var raw = self._owner[].api[].Z3_tactic_try_for(self._owner[].ctx, self._raw, to_c_uint32(ms))
-        return Tactic(self._owner, raw)
-
-    def with_params(self, params: Params) raises -> Tactic:
-        var raw = self._owner[].api[].Z3_tactic_using_params(self._owner[].ctx, self._raw, params._raw)
-        return Tactic(self._owner, raw)
-
-    def apply(self, goal: Goal) raises -> ApplyResult:
-        var raw = self._owner[].api[].Z3_tactic_apply(self._owner[].ctx, self._raw, goal._raw)
-        return ApplyResult(self._owner, raw)
-
-    def to_solver(self) raises -> Solver:
-        var raw = self._owner[].api[].Z3_mk_solver_from_tactic(self._owner[].ctx, self._raw)
-        return Solver(self._owner, raw, is_tactic=True)
-{model_hdr}
-    def eval(self, ast: Ast, model_completion: Bool = True) raises -> Optional[Ast]:
-        if self._raw.is_null():
-            return None
-        var out_raw = Z3_ast(null[NoneType]())
-        var ok = self._owner[].api[].Z3_model_eval(
-            self._owner[].ctx, self._raw, ast._raw, model_completion, Pointer(to=out_raw)
-        )
-        if not ok or out_raw.is_null():
-            return None
-        return Ast(self._owner, out_raw)
-
-    def get_bool(self, ast: Ast) raises -> Optional[Bool]:
-        var ev = self.eval(ast, model_completion=True)
-        if ev:
-            return ev.value().as_bool()
-        return None
-
-    def get_integer(self, ast: Ast) raises -> Optional[Integer]:
-        var ev = self.eval(ast, model_completion=True)
-        if ev:
-            return ev.value().as_integer()
-        return None
-
-    def get_rational(self, ast: Ast) raises -> Optional[Rational]:
-        var ev = self.eval(ast, model_completion=True)
-        if ev:
-            return ev.value().as_rational()
-        return None
-
-    def num_consts(self) raises -> Int:
-        return Int(self._owner[].api[].Z3_model_get_num_consts(self._owner[].ctx, self._raw))
-
-    def const_decl(self, index: Int) raises -> FuncDecl:
-        return FuncDecl(self._owner, self._owner[].api[].Z3_model_get_const_decl(self._owner[].ctx, self._raw, to_c_uint32(index)))
-
-    def to_string(self) raises -> String:
-        return to_string(self._owner[].api[].Z3_model_to_string(self._owner[].ctx, self._raw))
+{model_struct}
 
 
 struct Solver(Movable):
@@ -860,6 +1970,9 @@ struct Solver(Movable):
     def __deinit__(deinit self):
         if not self._raw.is_null():
             self._owner[].api[].{snap["handles"]["Z3_solver"]["dec_ref"]}(self._owner[].ctx, self._raw)
+
+    def is_null(self) -> Bool:
+        return self._raw.is_null()
 
     @staticmethod
     def for_logic(ctx: Context, logic: String) raises -> Solver:
@@ -968,164 +2081,78 @@ struct Solver(Movable):
 
     def reason_unknown(self) raises -> String:
         return to_string(self._owner[].api[].Z3_solver_get_reason_unknown(self._owner[].ctx, self._raw))
-{optimize_hdr}
-    @staticmethod
-    def create(ctx: Context) raises -> Optimize:
-        var raw = ctx._owner[].api[].Z3_mk_optimize(ctx._owner[].ctx)
-        return Optimize(ctx._owner, raw)
 
-    def set_params(self, params: Params) raises:
-        self._owner[].api[].Z3_optimize_set_params(self._owner[].ctx, self._raw, params._raw)
-
-    def set_timeout_ms(self, ms: Int) raises:
-        var p = Params(self._owner, self._owner[].api[].Z3_mk_params(self._owner[].ctx))
-        p.set_uint("timeout", ms)
-        self.set_params(p)
-
-    def push(self) raises:
-        self._owner[].api[].Z3_optimize_push(self._owner[].ctx, self._raw)
-
-    def pop(self) raises:
-        self._owner[].api[].Z3_optimize_pop(self._owner[].ctx, self._raw)
-
-    def assert_formula(self, formula: Ast) raises:
-        self._owner[].api[].Z3_optimize_assert(self._owner[].ctx, self._raw, formula._raw)
-
-    def assert_soft(self, formula: Ast, weight: String = "1", group: String = "") raises -> Int:
-        var wb = c_bytes(weight)
-        var gsym = self._owner[].api[].Z3_mk_string_symbol(self._owner[].ctx, c_bytes(group).unsafe_ptr())
-        return Int(self._owner[].api[].Z3_optimize_assert_soft(self._owner[].ctx, self._raw, formula._raw, wb.unsafe_ptr(), gsym))
-
-    def maximize(self, expr: Ast) raises -> Int:
-        return Int(self._owner[].api[].Z3_optimize_maximize(self._owner[].ctx, self._raw, expr._raw))
-
-    def minimize(self, expr: Ast) raises -> Int:
-        return Int(self._owner[].api[].Z3_optimize_minimize(self._owner[].ctx, self._raw, expr._raw))
-
-    def check(self) raises -> CheckResult:
-        var res = self._owner[].api[].Z3_optimize_check(self._owner[].ctx, self._raw, UInt32(0), null[Z3_ast]())
-        return _lbool_to_check(res)
-
-    def get_model(self) raises -> Optional[Model]:
-        var m = self._owner[].api[].Z3_optimize_get_model(self._owner[].ctx, self._raw)
-        if m.is_null():
-            return None
-        return Model(self._owner, m)
-
-    def get_lower(self, handle: Int) raises -> Ast:
-        return Ast(self._owner, self._owner[].api[].Z3_optimize_get_lower(self._owner[].ctx, self._raw, to_c_uint32(handle)))
-
-    def get_upper(self, handle: Int) raises -> Ast:
-        return Ast(self._owner, self._owner[].api[].Z3_optimize_get_upper(self._owner[].ctx, self._raw, to_c_uint32(handle)))
-
-    def to_string(self) raises -> String:
-        return to_string(self._owner[].api[].Z3_optimize_to_string(self._owner[].ctx, self._raw))
-{rcf_hdr}
-    def add(self, other: RcfNum) raises -> RcfNum:
-        return RcfNum(self._owner, self._owner[].api[].Z3_rcf_add(self._owner[].ctx, self._raw, other._raw))
-
-    def sub(self, other: RcfNum) raises -> RcfNum:
-        return RcfNum(self._owner, self._owner[].api[].Z3_rcf_sub(self._owner[].ctx, self._raw, other._raw))
-
-    def mul(self, other: RcfNum) raises -> RcfNum:
-        return RcfNum(self._owner, self._owner[].api[].Z3_rcf_mul(self._owner[].ctx, self._raw, other._raw))
-
-    def div(self, other: RcfNum) raises -> RcfNum:
-        return RcfNum(self._owner, self._owner[].api[].Z3_rcf_div(self._owner[].ctx, self._raw, other._raw))
-
-    def neg(self) raises -> RcfNum:
-        return RcfNum(self._owner, self._owner[].api[].Z3_rcf_neg(self._owner[].ctx, self._raw))
-
-    def inv(self) raises -> RcfNum:
-        return RcfNum(self._owner, self._owner[].api[].Z3_rcf_inv(self._owner[].ctx, self._raw))
-
-    def power(self, k: Int) raises -> RcfNum:
-        return RcfNum(self._owner, self._owner[].api[].Z3_rcf_power(self._owner[].ctx, self._raw, to_c_uint32(k)))
-
-    def lt(self, other: RcfNum) raises -> Bool:
-        return self._owner[].api[].Z3_rcf_lt(self._owner[].ctx, self._raw, other._raw)
-
-    def le(self, other: RcfNum) raises -> Bool:
-        return self._owner[].api[].Z3_rcf_le(self._owner[].ctx, self._raw, other._raw)
-
-    def gt(self, other: RcfNum) raises -> Bool:
-        return self._owner[].api[].Z3_rcf_gt(self._owner[].ctx, self._raw, other._raw)
-
-    def ge(self, other: RcfNum) raises -> Bool:
-        return self._owner[].api[].Z3_rcf_ge(self._owner[].ctx, self._raw, other._raw)
-
-    def eq(self, other: RcfNum) raises -> Bool:
-        return self._owner[].api[].Z3_rcf_eq(self._owner[].ctx, self._raw, other._raw)
-
-    def is_rational(self) raises -> Bool:
-        return self._owner[].api[].Z3_rcf_is_rational(self._owner[].ctx, self._raw)
-
-    def is_algebraic(self) raises -> Bool:
-        return self._owner[].api[].Z3_rcf_is_algebraic(self._owner[].ctx, self._raw)
-
-    def is_infinitesimal(self) raises -> Bool:
-        return self._owner[].api[].Z3_rcf_is_infinitesimal(self._owner[].ctx, self._raw)
-
-    def is_transcendental(self) raises -> Bool:
-        return self._owner[].api[].Z3_rcf_is_transcendental(self._owner[].ctx, self._raw)
-
-    def to_string(self, compact: Bool = True, html: Bool = False) raises -> String:
-        return to_string(self._owner[].api[].Z3_rcf_num_to_string(self._owner[].ctx, self._raw, compact, html))
-
-    def to_decimal(self, prec: Int = 15) raises -> String:
-        return to_string(self._owner[].api[].Z3_rcf_num_to_decimal_string(self._owner[].ctx, self._raw, to_c_uint32(prec)))
-
-    @staticmethod
-    def mk_roots(ctx: Context, coeffs: List[RcfNum]) raises -> List[RcfNum]:
-        """Isolate all real roots of `coeffs[0] + coeffs[1]*x + ... + coeffs[n-1]*x^(n-1)`."""
-        var n = len(coeffs)
-        var raw_a = List[Z3_rcf_num](capacity=n)
-        var raw_roots = List[Z3_rcf_num](capacity=n)
-        for i in range(n):
-            raw_a.append(coeffs[i]._raw)
-            raw_roots.append(Z3_rcf_num(null[NoneType]()))
-        var count = Int(
-            ctx._owner[].api[].Z3_rcf_mk_roots(
-                ctx._owner[].ctx, to_c_uint32(n), raw_a.unsafe_ptr(), raw_roots.unsafe_ptr()
-            )
-        )
-        var out = List[RcfNum](capacity=count)
-        for i in range(count):
-            out.append(RcfNum(ctx._owner, raw_roots[i]))
+    def get_levels(self, literals: AstVector) raises -> List[UInt32]:
+        """Return decision levels for each literal in `literals`."""
+        var n = Int(self._owner[].api[].Z3_ast_vector_size(self._owner[].ctx, literals._raw))
+        var out = List[UInt32](capacity=n)
+        for _ in range(n):
+            out.append(UInt32(0))
+        if n > 0:
+            self._owner[].api[].Z3_solver_get_levels(self._owner[].ctx, self._raw, literals._raw, to_c_uint32(n), out.unsafe_ptr())
         return out^
+
+    def get_implied_equalities(self, terms: List[Ast]) raises -> Tuple[CheckResult, List[UInt32]]:
+        """Partition `terms` into implied equality classes under the current solver assertions."""
+        var n = len(terms)
+        var t_arr = List[Z3_ast](capacity=n)
+        var c_arr = List[UInt32](capacity=n)
+        for i in range(n):
+            t_arr.append(terms[i]._raw)
+            c_arr.append(UInt32(0))
+        var res = self._owner[].api[].Z3_get_implied_equalities(
+            self._owner[].ctx, self._raw, to_c_uint32(n), t_arr.unsafe_ptr(), c_arr.unsafe_ptr()
+        )
+        return (_lbool_to_check(res), c_arr^)
+
+{auto_block("Solver")}
+
+{optimize_struct}
+
+{rcf_struct}
+
+{"".join(extra_structs)}
 '''
-    # Import Z3_pattern used by mk_forall / mk_exists
-    code = code.replace(
-        "Z3_context, Z3_symbol, Z3_sort, Z3_func_decl, Z3_ast, Z3_app,",
-        "Z3_context, Z3_symbol, Z3_sort, Z3_func_decl, Z3_ast, Z3_app, Z3_pattern,",
-    )
-    return code
+    return code, bindings
 
 
-def emit_init(snap):
+def emit_init(snap, ov):
     version = snap["z3"]["version"]
+    _, plans = classify_public(snap, ov)
     enum_names = ", ".join(sorted(info["mojo_name"] for info in snap["enums"].values()))
+    struct_names = ", ".join(sorted(HANDLE_STRUCTS.values()))
+    global_names = ["get_full_version", "get_version", "global_param_get"] + sorted(
+        p["method"] for p in plans.values() if p["owner"] == "__global__"
+    )
+    globals_str = ", ".join(global_names)
     return f'''# Generated by bindgen.gen_api from the Z3 {version} API snapshot. Do not edit.
 # Regenerate with `pixi run generate`.
-"""In-process Mojo 1.2 bindings to the Z3 {version} SMT solver C API (`libz3`)."""
+"""Complete in-process Mojo 1.2 bindings to the Z3 {version} SMT solver C API (`libz3`)."""
 
 from .api import (
-    Context, Symbol, Sort, FuncDecl, Ast,
-    Params, Goal, ApplyResult, Tactic,
-    Model, Solver, Optimize, RcfNum,
+    {struct_names},
     CheckResult, CHECK_SAT, CHECK_UNSAT, CHECK_UNKNOWN,
+    {globals_str},
 )
 from .enums import {enum_names}
+from ._c.raw import c_api, CApiPtr
 '''
 
 
 def main():
     snap = json.loads(config.SNAPSHOT_FILE.read_text(encoding="utf-8"))
+    ov = config.overrides()
+    api_text, bindings = emit_api(snap, ov)
+    init_text = emit_init(snap, ov)
     api_path = config.PACKAGE_DIR / "api.mojo"
     init_path = config.PACKAGE_DIR / "__init__.mojo"
-    api_path.write_text(emit_api(snap), encoding="utf-8")
-    init_path.write_text(emit_init(snap), encoding="utf-8")
-    print(f"Wrote {api_path.relative_to(config.ROOT)} and {init_path.relative_to(config.ROOT)} for Z3 {snap['z3']['version']}")
+    api_path.write_text(api_text, encoding="utf-8")
+    init_path.write_text(init_text, encoding="utf-8")
+    counts = {}
+    for b in bindings.values():
+        counts[b["status"]] = counts.get(b["status"], 0) + 1
+    summary = ", ".join(f"{k}={v}" for k, v in sorted(counts.items()))
+    print(f"Wrote {api_path.relative_to(config.ROOT)} and {init_path.relative_to(config.ROOT)} ({len(bindings)} C API functions: {summary})")
 
 
 if __name__ == "__main__":

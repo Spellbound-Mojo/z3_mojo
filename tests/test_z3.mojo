@@ -4,8 +4,8 @@ from std.testing import assert_true, assert_false, assert_equal, TestSuite
 from std.time import perf_counter_ns
 from apn_mojo import Integer, Rational
 from z3_mojo import (
-    Context, Solver, Ast, Params, Tactic, Goal, Optimize, RcfNum,
-    SortKind, AstKind, Lbool,
+    Context, Config, Solver, Ast, Params, Tactic, Goal, Optimize, RcfNum,
+    SortKind, AstKind, Lbool, get_version, global_param_set, global_param_get,
 )
 
 
@@ -299,6 +299,103 @@ def test_raii_lifetimes_and_error_handling() raises:
     assert_true(s_smt.check().is_sat())
     assert_equal(len(s_smt.assertions()), 2)
     print("  [PASS] RAII outliving-Context safety + Z3 error-to-Mojo-Error translation")
+
+
+def test_fpa_strings_and_regex() raises:
+    """Exercise auto-generated IEEE-754 FPA (`z3_fpa.h`) and Strings/Regex APIs."""
+    var ctx = Context()
+
+    # IEEE-754 double: 1.5 + 2.5 == 4.0 under RNE.
+    var f64 = ctx.mk_fpa_sort_64()
+    var rm = ctx.mk_fpa_rne()
+    var a = ctx.mk_fpa_numeral_double(1.5, f64)
+    var b = ctx.mk_fpa_numeral_double(2.5, f64)
+    var c = ctx.mk_fpa_numeral_double(4.0, f64)
+    var s = Solver(ctx)
+    s.assert_formula(ctx.mk_not(ctx.mk_fpa_eq(ctx.mk_fpa_add(rm, a, b), c)))
+    assert_true(s.check().is_unsat())
+
+    # Strings & regex: concat("mo", "jo") == "mojo" and matches ("mo"|"jo")*
+    var x = ctx.mk_const("s", ctx.string_sort())
+    var mo = ctx.mk_string("mo")
+    var jo = ctx.mk_string("jo")
+    var mojo = ctx.mk_string("mojo")
+    var s2 = Solver(ctx)
+    s2.assert_formula(ctx.mk_eq(x, ctx.mk_seq_concat([mo, jo])))
+    s2.assert_formula(ctx.mk_seq_contains(x, jo))
+    var re = ctx.mk_re_star(ctx.mk_re_union([ctx.mk_seq_to_re(mo), ctx.mk_seq_to_re(jo)]))
+    s2.assert_formula(ctx.mk_seq_in_re(x, re))
+    assert_true(s2.check().is_sat())
+    var m = s2.get_model()
+    assert_equal(ctx.get_string(m.value().eval(x).value()), "mojo")
+    assert_equal(len(ctx.get_string_contents(mojo)), 4)
+    print("  [PASS] Auto-generated IEEE-754 FPA + Strings/Regex APIs")
+
+
+def test_datatypes_algebraic_poly_and_fixedpoint() raises:
+    """Exercise auto-generated Tuples, Enums, Algebraic numbers, Polynomials, Fixedpoint, Stats, Config, Translate."""
+    # Global version & Config -> Context.from_config
+    var ver_t = get_version()
+    assert_equal(Int(ver_t[0]), 5)
+    assert_equal(Int(ver_t[1]), 3)
+    global_param_set("timeout", "5000")
+    assert_equal(global_param_get("timeout").value(), "5000")
+    global_param_set("timeout", "4294967295")
+
+    var cfg = Config()
+    cfg.set_param_value("model", "true")
+    var ctx = Context.from_config(cfg)
+
+    # Tuple & Enumeration sorts
+    var enum_res = ctx.mk_enumeration_sort(ctx.mk_symbol("Color"), [ctx.mk_symbol("Red"), ctx.mk_symbol("Blue")])
+    var red = ctx.mk_app(enum_res[1][0], List[Ast]())
+    var blue = ctx.mk_app(enum_res[1][1], List[Ast]())
+    var s_enum = Solver(ctx)
+    s_enum.assert_formula(ctx.mk_eq(red, blue))
+    assert_true(s_enum.check().is_unsat())
+
+    var tup_res = ctx.mk_tuple_sort(
+        ctx.mk_symbol("Pair"),
+        [ctx.mk_symbol("fst"), ctx.mk_symbol("snd")],
+        [ctx.int_sort(), ctx.int_sort()],
+    )
+    var pair = ctx.mk_app(tup_res[1], [ctx.mk_int(7), ctx.mk_int(9)])
+    var fst_p = ctx.mk_app(tup_res[2][0], [pair])
+    var s_tup = Solver(ctx)
+    s_tup.assert_formula(ctx.mk_not(ctx.mk_eq(fst_p, ctx.mk_int(7))))
+    assert_true(s_tup.check().is_unsat())
+    var stats = s_tup.get_statistics()
+    assert_true(Int(stats.size()) >= 0)
+
+    # Polynomial subresultants (`z3_polynomial.h`)
+    var vx = ctx.mk_real_const("vx")
+    var p1 = ctx.mk_sub(ctx.mk_mul(vx, vx), ctx.mk_real(1))
+    var p2 = ctx.mk_sub(vx, ctx.mk_real(1))
+    var subres = ctx.polynomial_subresultants(p1, p2, vx)
+    assert_true(Int(subres.size()) >= 1)
+
+    # AstMap, Probe, Fixedpoint
+    var amap = ctx.mk_ast_map()
+    amap.insert(vx, ctx.mk_real(42))
+    assert_true(amap.contains(vx))
+    assert_equal(amap.find(vx), ctx.mk_real(42))
+
+    var probe = ctx.mk_probe("num-consts")
+    var g = Goal.create(ctx)
+    g.assert_formula(ctx.mk_gt(vx, ctx.mk_real(0)))
+    assert_true(probe.apply(g) >= 1.0)
+
+    var fp = ctx.mk_fixedpoint()
+    var p_decl = ctx.mk_func_decl("P", [ctx.int_sort()], ctx.bool_sort())
+    fp.register_relation(p_decl)
+    fp.add_rule(ctx.mk_app(p_decl, [ctx.mk_int(1)]), ctx.mk_symbol("fact1"))
+    assert_equal(fp.query(ctx.mk_app(p_decl, [ctx.mk_int(1)])), Lbool.TRUE)
+
+    # Cross-context translation: translated AST retains target Context owner cleanly.
+    var ctx2 = Context()
+    var translated = ctx.translate(ctx.mk_gt(vx, ctx.mk_real(0)), ctx2)
+    assert_true(translated.to_string().byte_length() > 0)
+    print("  [PASS] Tuples, Enums, Polynomial subresultants, AstMap, Probe, Fixedpoint, Config, Translate")
 
 
 def main() raises:

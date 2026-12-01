@@ -9,6 +9,7 @@ becomes a C compile error instead of a silently wrong Mojo binding.
 Usage: python -m bindgen.c_headers
 """
 
+import ast
 import re
 import subprocess
 import sys
@@ -125,9 +126,67 @@ def _doc_before(raw_lines, lineno):
     return "\n".join(body).strip()
 
 
+def _scan_def_apis(include_dir):
+    """Extract all `def_API('Z3_...', RET, (...))` / `extra_API(...)` metadata across headers."""
+    out = {}
+    for rel in HEADERS:
+        text = (include_dir / rel).read_text(encoding="utf-8")
+        for m in re.finditer(r"\b(?:def_API|extra_API)\s*\(", text):
+            start = m.start()
+            i = m.end() - 1
+            depth = 0
+            while i < len(text):
+                ch = text[i]
+                if ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth -= 1
+                    if depth == 0:
+                        call_str = " ".join(text[start : i + 1].split())
+                        parsed = _parse_def_api_call(call_str)
+                        if parsed is not None:
+                            out[parsed["name"]] = parsed
+                        break
+                i += 1
+    return out
+
+
+def _parse_def_api_call(call_str):
+    """Parse a `def_API` / `extra_API` expression into structured parameter directions."""
+    try:
+        node = ast.parse(call_str, mode="eval").body
+    except SyntaxError:
+        return None
+    if not isinstance(node, ast.Call) or len(node.args) != 3:
+        return None
+    if not isinstance(node.args[0], ast.Constant) or not isinstance(node.args[0].value, str):
+        return None
+    name = node.args[0].value
+    ret_tag = ast.unparse(node.args[1])
+    params_node = node.args[2]
+    if not isinstance(params_node, (ast.Tuple, ast.List)):
+        return None
+    param_meta = []
+    for elt in params_node.elts:
+        if isinstance(elt, ast.Call) and isinstance(elt.func, ast.Name):
+            kind = elt.func.id.lstrip("_")  # in, out, in_array, out_array, inout_array, fnptr
+            if kind in ("in_array", "out_array", "inout_array") and len(elt.args) == 2:
+                len_idx = elt.args[0].value if isinstance(elt.args[0], ast.Constant) else None
+                tag = ast.unparse(elt.args[1])
+                param_meta.append({"dir": kind, "len_idx": len_idx, "tag": tag})
+            elif len(elt.args) >= 1:
+                param_meta.append({"dir": kind, "len_idx": None, "tag": ast.unparse(elt.args[0])})
+            else:
+                param_meta.append({"dir": kind, "len_idx": None, "tag": ""})
+        else:
+            param_meta.append({"dir": "in", "len_idx": None, "tag": ast.unparse(elt)})
+    return {"name": name, "ret_tag": ret_tag, "params": param_meta, "raw": call_str}
+
+
 def parse(include_dir=None):
-    """Parse all Z3_API function prototypes from the pinned headers."""
+    """Parse all Z3_API function prototypes and def_API metadata from the pinned headers."""
     include_dir = include_dir or config.INCLUDE_DIR
+    def_apis = _scan_def_apis(include_dir)
     records = []
     seen = set()
     for rel in HEADERS:
@@ -141,16 +200,25 @@ def parse(include_dir=None):
             seen.add(name)
             lineno = code.count("\n", 0, m.start())
             doc = _doc_before(raw_lines, lineno)
-            def_m = DEF_API_RE.search(doc)
-            deprecated = "deprecated" in doc.lower() or "\\deprecated" in doc.lower()
+            deprecated = "\\deprecated" in doc.lower() or "deprecated" in doc.lower()
+            params = _split_params(m.group(3))
+            da = def_apis.get(name)
+            if da and len(da["params"]) == len(params):
+                for p, meta in zip(params, da["params"]):
+                    p["dir"] = meta["dir"]
+                    if meta["len_idx"] is not None:
+                        p["len_idx"] = meta["len_idx"]
+            else:
+                for p in params:
+                    p["dir"] = "in"
             records.append(
                 {
                     "name": name,
                     "header": rel,
                     "returns": _normalize(m.group(1)),
-                    "params": _split_params(m.group(3)),
+                    "params": params,
                     "deprecated": deprecated,
-                    "def_api": def_m.group(0).strip() if def_m else None,
+                    "def_api": da["raw"] if da else None,
                     "doc": doc,
                 }
             )

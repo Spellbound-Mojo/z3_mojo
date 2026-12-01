@@ -9,9 +9,9 @@ Every exported function across Z3's nine C headers is checked against `z3.h` wit
 | Status | Count | Meaning |
 |---|---:|---|
 | `auto` | **618** | Generated public Mojo method or global function |
-| `manual` | **141** | Hand-written public wrapper (`apn_mojo`, overloads, multi-output calls) |
+| `manual` | **151** | Hand-written public wrapper (`apn_mojo`, overloads, multi-output calls) |
 | `lifecycle` | **40** | Automatic RAII `inc_ref`, `dec_ref`, `del`, or error-handler setup |
-| `excluded` | **18** | Kept raw-only (C callbacks or manual AST refcounting; callable via `c_api()`) |
+| `excluded` | **8** | Kept raw-only (C callbacks or manual AST refcounting; callable via `c_api()`) |
 | **Total** | **817** | **All 817 bound in `_c/raw.mojo`, 0 unresolved** |
 
 ## Breakdown by Header
@@ -19,11 +19,11 @@ Every exported function across Z3's nine C headers is checked against `z3.h` wit
 | Header | Total | `auto` | `manual` | `lifecycle` | `excluded` |
 |---|---:|---:|---:|---:|---:|
 | `z3_algebraic.h` | 21 | 21 | 0 | 0 | 0 |
-| `z3_api.h` | 585 | 423 | 118 | 31 | 13 |
+| `z3_api.h` | 585 | 423 | 127 | 31 | 4 |
 | `z3_ast_containers.h` | 21 | 17 | 0 | 4 | 0 |
 | `z3_fixedpoint.h` | 30 | 24 | 0 | 2 | 4 |
 | `z3_fpa.h` | 81 | 81 | 0 | 0 | 0 |
-| `z3_optimization.h` | 30 | 14 | 13 | 2 | 1 |
+| `z3_optimization.h` | 30 | 14 | 14 | 2 | 0 |
 | `z3_polynomial.h` | 1 | 1 | 0 | 0 | 0 |
 | `z3_rcf.h` | 37 | 26 | 10 | 1 | 0 |
 | `z3_spacer.h` | 11 | 11 | 0 | 0 | 0 |
@@ -41,14 +41,4 @@ These functions are fully bound in `z3_mojo._c.raw` (`from z3_mojo import c_api`
 | `Z3_fixedpoint_set_reduce_assign_callback` | Raw C callback registration; available via c_api() |
 | `Z3_inc_ref` | Manual AST refcounting for Z3_mk_context_rc; available via c_api() |
 | `Z3_mk_context_rc` | Public Context uses Z3_mk_context; manual AST RC is available via c_api() |
-| `Z3_optimize_register_model_eh` | Raw C callback registration (`void*` + `Z3_model_eh`); available via c_api() |
 | `Z3_set_proof_check_callback` | Raw C callback registration (`void*` + `Z3_proof_check_eh`); available via c_api() |
-| `Z3_solver_propagate_created` | Raw C user-propagator callback registration; available via c_api() |
-| `Z3_solver_propagate_decide` | Raw C user-propagator callback registration; available via c_api() |
-| `Z3_solver_propagate_diseq` | Raw C user-propagator callback registration; available via c_api() |
-| `Z3_solver_propagate_eq` | Raw C user-propagator callback registration; available via c_api() |
-| `Z3_solver_propagate_final` | Raw C user-propagator callback registration; available via c_api() |
-| `Z3_solver_propagate_fixed` | Raw C user-propagator callback registration; available via c_api() |
-| `Z3_solver_propagate_init` | Raw C user-propagator callback registration; available via c_api() |
-| `Z3_solver_propagate_on_binding` | Raw C user-propagator callback registration; available via c_api() |
-| `Z3_solver_register_on_clause` | Raw C callback registration (`void*` + `Z3_on_clause_eh`); available via c_api() |

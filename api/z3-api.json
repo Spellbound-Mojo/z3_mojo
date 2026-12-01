@@ -18353,8 +18353,8 @@
       "def_api": null,
       "library": "libz3",
       "public_binding": {
-        "status": "excluded",
-        "reason": "Raw C callback registration (`void*` + `Z3_model_eh`); available via c_api()"
+        "status": "manual",
+        "target": "Optimize.set_on_model"
       }
     },
     "Z3_optimize_set_initial_value": {
@@ -22417,8 +22417,8 @@
       "def_api": "def_API('Z3_solver_propagate_created', VOID, (_in(CONTEXT), _in(SOLVER), _fnptr(Z3_created_eh)))",
       "library": "libz3",
       "public_binding": {
-        "status": "excluded",
-        "reason": "Raw C user-propagator callback registration; available via c_api()"
+        "status": "manual",
+        "target": "Solver.set_propagator"
       }
     },
     "Z3_solver_propagate_decide": {
@@ -22448,8 +22448,8 @@
       "def_api": "def_API('Z3_solver_propagate_decide', VOID, (_in(CONTEXT), _in(SOLVER), _fnptr(Z3_decide_eh)))",
       "library": "libz3",
       "public_binding": {
-        "status": "excluded",
-        "reason": "Raw C user-propagator callback registration; available via c_api()"
+        "status": "manual",
+        "target": "Solver.set_propagator"
       }
     },
     "Z3_solver_propagate_declare": {
@@ -22523,8 +22523,8 @@
       "def_api": "def_API('Z3_solver_propagate_diseq', VOID, (_in(CONTEXT), _in(SOLVER), _fnptr(Z3_eq_eh)))",
       "library": "libz3",
       "public_binding": {
-        "status": "excluded",
-        "reason": "Raw C user-propagator callback registration; available via c_api()"
+        "status": "manual",
+        "target": "Solver.set_propagator"
       }
     },
     "Z3_solver_propagate_eq": {
@@ -22554,8 +22554,8 @@
       "def_api": "def_API('Z3_solver_propagate_eq', VOID, (_in(CONTEXT), _in(SOLVER), _fnptr(Z3_eq_eh)))",
       "library": "libz3",
       "public_binding": {
-        "status": "excluded",
-        "reason": "Raw C user-propagator callback registration; available via c_api()"
+        "status": "manual",
+        "target": "Solver.set_propagator"
       }
     },
     "Z3_solver_propagate_final": {
@@ -22585,8 +22585,8 @@
       "def_api": "def_API('Z3_solver_propagate_final', VOID, (_in(CONTEXT), _in(SOLVER), _fnptr(Z3_final_eh)))",
       "library": "libz3",
       "public_binding": {
-        "status": "excluded",
-        "reason": "Raw C user-propagator callback registration; available via c_api()"
+        "status": "manual",
+        "target": "Solver.set_propagator"
       }
     },
     "Z3_solver_propagate_fixed": {
@@ -22616,8 +22616,8 @@
       "def_api": "def_API('Z3_solver_propagate_fixed', VOID, (_in(CONTEXT), _in(SOLVER), _fnptr(Z3_fixed_eh)))",
       "library": "libz3",
       "public_binding": {
-        "status": "excluded",
-        "reason": "Raw C user-propagator callback registration; available via c_api()"
+        "status": "manual",
+        "target": "Solver.set_propagator"
       }
     },
     "Z3_solver_propagate_init": {
@@ -22665,8 +22665,8 @@
       "def_api": "def_API('Z3_solver_propagate_init', VOID, (_in(CONTEXT), _in(SOLVER), _in(VOID_PTR), _fnptr(Z3_push_eh), _fnptr(Z3_pop_eh), _fnptr(Z3_fresh_eh)))",
       "library": "libz3",
       "public_binding": {
-        "status": "excluded",
-        "reason": "Raw C user-propagator callback registration; available via c_api()"
+        "status": "manual",
+        "target": "Solver.set_propagator"
       }
     },
     "Z3_solver_propagate_on_binding": {
@@ -22696,8 +22696,8 @@
       "def_api": "def_API('Z3_solver_propagate_on_binding', VOID, (_in(CONTEXT), _in(SOLVER), _fnptr(Z3_on_binding_eh)))",
       "library": "libz3",
       "public_binding": {
-        "status": "excluded",
-        "reason": "Raw C user-propagator callback registration; available via c_api()"
+        "status": "manual",
+        "target": "Solver.set_propagator"
       }
     },
     "Z3_solver_propagate_register": {
@@ -22820,8 +22820,8 @@
       "def_api": "def_API('Z3_solver_register_on_clause', VOID, (_in(CONTEXT), _in(SOLVER), _in(VOID_PTR), _fnptr(Z3_on_clause_eh)))",
       "library": "libz3",
       "public_binding": {
-        "status": "excluded",
-        "reason": "Raw C callback registration (`void*` + `Z3_on_clause_eh`); available via c_api()"
+        "status": "manual",
+        "target": "Solver.register_on_clause"
       }
     },
     "Z3_solver_reset": {

@@ -59,24 +59,14 @@ functions = [
 functions = {}
 
 [public_exclude]
-# Functions intentionally kept raw-only (accessible via `z3_mojo.c_api()` / `z3_mojo._c.raw`)
-# because they accept raw C function pointers / `void*` user-context pointers or manage
-# manual AST reference counts incompatible with `Z3_mk_context`.
+# Functions intentionally kept raw-only (accessible via `z3_mojo.c` / `c_api()`)
+# because they manage manual AST reference counts incompatible with `Z3_mk_context`
+# or use raw C fixedpoint/proof callbacks.
 Z3_mk_context_rc = "Public Context uses Z3_mk_context; manual AST RC is available via c_api()"
 Z3_inc_ref = "Manual AST refcounting for Z3_mk_context_rc; available via c_api()"
 Z3_dec_ref = "Manual AST refcounting for Z3_mk_context_rc; available via c_api()"
 Z3_set_proof_check_callback = "Raw C callback registration (`void*` + `Z3_proof_check_eh`); available via c_api()"
-Z3_solver_register_on_clause = "Raw C callback registration (`void*` + `Z3_on_clause_eh`); available via c_api()"
-Z3_solver_propagate_init = "Raw C user-propagator callback registration; available via c_api()"
-Z3_solver_propagate_fixed = "Raw C user-propagator callback registration; available via c_api()"
-Z3_solver_propagate_final = "Raw C user-propagator callback registration; available via c_api()"
-Z3_solver_propagate_eq = "Raw C user-propagator callback registration; available via c_api()"
-Z3_solver_propagate_diseq = "Raw C user-propagator callback registration; available via c_api()"
-Z3_solver_propagate_created = "Raw C user-propagator callback registration; available via c_api()"
-Z3_solver_propagate_decide = "Raw C user-propagator callback registration; available via c_api()"
-Z3_solver_propagate_on_binding = "Raw C user-propagator callback registration; available via c_api()"
 Z3_fixedpoint_init = "Raw C `void*` state pointer for fixedpoint callbacks; available via c_api()"
 Z3_fixedpoint_set_reduce_assign_callback = "Raw C callback registration; available via c_api()"
 Z3_fixedpoint_set_reduce_app_callback = "Raw C callback registration; available via c_api()"
 Z3_fixedpoint_add_callback = "Raw C callback registration (`void*` + 3 handlers); available via c_api()"
-Z3_optimize_register_model_eh = "Raw C callback registration (`void*` + `Z3_model_eh`); available via c_api()"

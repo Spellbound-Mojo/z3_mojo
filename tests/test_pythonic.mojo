@@ -29,6 +29,7 @@ from z3_mojo import (
     RealVar,
     Reals,
     RealVector,
+    RealVarVector,
     BitVec,
     BitVecs,
     BitVecVector,
@@ -39,6 +40,8 @@ from z3_mojo import (
     AsArray,
     Map,
     Ext,
+    Update,
+    mk_not,
     FreshFunction,
     Var,
     get_var_index,
@@ -51,6 +54,7 @@ from z3_mojo import (
     simplify,
     substitute,
     substitute_vars,
+    substitute_funs,
     eq,
     set_param,
     set_option,
@@ -61,6 +65,13 @@ from z3_mojo import (
     probes,
     tactic_description,
     probe_description,
+    describe_tactics,
+    describe_probes,
+    num_simplifiers,
+    simplifier_name,
+    simplifier_description,
+    help_simplify,
+    simplify_param_descrs,
     solve_using,
     is_app,
     is_app_of,
@@ -79,10 +90,38 @@ from z3_mojo import (
     is_re,
     is_array,
     is_fp,
+    is_finite_set,
+    is_finite_domain,
+    is_fprm,
     is_int_value,
     is_rational_value,
     is_bv_value,
     is_string_value,
+    is_finite_domain_value,
+    is_fp_value,
+    is_fprm_value,
+    is_arith_sort,
+    is_array_sort,
+    is_bv_sort,
+    is_complex_sort,
+    is_finite_domain_sort,
+    is_finite_set_sort,
+    is_fp_sort,
+    is_fprm_sort,
+    is_K,
+    is_const_array,
+    is_as_array,
+    is_default,
+    is_map,
+    get_as_array_func,
+    get_map_func,
+    Singleton,
+    fpFPToFP,
+    fpToFPUnsigned,
+    DeclareTypeVar,
+    DatatypeSort,
+    DatatypeResult,
+    CreatePolymorphicDatatype,
     is_and,
     is_or,
     is_not,
@@ -1349,6 +1388,127 @@ def test_two_layer_c_module_and_full_python_surface() raises:
     var sfd = Solver(ctx)
     sfd.add(Eq(fv, FiniteDomainVal(2, fd)))
     assert_equal(sfd.check(), sat)
+
+
+def test_bucket4_remaining_python_helpers() raises:
+    var ctx = Context()
+
+    # 1. Sort & value predicates
+    assert_true(is_arith_sort(IntSort(ctx)) and is_arith_sort(RealSort(ctx)))
+    assert_false(is_arith_sort(BoolSort(ctx)))
+    assert_true(is_array_sort(ArraySort(IntSort(ctx), BoolSort(ctx))))
+    assert_true(is_bv_sort(BitVecSort(8, ctx)))
+    assert_true(is_complex_sort(ComplexSort(ctx)))
+    var fd_sort = FiniteDomainSort("FD5", 5, ctx)
+    assert_true(is_finite_domain_sort(fd_sort))
+    assert_true(is_finite_set_sort(FiniteSetSort(IntSort(ctx))))
+    assert_true(is_fp_sort(Float64Sort(ctx)))
+    var rm = RNE(ctx)
+    assert_true(is_fprm_sort(rm.sort()))
+    assert_true(is_fprm(rm) and is_fprm_value(rm))
+    var fd_x = Const("fd_x", fd_sort)
+    var fd_v = FiniteDomainVal(3, fd_sort)
+    assert_true(is_finite_domain(fd_x) and not is_finite_domain_value(fd_x))
+    assert_true(is_finite_domain(fd_v) and is_finite_domain_value(fd_v))
+    var fp_x = FP("fp_x", Float64Sort(ctx))
+    var fp_v = FPVal(Float64(1.5), Float64Sort(ctx))
+    assert_true(not is_fp_value(fp_x) and is_fp_value(fp_v))
+
+    # 2. Array inspection, Update, mk_not, RealVarVector, Singleton, FP aliases
+    var k0 = K(IntSort(ctx), IntVal(0, ctx))
+    assert_true(is_K(k0) and is_const_array(k0))
+    assert_true(is_default(Default(k0)))
+    var f = Function("f_b4", IntSort(ctx), IntSort(ctx))
+    var as_arr = AsArray(f)
+    assert_true(is_as_array(as_arr))
+    assert_equal(get_as_array_func(as_arr).name(), "f_b4")
+    var mapped = Map(f, k0)
+    assert_true(is_map(mapped))
+    assert_equal(get_map_func(mapped).name(), "f_b4")
+
+    var arr = Array("arr_b4", IntSort(ctx), IntSort(ctx))
+    var upd = Update(arr, 1, 42)
+    assert_true(is_store(upd))
+    var p = BoolVar("p_b4", ctx)
+    assert_true(is_not(mk_not(p)))
+    var rvec = RealVarVector("rv", 3, ctx)
+    assert_equal(len(rvec), 3)
+    assert_true(is_real(rvec[2]))
+
+    var sing = Singleton(IntVal(7, ctx))
+    assert_true(is_finite_set(sing))
+    assert_equal(simplify(FiniteSetSize(sing)).as_integer().value(), Integer(1))
+
+    var fp_from_u = fpToFPUnsigned(rm, BitVecVal(5, 32, ctx), Float64Sort(ctx))
+    var fp_conv = fpFPToFP(rm, FPVal(Float32(2.5), Float32Sort(ctx)), Float64Sort(ctx))
+    var sfp = Solver(ctx)
+    sfp.add(fpEQ(fp_from_u, FPVal(5, Float64Sort(ctx))), fpEQ(fp_conv, FPVal(Float64(2.5), Float64Sort(ctx))))
+    assert_equal(sfp.check(), sat)
+
+    # 3. Simplifier, tactic, and probe introspection + substitute_funs
+    var ns = num_simplifiers(ctx)
+    assert_true(ns > 0)
+    var sname = simplifier_name(0, ctx)
+    assert_true(sname.byte_length() > 0)
+    assert_true(simplifier_description(sname, ctx).byte_length() > 0)
+    assert_true(help_simplify(ctx).byte_length() > 0)
+    var sp = simplify_param_descrs(ctx)
+    assert_true(sp.size() > 0)
+    assert_true(describe_tactics(ctx).byte_length() > 20)
+    assert_true(describe_probes(ctx).byte_length() > 20)
+
+    var x = IntVar("x_b4", ctx)
+    var g = Function("g_b4", IntSort(ctx), IntSort(ctx))
+    var expr = g(x) + 1
+    var replaced = substitute_funs(expr, g, Var(0, IntSort(ctx)) * 2)
+    assert_equal(simplify(replaced.substitute(x, IntVal(5, ctx))).as_integer().value(), Integer(11))
+
+    # 4. Polymorphic datatypes: DeclareTypeVar, CreatePolymorphicDatatype, DatatypeSort
+    var tv_a = DeclareTypeVar("A", ctx)
+    var pair_dt = Datatype("PolyPair", ctx)
+    pair_dt.declare("mk_pair", [DatatypeField.of("fst", tv_a), DatatypeField.of("snd", tv_a)])
+    var poly = CreatePolymorphicDatatype(pair_dt, [tv_a])
+    assert_equal(len(poly.constructors), 1)
+    var int_pair_sort = DatatypeSort("PolyPair", [IntSort(ctx)], ctx)
+    var int_pair = DatatypeResult.from_sort(int_pair_sort)
+    var mk_pair = int_pair.constructor("mk_pair")
+    var fst = int_pair.accessor("mk_pair", "fst")
+    var pv = mk_pair(IntVal(10, ctx), IntVal(20, ctx))
+    var spoly = Solver(ctx)
+    spoly.add(Eq(fst(pv), 10))
+    assert_equal(spoly.check(), sat)
+
+    # 5. Goal.get/append/insert, Fixedpoint.append/insert/assert_exprs,
+    #    Model.project, Solver.append/insert/solutions
+    var goal = Goal(ctx)
+    goal.append(x > 0)
+    goal.insert(x < 10)
+    assert_equal(len(goal), 2)
+    assert_true(eq(goal.get(0), x > 0))
+
+    var fp = Fixedpoint(ctx)
+    fp.append(BoolVal(True, ctx))
+    fp.insert(BoolVal(True, ctx))
+    fp.assert_exprs(BoolVal(True, ctx))
+
+    var y = IntVar("y_b4", ctx)
+    var s = Solver(ctx)
+    s.append(x >= 1, x <= 3)
+    s.insert(y >= x, y <= 3)
+    var sols_x = s.solutions(x)
+    assert_equal(len(sols_x), 3)
+    var sols_xy = s.solutions([x, y])
+    assert_equal(len(sols_xy), 6)  # (1,1),(1,2),(1,3),(2,2),(2,3),(3,3)
+
+    # Model.project eliminates y from (y > x and y < x + 3)
+    var sm = Solver(ctx)
+    sm.add(y > x, y < x + 3, Eq(x, 5))
+    assert_equal(sm.check(), sat)
+    var m = sm.model()
+    var proj = m.project([y], And(y > x, y < x + 3))
+    var sproj = Solver(ctx)
+    sproj.add(Eq(x, 5), Not(proj))
+    assert_equal(sproj.check(), unsat)
 
 
 def main() raises:

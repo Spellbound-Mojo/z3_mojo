@@ -8,7 +8,7 @@ to avoid shadowing Mojo's built-in `Int`, `Bool`, and `String` types.
 
 from apn_mojo import Integer, Rational
 from .api import (
-    App, Ast, CheckResult, Context, FuncDecl, Model, Params, Pattern, Probe, Solver, Sort, Symbol, Tactic,
+    App, Ast, CheckResult, Context, FuncDecl, Model, ParamDescrs, Params, Pattern, Probe, Solver, Sort, Symbol, Tactic,
     get_full_version, global_param_get, global_param_reset_all, global_param_set,
 )
 from .enums import AstKind, DeclKind, SortKind
@@ -1567,3 +1567,216 @@ def is_to_int(a: Ast) raises -> Bool:
 
 def is_is_int(a: Ast) raises -> Bool:
     return is_app_of(a, DeclKind.IS_INT)
+
+
+# ---------------------------------------------------------------------------
+# Bucket 4: Remaining Python Z3 helpers, sort/value predicates & introspection
+# ---------------------------------------------------------------------------
+
+
+def RealVarVector(prefix: String, sz: Int, ctx: Context) raises -> List[Ast]:
+    """Alias for `RealVector(prefix, sz, ctx)`."""
+    return RealVector(prefix, sz, ctx)
+
+
+def mk_not(a: Ast) raises -> Ast:
+    """Python Z3 alias for `Not(a)` (`Z3_mk_not`)."""
+    return a.ctx().mk_not(a)
+
+
+def Update(arr: Ast, idx: Ast, val: Ast) raises -> Ast:
+    """Python Z3 alias for `Store(arr, idx, val)`."""
+    return Store(arr, idx, val)
+
+
+def Update(arr: Ast, idx: Int, val: Ast) raises -> Ast:
+    return Store(arr, idx, val)
+
+
+def Update(arr: Ast, idx: Ast, val: Int) raises -> Ast:
+    return Store(arr, idx, val)
+
+
+def Update(arr: Ast, idx: Int, val: Int) raises -> Ast:
+    return Store(arr, idx, val)
+
+
+def Update(arr: Ast, idx: Ast, val: Integer) raises -> Ast:
+    return Store(arr, idx, val)
+
+
+def Update(arr: Ast, idx: Ast, val: Rational) raises -> Ast:
+    return Store(arr, idx, val)
+
+
+def Update(arr: Ast, idx: Ast, val: Bool) raises -> Ast:
+    return Store(arr, idx, val)
+
+
+def substitute_funs(a: Ast, from_decls: List[FuncDecl], to_asts: List[Ast]) raises -> Ast:
+    """Replace applications of `from_decls[i]` in `a` with `to_asts[i]` (using `Var(0), Var(1), ...` for arguments)."""
+    if len(from_decls) != len(to_asts):
+        raise Error("z3_mojo: substitute_funs requires equal-length from_decls and to_asts")
+    return a.ctx().substitute_funs(a, from_decls, to_asts)
+
+
+def substitute_funs(a: Ast, from_decl: FuncDecl, to_ast: Ast) raises -> Ast:
+    """Replace applications of `from_decl` in `a` with `to_ast`."""
+    var fs: List[FuncDecl] = [from_decl]
+    var ts: List[Ast] = [to_ast]
+    return a.ctx().substitute_funs(a, fs, ts)
+
+
+def num_simplifiers(ctx: Context) raises -> Int:
+    """Return the number of built-in Z3 simplifiers."""
+    return Int(ctx.get_num_simplifiers())
+
+
+def simplifier_name(index: Int, ctx: Context) raises -> String:
+    """Return the name of the `index`-th built-in Z3 simplifier."""
+    if index < 0:
+        raise Error("z3_mojo: simplifier_name index must be non-negative")
+    return ctx.get_simplifier_name(UInt32(index))
+
+
+def simplifier_description(name: String, ctx: Context) raises -> String:
+    """Return the Z3 description string for simplifier `name`."""
+    return ctx.simplifier_get_descr(name)
+
+
+def help_simplify(ctx: Context) raises -> String:
+    """Return Z3's help text describing `simplify` options."""
+    return ctx.simplify_get_help()
+
+
+def simplify_param_descrs(ctx: Context) raises -> ParamDescrs:
+    """Return the `ParamDescrs` accepted by `simplify`."""
+    return ctx.simplify_get_param_descrs()
+
+
+def describe_tactics(ctx: Context) raises -> String:
+    """Return a formatted summary of all built-in Z3 tactics and their descriptions."""
+    var names = tactics(ctx)
+    var out = String()
+    for i in range(len(names)):
+        if i > 0:
+            out += "\n"
+        out += names[i] + " : " + tactic_description(names[i], ctx)
+    return out^
+
+
+def describe_probes(ctx: Context) raises -> String:
+    """Return a formatted summary of all built-in Z3 probes and their descriptions."""
+    var names = probes(ctx)
+    var out = String()
+    for i in range(len(names)):
+        if i > 0:
+            out += "\n"
+        out += names[i] + " : " + probe_description(names[i], ctx)
+    return out^
+
+
+def is_arith_sort(s: Sort) raises -> Bool:
+    """Return `True` if `s` is `IntSort` or `RealSort`."""
+    var k = s.kind()
+    return k == SortKind.INT_SORT or k == SortKind.REAL_SORT
+
+
+def is_array_sort(s: Sort) raises -> Bool:
+    """Return `True` if `s` is an Array sort."""
+    return s.kind() == SortKind.ARRAY_SORT
+
+
+def is_bv_sort(s: Sort) raises -> Bool:
+    """Return `True` if `s` is a BitVector sort."""
+    return s.kind() == SortKind.BV_SORT
+
+
+def is_complex_sort(s: Sort) raises -> Bool:
+    """Return `True` if `s` is a Complex sort."""
+    return s.kind() == SortKind.COMPLEX_SORT
+
+
+def is_finite_domain_sort(s: Sort) raises -> Bool:
+    """Return `True` if `s` is a FiniteDomain sort."""
+    return s.kind() == SortKind.FINITE_DOMAIN_SORT
+
+
+def is_finite_set_sort(s: Sort) raises -> Bool:
+    """Return `True` if `s` is a FiniteSet sort."""
+    return s.ctx().is_finite_set_sort(s)
+
+
+def is_fp_sort(s: Sort) raises -> Bool:
+    """Return `True` if `s` is a FloatingPoint sort."""
+    return s.kind() == SortKind.FLOATING_POINT_SORT
+
+
+def is_fprm_sort(s: Sort) raises -> Bool:
+    """Return `True` if `s` is a FloatingPoint rounding-mode sort."""
+    return s.kind() == SortKind.ROUNDING_MODE_SORT
+
+
+def is_finite_domain(a: Ast) raises -> Bool:
+    """Return `True` if `a` has FiniteDomain sort."""
+    return a.sort_kind() == SortKind.FINITE_DOMAIN_SORT
+
+
+def is_finite_domain_value(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a FiniteDomain numeral."""
+    return is_finite_domain(a) and a.is_numeral()
+
+
+def is_fp_value(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a FloatingPoint numeral."""
+    return a.is_fp() and a.is_numeral()
+
+
+def is_fprm(a: Ast) raises -> Bool:
+    """Return `True` if `a` has FloatingPoint rounding-mode sort."""
+    return a.sort_kind() == SortKind.ROUNDING_MODE_SORT
+
+
+def is_fprm_value(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a FloatingPoint rounding-mode numeral."""
+    return is_fprm(a) and a.is_numeral()
+
+
+def is_K(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a Z3 constant array (`K(sort, val)`)."""
+    return is_app_of(a, DeclKind.CONST_ARRAY)
+
+
+def is_const_array(a: Ast) raises -> Bool:
+    """Alias for `is_K(a)`."""
+    return is_app_of(a, DeclKind.CONST_ARRAY)
+
+
+def is_as_array(a: Ast) raises -> Bool:
+    """Return `True` if `a` is an `AsArray(f)` expression."""
+    return a.ctx().is_as_array(a)
+
+
+def get_as_array_func(a: Ast) raises -> FuncDecl:
+    """Return the `FuncDecl` underlying an `AsArray(f)` expression."""
+    if not is_as_array(a):
+        raise Error("z3_mojo: get_as_array_func expects an AsArray expression")
+    return a.ctx().get_as_array_func_decl(a)
+
+
+def is_default(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a `Default(arr)` expression."""
+    return is_app_of(a, DeclKind.ARRAY_DEFAULT)
+
+
+def is_map(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a `Map(f, ...)` array expression."""
+    return is_app_of(a, DeclKind.ARRAY_MAP)
+
+
+def get_map_func(a: Ast) raises -> FuncDecl:
+    """Return the `FuncDecl` mapped by a `Map(f, ...)` array expression."""
+    if not is_map(a):
+        raise Error("z3_mojo: get_map_func expects a Map array expression")
+    var c = a.ctx()
+    return c.to_func_decl(c.get_decl_ast_parameter(a.decl(), UInt32(0)))

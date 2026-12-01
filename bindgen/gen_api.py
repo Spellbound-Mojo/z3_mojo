@@ -197,6 +197,15 @@ MANUAL_BINDINGS = {
     "Z3_solver_get_model": "Solver.get_model",
     "Z3_solver_get_unsat_core": "Solver.get_unsat_core",
     "Z3_solver_get_reason_unknown": "Solver.reason_unknown",
+    "Z3_solver_register_on_clause": "Solver.register_on_clause",
+    "Z3_solver_propagate_init": "Solver.set_propagator",
+    "Z3_solver_propagate_fixed": "Solver.set_propagator",
+    "Z3_solver_propagate_final": "Solver.set_propagator",
+    "Z3_solver_propagate_eq": "Solver.set_propagator",
+    "Z3_solver_propagate_diseq": "Solver.set_propagator",
+    "Z3_solver_propagate_created": "Solver.set_propagator",
+    "Z3_solver_propagate_decide": "Solver.set_propagator",
+    "Z3_solver_propagate_on_binding": "Solver.set_propagator",
     "Z3_mk_optimize": "Optimize.create",
     "Z3_optimize_set_params": "Optimize.set_params",
     "Z3_optimize_push": "Optimize.push",
@@ -210,6 +219,7 @@ MANUAL_BINDINGS = {
     "Z3_optimize_get_lower": "Optimize.get_lower",
     "Z3_optimize_get_upper": "Optimize.get_upper",
     "Z3_optimize_to_string": "Optimize.to_string",
+    "Z3_optimize_register_model_eh": "Optimize.set_on_model",
     "Z3_rcf_mk_rational": "Context.mk_rcf_rational",
     "Z3_rcf_mk_small_int": "Context.mk_rcf_int",
     "Z3_rcf_mk_pi": "Context.mk_rcf_pi",
@@ -686,7 +696,7 @@ def _emit_auto_method(fn_name, fn, plan, snap):
     return "\n".join(lines)
 
 
-def _emit_rc_struct(struct_name, c_handle, snap, doc, extra_body, copyable=False, extra_traits=""):
+def _emit_rc_struct(struct_name, c_handle, snap, doc, extra_body, copyable=False, extra_traits="", has_callbacks=False):
     info = snap["handles"][c_handle]
     ownership = info["ownership"]
     if ownership == "refcounted":
@@ -694,6 +704,8 @@ def _emit_rc_struct(struct_name, c_handle, snap, doc, extra_body, copyable=False
         traits = "Copyable, Movable" if copyable else "Movable"
         if extra_traits:
             traits = f"{traits}, {extra_traits}"
+        cb_field = "\n    var _callbacks: ArcPointer[_CallbackRegistry]" if has_callbacks else ""
+        cb_init = "\n        self._callbacks = ArcPointer(_CallbackRegistry())" if has_callbacks else ""
         copy_block = (
             f'''
     def __init__(out self, *, copy: Self):
@@ -713,11 +725,11 @@ struct {struct_name}({traits}):
     """{doc}"""
 
     var _owner: ArcPointer[_ContextOwner]
-    var _raw: {c_handle}
+    var _raw: {c_handle}{cb_field}
 
     def __init__(out self, owner: ArcPointer[_ContextOwner], raw: {c_handle}) raises:
         self._owner = owner
-        self._raw = raw
+        self._raw = raw{cb_init}
         if not self._raw.is_null():
             self._owner[].api[].{inc_fn}(self._owner[].ctx, self._raw)
 {copy_block}
@@ -854,10 +866,17 @@ def emit_api(snap, ov):
     extra_structs.append(_emit_rc_struct(
         "Fixedpoint", "Z3_fixedpoint", snap,
         "RAII Z3 fixedpoint / Horn / Spacer solver.",
-        f'''    @staticmethod
+        f'''    def __init__(out self, ctx: Context) raises:
+        """Create a new Z3 Fixedpoint / Horn / Spacer solver."""
+        self._owner = ctx._owner
+        self._raw = self._owner[].api[].Z3_mk_fixedpoint(self._owner[].ctx)
+        if not self._raw.is_null():
+            self._owner[].api[].Z3_fixedpoint_inc_ref(self._owner[].ctx, self._raw)
+
+    @staticmethod
     def create(ctx: Context) raises -> Fixedpoint:
         """Create a new Z3 Fixedpoint / Horn / Spacer solver."""
-        return Fixedpoint(ctx._owner, ctx._owner[].api[].Z3_mk_fixedpoint(ctx._owner[].ctx))
+        return Fixedpoint(ctx)
 
     def add_rule(self, rule: Ast, name: String) raises:
         """Add a Horn rule with string label `name`."""
@@ -879,6 +898,18 @@ def emit_api(snap, ov):
 
     def add(self, axioms: List[Ast]) raises:
         """Assert a list of background axioms into this fixedpoint engine."""
+        for i in range(len(axioms)):
+            self.assert_(axioms[i])
+
+    def append(self, *axioms: Ast) raises:
+        for i in range(len(axioms)):
+            self.assert_(axioms[i])
+
+    def insert(self, *axioms: Ast) raises:
+        for i in range(len(axioms)):
+            self.assert_(axioms[i])
+
+    def assert_exprs(self, *axioms: Ast) raises:
         for i in range(len(axioms)):
             self.assert_(axioms[i])
 
@@ -961,11 +992,18 @@ def emit_api(snap, ov):
     extra_structs.append(_emit_rc_struct(
         "Probe", "Z3_probe", snap,
         "RAII Z3 goal probe predicate/metric with comparison and Boolean operators.",
-        f'''    @staticmethod
+        f'''    def __init__(out self, name: String, ctx: Context) raises:
+        """Create a named Z3 goal probe (e.g. `Probe("num-consts", ctx)`)."""
+        self._owner = ctx._owner
+        var nb = c_bytes(name)
+        self._raw = self._owner[].api[].Z3_mk_probe(self._owner[].ctx, nb.unsafe_ptr())
+        if not self._raw.is_null():
+            self._owner[].api[].Z3_probe_inc_ref(self._owner[].ctx, self._raw)
+
+    @staticmethod
     def create(ctx: Context, name: String) raises -> Probe:
         """Create a named Z3 goal probe (e.g. `'num-consts'`, `'is-qfnra'`)."""
-        var nb = c_bytes(name)
-        return Probe(ctx._owner, ctx._owner[].api[].Z3_mk_probe(ctx._owner[].ctx, nb.unsafe_ptr()))
+        return Probe(name, ctx)
 
     @staticmethod
     def const(ctx: Context, val: Float64) raises -> Probe:
@@ -1034,10 +1072,16 @@ def emit_api(snap, ov):
     params_struct = _emit_rc_struct(
         "Params", "Z3_params", snap,
         "RAII Z3 parameter set for configuring solvers, tactics, and optimizers.",
-        f'''    @staticmethod
+        f'''    def __init__(out self, ctx: Context) raises:
+        """Create a new parameter set."""
+        self._owner = ctx._owner
+        self._raw = self._owner[].api[].Z3_mk_params(self._owner[].ctx)
+        if not self._raw.is_null():
+            self._owner[].api[].Z3_params_inc_ref(self._owner[].ctx, self._raw)
+
+    @staticmethod
     def create(ctx: Context) raises -> Params:
-        var raw = ctx._owner[].api[].Z3_mk_params(ctx._owner[].ctx)
-        return Params(ctx._owner, raw)
+        return Params(ctx)
 
     def set_bool(self, key: String, val: Bool) raises:
         var kb = c_bytes(key)
@@ -1070,10 +1114,16 @@ def emit_api(snap, ov):
     goal_struct = _emit_rc_struct(
         "Goal", "Z3_goal", snap,
         "RAII Z3 goal for applying tactics and simplifiers.",
-        f'''    @staticmethod
+        f'''    def __init__(out self, ctx: Context, models: Bool = True, unsat_cores: Bool = False, proofs: Bool = False) raises:
+        """Create a new Z3 Goal."""
+        self._owner = ctx._owner
+        self._raw = self._owner[].api[].Z3_mk_goal(self._owner[].ctx, models, unsat_cores, proofs)
+        if not self._raw.is_null():
+            self._owner[].api[].Z3_goal_inc_ref(self._owner[].ctx, self._raw)
+
+    @staticmethod
     def create(ctx: Context, models: Bool = True, unsat_cores: Bool = False, proofs: Bool = False) raises -> Goal:
-        var raw = ctx._owner[].api[].Z3_mk_goal(ctx._owner[].ctx, models, unsat_cores, proofs)
-        return Goal(ctx._owner, raw)
+        return Goal(ctx, models, unsat_cores, proofs)
 
     def assert_formula(self, formula: Ast) raises:
         self._owner[].api[].Z3_goal_assert(self._owner[].ctx, self._raw, formula._raw)
@@ -1108,6 +1158,17 @@ def emit_api(snap, ov):
 
     def __getitem__(self, index: Int) raises -> Ast:
         return self.formula(index)
+
+    def get(self, index: Int) raises -> Ast:
+        return self.formula(index)
+
+    def append(self, *formulas: Ast) raises:
+        for i in range(len(formulas)):
+            self.assert_formula(formulas[i])
+
+    def insert(self, *formulas: Ast) raises:
+        for i in range(len(formulas)):
+            self.assert_formula(formulas[i])
 
     def assert_exprs(self, *formulas: Ast) raises:
         """Python Z3 alias for `add(*formulas)`."""
@@ -1168,11 +1229,17 @@ def emit_api(snap, ov):
     tactic_struct = _emit_rc_struct(
         "Tactic", "Z3_tactic", snap,
         "RAII Z3 tactic for composing custom solver pipelines (e.g. `qfnra-nlsat`).",
-        f'''    @staticmethod
-    def create(ctx: Context, name: String) raises -> Tactic:
+        f'''    def __init__(out self, name: String, ctx: Context) raises:
+        """Create a named Z3 tactic (e.g. `Tactic("simplify", ctx)`)."""
+        self._owner = ctx._owner
         var nb = c_bytes(name)
-        var raw = ctx._owner[].api[].Z3_mk_tactic(ctx._owner[].ctx, nb.unsafe_ptr())
-        return Tactic(ctx._owner, raw)
+        self._raw = self._owner[].api[].Z3_mk_tactic(self._owner[].ctx, nb.unsafe_ptr())
+        if not self._raw.is_null():
+            self._owner[].api[].Z3_tactic_inc_ref(self._owner[].ctx, self._raw)
+
+    @staticmethod
+    def create(ctx: Context, name: String) raises -> Tactic:
+        return Tactic(name, ctx)
 
     def ctx(self) -> Context:
         """Return a `Context` handle referencing this tactic's owning Z3 context."""
@@ -1317,16 +1384,42 @@ def emit_api(snap, ov):
         """Return the finite universe of uninterpreted sort `s` in this model."""
         return self.get_sort_universe(s).to_list()
 
+    def project(self, vars: List[Ast], formula: Ast) raises -> Ast:
+        """Model-based projection of `formula` eliminating `vars` using this model."""
+        var c = Context(self._owner)
+        var apps = List[App](capacity=len(vars))
+        for i in range(len(vars)):
+            apps.append(c.to_app(vars[i]))
+        return c.qe_model_project(self, apps, formula)
+
 {auto_block("Model")}''',
     )
 
     optimize_struct = _emit_rc_struct(
         "Optimize", "Z3_optimize", snap,
         "RAII Z3 optimization solver (`maximize`, `minimize`, soft assertions).",
-        f'''    @staticmethod
+        f'''    def __init__(out self, ctx: Context) raises:
+        """Create a new Z3 Optimize solver."""
+        self._owner = ctx._owner
+        self._raw = self._owner[].api[].Z3_mk_optimize(self._owner[].ctx)
+        self._callbacks = ArcPointer(_CallbackRegistry())
+        if not self._raw.is_null():
+            self._owner[].api[].Z3_optimize_inc_ref(self._owner[].ctx, self._raw)
+
+    @staticmethod
     def create(ctx: Context) raises -> Optimize:
-        var raw = ctx._owner[].api[].Z3_mk_optimize(ctx._owner[].ctx)
-        return Optimize(ctx._owner, raw)
+        return Optimize(ctx)
+
+    def set_on_model[H: ModelHandler](self, handler: ArcPointer[H]) raises:
+        """Register a `ModelHandler` called whenever optimization finds an improving model (`Z3_optimize_register_model_eh`)."""
+        var model = Context(self._owner).mk_model()
+        var model_raw = model._raw
+        var reg = _CallbackRegistration(_ModelHandlerState[H](handler, model^, self._callbacks))
+        var state_ptr = reg.state
+        self._callbacks[].registrations.append(reg^)
+        self._owner[].api[].Z3_optimize_register_model_eh(
+            self._owner[].ctx, self._raw, model_raw, state_ptr, _fn_to_ptr(_on_model_trampoline[H])
+        )
 
     def set_params(self, params: Params) raises:
         self._owner[].api[].Z3_optimize_set_params(self._owner[].ctx, self._raw, params._raw)
@@ -1368,6 +1461,7 @@ def emit_api(snap, ov):
 
     def check(self) raises -> CheckResult:
         var res = self._owner[].api[].Z3_optimize_check(self._owner[].ctx, self._raw, UInt32(0), null[Z3_ast]())
+        self._callbacks[]._check()
         return _lbool_to_check(res)
 
     def get_model(self) raises -> Optional[Model]:
@@ -1403,6 +1497,14 @@ def emit_api(snap, ov):
     def assert_exprs(self, formulas: List[Ast]) raises:
         """Python Z3 alias for `add(formulas)`."""
         self.add(formulas)
+
+    def append(self, *formulas: Ast) raises:
+        for i in range(len(formulas)):
+            self.assert_formula(formulas[i])
+
+    def insert(self, *formulas: Ast) raises:
+        for i in range(len(formulas)):
+            self.assert_formula(formulas[i])
 
     def add_soft(self, formula: Ast, weight: String = "1", id: String = "") raises -> Int:
         """Python Z3 alias for `assert_soft(formula, weight, id)`."""
@@ -1474,6 +1576,7 @@ def emit_api(snap, ov):
         return self.get_statistics()
 
 {auto_block("Optimize")}''',
+        has_callbacks=True,
     )
 
     rcf_struct = _emit_rc_struct(
@@ -1575,10 +1678,11 @@ Arrays, Datatypes, Algebraic numbers, Polynomials, Optimize, Fixedpoint/Spacer,
 Tactics, Probes, Simplifiers, and native Real Closed Fields `RcfNum`).
 """
 
-from std.memory import ArcPointer
+from std.memory import ArcPointer, OwnedPointer
+from std.sys import size_of
 from apn_mojo import Integer, Rational
 from .enums import {enum_imports}
-from ._c.ffi import CChars, c_bytes, to_string, null, is_null, to_c_int32, to_c_uint32
+from ._c.ffi import CChars, Ptr, c_bytes, to_string, null, is_null, to_c_int32, to_c_uint32
 from ._c.raw import (
     CApiPtr, c_api,
     {raw_handles},
@@ -1722,13 +1826,15 @@ struct _ContextOwner(Movable):
 
     var api: CApiPtr
     var ctx: Z3_context
+    var owns_ctx: Bool
 
-    def __init__(out self, api: CApiPtr, ctx: Z3_context):
+    def __init__(out self, api: CApiPtr, ctx: Z3_context, owns_ctx: Bool = True):
         self.api = api
         self.ctx = ctx
+        self.owns_ctx = owns_ctx
 
     def __deinit__(deinit self):
-        if not self.ctx.is_null():
+        if self.owns_ctx and not self.ctx.is_null():
             self.api[].Z3_del_context(self.ctx)
 
 
@@ -1949,6 +2055,38 @@ struct SolverCallback(Copyable, ImplicitlyCopyable, Movable):
     def __init__(out self, *, copy: Self):
         self._owner = copy._owner
         self._raw = copy._raw
+
+    def ctx(self) -> Context:
+        """Return the `Context` associated with this callback."""
+        return Context(self._owner)
+
+    def add(self, expr: Ast) raises:
+        """Dynamically register `expr` for propagation during a callback (`Z3_solver_propagate_register_cb`)."""
+        self.register_cb(expr)
+
+    def propagate(self, conseq: Ast, deps: List[Ast]) raises -> Bool:
+        """Propagate `conseq` justified by fixed terms `deps` (`Z3_solver_propagate_consequence`)."""
+        return self.consequence(deps, List[Ast](), List[Ast](), conseq)
+
+    def propagate(self, conseq: Ast, deps: List[Ast], eq_lhs: List[Ast], eq_rhs: List[Ast]) raises -> Bool:
+        """Propagate `conseq` justified by fixed terms `deps` and equalities `eq_lhs[i] == eq_rhs[i]`."""
+        return self.consequence(deps, eq_lhs, eq_rhs, conseq)
+
+    def conflict(self, deps: List[Ast]) raises -> Bool:
+        """Report a theory conflict justified by fixed terms `deps`."""
+        var false_ast = Context(self._owner).mk_false()
+        return self.consequence(deps, List[Ast](), List[Ast](), false_ast)
+
+    def conflict(self, deps: List[Ast], eq_lhs: List[Ast], eq_rhs: List[Ast]) raises -> Bool:
+        """Report a theory conflict justified by fixed terms `deps` and equalities `eq_lhs[i] == eq_rhs[i]`."""
+        var false_ast = Context(self._owner).mk_false()
+        return self.consequence(deps, eq_lhs, eq_rhs, false_ast)
+
+    def next_split(self, term: Ast, idx: Int = 0, phase: Lbool = Lbool.UNDEF) raises -> Bool:
+        """Guide the solver's next decision on `term` (bit `idx`, preferred `phase`)."""
+        return self._owner[].api[].Z3_solver_next_split(
+            self._owner[].ctx, self._raw, term._raw, to_c_uint32(idx), phase
+        )
 
 {auto_block("SolverCallback")}
 
@@ -3258,17 +3396,337 @@ struct Context(Copyable, Movable):
 {model_struct}
 
 
+# ---- Safe Callback Runtime (User Propagator, OnClause, Optimize Model) ----
+
+
+def _destroy_callback[T: Movable & Deinitable](state: Ptr):
+    _ = OwnedPointer[T](unsafe_from_opaque_pointer=state)
+
+
+struct _CallbackRegistration(Movable):
+    var state: Ptr
+    var destroy: def(Ptr) thin -> NoneType
+
+    def __init__[T: Movable & Deinitable](out self, var value: T):
+        var owned = OwnedPointer(value^)
+        self.state = rebind[Ptr](owned^.unsafe_take_allocation().unsafe_leak())
+        self.destroy = _destroy_callback[T]
+
+    def __deinit__(deinit self):
+        self.destroy(self.state)
+
+
+struct _CallbackRegistry(Movable):
+    var registrations: List[_CallbackRegistration]
+    var error: String
+
+    def __init__(out self):
+        self.registrations = List[_CallbackRegistration]()
+        self.error = String()
+
+    def _fail(mut self, msg: String, source: StaticString = "callback"):
+        if self.error.byte_length() == 0:
+            self.error = "z3_mojo " + String(source) + ": " + msg
+
+    def _check(mut self) raises:
+        if self.error.byte_length() > 0:
+            var msg = self.error
+            self.error = String()
+            raise Error(msg)
+
+
+def _fn_to_ptr[T: AnyType](f: T) -> Ptr:
+    comptime assert size_of[T]() == size_of[Ptr](), "callback pointer size mismatch"
+    return Pointer(to=f).unsafe_bitcast[Ptr]()[]
+
+
+def _cb_ast(owner: ArcPointer[_ContextOwner], raw: Ptr) raises -> Ast:
+    var h = Z3_ast(raw)
+    if not h.is_null():
+        owner[].api[].Z3_inc_ref(owner[].ctx, h)
+    return Ast(owner, h)
+
+
+trait UserPropagator(Movable, Deinitable):
+    """Trait for Z3 custom theory propagators (`Solver.set_propagator`).
+
+    Override only the callbacks you enable when attaching the propagator.
+    Errors raised inside any callback are captured safely and re-raised
+    when `Solver.check()` returns.
+    """
+
+    def push(mut self) raises:
+        """Called when Z3 pushes a new search scope."""
+        pass
+
+    def pop(mut self, num_scopes: Int) raises:
+        """Called when Z3 pops `num_scopes` search scopes."""
+        pass
+
+    def on_fresh(mut self, new_ctx: Context) raises:
+        """Called if Z3 spawns an internal sub-solver with a fresh `Context`."""
+        pass
+
+    def fixed(mut self, cb: SolverCallback, term: Ast, value: Ast) raises:
+        """Called when a registered Boolean or BitVector `term` is fixed to `value`."""
+        pass
+
+    def final(mut self, cb: SolverCallback) raises:
+        """Called on final check when all decision variables are assigned."""
+        pass
+
+    def eq(mut self, cb: SolverCallback, lhs: Ast, rhs: Ast) raises:
+        """Called when two registered terms become equal in the current state."""
+        pass
+
+    def diseq(mut self, cb: SolverCallback, lhs: Ast, rhs: Ast) raises:
+        """Called when two registered terms become disequal in the current state."""
+        pass
+
+    def created(mut self, cb: SolverCallback, term: Ast) raises:
+        """Called when Z3 creates a term headed by a `PropagateFunction`."""
+        pass
+
+    def decide(mut self, cb: SolverCallback, term: Ast, bit_index: Int, phase: Bool) raises:
+        """Called before Z3 splits on `term` (override via `cb.next_split(...)`)."""
+        pass
+
+    def on_binding(mut self, cb: SolverCallback, quantifier: Ast, instance: Ast) raises -> Bool:
+        """Called when Z3 instantiates `quantifier` with `instance`; return `False` to block."""
+        return True
+
+
+trait ClauseHandler(Movable, Deinitable):
+    """Trait for Z3 CDCL(T) clause callbacks (`Solver.register_on_clause` / `OnClause`)."""
+
+    def on_clause(mut self, proof_hint: Optional[Ast], deps: List[Int], literals: List[Ast]) raises:
+        """Called when Z3 asserts, derives, or deletes a clause."""
+        ...
+
+
+trait ModelHandler(Movable, Deinitable):
+    """Trait for Z3 `Optimize` improving-model callbacks (`Optimize.set_on_model`)."""
+
+    def on_model(mut self, model: Model) raises:
+        """Called whenever `Optimize` discovers an improved model (borrowed for callback duration)."""
+        ...
+
+
+struct _PropagatorState[P: UserPropagator](Movable):
+    var propagator: ArcPointer[Self.P]
+    var owner: ArcPointer[_ContextOwner]
+    var registry: Pointer[_CallbackRegistry, MutUntrackedOrigin]
+
+    def __init__(
+        out self,
+        propagator: ArcPointer[Self.P],
+        owner: ArcPointer[_ContextOwner],
+        registry: Pointer[_CallbackRegistry, MutUntrackedOrigin],
+    ):
+        self.propagator = propagator
+        self.owner = owner
+        self.registry = registry
+
+
+struct _OnClauseState[H: ClauseHandler](Movable):
+    var handler: ArcPointer[Self.H]
+    var owner: ArcPointer[_ContextOwner]
+    var registry: Pointer[_CallbackRegistry, MutUntrackedOrigin]
+
+    def __init__(
+        out self,
+        handler: ArcPointer[Self.H],
+        owner: ArcPointer[_ContextOwner],
+        registry: ArcPointer[_CallbackRegistry],
+    ):
+        self.handler = handler
+        self.owner = owner
+        self.registry = Pointer(to=registry[]).unsafe_origin_cast[MutUntrackedOrigin]()
+
+
+struct _ModelHandlerState[H: ModelHandler](Movable):
+    var handler: ArcPointer[Self.H]
+    var model: Model
+    var registry: Pointer[_CallbackRegistry, MutUntrackedOrigin]
+
+    def __init__(
+        out self,
+        handler: ArcPointer[Self.H],
+        var model: Model,
+        registry: ArcPointer[_CallbackRegistry],
+    ):
+        self.handler = handler
+        self.model = model^
+        self.registry = Pointer(to=registry[]).unsafe_origin_cast[MutUntrackedOrigin]()
+
+
+def _prop_push[P: UserPropagator](ctx: Ptr, cb: Ptr) abi("C"):
+    var state = ctx.unsafe_bitcast[_PropagatorState[P]]()
+    if state[].registry[].error.byte_length() > 0:
+        return
+    try:
+        state[].propagator[].push()
+    except e:
+        state[].registry[]._fail(String(e), "propagator.push")
+
+
+def _prop_pop[P: UserPropagator](ctx: Ptr, cb: Ptr, num_scopes: UInt32) abi("C"):
+    var state = ctx.unsafe_bitcast[_PropagatorState[P]]()
+    if state[].registry[].error.byte_length() > 0:
+        return
+    try:
+        state[].propagator[].pop(Int(num_scopes))
+    except e:
+        state[].registry[]._fail(String(e), "propagator.pop")
+
+
+def _prop_fresh[P: UserPropagator](ctx: Ptr, new_ctx: Ptr) abi("C") -> Ptr:
+    var state = ctx.unsafe_bitcast[_PropagatorState[P]]()
+    try:
+        var foreign_owner = ArcPointer(_ContextOwner(state[].owner[].api, Z3_context(new_ctx), owns_ctx=False))
+        var child = _CallbackRegistration(
+            _PropagatorState[P](state[].propagator, foreign_owner, state[].registry)
+        )
+        var child_ptr = child.state
+        state[].registry[].registrations.append(child^)
+        if state[].registry[].error.byte_length() == 0:
+            state[].propagator[].on_fresh(Context(foreign_owner))
+        return child_ptr
+    except e:
+        state[].registry[]._fail(String(e), "propagator.fresh")
+        return ctx
+
+
+def _prop_fixed[P: UserPropagator](ctx: Ptr, cb: Ptr, t: Ptr, value: Ptr) abi("C"):
+    var state = ctx.unsafe_bitcast[_PropagatorState[P]]()
+    if state[].registry[].error.byte_length() > 0:
+        return
+    try:
+        var scb = SolverCallback(state[].owner, Z3_solver_callback(cb))
+        state[].propagator[].fixed(scb, _cb_ast(state[].owner, t), _cb_ast(state[].owner, value))
+    except e:
+        state[].registry[]._fail(String(e), "propagator.fixed")
+
+
+def _prop_final[P: UserPropagator](ctx: Ptr, cb: Ptr) abi("C"):
+    var state = ctx.unsafe_bitcast[_PropagatorState[P]]()
+    if state[].registry[].error.byte_length() > 0:
+        return
+    try:
+        var scb = SolverCallback(state[].owner, Z3_solver_callback(cb))
+        state[].propagator[].final(scb)
+    except e:
+        state[].registry[]._fail(String(e), "propagator.final")
+
+
+def _prop_eq[P: UserPropagator](ctx: Ptr, cb: Ptr, s: Ptr, t: Ptr) abi("C"):
+    var state = ctx.unsafe_bitcast[_PropagatorState[P]]()
+    if state[].registry[].error.byte_length() > 0:
+        return
+    try:
+        var scb = SolverCallback(state[].owner, Z3_solver_callback(cb))
+        state[].propagator[].eq(scb, _cb_ast(state[].owner, s), _cb_ast(state[].owner, t))
+    except e:
+        state[].registry[]._fail(String(e), "propagator.eq")
+
+
+def _prop_diseq[P: UserPropagator](ctx: Ptr, cb: Ptr, s: Ptr, t: Ptr) abi("C"):
+    var state = ctx.unsafe_bitcast[_PropagatorState[P]]()
+    if state[].registry[].error.byte_length() > 0:
+        return
+    try:
+        var scb = SolverCallback(state[].owner, Z3_solver_callback(cb))
+        state[].propagator[].diseq(scb, _cb_ast(state[].owner, s), _cb_ast(state[].owner, t))
+    except e:
+        state[].registry[]._fail(String(e), "propagator.diseq")
+
+
+def _prop_created[P: UserPropagator](ctx: Ptr, cb: Ptr, t: Ptr) abi("C"):
+    var state = ctx.unsafe_bitcast[_PropagatorState[P]]()
+    if state[].registry[].error.byte_length() > 0:
+        return
+    try:
+        var scb = SolverCallback(state[].owner, Z3_solver_callback(cb))
+        state[].propagator[].created(scb, _cb_ast(state[].owner, t))
+    except e:
+        state[].registry[]._fail(String(e), "propagator.created")
+
+
+def _prop_decide[P: UserPropagator](ctx: Ptr, cb: Ptr, t: Ptr, idx: UInt32, phase: UInt8) abi("C"):
+    var state = ctx.unsafe_bitcast[_PropagatorState[P]]()
+    if state[].registry[].error.byte_length() > 0:
+        return
+    try:
+        var scb = SolverCallback(state[].owner, Z3_solver_callback(cb))
+        state[].propagator[].decide(scb, _cb_ast(state[].owner, t), Int(idx), phase != 0)
+    except e:
+        state[].registry[]._fail(String(e), "propagator.decide")
+
+
+def _prop_on_binding[P: UserPropagator](ctx: Ptr, cb: Ptr, q: Ptr, inst: Ptr) abi("C") -> UInt8:
+    var state = ctx.unsafe_bitcast[_PropagatorState[P]]()
+    if state[].registry[].error.byte_length() > 0:
+        return UInt8(1)
+    try:
+        var scb = SolverCallback(state[].owner, Z3_solver_callback(cb))
+        var allow = state[].propagator[].on_binding(scb, _cb_ast(state[].owner, q), _cb_ast(state[].owner, inst))
+        return UInt8(1) if allow else UInt8(0)
+    except e:
+        state[].registry[]._fail(String(e), "propagator.on_binding")
+        return UInt8(1)
+
+
+def _on_clause_trampoline[H: ClauseHandler](
+    ctx: Ptr,
+    proof_hint: Ptr,
+    n: UInt32,
+    deps: Pointer[UInt32, MutUntrackedOrigin],
+    literals: Ptr,
+) abi("C"):
+    var state = ctx.unsafe_bitcast[_OnClauseState[H]]()
+    if state[].registry[].error.byte_length() > 0:
+        return
+    try:
+        var hint: Optional[Ast] = None
+        if not is_null(proof_hint):
+            hint = _cb_ast(state[].owner, proof_hint)
+        var nd = Int(n)
+        var dep_list = List[Int](capacity=nd)
+        if not is_null(deps):
+            for i in range(nd):
+                dep_list.append(Int(deps[unsafe_offset=i]))
+        var lit_list = List[Ast]()
+        if not is_null(literals):
+            var vec = AstVector(state[].owner, Z3_ast_vector(literals))
+            lit_list = vec.to_list()
+        state[].handler[].on_clause(hint, dep_list, lit_list)
+    except e:
+        state[].registry[]._fail(String(e), "on_clause")
+
+
+def _on_model_trampoline[H: ModelHandler](ctx: Ptr) abi("C"):
+    var state = ctx.unsafe_bitcast[_ModelHandlerState[H]]()
+    if state[].registry[].error.byte_length() > 0:
+        return
+    try:
+        state[].handler[].on_model(state[].model)
+    except e:
+        state[].registry[]._fail(String(e), "optimize.on_model")
+
+
 struct Solver(Movable):
     """RAII Z3 SMT solver (`QF_NRA` / `qfnra-nlsat`, quantified `NRA`, incremental `push`/`pop`, unsat cores)."""
 
     var _owner: ArcPointer[_ContextOwner]
     var _raw: Z3_solver
     var _is_tactic: Bool
+    var _callbacks: ArcPointer[_CallbackRegistry]
 
     def __init__(out self, ctx: Context) raises:
         self._owner = ctx._owner
         self._raw = self._owner[].api[].Z3_mk_solver(self._owner[].ctx)
         self._is_tactic = False
+        self._callbacks = ArcPointer(_CallbackRegistry())
         if not self._raw.is_null():
             self._owner[].api[].{snap["handles"]["Z3_solver"]["inc_ref"]}(self._owner[].ctx, self._raw)
 
@@ -3276,6 +3734,7 @@ struct Solver(Movable):
         self._owner = owner
         self._raw = raw
         self._is_tactic = is_tactic
+        self._callbacks = ArcPointer(_CallbackRegistry())
         if not self._raw.is_null():
             self._owner[].api[].{snap["handles"]["Z3_solver"]["inc_ref"]}(self._owner[].ctx, self._raw)
 
@@ -3375,7 +3834,9 @@ struct Solver(Movable):
         return out^
 
     def check(self) raises -> CheckResult:
-        return _lbool_to_check(self._owner[].api[].Z3_solver_check(self._owner[].ctx, self._raw))
+        var res = self._owner[].api[].Z3_solver_check(self._owner[].ctx, self._raw)
+        self._callbacks[]._check()
+        return _lbool_to_check(res)
 
     def check_assumptions(self, assumptions: List[Ast]) raises -> CheckResult:
         var arr = List[Z3_ast](capacity=len(assumptions))
@@ -3384,7 +3845,63 @@ struct Solver(Movable):
         var res = self._owner[].api[].Z3_solver_check_assumptions(
             self._owner[].ctx, self._raw, to_c_uint32(len(arr)), arr.unsafe_ptr()
         )
+        self._callbacks[]._check()
         return _lbool_to_check(res)
+
+    def set_propagator[P: UserPropagator](
+        self,
+        propagator: ArcPointer[P],
+        *,
+        fixed: Bool = False,
+        final: Bool = False,
+        eq: Bool = False,
+        diseq: Bool = False,
+        created: Bool = False,
+        decide: Bool = False,
+        on_binding: Bool = False,
+    ) raises:
+        """Attach a `UserPropagator` to this solver and register the selected Z3 callbacks."""
+        var reg_ptr = Pointer(to=self._callbacks[]).unsafe_origin_cast[MutUntrackedOrigin]()
+        var reg = _CallbackRegistration(_PropagatorState[P](propagator, self._owner, reg_ptr))
+        var state_ptr = reg.state
+        self._callbacks[].registrations.append(reg^)
+        var api = self._owner[].api
+        var ctx = self._owner[].ctx
+        api[].Z3_solver_propagate_init(
+            ctx,
+            self._raw,
+            state_ptr,
+            _fn_to_ptr(_prop_push[P]),
+            _fn_to_ptr(_prop_pop[P]),
+            _fn_to_ptr(_prop_fresh[P]),
+        )
+        if fixed:
+            api[].Z3_solver_propagate_fixed(ctx, self._raw, _fn_to_ptr(_prop_fixed[P]))
+        if final:
+            api[].Z3_solver_propagate_final(ctx, self._raw, _fn_to_ptr(_prop_final[P]))
+        if eq:
+            api[].Z3_solver_propagate_eq(ctx, self._raw, _fn_to_ptr(_prop_eq[P]))
+        if diseq:
+            api[].Z3_solver_propagate_diseq(ctx, self._raw, _fn_to_ptr(_prop_diseq[P]))
+        if created:
+            api[].Z3_solver_propagate_created(ctx, self._raw, _fn_to_ptr(_prop_created[P]))
+        if decide:
+            api[].Z3_solver_propagate_decide(ctx, self._raw, _fn_to_ptr(_prop_decide[P]))
+        if on_binding:
+            api[].Z3_solver_propagate_on_binding(ctx, self._raw, _fn_to_ptr(_prop_on_binding[P]))
+
+    def register_on_clause[H: ClauseHandler](self, handler: ArcPointer[H]) raises:
+        """Register a `ClauseHandler` called on asserted, inferred, and deleted CDCL(T) clauses (`Z3_solver_register_on_clause`)."""
+        var reg = _CallbackRegistration(_OnClauseState[H](handler, self._owner, self._callbacks))
+        var state_ptr = reg.state
+        self._callbacks[].registrations.append(reg^)
+        self._owner[].api[].Z3_solver_register_on_clause(
+            self._owner[].ctx, self._raw, state_ptr, _fn_to_ptr(_on_clause_trampoline[H])
+        )
+
+    def on_clause[H: ClauseHandler](self, handler: ArcPointer[H]) raises:
+        """Alias for `register_on_clause(handler)`."""
+        self.register_on_clause(handler)
 
     def get_model(self) raises -> Optional[Model]:
         var m = self._owner[].api[].Z3_solver_get_model(self._owner[].ctx, self._raw)
@@ -3468,6 +3985,58 @@ struct Solver(Movable):
     def assert_exprs(self, formulas: List[Ast]) raises:
         """Python Z3 alias for `add(formulas)`."""
         self.add(formulas)
+
+    def append(self, *formulas: Ast) raises:
+        for i in range(len(formulas)):
+            self.assert_formula(formulas[i])
+
+    def insert(self, *formulas: Ast) raises:
+        for i in range(len(formulas)):
+            self.assert_formula(formulas[i])
+
+    def solutions(self, term: Ast, max_solutions: Int = 1000) raises -> List[Ast]:
+        """Enumerate up to `max_solutions` distinct satisfying values of `term`."""
+        var c = Context(self._owner)
+        var sub = Solver(c)
+        sub.add(self.assertions())
+        var out = List[Ast]()
+        while len(out) < max_solutions and sub.check().is_sat():
+            var m = sub.model()
+            var ev = m.eval(term, model_completion=True)
+            if not ev:
+                break
+            var val = ev.value()
+            out.append(val)
+            sub.assert_formula(term.ne(val))
+        return out^
+
+    def solutions(self, terms: List[Ast], max_solutions: Int = 1000) raises -> List[List[Ast]]:
+        """Enumerate up to `max_solutions` distinct satisfying tuples for `terms`."""
+        var c = Context(self._owner)
+        var sub = Solver(c)
+        sub.add(self.assertions())
+        var out = List[List[Ast]]()
+        var n = len(terms)
+        if n == 0:
+            return out^
+        while len(out) < max_solutions and sub.check().is_sat():
+            var m = sub.model()
+            var row = List[Ast](capacity=n)
+            var block = List[Ast](capacity=n)
+            var ok = True
+            for i in range(n):
+                var ev = m.eval(terms[i], model_completion=True)
+                if not ev:
+                    ok = False
+                    break
+                var val = ev.value()
+                row.append(val)
+                block.append(terms[i].ne(val))
+            if not ok:
+                break
+            out.append(row^)
+            sub.assert_formula(c.mk_or(block))
+        return out^
 
     def set(self, key: String, val: Bool) raises:
         """Set a Boolean solver parameter (Python Z3 `s.set(key, val)`)."""
@@ -3606,29 +4175,36 @@ def emit_init(snap, ov):
 from .api import (
     {struct_names},
     CheckResult, CHECK_SAT, CHECK_UNSAT, CHECK_UNKNOWN, sat, unsat, unknown,
+    UserPropagator, ClauseHandler, ModelHandler,
     {globals_str},
 )
+from .callbacks import PropagateFunction, OnClause
 from .enums import {enum_names}
 from .pythonic import (
-    BoolVar, Bools, BoolVector, IntVar, Ints, IntVector, Real, RealVar, Reals, RealVector,
+    BoolVar, Bools, BoolVector, IntVar, Ints, IntVector, Real, RealVar, Reals, RealVector, RealVarVector,
     BitVec, BitVecs, BitVecVector, StringVar, Strings, Array, ArrayVar, Const, Consts, Function,
     FreshBool, FreshInt, FreshReal, FreshConst, FreshFunction, Var, get_var_index,
     BoolVal, IntVal, RealVal, RatVal, Q, BitVecVal, StringVal,
     BoolSort, IntSort, RealSort, BitVecSort, StringSort, ArraySort, SeqSort, SetSort, DeclareSort,
-    And, Or, Not, Implies, Xor, If, Eq, Ne, eq, Distinct,
+    And, Or, Not, mk_not, Implies, Xor, If, Eq, Ne, eq, Distinct,
     Sum, Product, Abs, Sqrt, Cbrt, IsInt, AtMost, AtLeast, PbEq, PbLe, PbGe,
     ForAll, Exists, MultiPattern, prove, solve, solve_using,
-    Select, Store, AsArray, Map, Ext, ToReal, ToInt,
+    Select, Store, Update, AsArray, Map, Ext, ToReal, ToInt,
     ULT, ULE, UGT, UGE, UDiv, URem, LShR, Concat, Extract, ZeroExt, SignExt,
-    Simplify, simplify, Substitute, substitute, substitute_vars,
+    Simplify, simplify, Substitute, substitute, substitute_vars, substitute_funs,
     Then, AndThen, OrElse, TryFor, With, WithParams, FailIf, When, Cond, Repeat, ParOr, ParThen, ParAndThen,
     SolverFor, SimpleSolver, parse_smt2_string, parse_smt2_file,
     set_param, set_option, get_param, reset_params, get_version_string,
-    tactics, probes, tactic_description, probe_description,
+    tactics, probes, tactic_description, probe_description, describe_tactics, describe_probes,
+    num_simplifiers, simplifier_name, simplifier_description, help_simplify, simplify_param_descrs,
     is_app, is_app_of, is_const, is_var, is_quantifier,
     is_bool, is_true, is_false, is_int, is_real, is_arith, is_bv, is_string, is_seq, is_re, is_array, is_fp,
-    is_finite_field, is_finite_set, is_complex,
+    is_finite_field, is_finite_set, is_complex, is_finite_domain, is_fprm,
     is_int_value, is_rational_value, is_algebraic_value, is_bv_value, is_string_value,
+    is_finite_domain_value, is_fp_value, is_fprm_value,
+    is_arith_sort, is_array_sort, is_bv_sort, is_complex_sort, is_finite_domain_sort, is_finite_set_sort,
+    is_fp_sort, is_fprm_sort,
+    is_K, is_const_array, is_as_array, is_default, is_map, get_as_array_func, get_map_func,
     is_and, is_or, is_not, is_eq, is_distinct, is_implies,
     is_add, is_sub, is_mul, is_div, is_idiv, is_mod, is_lt, is_le, is_gt, is_ge,
     is_select, is_store, is_to_real, is_to_int, is_is_int,
@@ -3649,11 +4225,12 @@ from .theories import (
     fpAdd, fpSub, fpMul, fpDiv, fpSqrt, fpFMA, fpRem, fpAbs, fpNeg, fpMin, fpMax, fpRoundToIntegral,
     fpEQ, fpNEQ, fpLT, fpLEQ, fpGT, fpGEQ,
     fpIsNaN, fpIsInf, fpIsZero, fpIsNormal, fpIsSubnormal, fpIsPositive, fpIsNegative,
-    fpToReal, fpToFP, fpRealToFP, fpSignedToFP, fpUnsignedToFP, fpBVToFP, fpToIEEEBV, fpToSBV, fpToUBV,
-    Datatype, DatatypeField, DatatypeResult, CreateDatatypes, EnumSort, TupleSort, RecFunction, RecAddDefinition,
+    fpToReal, fpToFP, fpFPToFP, fpRealToFP, fpSignedToFP, fpUnsignedToFP, fpToFPUnsigned, fpBVToFP, fpToIEEEBV, fpToSBV, fpToUBV,
+    Datatype, DatatypeField, DatatypeResult, CreateDatatypes, DeclareTypeVar, DatatypeSort, CreatePolymorphicDatatype,
+    EnumSort, TupleSort, RecFunction, RecAddDefinition,
     FiniteFieldSort, FiniteFieldElem, FiniteFieldElems, FiniteFieldVal, FiniteFieldBitsum,
     FiniteDomainSort, FiniteDomainVal,
-    FiniteSetSort, FiniteSetEmpty, FiniteSetSingleton, FiniteSetUnion, FiniteSetIntersect, FiniteSetDifference,
+    FiniteSetSort, FiniteSetEmpty, FiniteSetSingleton, Singleton, FiniteSetUnion, FiniteSetIntersect, FiniteSetDifference,
     FiniteSetMember, FiniteSetSubset, FiniteSetSize, FiniteSetRange, FiniteSetMap, FiniteSetFilter,
     ComplexSort, Complex, Complexes, ComplexVal, RealPart, ImagPart,
     LinearOrder, PartialOrder, TreeOrder, PiecewiseLinearOrder, TransitiveClosure,

@@ -24,9 +24,10 @@ bump = { cmd = "python -m bindgen.bump", description = "Move the pin in z3-versi
 test-raw = { cmd = "mojo run -I src tests/test_raw.mojo", description = "Run raw 1-to-1 C API smoke and error-translation tests" }
 test-mojo = { cmd = "mojo run -I src tests/test_z3.mojo", description = "Run Mojo public API, QF_NRA, NRA, Tactics, Optimize, RcfNum, and RAII tests" }
 test-pythonic = { cmd = "mojo run -I src tests/test_pythonic.mojo", description = "Run Pythonic Ast operator and helper tests" }
+test-callbacks = { cmd = "mojo run -I src tests/test_callbacks.mojo", description = "Run User Propagator, OnClause, and Optimize model callback tests" }
 test-bindgen = { cmd = "python -m unittest discover -s tests/bindgen -v", description = "Run bindgen snapshot, diff, override, and packaging unit tests" }
 docs-test = { cmd = "python scripts/run_docs_examples.py", description = "Compile and run every Mojo example in docs/examples/" }
-test = { depends-on = ["test-bindgen", "test-raw", "test-mojo", "test-pythonic"], description = "Run all z3_mojo tests" }
+test = { depends-on = ["test-bindgen", "test-raw", "test-mojo", "test-pythonic", "test-callbacks"], description = "Run all z3_mojo tests" }
 package = { cmd = "mkdir -p build && mojo precompile --Werror src/z3_mojo -o build/z3_mojo.mojoc", description = "Precompile z3_mojo with -Werror" }
 
 [dependencies]

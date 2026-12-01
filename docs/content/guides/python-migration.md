@@ -22,18 +22,19 @@ calls to `z3_mojo`. Both the Pythonic helpers (`Real`, `And`, `x * x < 0`,
 | `z3.Then(t1, t2)` / `z3.Probe('num-consts') > 5` | `Then(t1, t2)` / `Probe.create(ctx, "num-consts") > 5` | Also `OrElse`, `TryFor`, `With`, `FailIf`, `When`, `Cond`, `Repeat`, `ParOr`, `ParThen`. |
 | `z3.Float64(ctx)` / `z3.fpAdd(...)` | `Float64Sort(ctx)` (or `FloatDouble(ctx)`) / `fpAdd(...)` | `Float16Sort`..`Float128Sort`, `RNE`..`RTZ`, `FP`, `FPVal`, and all `fp*` ops. |
 | `z3.Length`, `z3.InRe`, `z3.SetUnion` | `Length`, `InRe`, `SetUnion` | Full Strings/Regex (`Re`, `Range`, `Loop`, `Star`, `Plus`), Sets, FiniteSets, FiniteFields, Complex, and Order/TC relations. |
-| `z3.Datatype` / `z3.CreateDatatypes` | `Datatype` / `CreateDatatypes` / `EnumSort` / `TupleSort` | Use `DatatypeField.of`, `.self_ref`, `.mutual_ref` for recursive and mutually recursive types. |
-| `z3.Solver(ctx=ctx)` | `var s = Solver(ctx)` | Also `SolverFor`, `SimpleSolver`, `Fixedpoint.create`, `s.consequences`, `s.proof`, `s.statistics`, `parse_smt2_string`. |
+| `z3.Datatype` / `z3.CreateDatatypes` | `Datatype` / `CreateDatatypes` / `CreatePolymorphicDatatype` / `EnumSort` / `TupleSort` | Use `DatatypeField.of`, `.self_ref`, `.mutual_ref`, `DeclareTypeVar`, and `DatatypeSort` for recursive and polymorphic types. |
+| `z3.Solver(ctx=ctx)` | `var s = Solver(ctx)` | Also `SolverFor`, `SimpleSolver`, `Fixedpoint(ctx)`, `Goal(ctx)`, `s.solutions(...)`, `s.consequences`, `s.proof`, `s.statistics`, `parse_smt2_string`. |
 | `z3.SolverFor('QF_NRA', ctx)` | `var s = Solver.for_logic(ctx, "QF_NRA")` | Uses `nlsat` and supports unsat cores. |
 | `z3.Tactic('qfnra-nlsat', ctx).solver()` | `var s = Solver.from_tactic(ctx, "qfnra-nlsat")` | Fastest for pure `QF_NRA` checks. |
 | `s.set('timeout', 500)` | `s.set("timeout", 500)` or `s.set_timeout_ms(500)` | `s.set` accepts `Bool`, `Int`, `Float64`, or `String`. |
 | `s.set('random_seed', 0)` / `seed=0` | `s.set_seed(0)` | Picks `"seed"` or `"random_seed"` automatically. |
-| `s.add(f1, f2)` | `s.add(f1, f2)` | Also `s.assert_exprs(...)`, `s.unsat_core()`, `s.to_smt2()`, `s.sexpr()`, `s.units()`, `s.trail()`. |
+| `s.add(f1, f2)` | `s.add(f1, f2)` | Also `s.assert_exprs(...)`, `s.append(...)`, `s.insert(...)`, `s.unsat_core()`, `s.to_smt2()`, `s.sexpr()`, `s.units()`, `s.trail()`. |
 | `s.assert_and_track(f, 'p1')` | `s.assert_and_track(f, BoolVar("p1", ctx))` | Pass a `Bool` `Ast` as the tracker. |
 | `s.check() == z3.unsat` | `s.check() == unsat` | `sat`, `unsat`, `unknown` constants plus `.is_sat()`, `.is_unsat()`, `.is_unknown()`. |
-| `m = s.model(); m[x]` / `m.evaluate(x)` | `var m = s.model(); m[x]` / `m.evaluate(x)` | Use `m.get_rational(x)` / `m.get_integer(x)` for exact `apn_mojo` values. |
-| `z3.Optimize(ctx=ctx)` | `var opt = Optimize.create(ctx)` | Supports `add`, `add_soft`, `maximize`, `minimize`, `lower`, `upper`, `model`, `set`. |
-| `z3.simplify(e)`, `z3.substitute(...)` | `simplify(e)`, `substitute(...)`, `eq(a, b)` | Plus ~45 `is_*` predicates (`is_and`, `is_add`, `is_int_value`, ...), `set_param`, `tactics`, `probes`. |
+| `m = s.model(); m[x]` / `m.evaluate(x)` | `var m = s.model(); m[x]` / `m.evaluate(x)` | Also `m.project(vars, fml)`, `m.get_rational(x)`, `m.get_integer(x)` for exact `apn_mojo` values. |
+| `z3.Optimize(ctx=ctx)` | `var opt = Optimize(ctx)` | Supports `add`, `add_soft`, `maximize`, `minimize`, `lower`, `upper`, `model`, `set`, `set_on_model`. |
+| `z3.UserPropagateBase` / `z3.OnClause` | `UserPropagator` + `s.set_propagator(...)` / `ClauseHandler` + `OnClause(s, h)` | Safe heap-pinned traits; Mojo errors raised inside callbacks are re-raised after `check()`. |
+| `z3.simplify(e)`, `z3.substitute(...)` | `simplify(e)`, `substitute(...)`, `substitute_funs(...)`, `eq(a, b)` | Plus 60+ `is_*` AST and sort predicates, `set_param`, `tactics`, `probes`, `num_simplifiers`, `help_simplify`. |
 | `z3.z3core.Z3_*` | `from z3_mojo.c import c_api, Z3_context, ...` | Full 1-to-1 C API (`817/817` functions). |
 | `z3.z3rcf.Pi(ctx)` | `ctx.mk_rcf_pi()` | `RcfNum` also supports `+`, `-`, `*`, `/`, `**`, `<`, `<=`, `>`, `>=`. |
 

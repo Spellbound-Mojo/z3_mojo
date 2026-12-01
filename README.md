@@ -70,20 +70,22 @@ Z3's low-level C API, and you can mix them in the same program:
 
 - **Ported Python Z3 API (`from z3_mojo import ...`).** Covers Z3's solver,
   optimizer, model, tactic, probe, goal, fixedpoint, and datatype classes with
-  familiar method names (`add`, `check() == sat`, `model()`, `unsat_core()`,
-  `to_smt2()`, `sexpr()`, `set(...)`, `add_soft`, `lower`/`upper`, `evaluate`,
-  `t.solver()`, `g.as_expr()`), operators on `Ast`, `Probe`, and `RcfNum`, and
-  over 320 `z3.z3` free functions (`Real`, `Ints`, `And`, `Or`, `Not`, `Implies`,
-  `If`, `Eq`, `Ne`, `ForAll`, `Exists`, `MultiPattern`, `AtMost`, `PbEq`,
-  `simplify`, `substitute`, `is_*` predicates, Strings/Regex/Chars, Sets,
-  FiniteSets, FiniteFields, Complex, FPA, BitVectors, and Datatypes). All 759
-  safe C-API methods on `Context` and handle structs also remain directly
-  callable.
+  familiar method names (`add`, `check() == sat`, `model()`, `solutions(...)`,
+  `unsat_core()`, `to_smt2()`, `sexpr()`, `set(...)`, `add_soft`, `lower`/`upper`,
+  `evaluate`, `project`, `t.solver()`, `g.as_expr()`), operators on `Ast`,
+  `Probe`, and `RcfNum`, safe callback traits (`UserPropagator`, `ClauseHandler`
+  / `OnClause`, `ModelHandler` / `Optimize.set_on_model`), and over 360 `z3.z3`
+  free functions (`Real`, `Ints`, `And`, `Or`, `Not`, `Implies`, `If`, `Eq`,
+  `Ne`, `ForAll`, `Exists`, `MultiPattern`, `AtMost`, `PbEq`, `simplify`,
+  `substitute`, `substitute_funs`, `is_*` predicates, Strings/Regex/Chars, Sets,
+  FiniteSets, FiniteFields, Complex, FPA, BitVectors, and mono/polymorphic
+  Datatypes). All 769 safe C-API methods on `Context` and handle structs also
+  remain directly callable.
 - **Low-level C API (`from z3_mojo.c import c_api, ...`).** Binds all 817
   functions declared in Z3's nine C headers one to one (verified against `z3.h`
   with `cc -Werror`), plus all 29 raw `Z3_*` handle types and 10 enums. Use it
-  directly when you need C callbacks (user propagators, clause listeners) or
-  manual `Z3_mk_context_rc` refcounting.
+  directly when you need raw C callbacks or manual `Z3_mk_context_rc`
+  refcounting.
 - **Numbers of any size.** Integers and rationals convert to and from
   `apn_mojo`'s `Integer` and `Rational`. Real algebraic roots, `pi`, `e`, and
   infinitesimals are available through Z3's `RcfNum` API.

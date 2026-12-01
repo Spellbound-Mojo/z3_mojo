@@ -706,6 +706,16 @@ def fpUnsignedToFP(rm: Ast, bv: Ast, sort: Sort) raises -> Ast:
     return rm.ctx().mk_fpa_to_fp_unsigned(rm, bv, sort)
 
 
+def fpToFPUnsigned(rm: Ast, bv: Ast, sort: Sort) raises -> Ast:
+    """Python Z3 alias for `fpUnsignedToFP(rm, bv, sort)`."""
+    return fpUnsignedToFP(rm, bv, sort)
+
+
+def fpFPToFP(rm: Ast, a: Ast, sort: Sort) raises -> Ast:
+    """Python Z3 alias for `fpToFP(rm, a, sort)` (FP-to-FP conversion)."""
+    return fpToFP(rm, a, sort)
+
+
 def fpBVToFP(bv: Ast, sort: Sort) raises -> Ast:
     """Reinterpret IEEE-754 bit pattern `bv` as floating-point `sort`."""
     return bv.ctx().mk_fpa_to_fp_bv(bv, sort)
@@ -784,6 +794,33 @@ struct DatatypeResult(Movable):
             if self.field_names[ci][j] == field_name:
                 return self.accessors[ci][j]
         raise Error(String("z3_mojo: unknown field '", field_name, "' on constructor '", ctor_name, "'"))
+
+    @staticmethod
+    def from_sort(sort: Sort) raises -> DatatypeResult:
+        """Inspect any finalized or instantiated datatype `Sort` into a `DatatypeResult`."""
+        var c = sort.ctx()
+        var nc = Int(c.get_datatype_sort_num_constructors(sort))
+        var c_names = List[String](capacity=nc)
+        var c_decls = List[FuncDecl](capacity=nc)
+        var r_decls = List[FuncDecl](capacity=nc)
+        var f_names = List[List[String]](capacity=nc)
+        var a_decls = List[List[FuncDecl]](capacity=nc)
+        for i in range(nc):
+            var cdecl = c.get_datatype_sort_constructor(sort, UInt32(i))
+            var rdecl = c.get_datatype_sort_recognizer(sort, UInt32(i))
+            c_names.append(cdecl.name())
+            c_decls.append(cdecl)
+            r_decls.append(rdecl)
+            var ar = Int(cdecl.arity())
+            var fns = List[String](capacity=ar)
+            var accs = List[FuncDecl](capacity=ar)
+            for j in range(ar):
+                var acc = c.get_datatype_sort_constructor_accessor(sort, UInt32(i), UInt32(j))
+                fns.append(acc.name())
+                accs.append(acc)
+            f_names.append(fns^)
+            a_decls.append(accs^)
+        return DatatypeResult(sort, c_names^, c_decls^, r_decls^, f_names^, a_decls^)
 
 
 struct DatatypeField(Copyable, Movable):
@@ -965,6 +1002,29 @@ def CreateDatatypes(datatypes: List[Datatype]) raises -> List[DatatypeResult]:
     return results^
 
 
+def DeclareTypeVar(name: String, ctx: Context) raises -> Sort:
+    """Create a sort type variable for polymorphic datatypes (`Z3_mk_type_variable`)."""
+    return ctx.mk_type_variable(ctx.mk_symbol(name))
+
+
+def DatatypeSort(name: String, ctx: Context) raises -> Sort:
+    """Create a reference to a datatype sort named `name` (`Z3_mk_datatype_sort`)."""
+    return ctx.mk_datatype_sort(ctx.mk_symbol(name), List[Sort]())
+
+
+def DatatypeSort(name: String, params: List[Sort], ctx: Context) raises -> Sort:
+    """Instantiate or reference a parametric datatype sort `name(params...)` (`Z3_mk_datatype_sort`)."""
+    return ctx.mk_datatype_sort(ctx.mk_symbol(name), params)
+
+
+def CreatePolymorphicDatatype(dt: Datatype, type_params: List[Sort]) raises -> DatatypeResult:
+    """Finalize a polymorphic `Datatype` parameterized by `type_params` (`Z3_mk_polymorphic_datatype`)."""
+    var ctx = dt._ctx.copy()
+    var ctors = dt._build_constructors()
+    var sort = ctx.mk_polymorphic_datatype(ctx.mk_symbol(dt.name), type_params, ctors)
+    return DatatypeResult.from_sort(sort)
+
+
 def EnumSort(name: String, values: List[String], ctx: Context) raises -> Tuple[Sort, List[Ast]]:
     """Create a finite enumeration sort returning `(sort, value_asts)`."""
     var n = len(values)
@@ -1094,6 +1154,11 @@ def FiniteSetEmpty(set_sort: Sort) raises -> Ast:
 def FiniteSetSingleton(elem: Ast) raises -> Ast:
     """Create the singleton finite set `{elem}`."""
     return elem.ctx().mk_finite_set_singleton(elem)
+
+
+def Singleton(elem: Ast) raises -> Ast:
+    """Python Z3 alias for `FiniteSetSingleton(elem)`."""
+    return FiniteSetSingleton(elem)
 
 
 def FiniteSetUnion(s1: Ast, s2: Ast) raises -> Ast:

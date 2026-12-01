@@ -117,10 +117,13 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `Consts` | 1 |
 | `Contains` | 2 |
 | `CreateDatatypes` | 1 |
+| `CreatePolymorphicDatatype` | 1 |
 | `Datatype` | 1 |
 | `DatatypeField` | 1 |
 | `DatatypeResult` | 1 |
+| `DatatypeSort` | 2 |
 | `DeclareSort` | 1 |
+| `DeclareTypeVar` | 1 |
 | `Default` | 1 |
 | `Diff` | 1 |
 | `Distinct` | 2 |
@@ -199,6 +202,7 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `MultiPattern` | 2 |
 | `Ne` | 6 |
 | `Not` | 1 |
+| `OnClause` | 1 |
 | `Option` | 1 |
 | `Or` | 2 |
 | `OrElse` | 2 |
@@ -213,6 +217,7 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `Plus` | 1 |
 | `PrefixOf` | 2 |
 | `Product` | 2 |
+| `PropagateFunction` | 3 |
 | `Q` | 2 |
 | `RNA` | 1 |
 | `RNE` | 1 |
@@ -228,6 +233,7 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `RealSort` | 1 |
 | `RealVal` | 5 |
 | `RealVar` | 1 |
+| `RealVarVector` | 1 |
 | `RealVector` | 1 |
 | `Reals` | 1 |
 | `RecAddDefinition` | 2 |
@@ -260,6 +266,7 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `SignExt` | 1 |
 | `SimpleSolver` | 1 |
 | `Simplify` | 1 |
+| `Singleton` | 1 |
 | `SolverFor` | 1 |
 | `Sqrt` | 1 |
 | `Star` | 1 |
@@ -291,12 +298,15 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `URem` | 2 |
 | `Union` | 2 |
 | `Unit` | 1 |
+| `Update` | 7 |
 | `Var` | 1 |
 | `When` | 1 |
 | `With` | 1 |
 | `WithParams` | 1 |
 | `Xor` | 1 |
 | `ZeroExt` | 1 |
+| `describe_probes` | 1 |
+| `describe_tactics` | 1 |
 | `eq` | 1 |
 | `fpAbs` | 1 |
 | `fpAdd` | 1 |
@@ -305,6 +315,7 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `fpEQ` | 1 |
 | `fpFMA` | 1 |
 | `fpFP` | 1 |
+| `fpFPToFP` | 1 |
 | `fpGEQ` | 1 |
 | `fpGT` | 1 |
 | `fpInfinity` | 1 |
@@ -334,34 +345,55 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `fpSqrt` | 1 |
 | `fpSub` | 1 |
 | `fpToFP` | 1 |
+| `fpToFPUnsigned` | 1 |
 | `fpToIEEEBV` | 1 |
 | `fpToReal` | 1 |
 | `fpToSBV` | 1 |
 | `fpToUBV` | 1 |
 | `fpUnsignedToFP` | 1 |
 | `fpZero` | 1 |
+| `get_as_array_func` | 1 |
+| `get_map_func` | 1 |
 | `get_param` | 1 |
 | `get_var_index` | 1 |
 | `get_version_string` | 1 |
+| `help_simplify` | 1 |
+| `is_K` | 1 |
 | `is_add` | 1 |
 | `is_algebraic_value` | 1 |
 | `is_and` | 1 |
 | `is_app` | 1 |
 | `is_app_of` | 1 |
 | `is_arith` | 1 |
+| `is_arith_sort` | 1 |
 | `is_array` | 1 |
+| `is_array_sort` | 1 |
+| `is_as_array` | 1 |
 | `is_bool` | 1 |
 | `is_bv` | 1 |
+| `is_bv_sort` | 1 |
 | `is_bv_value` | 1 |
 | `is_complex` | 1 |
+| `is_complex_sort` | 1 |
 | `is_const` | 1 |
+| `is_const_array` | 1 |
+| `is_default` | 1 |
 | `is_distinct` | 1 |
 | `is_div` | 1 |
 | `is_eq` | 1 |
 | `is_false` | 1 |
+| `is_finite_domain` | 1 |
+| `is_finite_domain_sort` | 1 |
+| `is_finite_domain_value` | 1 |
 | `is_finite_field` | 1 |
 | `is_finite_set` | 1 |
+| `is_finite_set_sort` | 1 |
 | `is_fp` | 1 |
+| `is_fp_sort` | 1 |
+| `is_fp_value` | 1 |
+| `is_fprm` | 1 |
+| `is_fprm_sort` | 1 |
+| `is_fprm_value` | 1 |
 | `is_ge` | 1 |
 | `is_gt` | 1 |
 | `is_idiv` | 1 |
@@ -371,6 +403,7 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `is_is_int` | 1 |
 | `is_le` | 1 |
 | `is_lt` | 1 |
+| `is_map` | 1 |
 | `is_mod` | 1 |
 | `is_mul` | 1 |
 | `is_not` | 1 |
@@ -389,6 +422,8 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `is_to_real` | 1 |
 | `is_true` | 1 |
 | `is_var` | 1 |
+| `mk_not` | 1 |
+| `num_simplifiers` | 1 |
 | `parse_smt2_file` | 1 |
 | `parse_smt2_string` | 1 |
 | `probe_description` | 1 |
@@ -397,10 +432,14 @@ Convenience constructors and formula combinators from `z3_mojo.pythonic`, re-exp
 | `reset_params` | 1 |
 | `set_option` | 3 |
 | `set_param` | 3 |
+| `simplifier_description` | 1 |
+| `simplifier_name` | 1 |
 | `simplify` | 1 |
+| `simplify_param_descrs` | 1 |
 | `solve` | 2 |
 | `solve_using` | 2 |
 | `substitute` | 2 |
+| `substitute_funs` | 2 |
 | `substitute_vars` | 1 |
 | `tactic_description` | 1 |
 | `tactics` | 1 |
@@ -935,9 +974,9 @@ Exposes **2** Z3 C API bindings.
 
 ## `Solver`
 
-Ergonomic helpers: `add`, `assert_exprs`, `consequences`, `cube_vars`, `dimacs`, `from_tactic`, `help`, `is_null`, `model`, `non_units`, `num_scopes`, `param_descrs`, `proof`, `set`, `set_param_bool`, `set_param_uint`, `set_rlimit`, `set_seed`, `set_timeout_ms`, `set_unsat_core`, `sexpr`, `statistics`, `to_smt2`, `trail`, `trail_levels`, `units`, `unsat_core`.
+Ergonomic helpers: `add`, `append`, `assert_exprs`, `consequences`, `cube_vars`, `dimacs`, `from_tactic`, `help`, `insert`, `is_null`, `model`, `non_units`, `num_scopes`, `on_clause`, `param_descrs`, `proof`, `set`, `set_param_bool`, `set_param_uint`, `set_rlimit`, `set_seed`, `set_timeout_ms`, `set_unsat_core`, `sexpr`, `solutions`, `statistics`, `to_smt2`, `trail`, `trail_levels`, `units`, `unsat_core`.
 
-Exposes **40** Z3 C API bindings.
+Exposes **49** Z3 C API bindings.
 
 | Method | C API | Header | Binding |
 |---|---|---|---|
@@ -974,9 +1013,18 @@ Exposes **40** Z3 C API bindings.
 | `propagate_register` | `Z3_solver_propagate_register` | `z3_api.h` | `auto` |
 | `push` | `Z3_solver_push` | `z3_api.h` | `manual` |
 | `reason_unknown` | `Z3_solver_get_reason_unknown` | `z3_api.h` | `manual` |
+| `register_on_clause` | `Z3_solver_register_on_clause` | `z3_api.h` | `manual` |
 | `reset` | `Z3_solver_reset` | `z3_api.h` | `manual` |
 | `set_initial_value` | `Z3_solver_set_initial_value` | `z3_api.h` | `auto` |
 | `set_params` | `Z3_solver_set_params` | `z3_api.h` | `manual` |
+| `set_propagator` | `Z3_solver_propagate_created` | `z3_api.h` | `manual` |
+| `set_propagator` | `Z3_solver_propagate_decide` | `z3_api.h` | `manual` |
+| `set_propagator` | `Z3_solver_propagate_diseq` | `z3_api.h` | `manual` |
+| `set_propagator` | `Z3_solver_propagate_eq` | `z3_api.h` | `manual` |
+| `set_propagator` | `Z3_solver_propagate_final` | `z3_api.h` | `manual` |
+| `set_propagator` | `Z3_solver_propagate_fixed` | `z3_api.h` | `manual` |
+| `set_propagator` | `Z3_solver_propagate_init` | `z3_api.h` | `manual` |
+| `set_propagator` | `Z3_solver_propagate_on_binding` | `z3_api.h` | `manual` |
 | `solve_for` | `Z3_solver_solve_for` | `z3_api.h` | `auto` |
 | `to_dimacs_string` | `Z3_solver_to_dimacs_string` | `z3_api.h` | `auto` |
 | `to_string` | `Z3_solver_to_string` | `z3_api.h` | `manual` |
@@ -984,7 +1032,7 @@ Exposes **40** Z3 C API bindings.
 
 ## `Model`
 
-Ergonomic helpers: `consts`, `decls`, `evaluate`, `func_interp`, `funcs`, `get_bool`, `get_integer`, `get_rational`, `get_universe`, `is_null`, `num_sorts`, `sexpr`, `sorts`.
+Ergonomic helpers: `consts`, `decls`, `evaluate`, `func_interp`, `funcs`, `get_bool`, `get_integer`, `get_rational`, `get_universe`, `is_null`, `num_sorts`, `project`, `sexpr`, `sorts`.
 
 Exposes **14** Z3 C API bindings.
 
@@ -1007,9 +1055,9 @@ Exposes **14** Z3 C API bindings.
 
 ## `Optimize`
 
-Ergonomic helpers: `add`, `add_soft`, `assert_exprs`, `assertions`, `help`, `is_null`, `lower`, `lower_values`, `model`, `objectives`, `param_descrs`, `reason_unknown`, `set`, `set_timeout_ms`, `sexpr`, `statistics`, `unsat_core`, `upper`, `upper_values`.
+Ergonomic helpers: `add`, `add_soft`, `append`, `assert_exprs`, `assertions`, `help`, `insert`, `is_null`, `lower`, `lower_values`, `model`, `objectives`, `param_descrs`, `reason_unknown`, `set`, `set_timeout_ms`, `sexpr`, `statistics`, `unsat_core`, `upper`, `upper_values`.
 
-Exposes **27** Z3 C API bindings.
+Exposes **28** Z3 C API bindings.
 
 | Method | C API | Header | Binding |
 |---|---|---|---|
@@ -1037,13 +1085,14 @@ Exposes **27** Z3 C API bindings.
 | `pop` | `Z3_optimize_pop` | `z3_optimization.h` | `manual` |
 | `push` | `Z3_optimize_push` | `z3_optimization.h` | `manual` |
 | `set_initial_value` | `Z3_optimize_set_initial_value` | `z3_optimization.h` | `auto` |
+| `set_on_model` | `Z3_optimize_register_model_eh` | `z3_optimization.h` | `manual` |
 | `set_params` | `Z3_optimize_set_params` | `z3_optimization.h` | `manual` |
 | `to_string` | `Z3_optimize_to_string` | `z3_optimization.h` | `manual` |
 | `translate` | `Z3_optimize_translate` | `z3_optimization.h` | `auto` |
 
 ## `Fixedpoint`
 
-Ergonomic helpers: `add`, `assertions`, `create`, `fact`, `help`, `is_null`, `param_descrs`, `parse_file`, `parse_string`, `query_check`, `reason_unknown`, `rule`, `set`, `sexpr`, `statistics`.
+Ergonomic helpers: `add`, `append`, `assert_exprs`, `assertions`, `create`, `fact`, `help`, `insert`, `is_null`, `param_descrs`, `parse_file`, `parse_string`, `query_check`, `reason_unknown`, `rule`, `set`, `sexpr`, `statistics`.
 
 Exposes **29** Z3 C API bindings.
 
@@ -1102,7 +1151,7 @@ Exposes **12** Z3 C API bindings.
 
 ## `Goal`
 
-Ergonomic helpers: `add`, `as_expr`, `assert_exprs`, `dimacs`, `is_null`, `prec`, `sexpr`, `simplify`.
+Ergonomic helpers: `add`, `append`, `as_expr`, `assert_exprs`, `dimacs`, `get`, `insert`, `is_null`, `prec`, `sexpr`, `simplify`.
 
 Exposes **15** Z3 C API bindings.
 
@@ -1378,6 +1427,8 @@ Exposes **31** Z3 C API bindings.
 | `transcendental_name` | `Z3_rcf_transcendental_name` | `z3_rcf.h` | `auto` |
 
 ## `SolverCallback`
+
+Ergonomic helpers: `add`, `conflict`, `ctx`, `next_split`, `propagate`.
 
 Exposes **2** Z3 C API bindings.
 

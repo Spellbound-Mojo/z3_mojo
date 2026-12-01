@@ -1,0 +1,17 @@
+[workspace]
+name = "z3_mojo"
+version = "0.1.0"
+description = "In-process Mojo 1.2 bindings to the Z3 SMT solver C API (libz3) with exact apn_mojo Rational/Integer interop"
+authors = ["Anatoly Vitold Stankyavichyus <anatolyvitold@outlook.com>"]
+license = "Apache-2.0 WITH LLVM-exception"
+channels = ["https://conda.modular.com/max", "https://repo.prefix.dev/modular-community", "conda-forge"]
+platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+
+[dependencies]
+mojo = "==1.2.0"
+apn_mojo = "==1.0.2"
+libz3 = ">=4.12,<6"
+
+[tasks]
+test = { cmd = "mojo run -I src tests/test_z3.mojo", description = "Run z3_mojo unit and nonlinear RCF tests" }
+build-pkg = { cmd = "mkdir -p build && mojo precompile src/z3_mojo -o build/z3_mojo.mojoc", description = "Precompile z3_mojo Mojo package" }

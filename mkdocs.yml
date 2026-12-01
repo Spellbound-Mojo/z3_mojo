@@ -48,6 +48,13 @@ nav:
       - Installation: start/installation.md
       - Ownership and errors: start/ownership.md
       - Release notes: releases.md
+  - Tutorials:
+      - Overview: tutorials/index.md
+      - "Part 1: First steps": tutorials/part1-first-steps.md
+      - "Part 2: Solver control": tutorials/part2-solver-control.md
+      - "Part 3: Theories in practice": tutorials/part3-theories.md
+      - "Part 4: Quantifiers & RCF": tutorials/part4-quantifiers-rcf.md
+      - "Part 5: Extending Z3": tutorials/part5-extending-z3.md
   - Guides:
       - User guide: guides/quickstart.md
       - Callbacks and propagators: guides/callbacks.md

@@ -118,12 +118,13 @@ or run it locally with `pixi run -e docs docs-serve`.
 | Guide or reference | What is inside |
 |---|---|
 | [Installation](docs/content/start/installation.md) | Package setup, checkout workflow, and how `libz3` is located |
+| [Tutorials (Parts 1–5)](docs/content/tutorials/index.md) | Hands-on five-part walkthrough from first constraints to custom propagators and `z3_mojo.c` |
 | [Ownership and errors](docs/content/start/ownership.md) | Lifetimes, callback safety, cross-context translation, threads, and errors |
 | [User guide](docs/content/guides/quickstart.md) | Nonlinear reals, quantifiers, unsat cores, tactics, `Optimize`, `RcfNum`, and all theories |
 | [Callbacks and propagators](docs/content/guides/callbacks.md) | Writing custom `UserPropagator`, `OnClause`, and `Optimize.set_on_model` handlers |
 | [Low-level C API guide](docs/content/guides/c-api.md) | Working directly with `z3_mojo.c`, `Z3_mk_context_rc`, and FFI helpers |
 | [Python to Mojo migration](docs/content/guides/python-migration.md) | Side-by-side cheat sheet for `z3-solver` users |
-| [Example gallery](docs/content/examples/index.md) | Seven runnable Mojo examples covering both APIs |
+| [Example gallery](docs/content/examples/index.md) | Twelve runnable Mojo examples covering tutorials, callbacks, and both APIs |
 | [Ported Python Z3 API](docs/content/reference/python-api.md) | Full reference for Pythonic helpers, operators, callback traits, and class methods |
 | [Safe Handle & Context API](docs/content/reference/api.md) | All 29 safe handle structs and 769 C-API methods |
 | [Low-Level C API](docs/content/reference/c-api.md) | All 817 `Z3_*` functions in `z3_mojo.c`, raw handles, and FFI helpers |

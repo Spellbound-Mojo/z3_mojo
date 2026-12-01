@@ -50,6 +50,7 @@ and any API error Z3 reports raises a Mojo `Error`.
 | I want to... | Read |
 |---|---|
 | Install `z3_mojo` or work from a checkout | [Installation](start/installation.md) |
+| Learn `z3_mojo` step by step (5 runnable parts) | [Tutorials](tutorials/index.md) |
 | Understand lifetimes, callback safety, threads, and errors | [Ownership and errors](start/ownership.md) |
 | Solve nonlinear reals, quantified formulas, optimization, FPA, or strings | [User guide](guides/quickstart.md) |
 | Write a custom `UserPropagator`, `OnClause`, or `Optimize.set_on_model` callback | [User propagators and callbacks](guides/callbacks.md) |

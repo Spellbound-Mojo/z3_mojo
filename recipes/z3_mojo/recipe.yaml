@@ -15,7 +15,7 @@ package:
   version: ${{ version }}
 
 source:
-  - git: https://github.com/anatolvitold/z3_mojo.git
+  - git: https://github.com/Spellbound-Mojo/z3_mojo.git
     tag: v${{ version }}
     target_directory: z3_mojo
   - if: target_platform == "linux-64"
@@ -83,8 +83,9 @@ tests:
           mojo run z3_mojo/tests/test_z3.mojo
 
 about:
-  homepage: https://github.com/anatolvitold/z3_mojo
-  repository: https://github.com/anatolvitold/z3_mojo
+  homepage: https://spellbound-mojo.github.io/z3_mojo/
+  repository: https://github.com/Spellbound-Mojo/z3_mojo
+  documentation: https://spellbound-mojo.github.io/z3_mojo/
   license: Apache-2.0 WITH LLVM-exception AND MIT
   license_file:
     - z3_mojo/LICENSE

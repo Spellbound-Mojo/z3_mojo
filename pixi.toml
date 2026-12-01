@@ -14,7 +14,8 @@ enums = { cmd = "python -m bindgen.enums", depends-on = ["fetch"], description =
 snapshot = { cmd = "python -m bindgen.snapshot", depends-on = ["fetch"], description = "Extract, verify with C compiler, and snapshot the Z3 C API into api/z3-api.json" }
 raw = { cmd = "python -m bindgen.gen_raw", depends-on = ["snapshot"], description = "Generate src/z3_mojo/_c/raw.mojo, the 1-to-1 raw C FFI layer" }
 api = { cmd = "python -m bindgen.gen_api", depends-on = ["snapshot"], description = "Generate the idiomatic public Mojo API and src/z3_mojo/__init__.mojo" }
-generate = { depends-on = ["enums", "snapshot", "raw", "api"], description = "Regenerate every generated file from the pinned Z3 release" }
+docs = { cmd = "python -m bindgen.gen_docs", depends-on = ["api"], description = "Generate Markdown API reference and coverage docs from api/z3-api.json" }
+generate = { depends-on = ["enums", "snapshot", "raw", "api", "docs"], description = "Regenerate every generated file and API reference from the pinned Z3 release" }
 check-api = { cmd = "python -m bindgen.snapshot --check", depends-on = ["fetch"], description = "Completeness gate: every Z3 C API export & override is accounted for" }
 api-diff = { cmd = "python -m bindgen.diff", description = "Markdown summary of API changes against HEAD:api/z3-api.json" }
 bump = { cmd = "python -m bindgen.bump", description = "Move the pin in z3-version.toml to the latest (or given) Z3 release" }
@@ -23,6 +24,7 @@ bump = { cmd = "python -m bindgen.bump", description = "Move the pin in z3-versi
 test-raw = { cmd = "mojo run -I src tests/test_raw.mojo", description = "Run raw 1-to-1 C API smoke and error-translation tests" }
 test-mojo = { cmd = "mojo run -I src tests/test_z3.mojo", description = "Run Mojo public API, QF_NRA, NRA, Tactics, Optimize, RcfNum, and RAII tests" }
 test-bindgen = { cmd = "python -m unittest discover -s tests/bindgen -v", description = "Run bindgen snapshot, diff, override, and packaging unit tests" }
+docs-test = { cmd = "python scripts/run_docs_examples.py", description = "Compile and run every Mojo example in docs/examples/" }
 test = { depends-on = ["test-bindgen", "test-raw", "test-mojo"], description = "Run all z3_mojo tests" }
 package = { cmd = "mkdir -p build && mojo precompile --Werror src/z3_mojo -o build/z3_mojo.mojoc", description = "Precompile z3_mojo with -Werror" }
 
@@ -50,5 +52,16 @@ z3-solver = "==5.3.3.0"
 [feature.oracle.tasks]
 oracle-test = { cmd = "python tests/oracle/test_oracle.py", description = "Compare z3_mojo outputs against official Python z3-solver at the pinned version" }
 
+# Documentation site: built in strict mode from docs/content/ and the committed snapshot.
+[feature.docs.dependencies]
+python = "3.13.*"
+mkdocs = "==1.6.1"
+pygments = ">=2.18,<2.20"
+
+[feature.docs.tasks]
+docs-build = "python -m mkdocs build --strict"
+docs-serve = "python -m mkdocs serve"
+
 [environments]
 oracle = { features = ["oracle"], no-default-feature = true }
+docs = { features = ["docs"], no-default-feature = true }

@@ -1,0 +1,47 @@
+site_name: Z3 Mojo
+site_description: Auto-generated, release-pinned Mojo 1.2 bindings for the Z3 SMT solver with exact apn_mojo Rational/Integer interop.
+site_url: https://spellbound-mojo.github.io/z3_mojo/
+repo_url: https://github.com/Spellbound-Mojo/z3_mojo
+docs_dir: docs/content
+site_dir: .cache/docs-site
+use_directory_urls: true
+strict: true
+theme:
+  name: readthedocs
+plugins:
+  - search:
+      lang: en
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - fenced_code
+  - tables
+  - toc:
+      permalink: true
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
+nav:
+  - Welcome: index.md
+  - Get started:
+      - Installation: start/installation.md
+      - Ownership and errors: start/ownership.md
+      - Release notes: releases.md
+  - Guides:
+      - User guide: guides/quickstart.md
+      - Python to Mojo migration: guides/python-migration.md
+  - Examples:
+      - Example gallery: examples/index.md
+  - API reference:
+      - Public API: reference/api.md
+      - Enums: reference/enums.md
+      - C API coverage: reference/coverage.md
+  - Architecture:
+      - Overview: architecture/overview.md
+      - Upgrading Z3: architecture/upgrades.md

@@ -64,7 +64,9 @@ jobs:
           {
             pixi run check-api &&
             pixi run test &&
+            pixi run docs-test &&
             pixi run -e oracle oracle-test &&
+            pixi run -e docs docs-build &&
             pixi run package
           } 2>&1 | tee test.log
 
@@ -79,7 +81,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "${branch}"
-          git add z3-version.toml pixi.toml pixi.lock recipes/ api/ src/
+          git add z3-version.toml pixi.toml pixi.lock recipes/ api/ src/ docs/content/reference/
           git commit -m "Bump Z3 to ${VERSION}"
           git push --force origin "${branch}"
           {

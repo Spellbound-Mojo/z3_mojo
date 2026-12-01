@@ -1,0 +1,259 @@
+"""Extract and C-compiler-verify every exported prototype, handle, closure,
+and enum from the pinned Z3 C API headers.
+
+Parsing is regex-based and therefore verified: `verify()` writes a C file
+that assigns every parsed function to a function pointer of the exact parsed
+C type and compiles it with `-Werror` against `z3.h`. Any parsing mistake
+becomes a C compile error instead of a silently wrong Mojo binding.
+
+Usage: python -m bindgen.c_headers
+"""
+
+import re
+import subprocess
+import sys
+import tempfile
+
+from . import config
+
+HEADERS = [
+    "z3_api.h",
+    "z3_ast_containers.h",
+    "z3_algebraic.h",
+    "z3_polynomial.h",
+    "z3_rcf.h",
+    "z3_fixedpoint.h",
+    "z3_optimization.h",
+    "z3_fpa.h",
+    "z3_spacer.h",
+]
+
+HANDLE_RE = re.compile(r"DEFINE_TYPE\s*\(\s*(Z3_\w+)\s*\)\s*;")
+CLOSURE_RE = re.compile(
+    r"Z3_DECLARE_CLOSURE\s*\(\s*(Z3_\w+)\s*,\s*([^,]+?)\s*,\s*\(([^)]*)\)\s*\)\s*;",
+    re.S,
+)
+TYPEDEF_FNPTR_RE = re.compile(
+    r"typedef\s+([A-Za-z_][\w\s\*]*?)\s*\(\s*\*\s*(Z3_\w+)\s*\)\s*\(([^;]*?)\)\s*;",
+    re.S,
+)
+TYPEDEF_FN_RE = re.compile(
+    r"typedef\s+([A-Za-z_][\w\s\*]*?)\s+(Z3_\w+)\s*\(([^;]*?)\)\s*;",
+    re.S,
+)
+ENUM_TYPEDEF_RE = re.compile(r"typedef\s+enum\s*\{(.*?)\}\s*(Z3_\w+)\s*;", re.S)
+PROTO_RE = re.compile(
+    r"([A-Za-z_][\w\s\*]*?)\bZ3_API\s+(Z3_\w+)\s*\(([^;{}#]*?)\)\s*;",
+    re.S,
+)
+DEF_API_RE = re.compile(r"(?:def_API|extra_API)\s*\(\s*'(Z3_\w+)'\s*,\s*([^,]+?)\s*,\s*(\(.*?\))\s*\)", re.S)
+
+
+def _strip_comments(text):
+    text = re.sub(r"/\*.*?\*/", lambda m: "\n" * m.group(0).count("\n"), text, flags=re.S)
+    text = re.sub(r"//[^\n]*", "", text)
+    return re.sub(r"(?m)^\s*#[^\n]*", "", text)
+
+
+def _normalize(ctype):
+    # Canonicalize pointer spacing: `char const *` / `const char*` -> `const char*`
+    s = " ".join(ctype.split())
+    s = re.sub(r"\s*\*", "*", s)
+    s = re.sub(r"\*\s+", "* ", s)
+    return s.strip()
+
+
+def _top_level_split(text):
+    parts, depth, cur = [], 0, []
+    for ch in text:
+        if ch == "," and depth == 0:
+            parts.append("".join(cur))
+            cur = []
+            continue
+        depth += ch == "("
+        depth -= ch == ")"
+        cur.append(ch)
+    parts.append("".join(cur))
+    return [p.strip() for p in parts]
+
+
+def _split_params(params):
+    params = " ".join(params.split())
+    if params in ("", "void"):
+        return []
+    out = []
+    for raw in _top_level_split(params):
+        # Handle C array syntax: `Z3_ast const args[]` or `unsigned args[]`
+        is_arr = False
+        cleaned = raw
+        if re.search(r"\[\s*\]$", cleaned):
+            is_arr = True
+            cleaned = re.sub(r"\s*\[\s*\]$", "", cleaned).strip()
+        # Match `<type> <name>` where `<type>` may end with `*` or `const`
+        m = re.match(r"^(.+?)(\b[A-Za-z_]\w*)$", cleaned)
+        if m:
+            t = _normalize(m.group(1))
+            name = m.group(2)
+            # Guard against unnamed scalar params like `unsigned` or `int`
+            if t == "" or name in ("int", "unsigned", "void", "bool", "char", "double", "float", "long", "short", "const"):
+                t = _normalize(cleaned)
+                name = ""
+            if is_arr:
+                t = _normalize(t + "*")
+            out.append({"type": t, "name": name, "is_array": is_arr})
+        else:
+            t = _normalize(cleaned + ("*" if is_arr else ""))
+            out.append({"type": t, "name": "", "is_array": is_arr})
+    return out
+
+
+def _doc_before(raw_lines, lineno):
+    end = lineno - 1
+    while end >= 0 and not raw_lines[end].strip():
+        end -= 1
+    if end < 0 or not raw_lines[end].strip().endswith("*/"):
+        return ""
+    start = end
+    while start >= 0 and "/**" not in raw_lines[start]:
+        start -= 1
+    if start < 0:
+        return ""
+    body = []
+    for line in raw_lines[start : end + 1]:
+        line = line.strip().removeprefix("/**").removesuffix("*/").strip()
+        body.append(re.sub(r"^\*\s?", "", line))
+    return "\n".join(body).strip()
+
+
+def parse(include_dir=None):
+    """Parse all Z3_API function prototypes from the pinned headers."""
+    include_dir = include_dir or config.INCLUDE_DIR
+    records = []
+    seen = set()
+    for rel in HEADERS:
+        raw = (include_dir / rel).read_text(encoding="utf-8")
+        raw_lines = raw.splitlines()
+        code = _strip_comments(raw)
+        for m in PROTO_RE.finditer(code):
+            name = m.group(2)
+            if name in seen:
+                continue
+            seen.add(name)
+            lineno = code.count("\n", 0, m.start())
+            doc = _doc_before(raw_lines, lineno)
+            def_m = DEF_API_RE.search(doc)
+            deprecated = "deprecated" in doc.lower() or "\\deprecated" in doc.lower()
+            records.append(
+                {
+                    "name": name,
+                    "header": rel,
+                    "returns": _normalize(m.group(1)),
+                    "params": _split_params(m.group(3)),
+                    "deprecated": deprecated,
+                    "def_api": def_m.group(0).strip() if def_m else None,
+                    "doc": doc,
+                }
+            )
+    return records
+
+
+def types(include_dir=None):
+    """Classify every Z3 C API type: handles, closures, enums, and typedefs."""
+    include_dir = include_dir or config.INCLUDE_DIR
+    out = {}
+    for rel in HEADERS:
+        raw = (include_dir / rel).read_text(encoding="utf-8")
+        code = _strip_comments(raw)
+        for h in HANDLE_RE.findall(code):
+            out[h] = {"kind": "handle", "header": rel}
+        for cname, ret, params in CLOSURE_RE.findall(code):
+            out[cname] = {
+                "kind": "closure",
+                "header": rel,
+                "returns": _normalize(ret),
+                "params": _split_params(params),
+            }
+        for ret, cname, params in TYPEDEF_FNPTR_RE.findall(code):
+            out[cname] = {
+                "kind": "closure",
+                "header": rel,
+                "returns": _normalize(ret),
+                "params": _split_params(params),
+            }
+        for ret, cname, params in TYPEDEF_FN_RE.findall(code):
+            if cname not in out:
+                out[cname] = {
+                    "kind": "closure",
+                    "header": rel,
+                    "returns": _normalize(ret),
+                    "params": _split_params(params),
+                }
+        for _, ename in ENUM_TYPEDEF_RE.findall(code):
+            out[ename] = {"kind": "enum", "header": rel}
+    # Standard Z3 string/pointer typedefs from z3_api.h
+    out["Z3_string"] = {"kind": "alias", "target": "const char*"}
+    out["Z3_char_ptr"] = {"kind": "alias", "target": "const char*"}
+    out["Z3_string_ptr"] = {"kind": "alias", "target": "const char**"}
+    return dict(sorted(out.items()))
+
+
+def compile_check(lines, label, include_dir=None, cc=None):
+    """Compile a C snippet against z3.h with -fsyntax-only -Werror."""
+    include_dir = str(include_dir or config.INCLUDE_DIR)
+    cc = cc or config.c_compiler()
+    src = '#include "z3.h"\n' + "\n".join(lines) + "\n"
+    with tempfile.NamedTemporaryFile("w", suffix=".c", delete=True, encoding="utf-8") as fh:
+        fh.write(src)
+        fh.flush()
+        proc = subprocess.run(
+            [cc, "-fsyntax-only", "-Werror", "-Wno-deprecated-declarations", f"-I{include_dir}", fh.name],
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode != 0:
+            sys.exit(f"{label} failed C compiler check:\n{proc.stderr}")
+
+
+def run_program(lines, label, include_dir=None, cc=None):
+    """Compile and run a small C helper program against z3.h; return stdout."""
+    include_dir = str(include_dir or config.INCLUDE_DIR)
+    cc = cc or config.c_compiler()
+    src = '#include "z3.h"\n' + "\n".join(lines) + "\n"
+    with tempfile.TemporaryDirectory() as tmp:
+        cfile = f"{tmp}/probe.c"
+        exe = f"{tmp}/probe"
+        with open(cfile, "w", encoding="utf-8") as fh:
+            fh.write(src)
+        proc = subprocess.run(
+            [cc, "-Werror", "-Wno-deprecated-declarations", f"-I{include_dir}", cfile, "-o", exe],
+            capture_output=True,
+            text=True,
+        )
+        if proc.returncode != 0:
+            sys.exit(f"{label} failed to compile:\n{proc.stderr}")
+        run = subprocess.run([exe], capture_output=True, text=True)
+        if run.returncode != 0:
+            sys.exit(f"{label} exited with {run.returncode}:\n{run.stderr}")
+        return run.stdout
+
+
+def verify(records=None, include_dir=None, cc=None):
+    """Verify every parsed C prototype against z3.h with the C compiler (-Werror)."""
+    records = records if records is not None else parse(include_dir)
+    lines = ["void _z3_mojo_verify_protos(void) {"]
+    for r in records:
+        pstr = ", ".join(p["type"] for p in r["params"]) or "void"
+        lines.append(f"  {r['returns']} (*_p_{r['name']})({pstr}) = &{r['name']}; (void)_p_{r['name']};")
+    lines.append("}")
+    compile_check(lines, f"Prototype verification ({len(records)} functions)", include_dir, cc)
+
+
+def main():
+    records = parse()
+    c_types = types()
+    verify(records)
+    print(f"Verified {len(records)} Z3 C API prototypes and {len(c_types)} C types against z3.h (-Werror)")
+
+
+if __name__ == "__main__":
+    main()

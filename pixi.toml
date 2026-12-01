@@ -1,17 +1,54 @@
 [workspace]
 name = "z3_mojo"
-version = "0.1.0"
-description = "In-process Mojo 1.2 bindings to the Z3 SMT solver C API (libz3) with exact apn_mojo Rational/Integer interop"
+version = "5.3.3.0"
+description = "Auto-generated Mojo 1.2 bindings for the Z3 SMT solver C API (libz3) with exact apn_mojo Rational/Integer interop"
 authors = ["Anatoly Vitold Stankyavichyus <anatolyvitold@outlook.com>"]
 license = "Apache-2.0 WITH LLVM-exception"
 channels = ["https://conda.modular.com/max", "https://repo.prefix.dev/modular-community", "conda-forge"]
-platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+platforms = ["linux-64", "linux-aarch64", { platform = "osx-arm64", macos = "15.0" }]
+
+[tasks]
+# Generator pipeline (mirrors cvc5_mojo).
+fetch = { cmd = "python -m bindgen.fetch", description = "Download and verify the pinned Z3 release into third_party/" }
+enums = { cmd = "python -m bindgen.enums", depends-on = ["fetch"], description = "Generate src/z3_mojo/enums.mojo from Z3 C headers" }
+snapshot = { cmd = "python -m bindgen.snapshot", depends-on = ["fetch"], description = "Extract, verify with C compiler, and snapshot the Z3 C API into api/z3-api.json" }
+raw = { cmd = "python -m bindgen.gen_raw", depends-on = ["snapshot"], description = "Generate src/z3_mojo/_c/raw.mojo, the 1-to-1 raw C FFI layer" }
+api = { cmd = "python -m bindgen.gen_api", depends-on = ["snapshot"], description = "Generate the idiomatic public Mojo API and src/z3_mojo/__init__.mojo" }
+generate = { depends-on = ["enums", "snapshot", "raw", "api"], description = "Regenerate every generated file from the pinned Z3 release" }
+check-api = { cmd = "python -m bindgen.snapshot --check", depends-on = ["fetch"], description = "Completeness gate: every Z3 C API export & override is accounted for" }
+api-diff = { cmd = "python -m bindgen.diff", description = "Markdown summary of API changes against HEAD:api/z3-api.json" }
+bump = { cmd = "python -m bindgen.bump", description = "Move the pin in z3-version.toml to the latest (or given) Z3 release" }
+
+# Tests and packaging.
+test-raw = { cmd = "mojo run -I src tests/test_raw.mojo", description = "Run raw 1-to-1 C API smoke and error-translation tests" }
+test-mojo = { cmd = "mojo run -I src tests/test_z3.mojo", description = "Run Mojo public API, QF_NRA, NRA, Tactics, Optimize, RcfNum, and RAII tests" }
+test-bindgen = { cmd = "python -m unittest discover -s tests/bindgen -v", description = "Run bindgen snapshot, diff, override, and packaging unit tests" }
+test = { depends-on = ["test-bindgen", "test-raw", "test-mojo"], description = "Run all z3_mojo tests" }
+package = { cmd = "mkdir -p build && mojo precompile --Werror src/z3_mojo -o build/z3_mojo.mojoc", description = "Precompile z3_mojo with -Werror" }
 
 [dependencies]
 mojo = "==1.2.0"
 apn_mojo = "==1.0.2"
-libz3 = ">=4.12,<6"
+python = ">=3.11"
+c-compiler = "*"
+llvm-tools = ">=20,<23"
 
-[tasks]
-test = { cmd = "mojo run -I src tests/test_z3.mojo", description = "Run z3_mojo unit and nonlinear RCF tests" }
-build-pkg = { cmd = "mkdir -p build && mojo precompile src/z3_mojo -o build/z3_mojo.mojoc", description = "Precompile z3_mojo Mojo package" }
+[target.linux-64.dependencies]
+sysroot_linux-64 = ">=2.34"
+
+[target.linux-aarch64.dependencies]
+sysroot_linux-aarch64 = ">=2.34"
+
+# Oracle environment: official Python z3-solver bindings at the exact pinned Z3 version,
+# for differential tests comparing z3_mojo against Python Z3.
+[feature.oracle.dependencies]
+python = "3.13.*"
+
+[feature.oracle.pypi-dependencies]
+z3-solver = "==5.3.3.0"
+
+[feature.oracle.tasks]
+oracle-test = { cmd = "python tests/oracle/test_oracle.py", description = "Compare z3_mojo outputs against official Python z3-solver at the pinned version" }
+
+[environments]
+oracle = { features = ["oracle"], no-default-feature = true }

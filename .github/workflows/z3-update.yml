@@ -1,0 +1,102 @@
+# Watches Z3Prover/z3 releases. When a new release appears: moves the pin in
+# z3-version.toml, recipes/z3_mojo/recipe.yaml, and pixi.toml, regenerates
+# enums, snapshot, raw C bindings, and public API, runs all gates and tests,
+# and opens a pull request containing the Markdown API diff and test log.
+#
+# One-time repository setup: Settings > Actions > General > Workflow
+# permissions > "Allow GitHub Actions to create and approve pull requests".
+name: z3-update
+
+on:
+  schedule:
+    - cron: "17 6 15 1,7 *" # 15 January and 15 July, 06:17 UTC
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Z3 version, e.g. 5.3.4 (default: latest release)"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: prefix-dev/setup-pixi@v0.8.1
+        with:
+          cache: true
+
+      - name: Move the pin
+        id: bump
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REQUESTED_VERSION: ${{ inputs.version }}
+        run: |
+          args=()
+          if [[ -n "$REQUESTED_VERSION" ]]; then
+            args+=("$REQUESTED_VERSION")
+          fi
+          out="$(pixi run bump "${args[@]}")"
+          echo "$out"
+          if [[ "$out" == *"up to date"* ]]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          version="$(python3 -c 'import tomllib; print(tomllib.load(open("z3-version.toml", "rb"))["version"])')"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Regenerate bindings and API diff
+        if: steps.bump.outputs.changed == 'true'
+        run: |
+          pixi run generate
+          pixi run api-diff > api-diff.md
+
+      - name: Run gates, tests, and package build
+        if: steps.bump.outputs.changed == 'true'
+        id: test
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          {
+            pixi run check-api &&
+            pixi run test &&
+            pixi run -e oracle oracle-test &&
+            pixi run package
+          } 2>&1 | tee test.log
+
+      - name: Open or update pull request
+        if: steps.bump.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.bump.outputs.version }}
+          OUTCOME: ${{ steps.test.outcome }}
+        run: |
+          branch="z3-${VERSION}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "${branch}"
+          git add z3-version.toml pixi.toml pixi.lock recipes/ api/ src/
+          git commit -m "Bump Z3 to ${VERSION}"
+          git push --force origin "${branch}"
+          {
+            echo "Automated upgrade to Z3 ${VERSION}."
+            echo
+            echo "Gates and tests: **${OUTCOME}**. If \`check-api\` flagged a new handle"
+            echo "or stale override, update \`bindgen/overrides.toml\` and re-run \`pixi run generate\`."
+            echo
+            cat api-diff.md
+            echo
+            echo "<details><summary>Test log (last 150 lines)</summary>"
+            echo
+            echo '```'
+            tail -n 150 test.log
+            echo '```'
+            echo "</details>"
+          } > body.md
+          gh pr create --base main --head "${branch}" \
+              --title "Bump Z3 to ${VERSION}" --body-file body.md \
+            || gh pr edit "${branch}" --body-file body.md

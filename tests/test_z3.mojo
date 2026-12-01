@@ -1,18 +1,20 @@
-"""Comprehensive unit tests for `z3_mojo` (QF_NRA / qfnra-nlsat, NRA, models, unsat cores, timeouts)."""
+"""Comprehensive unit tests for `z3_mojo` (QF_NRA/nlsat, quantified NRA, Tactics, Optimize, RcfNum, BV/Arrays, RAII lifetimes, error handling)."""
 
 from std.testing import assert_true, assert_false, assert_equal, TestSuite
 from std.time import perf_counter_ns
 from apn_mojo import Integer, Rational
-from z3_mojo import Context, Solver, Ast, CHECK_SAT, CHECK_UNSAT, CHECK_UNKNOWN
+from z3_mojo import (
+    Context, Solver, Ast, Params, Tactic, Goal, Optimize, RcfNum,
+    SortKind, AstKind, Lbool,
+)
 
 
 def test_version_and_rational_models() raises:
     var ctx = Context()
     var ver = ctx.version()
-    assert_true(ver.byte_length() > 0)
+    assert_true(ver.startswith("5.3.3"))
     print("  [PASS] Z3 version:", ver)
 
-    # Big-integer rational exact creation & model extraction!
     var s = Solver.for_logic(ctx, "QF_NRA")
     var x = ctx.mk_real_const("x")
     var big_r = Rational(Integer("123456789012345678901234567890"), Integer("9876543210987654321"))
@@ -23,11 +25,20 @@ def test_version_and_rational_models() raises:
     var got = m.value().get_rational(x)
     assert_true(Bool(got))
     assert_equal(got.value(), big_r)
-    print("  [PASS] Exact big-integer apn_mojo.Rational round-trip")
+
+    var k = ctx.mk_int_const("k")
+    var big_i = Integer("999999999999999999999999999999999999")
+    var s2 = Solver(ctx)
+    s2.assert_formula(ctx.mk_eq(k, ctx.mk_integer(big_i)))
+    assert_true(s2.check().is_sat())
+    var m2 = s2.get_model()
+    assert_true(Bool(m2))
+    assert_equal(m2.value().get_integer(k).value(), big_i)
+    print("  [PASS] Exact big-integer apn_mojo.Integer & Rational round-trip")
 
 
 def test_arthan1c_and_nlsat() raises:
-    """Arthan1C 3-var nonlinear RCF (cvc5 12.5s UNKNOWN -> Z3 qfnra-nlsat <200ms UNSAT!)."""
+    """Arthan1C 3-var nonlinear RCF via qfnra-nlsat."""
     var ctx = Context()
     var s = Solver.from_tactic(ctx, "qfnra-nlsat")
     s.set_timeout_ms(3000)
@@ -60,7 +71,7 @@ def test_arthan1c_and_nlsat() raises:
 
 
 def test_quantified_nra_x2_exp2() raises:
-    """Quantified NRA (`X2-exp2`): exists Y. forall X. (X <= 0 | 1 + X + X^2/2 <= Y*X) -> UNSAT!"""
+    """Quantified NRA (`X2-exp2`): exists Y. forall X. (X <= 0 | 1 + X + X^2/2 <= Y*X) -> UNSAT."""
     var ctx = Context()
     var s = Solver(ctx)
     s.set_timeout_ms(3000)
@@ -91,7 +102,7 @@ def test_unsat_core_and_incremental_push_pop() raises:
     var p3 = ctx.mk_bool_const("p3")
     s.assert_and_track(ctx.mk_gt(x, ctx.mk_real(2)), p1)
     s.assert_and_track(ctx.mk_lt(ctx.mk_mul(x, x), ctx.mk_real(4)), p2)
-    s.assert_and_track(ctx.mk_ge(y, ctx.mk_real(0)), p3)  # irrelevant!
+    s.assert_and_track(ctx.mk_ge(y, ctx.mk_real(0)), p3)
     assert_true(s.check().is_unsat())
     var core = s.get_unsat_core()
     assert_equal(len(core), 2)
@@ -101,7 +112,6 @@ def test_unsat_core_and_incremental_push_pop() raises:
             has_p3 = True
     assert_false(has_p3)
 
-    # Incremental push/pop check!
     var s2 = Solver.for_logic(ctx, "QF_NRA")
     s2.assert_formula(ctx.mk_gt(x, ctx.mk_real(0)))
     assert_true(s2.check().is_sat())
@@ -140,6 +150,155 @@ def test_millisecond_timeout_precision() raises:
     assert_true(res.is_unknown() or res.is_unsat())
     assert_true(ms < 1500.0)
     print("  [PASS] Timeout responsiveness | ms:", Int(ms))
+
+
+def test_tactics_and_goals() raises:
+    """Compose custom tactics (`simplify` -> `nlsat` with params) and apply to Goals."""
+    var ctx = Context()
+    var p = Params.create(ctx)
+    p.set_uint("max_conflicts", 5)
+    p.set_bool("factor", True)
+    var t = Tactic.create(ctx, "simplify").and_then(Tactic.create(ctx, "qfnra-nlsat").with_params(p))
+    var s = t.to_solver()
+    var x = ctx.mk_real_const("x")
+    s.assert_formula(ctx.mk_lt(ctx.mk_mul(x, x), ctx.mk_real(0)))
+    assert_true(s.check().is_unsat())
+
+    var g = Goal.create(ctx)
+    g.assert_formula(ctx.mk_eq(ctx.mk_add(ctx.mk_int(2), ctx.mk_int(3)), ctx.mk_int(5)))
+    var ar = Tactic.create(ctx, "simplify").apply(g)
+    assert_equal(ar.num_subgoals(), 1)
+    assert_equal(ar.subgoal(0).size(), 0)
+    print("  [PASS] Tactic composition (`and_then`, `with_params`, `Goal`, `ApplyResult`)")
+
+
+def test_optimize() raises:
+    var ctx = Context()
+    var opt = Optimize.create(ctx)
+    var x = ctx.mk_int_const("x")
+    var y = ctx.mk_int_const("y")
+    opt.assert_formula(ctx.mk_ge(x, ctx.mk_int(0)))
+    opt.assert_formula(ctx.mk_ge(y, ctx.mk_int(0)))
+    opt.assert_formula(ctx.mk_le(ctx.mk_add(x, y), ctx.mk_int(10)))
+    opt.assert_formula(ctx.mk_le(ctx.mk_add(ctx.mk_mul(ctx.mk_int(2), x), y), ctx.mk_int(14)))
+    var h = opt.maximize(ctx.mk_add(ctx.mk_mul(ctx.mk_int(3), x), ctx.mk_mul(ctx.mk_int(2), y)))
+    assert_true(opt.check().is_sat())
+    assert_equal(opt.get_upper(h).as_integer().value(), Integer(24))
+    var m_opt = opt.get_model()
+    assert_true(Bool(m_opt))
+    assert_equal(m_opt.value().get_integer(x).value(), Integer(4))
+    assert_equal(m_opt.value().get_integer(y).value(), Integer(6))
+    print("  [PASS] Optimize linear maximization (3x + 2y = 24 at x=4, y=6)")
+
+
+def test_rcf_num_exact_real_closed_field() raises:
+    """Exercise Z3's native Real Closed Field (`z3_rcf.h`): roots, pi, e, infinitesimals."""
+    var ctx = Context()
+    var pi = ctx.mk_rcf_pi()
+    var e = ctx.mk_rcf_e()
+    var bound = ctx.mk_rcf_rational(Rational(Integer(22), Integer(7)))
+    assert_true(e.lt(pi))
+    assert_true(pi.lt(bound))
+    assert_true(pi.is_transcendental())
+
+    var eps = ctx.mk_rcf_infinitesimal()
+    var zero = ctx.mk_rcf_int(0)
+    var tiny = ctx.mk_rcf_rational(Rational(Integer(1), Integer(1_000_000)))
+    assert_true(eps.is_infinitesimal())
+    assert_true(zero.lt(eps))
+    assert_true(eps.lt(tiny))
+
+    # Roots of -2 + 0*x + 1*x^2 = 0 -> -sqrt(2) and +sqrt(2).
+    var coeffs = List[RcfNum]()
+    coeffs.append(ctx.mk_rcf_int(-2))
+    coeffs.append(ctx.mk_rcf_int(0))
+    coeffs.append(ctx.mk_rcf_int(1))
+    var roots = RcfNum.mk_roots(ctx, coeffs)
+    assert_equal(len(roots), 2)
+    assert_true(roots[0].is_algebraic())
+    assert_true(roots[1].is_algebraic())
+    var sq = roots[1].mul(roots[1])
+    assert_true(sq.eq(ctx.mk_rcf_int(2)))
+    print("  [PASS] Native Z3 RcfNum (e < pi < 22/7, infinitesimals, exact sqrt(2)^2 == 2)")
+
+
+def test_bitvectors_arrays_and_uf() raises:
+    var ctx = Context()
+    var s = Solver(ctx)
+    var bv_x = ctx.mk_bv_const("x", 8)
+    var bv_y = ctx.mk_bv_const("y", 8)
+    s.assert_formula(ctx.mk_eq(ctx.mk_bvadd(bv_x, bv_y), ctx.mk_bv(10, 8)))
+    s.assert_formula(ctx.mk_bvult(ctx.mk_bv(0, 8), bv_x))
+    s.assert_formula(ctx.mk_bvult(ctx.mk_bv(0, 8), bv_y))
+    assert_true(s.check().is_sat())
+
+    var arr_sort = ctx.array_sort(ctx.int_sort(), ctx.int_sort())
+    var arr = ctx.mk_const("A", arr_sort)
+    var i = ctx.mk_int_const("i")
+    var arr2 = ctx.mk_store(arr, i, ctx.mk_int(42))
+    var s2 = Solver(ctx)
+    s2.assert_formula(ctx.mk_not(ctx.mk_eq(ctx.mk_select(arr2, i), ctx.mk_int(42))))
+    assert_true(s2.check().is_unsat())
+
+    var f = ctx.mk_func_decl("f", [ctx.int_sort()], ctx.int_sort())
+    var a = ctx.mk_int_const("a")
+    var b = ctx.mk_int_const("b")
+    var s3 = Solver(ctx)
+    s3.assert_formula(ctx.mk_eq(a, b))
+    s3.assert_formula(ctx.mk_not(ctx.mk_eq(ctx.mk_app(f, [a]), ctx.mk_app(f, [b]))))
+    assert_true(s3.check().is_unsat())
+    print("  [PASS] BitVectors, Arrays (read-over-write), and Uninterpreted Functions")
+
+
+def _make_detached_solver() raises -> Solver:
+    """Create a Solver whose local Context drops before the Solver is used."""
+    var ctx = Context()
+    var s = Solver.for_logic(ctx, "QF_NRA")
+    var x = ctx.mk_real_const("x")
+    s.assert_formula(ctx.mk_lt(ctx.mk_mul(x, x), ctx.mk_real(0)))
+    return s^
+
+
+def test_raii_lifetimes_and_error_handling() raises:
+    # Solver retains ArcPointer[_ContextOwner], so dropping local Context is 100% safe.
+    var detached = _make_detached_solver()
+    assert_true(detached.check().is_unsat())
+
+    # Invalid tactic name must raise a clean Mojo Error("z3: ..."), never abort!
+    var ctx = Context()
+    var caught = False
+    try:
+        _ = Tactic.create(ctx, "definitely-not-a-real-z3-tactic")
+    except e:
+        assert_true(String(e).startswith("z3:"))
+        caught = True
+    assert_true(caught)
+
+    # Sort mismatch in BV operator (`Z3_mk_bvadd` on Real args) must raise Mojo Error("z3: ...").
+    var caught_sort = False
+    try:
+        _ = ctx.mk_bvadd(ctx.mk_real(1), ctx.mk_real(2))
+    except e:
+        assert_true(String(e).startswith("z3:"))
+        caught_sort = True
+    assert_true(caught_sort)
+
+    # Popping past scope depth must raise Mojo Error("z3: ...").
+    var s_err = Solver(ctx)
+    var caught_pop = False
+    try:
+        s_err.pop(5)
+    except e:
+        assert_true(String(e).startswith("z3:"))
+        caught_pop = True
+    assert_true(caught_pop)
+
+    # Valid SMT-LIB2 parsing via `from_string`.
+    var s_smt = Solver(ctx)
+    s_smt.from_string("(declare-const a Int)(assert (> a 0))(assert (< a 2))")
+    assert_true(s_smt.check().is_sat())
+    assert_equal(len(s_smt.assertions()), 2)
+    print("  [PASS] RAII outliving-Context safety + Z3 error-to-Mojo-Error translation")
 
 
 def main() raises:

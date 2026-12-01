@@ -1,0 +1,9 @@
+z3_mojo
+Copyright 2026 Anatoly Vitold Stankyavichyus
+
+This project is licensed under the Apache License, Version 2.0 with LLVM
+Exceptions (see LICENSE).
+
+Built packages bundle the official Z3 Theorem Prover shared library (libz3),
+which is copyright Microsoft Corporation and licensed under the MIT License
+(see z3/LICENSE.txt in packaged distributions).

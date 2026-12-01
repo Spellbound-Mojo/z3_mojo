@@ -1,0 +1,57 @@
+# Explicit exceptions, ownership policies, and exclusions for z3_mojo bindgen.
+#
+# Checked by `pixi run check-api`:
+#   - Every Z3 handle type in the headers must have an ownership policy (inferred
+#     from `*_inc_ref`/`*_dec_ref` or `Z3_del_*`, or explicitly listed below).
+#   - Any entry referencing a symbol or handle no longer in Z3 fails the gate as stale.
+
+[handles]
+# Context-managed handles: lifetime is bound to `Z3_context` (Z3_mk_context).
+Z3_ast = { ownership = "context_managed" }
+Z3_app = { ownership = "context_managed" }
+Z3_sort = { ownership = "context_managed" }
+Z3_func_decl = { ownership = "context_managed" }
+Z3_pattern = { ownership = "context_managed" }
+Z3_symbol = { ownership = "context_managed" }
+
+# Explicit-delete handles whose destructor does not follow `Z3_del_<name>`.
+Z3_rcf_num = { ownership = "explicit_del", del_fn = "Z3_rcf_del" }
+
+# Borrowed handles only valid within Z3 user-propagator callbacks.
+Z3_solver_callback = { ownership = "borrowed" }
+
+[raw_error_skip]
+# Functions that take `Z3_context` as param 0 where the raw layer MUST NOT call
+# `Z3_get_error_code(c)` afterwards (destructor, error API itself, or dec_ref).
+functions = [
+    "Z3_del_context",
+    "Z3_get_error_code",
+    "Z3_get_error_msg",
+    "Z3_set_error",
+    "Z3_set_error_handler",
+    "Z3_dec_ref",
+    "Z3_apply_result_dec_ref",
+    "Z3_ast_map_dec_ref",
+    "Z3_ast_vector_dec_ref",
+    "Z3_fixedpoint_dec_ref",
+    "Z3_func_entry_dec_ref",
+    "Z3_func_interp_dec_ref",
+    "Z3_goal_dec_ref",
+    "Z3_model_dec_ref",
+    "Z3_optimize_dec_ref",
+    "Z3_param_descrs_dec_ref",
+    "Z3_params_dec_ref",
+    "Z3_parser_context_dec_ref",
+    "Z3_probe_dec_ref",
+    "Z3_simplifier_dec_ref",
+    "Z3_solver_dec_ref",
+    "Z3_stats_dec_ref",
+    "Z3_tactic_dec_ref",
+    "Z3_rcf_del",
+    "Z3_del_constructor",
+    "Z3_del_constructor_list",
+]
+
+[raw_exclude]
+# Functions intentionally omitted from the auto-generated raw layer (empty = 100% bound).
+functions = {}

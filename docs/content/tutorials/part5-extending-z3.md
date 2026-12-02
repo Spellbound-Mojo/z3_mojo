@@ -209,7 +209,7 @@ Low-level C API model: k -> 11
 ## Where to go next
 
 - Look up any Pythonic helper, trait, or class method in the
-  [Ported Python Z3 API Reference](../reference/python-api.md).
+  [Pythonic API Reference](../reference/python-api.md).
 - Look up any of the 817 `Z3_*` C functions in the
   [Low-Level C API Reference](../reference/c-api.md).
 - Read the deep-dive guides on [Callbacks](../guides/callbacks.md) and the

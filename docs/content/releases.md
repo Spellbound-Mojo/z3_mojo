@@ -8,7 +8,7 @@ First public release, targeting **Mojo 1.2.0**, **Z3 5.3.3**, and **APN Mojo 1.0
   `linux-64`, `linux-aarch64`, and `osx-arm64`, with `pixi run bump`,
   `generate`, `api-diff`, `check-api`, and `.github/workflows/z3-update.yml`.
 - **Two public API layers.**
-  - **Ported Python Z3 API (`from z3_mojo import ...`):** Python Z3 classes,
+  - **Pythonic API (`from z3_mojo import ...`):** Pythonic Z3 classes,
     constructors (`Solver(ctx)`, `Optimize(ctx)`, `Goal(ctx)`, `Tactic(name,
     ctx)`, `Probe(name, ctx)`, `Fixedpoint(ctx)`), operators on `Ast`, `Probe`,
     and `RcfNum`, `sat`/`unsat`/`unknown` constants, safe callback traits

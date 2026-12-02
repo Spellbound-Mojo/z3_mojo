@@ -34,11 +34,11 @@ These functions are fully bound in [Low-Level C API](c-api.md) (`from z3_mojo.c 
 
 | Z3 C Function | Reason |
 |---|---|
-| `Z3_dec_ref` | Manual AST refcounting for Z3_mk_context_rc; available via c_api() |
-| `Z3_fixedpoint_add_callback` | Raw C callback registration (`void*` + 3 handlers); available via c_api() |
-| `Z3_fixedpoint_init` | Raw C `void*` state pointer for fixedpoint callbacks; available via c_api() |
-| `Z3_fixedpoint_set_reduce_app_callback` | Raw C callback registration; available via c_api() |
-| `Z3_fixedpoint_set_reduce_assign_callback` | Raw C callback registration; available via c_api() |
-| `Z3_inc_ref` | Manual AST refcounting for Z3_mk_context_rc; available via c_api() |
-| `Z3_mk_context_rc` | Public Context uses Z3_mk_context; manual AST RC is available via c_api() |
-| `Z3_set_proof_check_callback` | Raw C callback registration (`void*` + `Z3_proof_check_eh`); available via c_api() |
+| [`Z3_dec_ref`](c-api.md#z3_dec_ref) | Manual AST refcounting for Z3_mk_context_rc; available via c_api() |
+| [`Z3_fixedpoint_add_callback`](c-api.md#z3_fixedpoint_add_callback) | Raw C callback registration (`void*` + 3 handlers); available via c_api() |
+| [`Z3_fixedpoint_init`](c-api.md#z3_fixedpoint_init) | Raw C `void*` state pointer for fixedpoint callbacks; available via c_api() |
+| [`Z3_fixedpoint_set_reduce_app_callback`](c-api.md#z3_fixedpoint_set_reduce_app_callback) | Raw C callback registration; available via c_api() |
+| [`Z3_fixedpoint_set_reduce_assign_callback`](c-api.md#z3_fixedpoint_set_reduce_assign_callback) | Raw C callback registration; available via c_api() |
+| [`Z3_inc_ref`](c-api.md#z3_inc_ref) | Manual AST refcounting for Z3_mk_context_rc; available via c_api() |
+| [`Z3_mk_context_rc`](c-api.md#z3_mk_context_rc) | Public Context uses Z3_mk_context; manual AST RC is available via c_api() |
+| [`Z3_set_proof_check_callback`](c-api.md#z3_set_proof_check_callback) | Raw C callback registration (`void*` + `Z3_proof_check_eh`); available via c_api() |

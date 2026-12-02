@@ -9,7 +9,7 @@ future Z3 upgrades.
 
 | Layer | Files | Role |
 |---|---|---|
-| Ported Python Z3 API | `src/z3_mojo/pythonic.mojo`, `src/z3_mojo/theories.mojo`, `src/z3_mojo/callbacks.mojo` | Python Z3 free functions, theory builders, operators, and callback helpers re-exported from `z3_mojo`. |
+| Pythonic API | `src/z3_mojo/pythonic.mojo`, `src/z3_mojo/theories.mojo`, `src/z3_mojo/callbacks.mojo` | Pythonic free functions, theory builders, operators, and callback helpers re-exported from `z3_mojo`. |
 | Safe Handle & Context API | `src/z3_mojo/api.mojo`, `src/z3_mojo/__init__.mojo`, `src/z3_mojo/enums.mojo` | Typed handle structs with RAII cleanup, 769 safe C-API bindings, safe callback traits (`UserPropagator`, `ClauseHandler`, `ModelHandler`), `apn_mojo` number conversions, and generated enums. |
 | Low-level C API | `src/z3_mojo/c.mojo`, `src/z3_mojo/_c/ffi.mojo`, `src/z3_mojo/_c/raw.mojo` | Public 1-to-1 C API (`z3_mojo.c`) over all 817 `Z3_*` functions; loads `libz3` once per process, resolves every C function into a cached `_DLCallable`, converts C `bool` via `UInt8`, and raises Mojo errors from `Z3_get_error_code`. |
 | Native Z3 | `libz3.so` / `libz3.dylib` | The official MIT-licensed Z3 shared library pinned by SHA-256 in `z3-version.toml`. |

@@ -1,6 +1,6 @@
 # Low-level C API (`z3_mojo.c`)
 
-`z3_mojo` keeps Z3's full C API accessible alongside the ported Python Z3 API.
+`z3_mojo` keeps Z3's full C API accessible alongside the Pythonic API.
 Import `z3_mojo.c` whenever you want direct 1-to-1 access to all **817** `Z3_*`
 functions, raw `Z3_*` handle types, manual `Z3_mk_context_rc` AST reference
 counting, or raw C callbacks.
@@ -27,7 +27,7 @@ error-query functions themselves).
 
 | Need | Recommended layer |
 |---|---|
-| Day-to-day SMT solving, operators, Python Z3 idioms, exact `apn_mojo` models | Ported Python API (`from z3_mojo import ...`) |
+| Day-to-day SMT solving, operators, Pythonic idioms, exact `apn_mojo` models | Pythonic API (`from z3_mojo import ...`) |
 | Safe RAII handles with 1-to-1 Z3 method names (`ctx.mk_*`, `solver.*`) | Safe handle API (`from z3_mojo import ...`) |
 | Custom theory propagators, `OnClause`, `Optimize.set_on_model` | Safe callback traits (`UserPropagator`, `ClauseHandler`, `ModelHandler`) |
 | Manual AST refcounting (`Z3_mk_context_rc`, `Z3_inc_ref`, `Z3_dec_ref`) | Low-level C API (`from z3_mojo.c import ...`) |

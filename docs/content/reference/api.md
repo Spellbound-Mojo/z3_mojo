@@ -2,9 +2,9 @@
 
 # Safe Handle & Context API Reference (Z3 5.3.3)
 
-This reference covers all **29** safe RAII handle structs and **769** C-API bindings generated directly from `api/z3-api.json` for **Z3 5.3.3**. For Pythonic free functions, operators, and callback traits, see [Ported Python Z3 API](python-api.md). For direct 1-to-1 `Z3_*` C functions, see [Low-Level C API](c-api.md).
+This reference covers all **29** safe RAII handle structs and **769** C-API bindings generated directly from `api/z3-api.json` for **Z3 5.3.3**. For Pythonic free functions, operators, and callback traits, see [Pythonic API](python-api.md). For direct 1-to-1 `Z3_*` C functions, see [Low-Level C API](c-api.md).
 
-## Handle Types & Ownership
+## Handle Types & Ownership { #handle-types-and-ownership }
 
 | Mojo Struct | Z3 C Handle | Ownership | Destructor / Refcount |
 |---|---|---|---|
@@ -38,1016 +38,16601 @@ This reference covers all **29** safe RAII handle structs and **769** C-API bind
 | [`Symbol`](#symbol) | `Z3_symbol` | `context_managed` | Owned by `Context` (`Z3_del_context`) |
 | [`Tactic`](#tactic) | `Z3_tactic` | `refcounted` | `Z3_tactic_inc_ref` / `Z3_tactic_dec_ref` |
 
-## Global Functions
+## Global Functions { #global-functions }
 
 Re-exported at the package root (`from z3_mojo import ...`).
 
-| Function | C API | Header | Binding |
-|---|---|---|---|
-| `append_log` | `Z3_append_log` | `z3_api.h` | `auto` |
-| `close_log` | `Z3_close_log` | `z3_api.h` | `auto` |
-| `disable_trace` | `Z3_disable_trace` | `z3_api.h` | `auto` |
-| `enable_trace` | `Z3_enable_trace` | `z3_api.h` | `auto` |
-| `finalize_memory` | `Z3_finalize_memory` | `z3_api.h` | `auto` |
-| `get_estimated_alloc_size` | `Z3_get_estimated_alloc_size` | `z3_api.h` | `auto` |
-| `get_full_version` | `Z3_get_full_version` | `z3_api.h` | `manual` |
-| `get_version` | `Z3_get_version` | `z3_api.h` | `manual` |
-| `global_param_get` | `Z3_global_param_get` | `z3_api.h` | `manual` |
-| `global_param_reset_all` | `Z3_global_param_reset_all` | `z3_api.h` | `auto` |
-| `global_param_set` | `Z3_global_param_set` | `z3_api.h` | `auto` |
-| `open_log` | `Z3_open_log` | `z3_api.h` | `auto` |
-| `reset_memory` | `Z3_reset_memory` | `z3_api.h` | `auto` |
-| `toggle_warning_messages` | `Z3_toggle_warning_messages` | `z3_api.h` | `auto` |
+#### `append_log` { #global-append_log .api-name }
 
-## `Context`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `from_config`, `mk_bool`, `mk_bool_const`, `mk_bv`, `mk_bv_const`, `mk_int_const`, `mk_integer`, `mk_real_const`, `version` (see [Python API Reference](python-api.md)).
+```mojo
+def append_log(string: String) raises
+```
 
-Exposes **510** Z3 C API bindings.
+</div>
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `Z3_mk_exists` | `Z3_mk_exists` | `z3_api.h` | `auto` |
-| `Z3_mk_forall` | `Z3_mk_forall` | `z3_api.h` | `auto` |
-| `Z3_mk_int` | `Z3_mk_int` | `z3_api.h` | `auto` |
-| `__init__` | `Z3_mk_context` | `z3_api.h` | `manual` |
-| `add_const_interp` | `Z3_add_const_interp` | `z3_api.h` | `auto` |
-| `add_func_interp` | `Z3_add_func_interp` | `z3_api.h` | `auto` |
-| `add_rec_def` | `Z3_add_rec_def` | `z3_api.h` | `auto` |
-| `algebraic_add` | `Z3_algebraic_add` | `z3_algebraic.h` | `auto` |
-| `algebraic_div` | `Z3_algebraic_div` | `z3_algebraic.h` | `auto` |
-| `algebraic_eq` | `Z3_algebraic_eq` | `z3_algebraic.h` | `auto` |
-| `algebraic_eval` | `Z3_algebraic_eval` | `z3_algebraic.h` | `auto` |
-| `algebraic_ge` | `Z3_algebraic_ge` | `z3_algebraic.h` | `auto` |
-| `algebraic_get_i` | `Z3_algebraic_get_i` | `z3_algebraic.h` | `auto` |
-| `algebraic_get_poly` | `Z3_algebraic_get_poly` | `z3_algebraic.h` | `auto` |
-| `algebraic_gt` | `Z3_algebraic_gt` | `z3_algebraic.h` | `auto` |
-| `algebraic_is_neg` | `Z3_algebraic_is_neg` | `z3_algebraic.h` | `auto` |
-| `algebraic_is_pos` | `Z3_algebraic_is_pos` | `z3_algebraic.h` | `auto` |
-| `algebraic_is_value` | `Z3_algebraic_is_value` | `z3_algebraic.h` | `auto` |
-| `algebraic_is_zero` | `Z3_algebraic_is_zero` | `z3_algebraic.h` | `auto` |
-| `algebraic_le` | `Z3_algebraic_le` | `z3_algebraic.h` | `auto` |
-| `algebraic_lt` | `Z3_algebraic_lt` | `z3_algebraic.h` | `auto` |
-| `algebraic_mul` | `Z3_algebraic_mul` | `z3_algebraic.h` | `auto` |
-| `algebraic_neq` | `Z3_algebraic_neq` | `z3_algebraic.h` | `auto` |
-| `algebraic_power` | `Z3_algebraic_power` | `z3_algebraic.h` | `auto` |
-| `algebraic_root` | `Z3_algebraic_root` | `z3_algebraic.h` | `auto` |
-| `algebraic_roots` | `Z3_algebraic_roots` | `z3_algebraic.h` | `auto` |
-| `algebraic_sign` | `Z3_algebraic_sign` | `z3_algebraic.h` | `auto` |
-| `algebraic_sub` | `Z3_algebraic_sub` | `z3_algebraic.h` | `auto` |
-| `app_to_ast` | `Z3_app_to_ast` | `z3_api.h` | `auto` |
-| `array_sort` | `Z3_mk_array_sort` | `z3_api.h` | `manual` |
-| `ast_to_string` | `Z3_ast_to_string` | `z3_api.h` | `auto` |
-| `benchmark_to_smtlib_string` | `Z3_benchmark_to_smtlib_string` | `z3_api.h` | `auto` |
-| `bool_sort` | `Z3_mk_bool_sort` | `z3_api.h` | `manual` |
-| `bv_sort` | `Z3_mk_bv_sort` | `z3_api.h` | `manual` |
-| `datatype_update_field` | `Z3_datatype_update_field` | `z3_api.h` | `auto` |
-| `enable_concurrent_dec_ref` | `Z3_enable_concurrent_dec_ref` | `z3_api.h` | `auto` |
-| `eval_smtlib2_string` | `Z3_eval_smtlib2_string` | `z3_api.h` | `auto` |
-| `fpa_get_ebits` | `Z3_fpa_get_ebits` | `z3_fpa.h` | `auto` |
-| `fpa_get_numeral_exponent_bv` | `Z3_fpa_get_numeral_exponent_bv` | `z3_fpa.h` | `auto` |
-| `fpa_get_numeral_exponent_int64` | `Z3_fpa_get_numeral_exponent_int64` | `z3_fpa.h` | `auto` |
-| `fpa_get_numeral_exponent_string` | `Z3_fpa_get_numeral_exponent_string` | `z3_fpa.h` | `auto` |
-| `fpa_get_numeral_sign` | `Z3_fpa_get_numeral_sign` | `z3_fpa.h` | `auto` |
-| `fpa_get_numeral_sign_bv` | `Z3_fpa_get_numeral_sign_bv` | `z3_fpa.h` | `auto` |
-| `fpa_get_numeral_significand_bv` | `Z3_fpa_get_numeral_significand_bv` | `z3_fpa.h` | `auto` |
-| `fpa_get_numeral_significand_string` | `Z3_fpa_get_numeral_significand_string` | `z3_fpa.h` | `auto` |
-| `fpa_get_numeral_significand_uint64` | `Z3_fpa_get_numeral_significand_uint64` | `z3_fpa.h` | `auto` |
-| `fpa_get_sbits` | `Z3_fpa_get_sbits` | `z3_fpa.h` | `auto` |
-| `fpa_is_numeral` | `Z3_fpa_is_numeral` | `z3_fpa.h` | `auto` |
-| `fpa_is_numeral_inf` | `Z3_fpa_is_numeral_inf` | `z3_fpa.h` | `auto` |
-| `fpa_is_numeral_nan` | `Z3_fpa_is_numeral_nan` | `z3_fpa.h` | `auto` |
-| `fpa_is_numeral_negative` | `Z3_fpa_is_numeral_negative` | `z3_fpa.h` | `auto` |
-| `fpa_is_numeral_normal` | `Z3_fpa_is_numeral_normal` | `z3_fpa.h` | `auto` |
-| `fpa_is_numeral_positive` | `Z3_fpa_is_numeral_positive` | `z3_fpa.h` | `auto` |
-| `fpa_is_numeral_subnormal` | `Z3_fpa_is_numeral_subnormal` | `z3_fpa.h` | `auto` |
-| `fpa_is_numeral_zero` | `Z3_fpa_is_numeral_zero` | `z3_fpa.h` | `auto` |
-| `func_decl_to_ast` | `Z3_func_decl_to_ast` | `z3_api.h` | `auto` |
-| `func_decl_to_string` | `Z3_func_decl_to_string` | `z3_api.h` | `auto` |
-| `get_algebraic_number_lower` | `Z3_get_algebraic_number_lower` | `z3_api.h` | `auto` |
-| `get_algebraic_number_upper` | `Z3_get_algebraic_number_upper` | `z3_api.h` | `auto` |
-| `get_app_arg` | `Z3_get_app_arg` | `z3_api.h` | `auto` |
-| `get_app_decl` | `Z3_get_app_decl` | `z3_api.h` | `auto` |
-| `get_app_num_args` | `Z3_get_app_num_args` | `z3_api.h` | `auto` |
-| `get_arity` | `Z3_get_arity` | `z3_api.h` | `auto` |
-| `get_array_arity` | `Z3_get_array_arity` | `z3_api.h` | `auto` |
-| `get_array_sort_domain` | `Z3_get_array_sort_domain` | `z3_api.h` | `auto` |
-| `get_array_sort_domain_n` | `Z3_get_array_sort_domain_n` | `z3_api.h` | `auto` |
-| `get_array_sort_range` | `Z3_get_array_sort_range` | `z3_api.h` | `auto` |
-| `get_as_array_func_decl` | `Z3_get_as_array_func_decl` | `z3_api.h` | `auto` |
-| `get_ast_hash` | `Z3_get_ast_hash` | `z3_api.h` | `auto` |
-| `get_ast_id` | `Z3_get_ast_id` | `z3_api.h` | `auto` |
-| `get_ast_kind` | `Z3_get_ast_kind` | `z3_api.h` | `auto` |
-| `get_bool_value` | `Z3_get_bool_value` | `z3_api.h` | `auto` |
-| `get_bv_sort_size` | `Z3_get_bv_sort_size` | `z3_api.h` | `auto` |
-| `get_datatype_sort_constructor` | `Z3_get_datatype_sort_constructor` | `z3_api.h` | `auto` |
-| `get_datatype_sort_constructor_accessor` | `Z3_get_datatype_sort_constructor_accessor` | `z3_api.h` | `auto` |
-| `get_datatype_sort_num_constructors` | `Z3_get_datatype_sort_num_constructors` | `z3_api.h` | `auto` |
-| `get_datatype_sort_recognizer` | `Z3_get_datatype_sort_recognizer` | `z3_api.h` | `auto` |
-| `get_decl_ast_parameter` | `Z3_get_decl_ast_parameter` | `z3_api.h` | `auto` |
-| `get_decl_double_parameter` | `Z3_get_decl_double_parameter` | `z3_api.h` | `auto` |
-| `get_decl_func_decl_parameter` | `Z3_get_decl_func_decl_parameter` | `z3_api.h` | `auto` |
-| `get_decl_int_parameter` | `Z3_get_decl_int_parameter` | `z3_api.h` | `auto` |
-| `get_decl_kind` | `Z3_get_decl_kind` | `z3_api.h` | `auto` |
-| `get_decl_name` | `Z3_get_decl_name` | `z3_api.h` | `auto` |
-| `get_decl_num_parameters` | `Z3_get_decl_num_parameters` | `z3_api.h` | `auto` |
-| `get_decl_parameter_kind` | `Z3_get_decl_parameter_kind` | `z3_api.h` | `auto` |
-| `get_decl_rational_parameter` | `Z3_get_decl_rational_parameter` | `z3_api.h` | `auto` |
-| `get_decl_sort_parameter` | `Z3_get_decl_sort_parameter` | `z3_api.h` | `auto` |
-| `get_decl_symbol_parameter` | `Z3_get_decl_symbol_parameter` | `z3_api.h` | `auto` |
-| `get_denominator` | `Z3_get_denominator` | `z3_api.h` | `auto` |
-| `get_depth` | `Z3_get_depth` | `z3_api.h` | `auto` |
-| `get_domain` | `Z3_get_domain` | `z3_api.h` | `auto` |
-| `get_domain_size` | `Z3_get_domain_size` | `z3_api.h` | `auto` |
-| `get_error_code` | `Z3_get_error_code` | `z3_api.h` | `auto` |
-| `get_error_msg` | `Z3_get_error_msg` | `z3_api.h` | `auto` |
-| `get_finite_domain_sort_size` | `Z3_get_finite_domain_sort_size` | `z3_api.h` | `auto` |
-| `get_finite_field_sort_size` | `Z3_get_finite_field_sort_size` | `z3_api.h` | `auto` |
-| `get_finite_set_sort_basis` | `Z3_get_finite_set_sort_basis` | `z3_api.h` | `auto` |
-| `get_func_decl_id` | `Z3_get_func_decl_id` | `z3_api.h` | `auto` |
-| `get_global_param_descrs` | `Z3_get_global_param_descrs` | `z3_api.h` | `auto` |
-| `get_index_value` | `Z3_get_index_value` | `z3_api.h` | `auto` |
-| `get_lstring` | `Z3_get_lstring` | `z3_api.h` | `manual` |
-| `get_num_probes` | `Z3_get_num_probes` | `z3_api.h` | `auto` |
-| `get_num_simplifiers` | `Z3_get_num_simplifiers` | `z3_api.h` | `auto` |
-| `get_num_tactics` | `Z3_get_num_tactics` | `z3_api.h` | `auto` |
-| `get_numeral_binary_string` | `Z3_get_numeral_binary_string` | `z3_api.h` | `auto` |
-| `get_numeral_decimal_string` | `Z3_get_numeral_decimal_string` | `z3_api.h` | `auto` |
-| `get_numeral_double` | `Z3_get_numeral_double` | `z3_api.h` | `auto` |
-| `get_numeral_int` | `Z3_get_numeral_int` | `z3_api.h` | `auto` |
-| `get_numeral_int64` | `Z3_get_numeral_int64` | `z3_api.h` | `auto` |
-| `get_numeral_rational_int64` | `Z3_get_numeral_rational_int64` | `z3_api.h` | `auto` |
-| `get_numeral_small` | `Z3_get_numeral_small` | `z3_api.h` | `auto` |
-| `get_numeral_string` | `Z3_get_numeral_string` | `z3_api.h` | `auto` |
-| `get_numeral_uint` | `Z3_get_numeral_uint` | `z3_api.h` | `auto` |
-| `get_numeral_uint64` | `Z3_get_numeral_uint64` | `z3_api.h` | `auto` |
-| `get_numerator` | `Z3_get_numerator` | `z3_api.h` | `auto` |
-| `get_pattern` | `Z3_get_pattern` | `z3_api.h` | `auto` |
-| `get_pattern_num_terms` | `Z3_get_pattern_num_terms` | `z3_api.h` | `auto` |
-| `get_probe_name` | `Z3_get_probe_name` | `z3_api.h` | `auto` |
-| `get_quantifier_body` | `Z3_get_quantifier_body` | `z3_api.h` | `auto` |
-| `get_quantifier_bound_name` | `Z3_get_quantifier_bound_name` | `z3_api.h` | `auto` |
-| `get_quantifier_bound_sort` | `Z3_get_quantifier_bound_sort` | `z3_api.h` | `auto` |
-| `get_quantifier_id` | `Z3_get_quantifier_id` | `z3_api.h` | `auto` |
-| `get_quantifier_no_pattern_ast` | `Z3_get_quantifier_no_pattern_ast` | `z3_api.h` | `auto` |
-| `get_quantifier_num_bound` | `Z3_get_quantifier_num_bound` | `z3_api.h` | `auto` |
-| `get_quantifier_num_no_patterns` | `Z3_get_quantifier_num_no_patterns` | `z3_api.h` | `auto` |
-| `get_quantifier_num_patterns` | `Z3_get_quantifier_num_patterns` | `z3_api.h` | `auto` |
-| `get_quantifier_pattern_ast` | `Z3_get_quantifier_pattern_ast` | `z3_api.h` | `auto` |
-| `get_quantifier_skolem_id` | `Z3_get_quantifier_skolem_id` | `z3_api.h` | `auto` |
-| `get_quantifier_weight` | `Z3_get_quantifier_weight` | `z3_api.h` | `auto` |
-| `get_range` | `Z3_get_range` | `z3_api.h` | `auto` |
-| `get_re_sort_basis` | `Z3_get_re_sort_basis` | `z3_api.h` | `auto` |
-| `get_relation_arity` | `Z3_get_relation_arity` | `z3_api.h` | `auto` |
-| `get_relation_column` | `Z3_get_relation_column` | `z3_api.h` | `auto` |
-| `get_seq_sort_basis` | `Z3_get_seq_sort_basis` | `z3_api.h` | `auto` |
-| `get_simplifier_name` | `Z3_get_simplifier_name` | `z3_api.h` | `auto` |
-| `get_sort` | `Z3_get_sort` | `z3_api.h` | `auto` |
-| `get_sort_id` | `Z3_get_sort_id` | `z3_api.h` | `auto` |
-| `get_sort_kind` | `Z3_get_sort_kind` | `z3_api.h` | `auto` |
-| `get_sort_name` | `Z3_get_sort_name` | `z3_api.h` | `auto` |
-| `get_string` | `Z3_get_string` | `z3_api.h` | `auto` |
-| `get_string_contents` | `Z3_get_string_contents` | `z3_api.h` | `manual` |
-| `get_string_length` | `Z3_get_string_length` | `z3_api.h` | `auto` |
-| `get_symbol_int` | `Z3_get_symbol_int` | `z3_api.h` | `auto` |
-| `get_symbol_kind` | `Z3_get_symbol_kind` | `z3_api.h` | `auto` |
-| `get_symbol_string` | `Z3_get_symbol_string` | `z3_api.h` | `auto` |
-| `get_tactic_name` | `Z3_get_tactic_name` | `z3_api.h` | `auto` |
-| `get_tuple_sort_field_decl` | `Z3_get_tuple_sort_field_decl` | `z3_api.h` | `auto` |
-| `get_tuple_sort_mk_decl` | `Z3_get_tuple_sort_mk_decl` | `z3_api.h` | `auto` |
-| `get_tuple_sort_num_fields` | `Z3_get_tuple_sort_num_fields` | `z3_api.h` | `auto` |
-| `int_sort` | `Z3_mk_int_sort` | `z3_api.h` | `manual` |
-| `interrupt` | `Z3_interrupt` | `z3_api.h` | `auto` |
-| `is_algebraic_number` | `Z3_is_algebraic_number` | `z3_api.h` | `auto` |
-| `is_app` | `Z3_is_app` | `z3_api.h` | `auto` |
-| `is_as_array` | `Z3_is_as_array` | `z3_api.h` | `auto` |
-| `is_char_sort` | `Z3_is_char_sort` | `z3_api.h` | `auto` |
-| `is_eq_ast` | `Z3_is_eq_ast` | `z3_api.h` | `auto` |
-| `is_eq_func_decl` | `Z3_is_eq_func_decl` | `z3_api.h` | `auto` |
-| `is_eq_sort` | `Z3_is_eq_sort` | `z3_api.h` | `auto` |
-| `is_finite_set_sort` | `Z3_is_finite_set_sort` | `z3_api.h` | `auto` |
-| `is_ground` | `Z3_is_ground` | `z3_api.h` | `auto` |
-| `is_lambda` | `Z3_is_lambda` | `z3_api.h` | `auto` |
-| `is_numeral_ast` | `Z3_is_numeral_ast` | `z3_api.h` | `auto` |
-| `is_quantifier_exists` | `Z3_is_quantifier_exists` | `z3_api.h` | `auto` |
-| `is_quantifier_forall` | `Z3_is_quantifier_forall` | `z3_api.h` | `auto` |
-| `is_re_sort` | `Z3_is_re_sort` | `z3_api.h` | `auto` |
-| `is_recursive_datatype_sort` | `Z3_is_recursive_datatype_sort` | `z3_api.h` | `auto` |
-| `is_seq_sort` | `Z3_is_seq_sort` | `z3_api.h` | `auto` |
-| `is_string` | `Z3_is_string` | `z3_api.h` | `auto` |
-| `is_string_sort` | `Z3_is_string_sort` | `z3_api.h` | `auto` |
-| `is_well_sorted` | `Z3_is_well_sorted` | `z3_api.h` | `auto` |
-| `mk_abs` | `Z3_mk_abs` | `z3_api.h` | `auto` |
-| `mk_add` | `Z3_mk_add` | `z3_api.h` | `manual` |
-| `mk_and` | `Z3_mk_and` | `z3_api.h` | `manual` |
-| `mk_app` | `Z3_mk_app` | `z3_api.h` | `manual` |
-| `mk_array_default` | `Z3_mk_array_default` | `z3_api.h` | `auto` |
-| `mk_array_ext` | `Z3_mk_array_ext` | `z3_api.h` | `auto` |
-| `mk_array_sort_n` | `Z3_mk_array_sort_n` | `z3_api.h` | `auto` |
-| `mk_as_array` | `Z3_mk_as_array` | `z3_api.h` | `auto` |
-| `mk_ast_map` | `Z3_mk_ast_map` | `z3_ast_containers.h` | `auto` |
-| `mk_ast_vector` | `Z3_mk_ast_vector` | `z3_ast_containers.h` | `auto` |
-| `mk_atleast` | `Z3_mk_atleast` | `z3_api.h` | `auto` |
-| `mk_atmost` | `Z3_mk_atmost` | `z3_api.h` | `auto` |
-| `mk_bit2bool` | `Z3_mk_bit2bool` | `z3_api.h` | `auto` |
-| `mk_bound` | `Z3_mk_bound` | `z3_api.h` | `auto` |
-| `mk_bv2int` | `Z3_mk_bv2int` | `z3_api.h` | `auto` |
-| `mk_bv_numeral` | `Z3_mk_bv_numeral` | `z3_api.h` | `auto` |
-| `mk_bvadd` | `Z3_mk_bvadd` | `z3_api.h` | `manual` |
-| `mk_bvadd_no_overflow` | `Z3_mk_bvadd_no_overflow` | `z3_api.h` | `auto` |
-| `mk_bvadd_no_underflow` | `Z3_mk_bvadd_no_underflow` | `z3_api.h` | `auto` |
-| `mk_bvand` | `Z3_mk_bvand` | `z3_api.h` | `manual` |
-| `mk_bvashr` | `Z3_mk_bvashr` | `z3_api.h` | `auto` |
-| `mk_bvlshr` | `Z3_mk_bvlshr` | `z3_api.h` | `auto` |
-| `mk_bvmul` | `Z3_mk_bvmul` | `z3_api.h` | `manual` |
-| `mk_bvmul_no_overflow` | `Z3_mk_bvmul_no_overflow` | `z3_api.h` | `auto` |
-| `mk_bvmul_no_underflow` | `Z3_mk_bvmul_no_underflow` | `z3_api.h` | `auto` |
-| `mk_bvnand` | `Z3_mk_bvnand` | `z3_api.h` | `auto` |
-| `mk_bvneg` | `Z3_mk_bvneg` | `z3_api.h` | `manual` |
-| `mk_bvneg_no_overflow` | `Z3_mk_bvneg_no_overflow` | `z3_api.h` | `auto` |
-| `mk_bvnor` | `Z3_mk_bvnor` | `z3_api.h` | `auto` |
-| `mk_bvnot` | `Z3_mk_bvnot` | `z3_api.h` | `manual` |
-| `mk_bvor` | `Z3_mk_bvor` | `z3_api.h` | `manual` |
-| `mk_bvredand` | `Z3_mk_bvredand` | `z3_api.h` | `auto` |
-| `mk_bvredor` | `Z3_mk_bvredor` | `z3_api.h` | `auto` |
-| `mk_bvsdiv` | `Z3_mk_bvsdiv` | `z3_api.h` | `auto` |
-| `mk_bvsdiv_no_overflow` | `Z3_mk_bvsdiv_no_overflow` | `z3_api.h` | `auto` |
-| `mk_bvsge` | `Z3_mk_bvsge` | `z3_api.h` | `auto` |
-| `mk_bvsgt` | `Z3_mk_bvsgt` | `z3_api.h` | `auto` |
-| `mk_bvshl` | `Z3_mk_bvshl` | `z3_api.h` | `auto` |
-| `mk_bvsle` | `Z3_mk_bvsle` | `z3_api.h` | `manual` |
-| `mk_bvslt` | `Z3_mk_bvslt` | `z3_api.h` | `manual` |
-| `mk_bvsmod` | `Z3_mk_bvsmod` | `z3_api.h` | `auto` |
-| `mk_bvsrem` | `Z3_mk_bvsrem` | `z3_api.h` | `auto` |
-| `mk_bvsub` | `Z3_mk_bvsub` | `z3_api.h` | `manual` |
-| `mk_bvsub_no_overflow` | `Z3_mk_bvsub_no_overflow` | `z3_api.h` | `auto` |
-| `mk_bvsub_no_underflow` | `Z3_mk_bvsub_no_underflow` | `z3_api.h` | `auto` |
-| `mk_bvudiv` | `Z3_mk_bvudiv` | `z3_api.h` | `auto` |
-| `mk_bvuge` | `Z3_mk_bvuge` | `z3_api.h` | `auto` |
-| `mk_bvugt` | `Z3_mk_bvugt` | `z3_api.h` | `auto` |
-| `mk_bvule` | `Z3_mk_bvule` | `z3_api.h` | `manual` |
-| `mk_bvult` | `Z3_mk_bvult` | `z3_api.h` | `manual` |
-| `mk_bvurem` | `Z3_mk_bvurem` | `z3_api.h` | `auto` |
-| `mk_bvxnor` | `Z3_mk_bvxnor` | `z3_api.h` | `auto` |
-| `mk_bvxor` | `Z3_mk_bvxor` | `z3_api.h` | `manual` |
-| `mk_char` | `Z3_mk_char` | `z3_api.h` | `auto` |
-| `mk_char_from_bv` | `Z3_mk_char_from_bv` | `z3_api.h` | `auto` |
-| `mk_char_is_digit` | `Z3_mk_char_is_digit` | `z3_api.h` | `auto` |
-| `mk_char_le` | `Z3_mk_char_le` | `z3_api.h` | `auto` |
-| `mk_char_sort` | `Z3_mk_char_sort` | `z3_api.h` | `auto` |
-| `mk_char_to_bv` | `Z3_mk_char_to_bv` | `z3_api.h` | `auto` |
-| `mk_char_to_int` | `Z3_mk_char_to_int` | `z3_api.h` | `auto` |
-| `mk_complex` | `Z3_mk_complex` | `z3_api.h` | `auto` |
-| `mk_complex_sort` | `Z3_mk_complex_sort` | `z3_api.h` | `auto` |
-| `mk_concat` | `Z3_mk_concat` | `z3_api.h` | `manual` |
-| `mk_const` | `Z3_mk_const` | `z3_api.h` | `manual` |
-| `mk_const_array` | `Z3_mk_const_array` | `z3_api.h` | `auto` |
-| `mk_constructor` | `Z3_mk_constructor` | `z3_api.h` | `auto` |
-| `mk_constructor_list` | `Z3_mk_constructor_list` | `z3_api.h` | `auto` |
-| `mk_datatype` | `Z3_mk_datatype` | `z3_api.h` | `manual` |
-| `mk_datatype_sort` | `Z3_mk_datatype_sort` | `z3_api.h` | `auto` |
-| `mk_datatypes` | `Z3_mk_datatypes` | `z3_api.h` | `manual` |
-| `mk_distinct` | `Z3_mk_distinct` | `z3_api.h` | `manual` |
-| `mk_div` | `Z3_mk_div` | `z3_api.h` | `manual` |
-| `mk_divides` | `Z3_mk_divides` | `z3_api.h` | `auto` |
-| `mk_empty_set` | `Z3_mk_empty_set` | `z3_api.h` | `auto` |
-| `mk_enumeration_sort` | `Z3_mk_enumeration_sort` | `z3_api.h` | `manual` |
-| `mk_eq` | `Z3_mk_eq` | `z3_api.h` | `manual` |
-| `mk_exists` | `Z3_mk_exists_const` | `z3_api.h` | `manual` |
-| `mk_ext_rotate_left` | `Z3_mk_ext_rotate_left` | `z3_api.h` | `auto` |
-| `mk_ext_rotate_right` | `Z3_mk_ext_rotate_right` | `z3_api.h` | `auto` |
-| `mk_extract` | `Z3_mk_extract` | `z3_api.h` | `manual` |
-| `mk_false` | `Z3_mk_false` | `z3_api.h` | `manual` |
-| `mk_ff_add` | `Z3_mk_ff_add` | `z3_api.h` | `auto` |
-| `mk_ff_bitsum` | `Z3_mk_ff_bitsum` | `z3_api.h` | `auto` |
-| `mk_ff_mul` | `Z3_mk_ff_mul` | `z3_api.h` | `auto` |
-| `mk_ff_neg` | `Z3_mk_ff_neg` | `z3_api.h` | `auto` |
-| `mk_finite_domain_sort` | `Z3_mk_finite_domain_sort` | `z3_api.h` | `auto` |
-| `mk_finite_field_sort` | `Z3_mk_finite_field_sort` | `z3_api.h` | `auto` |
-| `mk_finite_set_difference` | `Z3_mk_finite_set_difference` | `z3_api.h` | `auto` |
-| `mk_finite_set_empty` | `Z3_mk_finite_set_empty` | `z3_api.h` | `auto` |
-| `mk_finite_set_filter` | `Z3_mk_finite_set_filter` | `z3_api.h` | `auto` |
-| `mk_finite_set_intersect` | `Z3_mk_finite_set_intersect` | `z3_api.h` | `auto` |
-| `mk_finite_set_map` | `Z3_mk_finite_set_map` | `z3_api.h` | `auto` |
-| `mk_finite_set_member` | `Z3_mk_finite_set_member` | `z3_api.h` | `auto` |
-| `mk_finite_set_range` | `Z3_mk_finite_set_range` | `z3_api.h` | `auto` |
-| `mk_finite_set_singleton` | `Z3_mk_finite_set_singleton` | `z3_api.h` | `auto` |
-| `mk_finite_set_size` | `Z3_mk_finite_set_size` | `z3_api.h` | `auto` |
-| `mk_finite_set_sort` | `Z3_mk_finite_set_sort` | `z3_api.h` | `auto` |
-| `mk_finite_set_subset` | `Z3_mk_finite_set_subset` | `z3_api.h` | `auto` |
-| `mk_finite_set_union` | `Z3_mk_finite_set_union` | `z3_api.h` | `auto` |
-| `mk_fixedpoint` | `Z3_mk_fixedpoint` | `z3_fixedpoint.h` | `auto` |
-| `mk_forall` | `Z3_mk_forall_const` | `z3_api.h` | `manual` |
-| `mk_fpa_abs` | `Z3_mk_fpa_abs` | `z3_fpa.h` | `auto` |
-| `mk_fpa_add` | `Z3_mk_fpa_add` | `z3_fpa.h` | `auto` |
-| `mk_fpa_div` | `Z3_mk_fpa_div` | `z3_fpa.h` | `auto` |
-| `mk_fpa_eq` | `Z3_mk_fpa_eq` | `z3_fpa.h` | `auto` |
-| `mk_fpa_fma` | `Z3_mk_fpa_fma` | `z3_fpa.h` | `auto` |
-| `mk_fpa_fp` | `Z3_mk_fpa_fp` | `z3_fpa.h` | `auto` |
-| `mk_fpa_geq` | `Z3_mk_fpa_geq` | `z3_fpa.h` | `auto` |
-| `mk_fpa_gt` | `Z3_mk_fpa_gt` | `z3_fpa.h` | `auto` |
-| `mk_fpa_inf` | `Z3_mk_fpa_inf` | `z3_fpa.h` | `auto` |
-| `mk_fpa_is_infinite` | `Z3_mk_fpa_is_infinite` | `z3_fpa.h` | `auto` |
-| `mk_fpa_is_nan` | `Z3_mk_fpa_is_nan` | `z3_fpa.h` | `auto` |
-| `mk_fpa_is_negative` | `Z3_mk_fpa_is_negative` | `z3_fpa.h` | `auto` |
-| `mk_fpa_is_normal` | `Z3_mk_fpa_is_normal` | `z3_fpa.h` | `auto` |
-| `mk_fpa_is_positive` | `Z3_mk_fpa_is_positive` | `z3_fpa.h` | `auto` |
-| `mk_fpa_is_subnormal` | `Z3_mk_fpa_is_subnormal` | `z3_fpa.h` | `auto` |
-| `mk_fpa_is_zero` | `Z3_mk_fpa_is_zero` | `z3_fpa.h` | `auto` |
-| `mk_fpa_leq` | `Z3_mk_fpa_leq` | `z3_fpa.h` | `auto` |
-| `mk_fpa_lt` | `Z3_mk_fpa_lt` | `z3_fpa.h` | `auto` |
-| `mk_fpa_max` | `Z3_mk_fpa_max` | `z3_fpa.h` | `auto` |
-| `mk_fpa_min` | `Z3_mk_fpa_min` | `z3_fpa.h` | `auto` |
-| `mk_fpa_mul` | `Z3_mk_fpa_mul` | `z3_fpa.h` | `auto` |
-| `mk_fpa_nan` | `Z3_mk_fpa_nan` | `z3_fpa.h` | `auto` |
-| `mk_fpa_neg` | `Z3_mk_fpa_neg` | `z3_fpa.h` | `auto` |
-| `mk_fpa_numeral_double` | `Z3_mk_fpa_numeral_double` | `z3_fpa.h` | `auto` |
-| `mk_fpa_numeral_float` | `Z3_mk_fpa_numeral_float` | `z3_fpa.h` | `auto` |
-| `mk_fpa_numeral_int` | `Z3_mk_fpa_numeral_int` | `z3_fpa.h` | `auto` |
-| `mk_fpa_numeral_int64_uint64` | `Z3_mk_fpa_numeral_int64_uint64` | `z3_fpa.h` | `auto` |
-| `mk_fpa_numeral_int_uint` | `Z3_mk_fpa_numeral_int_uint` | `z3_fpa.h` | `auto` |
-| `mk_fpa_rem` | `Z3_mk_fpa_rem` | `z3_fpa.h` | `auto` |
-| `mk_fpa_rna` | `Z3_mk_fpa_rna` | `z3_fpa.h` | `auto` |
-| `mk_fpa_rne` | `Z3_mk_fpa_rne` | `z3_fpa.h` | `auto` |
-| `mk_fpa_round_nearest_ties_to_away` | `Z3_mk_fpa_round_nearest_ties_to_away` | `z3_fpa.h` | `auto` |
-| `mk_fpa_round_nearest_ties_to_even` | `Z3_mk_fpa_round_nearest_ties_to_even` | `z3_fpa.h` | `auto` |
-| `mk_fpa_round_to_integral` | `Z3_mk_fpa_round_to_integral` | `z3_fpa.h` | `auto` |
-| `mk_fpa_round_toward_negative` | `Z3_mk_fpa_round_toward_negative` | `z3_fpa.h` | `auto` |
-| `mk_fpa_round_toward_positive` | `Z3_mk_fpa_round_toward_positive` | `z3_fpa.h` | `auto` |
-| `mk_fpa_round_toward_zero` | `Z3_mk_fpa_round_toward_zero` | `z3_fpa.h` | `auto` |
-| `mk_fpa_rounding_mode_sort` | `Z3_mk_fpa_rounding_mode_sort` | `z3_fpa.h` | `auto` |
-| `mk_fpa_rtn` | `Z3_mk_fpa_rtn` | `z3_fpa.h` | `auto` |
-| `mk_fpa_rtp` | `Z3_mk_fpa_rtp` | `z3_fpa.h` | `auto` |
-| `mk_fpa_rtz` | `Z3_mk_fpa_rtz` | `z3_fpa.h` | `auto` |
-| `mk_fpa_sort` | `Z3_mk_fpa_sort` | `z3_fpa.h` | `auto` |
-| `mk_fpa_sort_128` | `Z3_mk_fpa_sort_128` | `z3_fpa.h` | `auto` |
-| `mk_fpa_sort_16` | `Z3_mk_fpa_sort_16` | `z3_fpa.h` | `auto` |
-| `mk_fpa_sort_32` | `Z3_mk_fpa_sort_32` | `z3_fpa.h` | `auto` |
-| `mk_fpa_sort_64` | `Z3_mk_fpa_sort_64` | `z3_fpa.h` | `auto` |
-| `mk_fpa_sort_double` | `Z3_mk_fpa_sort_double` | `z3_fpa.h` | `auto` |
-| `mk_fpa_sort_half` | `Z3_mk_fpa_sort_half` | `z3_fpa.h` | `auto` |
-| `mk_fpa_sort_quadruple` | `Z3_mk_fpa_sort_quadruple` | `z3_fpa.h` | `auto` |
-| `mk_fpa_sort_single` | `Z3_mk_fpa_sort_single` | `z3_fpa.h` | `auto` |
-| `mk_fpa_sqrt` | `Z3_mk_fpa_sqrt` | `z3_fpa.h` | `auto` |
-| `mk_fpa_sub` | `Z3_mk_fpa_sub` | `z3_fpa.h` | `auto` |
-| `mk_fpa_to_fp_bv` | `Z3_mk_fpa_to_fp_bv` | `z3_fpa.h` | `auto` |
-| `mk_fpa_to_fp_float` | `Z3_mk_fpa_to_fp_float` | `z3_fpa.h` | `auto` |
-| `mk_fpa_to_fp_int_real` | `Z3_mk_fpa_to_fp_int_real` | `z3_fpa.h` | `auto` |
-| `mk_fpa_to_fp_real` | `Z3_mk_fpa_to_fp_real` | `z3_fpa.h` | `auto` |
-| `mk_fpa_to_fp_signed` | `Z3_mk_fpa_to_fp_signed` | `z3_fpa.h` | `auto` |
-| `mk_fpa_to_fp_unsigned` | `Z3_mk_fpa_to_fp_unsigned` | `z3_fpa.h` | `auto` |
-| `mk_fpa_to_ieee_bv` | `Z3_mk_fpa_to_ieee_bv` | `z3_fpa.h` | `auto` |
-| `mk_fpa_to_real` | `Z3_mk_fpa_to_real` | `z3_fpa.h` | `auto` |
-| `mk_fpa_to_sbv` | `Z3_mk_fpa_to_sbv` | `z3_fpa.h` | `auto` |
-| `mk_fpa_to_ubv` | `Z3_mk_fpa_to_ubv` | `z3_fpa.h` | `auto` |
-| `mk_fpa_zero` | `Z3_mk_fpa_zero` | `z3_fpa.h` | `auto` |
-| `mk_fresh_const` | `Z3_mk_fresh_const` | `z3_api.h` | `auto` |
-| `mk_fresh_func_decl` | `Z3_mk_fresh_func_decl` | `z3_api.h` | `auto` |
-| `mk_full_set` | `Z3_mk_full_set` | `z3_api.h` | `auto` |
-| `mk_func_decl` | `Z3_mk_func_decl` | `z3_api.h` | `manual` |
-| `mk_ge` | `Z3_mk_ge` | `z3_api.h` | `manual` |
-| `mk_gt` | `Z3_mk_gt` | `z3_api.h` | `manual` |
-| `mk_iff` | `Z3_mk_iff` | `z3_api.h` | `manual` |
-| `mk_imag_part` | `Z3_mk_imag_part` | `z3_api.h` | `auto` |
-| `mk_implies` | `Z3_mk_implies` | `z3_api.h` | `manual` |
-| `mk_int` | `Z3_mk_int64` | `z3_api.h` | `manual` |
-| `mk_int2bv` | `Z3_mk_int2bv` | `z3_api.h` | `auto` |
-| `mk_int2real` | `Z3_mk_int2real` | `z3_api.h` | `manual` |
-| `mk_int_symbol` | `Z3_mk_int_symbol` | `z3_api.h` | `manual` |
-| `mk_int_to_str` | `Z3_mk_int_to_str` | `z3_api.h` | `auto` |
-| `mk_is_int` | `Z3_mk_is_int` | `z3_api.h` | `manual` |
-| `mk_ite` | `Z3_mk_ite` | `z3_api.h` | `manual` |
-| `mk_lambda` | `Z3_mk_lambda` | `z3_api.h` | `auto` |
-| `mk_lambda_const` | `Z3_mk_lambda_const` | `z3_api.h` | `auto` |
-| `mk_le` | `Z3_mk_le` | `z3_api.h` | `manual` |
-| `mk_linear_order` | `Z3_mk_linear_order` | `z3_api.h` | `auto` |
-| `mk_list_sort` | `Z3_mk_list_sort` | `z3_api.h` | `manual` |
-| `mk_lstring` | `Z3_mk_lstring` | `z3_api.h` | `auto` |
-| `mk_lt` | `Z3_mk_lt` | `z3_api.h` | `manual` |
-| `mk_map` | `Z3_mk_map` | `z3_api.h` | `auto` |
-| `mk_mod` | `Z3_mk_mod` | `z3_api.h` | `manual` |
-| `mk_model` | `Z3_mk_model` | `z3_api.h` | `auto` |
-| `mk_mul` | `Z3_mk_mul` | `z3_api.h` | `manual` |
-| `mk_neg` | `Z3_mk_unary_minus` | `z3_api.h` | `manual` |
-| `mk_not` | `Z3_mk_not` | `z3_api.h` | `manual` |
-| `mk_numeral` | `Z3_mk_numeral` | `z3_api.h` | `manual` |
-| `mk_or` | `Z3_mk_or` | `z3_api.h` | `manual` |
-| `mk_parser_context` | `Z3_mk_parser_context` | `z3_api.h` | `auto` |
-| `mk_partial_order` | `Z3_mk_partial_order` | `z3_api.h` | `auto` |
-| `mk_pattern` | `Z3_mk_pattern` | `z3_api.h` | `auto` |
-| `mk_pbeq` | `Z3_mk_pbeq` | `z3_api.h` | `auto` |
-| `mk_pbge` | `Z3_mk_pbge` | `z3_api.h` | `auto` |
-| `mk_pble` | `Z3_mk_pble` | `z3_api.h` | `auto` |
-| `mk_piecewise_linear_order` | `Z3_mk_piecewise_linear_order` | `z3_api.h` | `auto` |
-| `mk_polymorphic_datatype` | `Z3_mk_polymorphic_datatype` | `z3_api.h` | `manual` |
-| `mk_pow` | `Z3_mk_power` | `z3_api.h` | `manual` |
-| `mk_probe` | `Z3_mk_probe` | `z3_api.h` | `auto` |
-| `mk_quantifier` | `Z3_mk_quantifier` | `z3_api.h` | `auto` |
-| `mk_quantifier_const` | `Z3_mk_quantifier_const` | `z3_api.h` | `auto` |
-| `mk_quantifier_const_ex` | `Z3_mk_quantifier_const_ex` | `z3_api.h` | `auto` |
-| `mk_quantifier_ex` | `Z3_mk_quantifier_ex` | `z3_api.h` | `auto` |
-| `mk_rcf_e` | `Z3_rcf_mk_e` | `z3_rcf.h` | `manual` |
-| `mk_rcf_infinitesimal` | `Z3_rcf_mk_infinitesimal` | `z3_rcf.h` | `manual` |
-| `mk_rcf_int` | `Z3_rcf_mk_small_int` | `z3_rcf.h` | `manual` |
-| `mk_rcf_pi` | `Z3_rcf_mk_pi` | `z3_rcf.h` | `manual` |
-| `mk_rcf_rational` | `Z3_rcf_mk_rational` | `z3_rcf.h` | `manual` |
-| `mk_re_allchar` | `Z3_mk_re_allchar` | `z3_api.h` | `auto` |
-| `mk_re_complement` | `Z3_mk_re_complement` | `z3_api.h` | `auto` |
-| `mk_re_concat` | `Z3_mk_re_concat` | `z3_api.h` | `auto` |
-| `mk_re_diff` | `Z3_mk_re_diff` | `z3_api.h` | `auto` |
-| `mk_re_empty` | `Z3_mk_re_empty` | `z3_api.h` | `auto` |
-| `mk_re_full` | `Z3_mk_re_full` | `z3_api.h` | `auto` |
-| `mk_re_intersect` | `Z3_mk_re_intersect` | `z3_api.h` | `auto` |
-| `mk_re_loop` | `Z3_mk_re_loop` | `z3_api.h` | `auto` |
-| `mk_re_option` | `Z3_mk_re_option` | `z3_api.h` | `auto` |
-| `mk_re_plus` | `Z3_mk_re_plus` | `z3_api.h` | `auto` |
-| `mk_re_power` | `Z3_mk_re_power` | `z3_api.h` | `auto` |
-| `mk_re_range` | `Z3_mk_re_range` | `z3_api.h` | `auto` |
-| `mk_re_sort` | `Z3_mk_re_sort` | `z3_api.h` | `auto` |
-| `mk_re_star` | `Z3_mk_re_star` | `z3_api.h` | `auto` |
-| `mk_re_union` | `Z3_mk_re_union` | `z3_api.h` | `auto` |
-| `mk_real` | `Z3_mk_real_int64` | `z3_api.h` | `manual` |
-| `mk_real2int` | `Z3_mk_real2int` | `z3_api.h` | `manual` |
-| `mk_real_frac` | `Z3_mk_real` | `z3_api.h` | `manual` |
-| `mk_real_part` | `Z3_mk_real_part` | `z3_api.h` | `auto` |
-| `mk_rec_func_decl` | `Z3_mk_rec_func_decl` | `z3_api.h` | `auto` |
-| `mk_rem` | `Z3_mk_rem` | `z3_api.h` | `manual` |
-| `mk_repeat` | `Z3_mk_repeat` | `z3_api.h` | `auto` |
-| `mk_rotate_left` | `Z3_mk_rotate_left` | `z3_api.h` | `auto` |
-| `mk_rotate_right` | `Z3_mk_rotate_right` | `z3_api.h` | `auto` |
-| `mk_sbv_to_str` | `Z3_mk_sbv_to_str` | `z3_api.h` | `auto` |
-| `mk_select` | `Z3_mk_select` | `z3_api.h` | `manual` |
-| `mk_select_n` | `Z3_mk_select_n` | `z3_api.h` | `auto` |
-| `mk_seq_at` | `Z3_mk_seq_at` | `z3_api.h` | `auto` |
-| `mk_seq_concat` | `Z3_mk_seq_concat` | `z3_api.h` | `auto` |
-| `mk_seq_contains` | `Z3_mk_seq_contains` | `z3_api.h` | `auto` |
-| `mk_seq_empty` | `Z3_mk_seq_empty` | `z3_api.h` | `auto` |
-| `mk_seq_extract` | `Z3_mk_seq_extract` | `z3_api.h` | `auto` |
-| `mk_seq_foldl` | `Z3_mk_seq_foldl` | `z3_api.h` | `auto` |
-| `mk_seq_foldli` | `Z3_mk_seq_foldli` | `z3_api.h` | `auto` |
-| `mk_seq_in_re` | `Z3_mk_seq_in_re` | `z3_api.h` | `auto` |
-| `mk_seq_index` | `Z3_mk_seq_index` | `z3_api.h` | `auto` |
-| `mk_seq_last_index` | `Z3_mk_seq_last_index` | `z3_api.h` | `auto` |
-| `mk_seq_length` | `Z3_mk_seq_length` | `z3_api.h` | `auto` |
-| `mk_seq_map` | `Z3_mk_seq_map` | `z3_api.h` | `auto` |
-| `mk_seq_mapi` | `Z3_mk_seq_mapi` | `z3_api.h` | `auto` |
-| `mk_seq_nth` | `Z3_mk_seq_nth` | `z3_api.h` | `auto` |
-| `mk_seq_power` | `Z3_mk_seq_power` | `z3_api.h` | `auto` |
-| `mk_seq_prefix` | `Z3_mk_seq_prefix` | `z3_api.h` | `auto` |
-| `mk_seq_replace` | `Z3_mk_seq_replace` | `z3_api.h` | `auto` |
-| `mk_seq_replace_all` | `Z3_mk_seq_replace_all` | `z3_api.h` | `auto` |
-| `mk_seq_replace_re` | `Z3_mk_seq_replace_re` | `z3_api.h` | `auto` |
-| `mk_seq_replace_re_all` | `Z3_mk_seq_replace_re_all` | `z3_api.h` | `auto` |
-| `mk_seq_sort` | `Z3_mk_seq_sort` | `z3_api.h` | `auto` |
-| `mk_seq_suffix` | `Z3_mk_seq_suffix` | `z3_api.h` | `auto` |
-| `mk_seq_to_re` | `Z3_mk_seq_to_re` | `z3_api.h` | `auto` |
-| `mk_seq_unit` | `Z3_mk_seq_unit` | `z3_api.h` | `auto` |
-| `mk_set_add` | `Z3_mk_set_add` | `z3_api.h` | `auto` |
-| `mk_set_complement` | `Z3_mk_set_complement` | `z3_api.h` | `auto` |
-| `mk_set_del` | `Z3_mk_set_del` | `z3_api.h` | `auto` |
-| `mk_set_difference` | `Z3_mk_set_difference` | `z3_api.h` | `auto` |
-| `mk_set_intersect` | `Z3_mk_set_intersect` | `z3_api.h` | `auto` |
-| `mk_set_member` | `Z3_mk_set_member` | `z3_api.h` | `auto` |
-| `mk_set_sort` | `Z3_mk_set_sort` | `z3_api.h` | `auto` |
-| `mk_set_subset` | `Z3_mk_set_subset` | `z3_api.h` | `auto` |
-| `mk_set_union` | `Z3_mk_set_union` | `z3_api.h` | `auto` |
-| `mk_sign_ext` | `Z3_mk_sign_ext` | `z3_api.h` | `auto` |
-| `mk_simple_solver` | `Z3_mk_simple_solver` | `z3_api.h` | `auto` |
-| `mk_simplifier` | `Z3_mk_simplifier` | `z3_api.h` | `auto` |
-| `mk_store` | `Z3_mk_store` | `z3_api.h` | `manual` |
-| `mk_store_n` | `Z3_mk_store_n` | `z3_api.h` | `auto` |
-| `mk_str_le` | `Z3_mk_str_le` | `z3_api.h` | `auto` |
-| `mk_str_lt` | `Z3_mk_str_lt` | `z3_api.h` | `auto` |
-| `mk_str_to_int` | `Z3_mk_str_to_int` | `z3_api.h` | `auto` |
-| `mk_string` | `Z3_mk_string` | `z3_api.h` | `auto` |
-| `mk_string_from_code` | `Z3_mk_string_from_code` | `z3_api.h` | `auto` |
-| `mk_string_to_code` | `Z3_mk_string_to_code` | `z3_api.h` | `auto` |
-| `mk_sub` | `Z3_mk_sub` | `z3_api.h` | `manual` |
-| `mk_symbol` | `Z3_mk_string_symbol` | `z3_api.h` | `manual` |
-| `mk_transitive_closure` | `Z3_mk_transitive_closure` | `z3_api.h` | `auto` |
-| `mk_tree_order` | `Z3_mk_tree_order` | `z3_api.h` | `auto` |
-| `mk_true` | `Z3_mk_true` | `z3_api.h` | `manual` |
-| `mk_tuple_sort` | `Z3_mk_tuple_sort` | `z3_api.h` | `manual` |
-| `mk_type_variable` | `Z3_mk_type_variable` | `z3_api.h` | `auto` |
-| `mk_u32string` | `Z3_mk_u32string` | `z3_api.h` | `auto` |
-| `mk_ubv_to_str` | `Z3_mk_ubv_to_str` | `z3_api.h` | `auto` |
-| `mk_unsigned_int` | `Z3_mk_unsigned_int` | `z3_api.h` | `auto` |
-| `mk_unsigned_int64` | `Z3_mk_unsigned_int64` | `z3_api.h` | `auto` |
-| `mk_xor` | `Z3_mk_xor` | `z3_api.h` | `manual` |
-| `mk_zero_ext` | `Z3_mk_zero_ext` | `z3_api.h` | `auto` |
-| `parse_smtlib2_file` | `Z3_parse_smtlib2_file` | `z3_api.h` | `auto` |
-| `parse_smtlib2_string` | `Z3_parse_smtlib2_string` | `z3_api.h` | `auto` |
-| `pattern_to_ast` | `Z3_pattern_to_ast` | `z3_api.h` | `auto` |
-| `pattern_to_string` | `Z3_pattern_to_string` | `z3_api.h` | `auto` |
-| `polynomial_subresultants` | `Z3_polynomial_subresultants` | `z3_polynomial.h` | `auto` |
-| `probe_const` | `Z3_probe_const` | `z3_api.h` | `auto` |
-| `probe_get_descr` | `Z3_probe_get_descr` | `z3_api.h` | `auto` |
-| `qe_lite` | `Z3_qe_lite` | `z3_spacer.h` | `auto` |
-| `qe_model_project` | `Z3_qe_model_project` | `z3_spacer.h` | `auto` |
-| `qe_model_project_skolem` | `Z3_qe_model_project_skolem` | `z3_spacer.h` | `auto` |
-| `qe_model_project_with_witness` | `Z3_qe_model_project_with_witness` | `z3_spacer.h` | `auto` |
-| `query_constructor` | `Z3_query_constructor` | `z3_api.h` | `manual` |
-| `real_sort` | `Z3_mk_real_sort` | `z3_api.h` | `manual` |
-| `set_ast_print_mode` | `Z3_set_ast_print_mode` | `z3_api.h` | `auto` |
-| `set_error` | `Z3_set_error` | `z3_api.h` | `auto` |
-| `simplifier_get_descr` | `Z3_simplifier_get_descr` | `z3_api.h` | `auto` |
-| `simplify` | `Z3_simplify` | `z3_api.h` | `auto` |
-| `simplify_ex` | `Z3_simplify_ex` | `z3_api.h` | `auto` |
-| `simplify_get_help` | `Z3_simplify_get_help` | `z3_api.h` | `auto` |
-| `simplify_get_param_descrs` | `Z3_simplify_get_param_descrs` | `z3_api.h` | `auto` |
-| `solver_next_split` | `Z3_solver_next_split` | `z3_api.h` | `auto` |
-| `solver_propagate_declare` | `Z3_solver_propagate_declare` | `z3_api.h` | `auto` |
-| `sort_to_ast` | `Z3_sort_to_ast` | `z3_api.h` | `auto` |
-| `sort_to_string` | `Z3_sort_to_string` | `z3_api.h` | `auto` |
-| `string_sort` | `Z3_mk_string_sort` | `z3_api.h` | `manual` |
-| `substitute` | `Z3_substitute` | `z3_api.h` | `auto` |
-| `substitute_funs` | `Z3_substitute_funs` | `z3_api.h` | `auto` |
-| `substitute_vars` | `Z3_substitute_vars` | `z3_api.h` | `auto` |
-| `tactic_cond` | `Z3_tactic_cond` | `z3_api.h` | `auto` |
-| `tactic_fail` | `Z3_tactic_fail` | `z3_api.h` | `auto` |
-| `tactic_fail_if` | `Z3_tactic_fail_if` | `z3_api.h` | `auto` |
-| `tactic_fail_if_not_decided` | `Z3_tactic_fail_if_not_decided` | `z3_api.h` | `auto` |
-| `tactic_get_descr` | `Z3_tactic_get_descr` | `z3_api.h` | `auto` |
-| `tactic_par_or` | `Z3_tactic_par_or` | `z3_api.h` | `auto` |
-| `tactic_skip` | `Z3_tactic_skip` | `z3_api.h` | `auto` |
-| `tactic_when` | `Z3_tactic_when` | `z3_api.h` | `auto` |
-| `to_app` | `Z3_to_app` | `z3_api.h` | `auto` |
-| `to_func_decl` | `Z3_to_func_decl` | `z3_api.h` | `auto` |
-| `translate` | `Z3_translate` | `z3_api.h` | `auto` |
-| `uninterpreted_sort` | `Z3_mk_uninterpreted_sort` | `z3_api.h` | `manual` |
-| `update_param` | `Z3_update_param_value` | `z3_api.h` | `manual` |
-| `update_term` | `Z3_update_term` | `z3_api.h` | `auto` |
+Append user-defined string to interaction log.
 
-## `Config`
+The interaction log is opened using `Z3_open_log`. It contains the formulas that are checked using Z3. You can use this command to append comments, for instance.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`open_log`](#global-open_log), [`close_log`](#global-close_log)
+
+**C API:** [`Z3_append_log`](c-api.md#z3_append_log) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `close_log` { #global-close_log .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def close_log() raises
+```
+
+</div>
+
+Close interaction log.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`open_log`](#global-open_log), [`append_log`](#global-append_log)
+
+**C API:** [`Z3_close_log`](c-api.md#z3_close_log) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `disable_trace` { #global-disable_trace .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def disable_trace(tag: String) raises
+```
+
+</div>
+
+Disable tracing messages tagged as `tag` when Z3 is compiled in debug mode. It is a NOOP otherwise
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`enable_trace`](#global-enable_trace)
+
+**C API:** [`Z3_disable_trace`](c-api.md#z3_disable_trace) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `enable_trace` { #global-enable_trace .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def enable_trace(tag: String) raises
+```
+
+</div>
+
+Enable tracing messages tagged as `tag` when Z3 is compiled in debug mode. It is a NOOP otherwise
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`disable_trace`](#global-disable_trace)
+
+**C API:** [`Z3_enable_trace`](c-api.md#z3_enable_trace) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `finalize_memory` { #global-finalize_memory .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def finalize_memory() raises
+```
+
+</div>
+
+Destroy all allocated resources.
+
+Any pointers previously returned by the API become invalid. Can be used for memory leak detection.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_finalize_memory`](c-api.md#z3_finalize_memory) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_estimated_alloc_size` { #global-get_estimated_alloc_size .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_estimated_alloc_size() raises -> UInt64
+```
+
+</div>
+
+Return the estimated allocated memory in bytes.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_estimated_alloc_size`](c-api.md#z3_get_estimated_alloc_size) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_full_version` { #global-get_full_version .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_full_version() raises -> String
+```
+
+</div>
+
+Return a string that fully describes the version of Z3 in use.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`get_version`](#global-get_version)
+
+**C API:** [`Z3_get_full_version`](c-api.md#z3_get_full_version) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `get_version` { #global-get_version .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_version() raises -> Tuple[UInt32, UInt32, UInt32, UInt32]
+```
+
+</div>
+
+Return Z3 version number information.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`get_full_version`](#global-get_full_version)
+
+**C API:** [`Z3_get_version`](c-api.md#z3_get_version) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `global_param_get` { #global-global_param_get .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def global_param_get(param_id: String) raises -> Optional[String]
+```
+
+</div>
+
+Get a global (or module) parameter.
+
+Returns `false` if the parameter value does not exist.
+
+<div class="api-meta" markdown="1">
+
+**Note:** This function cannot be invoked simultaneously from different threads without synchronization. The result string stored in param_value is stored in shared location.
+
+**See also:** [`global_param_reset_all`](#global-global_param_reset_all), [`global_param_set`](#global-global_param_set)
+
+**C API:** [`Z3_global_param_get`](c-api.md#z3_global_param_get) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `global_param_reset_all` { #global-global_param_reset_all .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def global_param_reset_all() raises
+```
+
+</div>
+
+Restore the value of all global (and module) parameters. This command will not affect already created objects (such as tactics and solvers).
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`global_param_get`](#global-global_param_get), [`global_param_set`](#global-global_param_set)
+
+**C API:** [`Z3_global_param_reset_all`](c-api.md#z3_global_param_reset_all) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `global_param_set` { #global-global_param_set .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def global_param_set(param_id: String, param_value: String) raises
+```
+
+</div>
+
+Set a global (or module) parameter. This setting is shared by all Z3 contexts.
+
+When a Z3 module is initialized it will use the value of these parameters when Z3_params objects are not provided.
+
+The name of parameter can be composed of characters [a-z][A-Z], digits [0-9], '-' and '_'. The character '.' is a delimiter (more later).
+
+The parameter names are case-insensitive. The character '-' should be viewed as an "alias" for '_'. Thus, the following parameter names are considered equivalent: "pp.decimal-precision" and "PP.DECIMAL_PRECISION".
+
+This function can be used to set parameters for a specific Z3 module. This can be done by using `<module-name>.<parameter-name>`. For example: Z3_global_param_set('pp.decimal', 'true') will set the parameter "decimal" in the module "pp" to true.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`global_param_get`](#global-global_param_get), [`global_param_reset_all`](#global-global_param_reset_all)
+
+**C API:** [`Z3_global_param_set`](c-api.md#z3_global_param_set) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `open_log` { #global-open_log .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def open_log(filename: String) raises -> Bool
+```
+
+</div>
+
+Log interaction to a file.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`append_log`](#global-append_log), [`close_log`](#global-close_log)
+
+**C API:** [`Z3_open_log`](c-api.md#z3_open_log) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `reset_memory` { #global-reset_memory .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def reset_memory() raises
+```
+
+</div>
+
+Reset all allocated resources.
+
+Use this facility on out-of memory errors. It allows discharging the previous state and resuming afresh. Any pointers previously returned by the API become invalid.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_reset_memory`](c-api.md#z3_reset_memory) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `toggle_warning_messages` { #global-toggle_warning_messages .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def toggle_warning_messages(enabled: Bool) raises
+```
+
+</div>
+
+Enable/disable printing warning messages to the console.
+
+Warnings are printed after passing `true`, warning messages are suppressed after calling this method with `false`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_toggle_warning_messages`](c-api.md#z3_toggle_warning_messages) (`z3_api.h`, `auto`)
+
+</div>
+
+## `Context` { #context }
+
+```mojo
+var ctx = Context()
+var x = ctx.mk_int_const("x")
+var f = ctx.mk_eq(ctx.mk_add(x, ctx.mk_int(1)), ctx.mk_int(5))
+```
+
+**Commonly used `Context` methods:**
+
+| Method | Purpose |
+|---|---|
+| [`int_sort`](#context-int_sort) | Create the integer type. |
+| [`real_sort`](#context-real_sort) | Create the real type. |
+| [`bool_sort`](#context-bool_sort) | Create the Boolean type. |
+| [`bv_sort`](#context-bv_sort) | Create a bit-vector type of the given size. |
+| [`string_sort`](#context-string_sort) | Create a sort for unicode strings. |
+| [`mk_int_const`](#context-mk_int_const) | Create an `Int` constant (variable) named `name`. |
+| [`mk_real_const`](#context-mk_real_const) | Create a `Real` constant (variable) named `name`. |
+| [`mk_const`](#context-mk_const) | Declare and create a constant. |
+| [`mk_add`](#context-mk_add) | Create an AST node representing `args[0] + ... + args[num_args-1]`. |
+| [`mk_and`](#context-mk_and) | Create an AST node representing `args[0] and ... and args[num_args-1]`. |
+| [`mk_eq`](#context-mk_eq) | Create an AST node representing `l = r`. |
+| [`mk_ite`](#context-mk_ite) | Create an AST node representing an if-then-else: `ite(t1, t2, t3)`. |
+| [`mk_forall`](#context-mk_forall) | Create a universal quantifier using a list of constants that will form the set of bound variables. |
+| [`mk_bvadd`](#context-mk_bvadd) | Standard two's complement addition. |
+| [`mk_select`](#context-mk_select) | Array read. The argument `a` is the array and `i` is the index of the array that gets read. |
+| [`mk_store`](#context-mk_store) | Array update. |
+| [`mk_seq_concat`](#context-mk_seq_concat) | Concatenate sequences. |
+
+Exposes **510** Z3 C API bindings plus **9** ergonomic Mojo helpers, organized by Z3 topic group:
+
+<div class="topic-pills" markdown="1">
+
+[Convenience Constructors & Helpers (9)](#context-convenience-helpers) [Context and AST Reference Counting (5)](#context-context-and-ast-reference-counting) [Symbols (2)](#context-symbols) [Sorts (29)](#context-sorts) [Constants and Applications (7)](#context-constants-and-applications) [Propositional Logic and Equality (11)](#context-propositional-logic-and-equality) [Integers and Reals (17)](#context-integers-and-reals) [Bit-vectors (49)](#context-bit-vectors) [Arrays (8)](#context-arrays) [Sets (12)](#context-sets) [Finite Sets (14)](#context-finite-sets) [Numerals (8)](#context-numerals) [Sequences and regular expressions (69)](#context-sequences-and-regular-expressions) [Special relations (5)](#context-special-relations) [Quantifiers (12)](#context-quantifiers) [Accessors (102)](#context-accessors) [Modifiers (5)](#context-modifiers) [Models (5)](#context-models) [String conversion (6)](#context-string-conversion) [Parser interface (4)](#context-parser-interface) [Error Handling (3)](#context-error-handling) [Tactics, Simplifiers and Probes (19)](#context-tactics-simplifiers-and-probes) [Solvers (3)](#context-solvers) [AST vectors (1)](#context-ast-vectors) [AST maps (1)](#context-ast-maps) [Floating-Point Arithmetic (61)](#context-floating-point-arithmetic) [Z3-specific floating-point extensions (20)](#context-z3-specific-floating-point-extensions) [Algebraic Numbers (21)](#context-algebraic-numbers) [Polynomials (1)](#context-polynomials) [Real Closed Fields (5)](#context-real-closed-fields) [Fixedpoint facilities (1)](#context-fixedpoint-facilities) [Spacer facilities (4)](#context-spacer-facilities)
+
+</div>
+
+### Convenience Constructors & Helpers (9) { #context-convenience-helpers }
+
+#### `from_config` { #context-from_config .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def from_config(cfg: Config) raises -> Context
+```
+
+</div>
+
+Create a Context from an explicit `Config`.
+
+#### `mk_bool` { #context-mk_bool .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bool(self, val: Bool) raises -> Ast
+```
+
+</div>
+
+Create a Boolean literal (`true` or `false`) from `val`.
+
+#### `mk_bool_const` { #context-mk_bool_const .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bool_const(self, name: String) raises -> Ast
+```
+
+</div>
+
+Create a `Bool` constant (variable) named `name`.
+
+#### `mk_bv` { #context-mk_bv .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bv(self, val: Int, width: Int) raises -> Ast
+```
+
+</div>
+
+Create a `BitVec` numeral of bit-width `width` from `Int`.
+
+#### `mk_bv_const` { #context-mk_bv_const .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bv_const(self, name: String, width: Int) raises -> Ast
+```
+
+</div>
+
+Create a `BitVec` constant (variable) of bit-width `width` named `name`.
+
+#### `mk_int_const` { #context-mk_int_const .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_int_const(self, name: String) raises -> Ast
+```
+
+</div>
+
+Create an `Int` constant (variable) named `name`.
+
+#### `mk_integer` { #context-mk_integer .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_integer(self, val: Integer) raises -> Ast
+```
+
+</div>
+
+Create an arbitrary-precision `Int` numeral from `apn_mojo.Integer`.
+
+#### `mk_real_const` { #context-mk_real_const .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_real_const(self, name: String) raises -> Ast
+```
+
+</div>
+
+Create a `Real` constant (variable) named `name`.
+
+#### `version` { #context-version .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def version(self) raises -> String
+```
+
+</div>
+
+Return the full Z3 version string (`Z3_get_full_version`).
+
+### Context and AST Reference Counting (5) { #context-context-and-ast-reference-counting }
+
+#### `__init__` { #context-init .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def __init__(out self) raises
+```
+
+</div>
+
+Create a context using the given configuration.
+
+After a context is created, the configuration cannot be changed, although some parameters can be changed using `Z3_update_param_value`. All main interaction with Z3 happens in the context of a `Z3_context`.
+
+In contrast to `Z3_mk_context_rc` the life time of `Z3_ast` objects persists with the life time of the context.
+
+Note that all other reference counted objects, including `Z3_model`, `Z3_solver`, `Z3_func_interp` have to be managed by the caller. Their reference counts are not handled by the context.
+
+<div class="api-meta" markdown="1">
+
+**Notes:**
+
+- Thread safety: objects created using a given context should not be accessed from different threads without synchronization. In other words, operations on a context are not thread safe. To use Z3 from different threads create separate context objects. The `Z3_translate`, `Z3_solver_translate`, `Z3_model_translate`, `Z3_goal_translate` methods are exposed to allow copying state from one context to another.
+- - `Z3_sort`, `Z3_func_decl`, `Z3_app`, `Z3_pattern` are `Z3_ast`'s. - Z3 uses hash-consing, i.e., when the same `Z3_ast` is created twice, Z3 will return the same pointer twice.
+
+**See also:** [`Z3_del_context`](c-api.md#z3_del_context), [`Z3_set_error_handler`](c-api.md#z3_set_error_handler)
+
+**C API:** [`Z3_mk_context`](c-api.md#z3_mk_context) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `enable_concurrent_dec_ref` { #context-enable_concurrent_dec_ref .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def enable_concurrent_dec_ref(self) raises
+```
+
+</div>
+
+use concurrency control for dec-ref. Reference counting decrements are allowed in separate threads from the context. If this setting is not invoked, reference counting decrements are not going to be thread safe.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_enable_concurrent_dec_ref`](c-api.md#z3_enable_concurrent_dec_ref) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_global_param_descrs` { #context-get_global_param_descrs .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_global_param_descrs(self) raises -> ParamDescrs
+```
+
+</div>
+
+Retrieve description of global parameters.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_global_param_descrs`](c-api.md#z3_get_global_param_descrs) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `interrupt` { #context-interrupt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def interrupt(self) raises
+```
+
+</div>
+
+Interrupt the execution of a Z3 procedure. This procedure can be used to interrupt: solvers, simplifiers and tactics.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_interrupt`](c-api.md#z3_interrupt) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `update_param` { #context-update_param .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def update_param(self, key: String, val: String) raises
+```
+
+</div>
+
+Set a value of a context parameter.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`global_param_set`](#global-global_param_set)
+
+**C API:** [`Z3_update_param_value`](c-api.md#z3_update_param_value) (`z3_api.h`, `manual`)
+
+</div>
+
+### Symbols (2) { #context-symbols }
+
+#### `mk_int_symbol` { #context-mk_int_symbol .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_int_symbol(self, i: Int) raises -> Symbol
+```
+
+</div>
+
+Create a Z3 symbol using an integer.
+
+Symbols are used to name several term and type constructors.
+
+NB. Not all integers can be passed to this function. The legal range of unsigned integers is 0 to 2^30-1.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.get_symbol_int`](#context-get_symbol_int), [`Context.mk_symbol`](#context-mk_symbol)
+
+**C API:** [`Z3_mk_int_symbol`](c-api.md#z3_mk_int_symbol) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_symbol` { #context-mk_symbol .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_symbol(self, name: String) raises -> Symbol
+```
+
+</div>
+
+Create a Z3 symbol using a C string.
+
+Symbols are used to name several term and type constructors.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.get_symbol_string`](#context-get_symbol_string), [`Context.mk_int_symbol`](#context-mk_int_symbol)
+
+**C API:** [`Z3_mk_string_symbol`](c-api.md#z3_mk_string_symbol) (`z3_api.h`, `manual`)
+
+</div>
+
+### Sorts (29) { #context-sorts }
+
+#### `array_sort` { #context-array_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def array_sort(self, domain: Sort, range_: Sort) raises -> Sort
+```
+
+</div>
+
+Create an array type.
+
+We usually represent the array type as: `[domain -> range]`. Arrays are usually used to model the heap/memory in software verification.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_select`](#context-mk_select), [`Context.mk_store`](#context-mk_store)
+
+**C API:** [`Z3_mk_array_sort`](c-api.md#z3_mk_array_sort) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `bool_sort` { #context-bool_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def bool_sort(self) raises -> Sort
+```
+
+</div>
+
+Create the Boolean type.
+
+This type is used to create propositional variables and predicates.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bool_sort`](c-api.md#z3_mk_bool_sort) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `bv_sort` { #context-bv_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def bv_sort(self, width: Int) raises -> Sort
+```
+
+</div>
+
+Create a bit-vector type of the given size.
+
+This type can also be seen as a machine integer.
+
+<div class="api-meta" markdown="1">
+
+**Note:** The size of the bit-vector type must be greater than zero.
+
+**C API:** [`Z3_mk_bv_sort`](c-api.md#z3_mk_bv_sort) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `get_finite_field_sort_size` { #context-get_finite_field_sort_size .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_finite_field_sort_size(self, s: Sort) raises -> String
+```
+
+</div>
+
+Return the decimal modulus of a finite-field sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_finite_field_sort_size`](c-api.md#z3_get_finite_field_sort_size) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `int_sort` { #context-int_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def int_sort(self) raises -> Sort
+```
+
+</div>
+
+Create the integer type.
+
+This type is not the int type found in programming languages. A machine integer can be represented using bit-vectors. The function `Z3_mk_bv_sort` creates a bit-vector type.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.bv_sort`](#context-bv_sort)
+
+**C API:** [`Z3_mk_int_sort`](c-api.md#z3_mk_int_sort) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_array_sort_n` { #context-mk_array_sort_n .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_array_sort_n(self, domain: List[Sort], range_: Sort) raises -> Sort
+```
+
+</div>
+
+Create an array type with N arguments
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_select_n`](#context-mk_select_n), [`Context.mk_store_n`](#context-mk_store_n)
+
+**C API:** [`Z3_mk_array_sort_n`](c-api.md#z3_mk_array_sort_n) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_complex` { #context-mk_complex .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_complex(self, re: Ast, im: Ast) raises -> Ast
+```
+
+</div>
+
+Create a complex number with the given real and imaginary components. Integer components are coerced to Real.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_complex`](c-api.md#z3_mk_complex) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_complex_sort` { #context-mk_complex_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_complex_sort(self) raises -> Sort
+```
+
+</div>
+
+Create the Complex sort. Complex numbers are pairs of Reals.
+
+Use `Z3_mk_complex` to construct values and `Z3_mk_real_part` and `Z3_mk_imag_part` to access their components. The arithmetic APIs for addition, subtraction, multiplication, negation, and division accept Complex expressions. Ordering and exponentiation do not.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_complex_sort`](c-api.md#z3_mk_complex_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_constructor` { #context-mk_constructor .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_constructor(self, name: Symbol, recognizer: Symbol, field_names: List[Symbol], sorts: List[Sort], sort_refs: List[UInt32]) raises -> Constructor
+```
+
+</div>
+
+Create a constructor.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `name` — constructor name.
+- `recognizer` — name of recognizer function.
+- `num_fields` — number of fields in constructor.
+- `field_names` — names of the constructor fields.
+- `sorts` — field sorts, 0 if the field sort refers to a recursive sort.
+- `sort_refs` — reference to datatype sort that is an argument to the constructor; if the corresponding sort reference is 0, then the value in sort_refs should be an index referring to one of the recursive datatypes that is declared.
+
+**See also:** [`Z3_del_constructor`](c-api.md#z3_del_constructor), [`Context.mk_constructor_list`](#context-mk_constructor_list), [`Context.query_constructor`](#context-query_constructor)
+
+**C API:** [`Z3_mk_constructor`](c-api.md#z3_mk_constructor) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_constructor_list` { #context-mk_constructor_list .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_constructor_list(self, constructors: List[Constructor]) raises -> ConstructorList
+```
+
+</div>
+
+Create list of constructors.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `num_constructors` — number of constructors in list.
+- `constructors` — list of constructors.
+
+**See also:** [`Z3_del_constructor_list`](c-api.md#z3_del_constructor_list), [`Context.mk_constructor`](#context-mk_constructor)
+
+**C API:** [`Z3_mk_constructor_list`](c-api.md#z3_mk_constructor_list) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_datatype` { #context-mk_datatype .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_datatype(self, name: Symbol, constructors: List[Constructor]) raises -> Sort
+```
+
+</div>
+
+Create datatype, such as lists, trees, records, enumerations or unions of records. The datatype may be recursive. Return the datatype sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `name` — name of datatype.
+- `num_constructors` — number of constructors passed in.
+- `constructors` — array of constructor containers.
+
+**See also:** [`Context.mk_constructor`](#context-mk_constructor), [`Context.mk_constructor_list`](#context-mk_constructor_list), [`Context.mk_datatypes`](#context-mk_datatypes)
+
+**C API:** [`Z3_mk_datatype`](c-api.md#z3_mk_datatype) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_datatype_sort` { #context-mk_datatype_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_datatype_sort(self, name: Symbol, params: List[Sort]) raises -> Sort
+```
+
+</div>
+
+create a forward reference to a recursive datatype being declared. The forward reference can be used in a nested occurrence: the range of an array or as element sort of a sequence. The forward reference should only be used when used in an accessor for a recursive datatype that gets declared.
+
+Forward references can replace the use sort references, that are unsigned integers in the `Z3_mk_constructor` call
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `name` — name of the datatype
+- `num_params` — number of sort parameters
+- `params` — array of sort parameters
+
+**C API:** [`Z3_mk_datatype_sort`](c-api.md#z3_mk_datatype_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_datatypes` { #context-mk_datatypes .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_datatypes(self, sort_names: List[Symbol], constructor_lists: List[ConstructorList]) raises -> List[Sort]
+```
+
+</div>
+
+Create mutually recursive datatypes.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `num_sorts` — number of datatype sorts.
+- `sort_names` — names of datatype sorts.
+- `sorts` — array of datatype sorts.
+- `constructor_lists` — list of constructors, one list per sort.
+
+**See also:** [`Context.mk_constructor`](#context-mk_constructor), [`Context.mk_constructor_list`](#context-mk_constructor_list), [`Context.mk_datatype`](#context-mk_datatype)
+
+**C API:** [`Z3_mk_datatypes`](c-api.md#z3_mk_datatypes) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_enumeration_sort` { #context-mk_enumeration_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_enumeration_sort(self, name: Symbol, enum_names: List[Symbol]) raises -> Tuple[Sort, List[FuncDecl], List[FuncDecl]]
+```
+
+</div>
+
+Create a enumeration sort.
+
+An enumeration sort with `n` elements. This function will also declare the functions corresponding to the enumerations.
+
+For example, if this function is called with three symbols A, B, C and the name S, then `s` is a sort whose name is S, and the function returns three terms corresponding to A, B, C in `enum_consts`. The array `enum_testers` has three predicates of type `(s -> Bool)`. The first predicate (corresponding to A) is true when applied to A, and false otherwise. Similarly for the other predicates.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `name` — name of the enumeration sort.
+- `n` — number of elements in enumeration sort.
+- `enum_names` — names of the enumerated elements.
+- `enum_consts` — constants corresponding to the enumerated elements.
+- `enum_testers` — predicates testing if terms of the enumeration sort correspond to an enumeration.
+
+**C API:** [`Z3_mk_enumeration_sort`](c-api.md#z3_mk_enumeration_sort) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_ff_add` { #context-mk_ff_add .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_ff_add(self, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Sum at least two elements of the same prime field.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_ff_add`](c-api.md#z3_mk_ff_add) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_ff_bitsum` { #context-mk_ff_bitsum .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_ff_bitsum(self, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Weighted sum a0 + 2*a1 + 4*a2 + ... (does not constrain arguments to bits).
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_ff_bitsum`](c-api.md#z3_mk_ff_bitsum) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_ff_mul` { #context-mk_ff_mul .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_ff_mul(self, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Multiply at least two elements of the same prime field.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_ff_mul`](c-api.md#z3_mk_ff_mul) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_ff_neg` { #context-mk_ff_neg .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_ff_neg(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+Additive inverse in a prime field.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_ff_neg`](c-api.md#z3_mk_ff_neg) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_finite_domain_sort` { #context-mk_finite_domain_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_finite_domain_sort(self, name: Symbol, size: UInt64) raises -> Sort
+```
+
+</div>
+
+Create a named finite domain sort.
+
+To create constants that belong to the finite domain, use the APIs for creating numerals and pass a numeric constant together with the sort returned by this call. The numeric constant should be between 0 and the less than the size of the domain.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.get_finite_domain_sort_size`](#context-get_finite_domain_sort_size)
+
+**C API:** [`Z3_mk_finite_domain_sort`](c-api.md#z3_mk_finite_domain_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_finite_field_sort` { #context-mk_finite_field_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_finite_field_sort(self, prime: String) raises -> Sort
+```
+
+</div>
+
+Create a prime-field sort. Large moduli undergo probable-prime screening.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_finite_field_sort`](c-api.md#z3_mk_finite_field_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_imag_part` { #context-mk_imag_part .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_imag_part(self, z: Ast) raises -> Ast
+```
+
+</div>
+
+Return the imaginary component of a Complex expression.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_imag_part`](c-api.md#z3_mk_imag_part) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_list_sort` { #context-mk_list_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_list_sort(self, name: Symbol, elem_sort: Sort) raises -> Tuple[Sort, FuncDecl, FuncDecl, FuncDecl, FuncDecl, FuncDecl, FuncDecl]
+```
+
+</div>
+
+Create a list sort
+
+A list sort over `elem_sort` This function declares the corresponding constructors and testers for lists.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `name` — name of the list sort.
+- `elem_sort` — sort of list elements.
+- `nil_decl` — declaration for the empty list.
+- `is_nil_decl` — test for the empty list.
+- `cons_decl` — declaration for a cons cell.
+- `is_cons_decl` — cons cell test.
+- `head_decl` — list head.
+- `tail_decl` — list tail.
+
+**C API:** [`Z3_mk_list_sort`](c-api.md#z3_mk_list_sort) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_polymorphic_datatype` { #context-mk_polymorphic_datatype .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_polymorphic_datatype(self, name: Symbol, parameters: List[Sort], constructors: List[Constructor]) raises -> Sort
+```
+
+</div>
+
+Create a parametric datatype with explicit type parameters.
+
+This function is similar to `Z3_mk_datatype`, except it takes an explicit set of type parameters. The parameters can be type variables created with `Z3_mk_type_variable`, allowing the definition of polymorphic datatypes that can be instantiated with different concrete types.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `name` — name of the datatype
+- `num_parameters` — number of type parameters (can be 0)
+- `parameters` — array of type parameters (type variables or concrete sorts)
+- `num_constructors` — number of constructors
+- `constructors` — array of constructor specifications
+
+**See also:** [`Context.mk_datatype`](#context-mk_datatype), [`Context.mk_type_variable`](#context-mk_type_variable), [`Context.mk_datatype_sort`](#context-mk_datatype_sort)
+
+**C API:** [`Z3_mk_polymorphic_datatype`](c-api.md#z3_mk_polymorphic_datatype) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_real_part` { #context-mk_real_part .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_real_part(self, z: Ast) raises -> Ast
+```
+
+</div>
+
+Return the real component of a Complex expression.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_real_part`](c-api.md#z3_mk_real_part) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_tuple_sort` { #context-mk_tuple_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_tuple_sort(self, name: Symbol, field_names: List[Symbol], field_sorts: List[Sort]) raises -> Tuple[Sort, FuncDecl, List[FuncDecl]]
+```
+
+</div>
+
+Create a tuple type.
+
+A tuple with `n` fields has a constructor and `n` projections. This function will also declare the constructor and projection functions.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `mk_tuple_name` — name of the constructor function associated with the tuple type.
+- `num_fields` — number of fields in the tuple type.
+- `field_names` — name of the projection functions.
+- `field_sorts` — type of the tuple fields.
+- `mk_tuple_decl` — output parameter that will contain the constructor declaration.
+- `proj_decl` — output parameter that will contain the projection function declarations. This field must be a buffer of size `num_fields` allocated by the user.
+
+**C API:** [`Z3_mk_tuple_sort`](c-api.md#z3_mk_tuple_sort) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_type_variable` { #context-mk_type_variable .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_type_variable(self, s: Symbol) raises -> Sort
+```
+
+</div>
+
+Create a type variable.
+
+Functions using type variables can be applied to instantiations that match the signature of the function. Assertions using type variables correspond to assertions over all possible instantiations.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_type_variable`](c-api.md#z3_mk_type_variable) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `query_constructor` { #context-query_constructor .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def query_constructor(self, constr: Constructor, num_fields: Int) raises -> Tuple[FuncDecl, FuncDecl, List[FuncDecl]]
+```
+
+</div>
+
+Query constructor for declared functions.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `constr` — constructor container. The container must have been passed into a `Z3_mk_datatype` call.
+- `num_fields` — number of accessor fields in the constructor.
+- `constructor` — constructor function declaration, allocated by user.
+- `tester` — constructor test function declaration, allocated by user.
+- `accessors` — array of accessor function declarations allocated by user. The array must contain num_fields elements.
+
+**See also:** [`Context.mk_constructor`](#context-mk_constructor)
+
+**C API:** [`Z3_query_constructor`](c-api.md#z3_query_constructor) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `real_sort` { #context-real_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def real_sort(self) raises -> Sort
+```
+
+</div>
+
+Create the real type.
+
+Note that this type is not a floating point number.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_real_sort`](c-api.md#z3_mk_real_sort) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `uninterpreted_sort` { #context-uninterpreted_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def uninterpreted_sort(self, name: String) raises -> Sort
+```
+
+</div>
+
+Create a free (uninterpreted) type using the given name (symbol).
+
+Two free types are considered the same iff the have the same name.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_uninterpreted_sort`](c-api.md#z3_mk_uninterpreted_sort) (`z3_api.h`, `manual`)
+
+</div>
+
+### Constants and Applications (7) { #context-constants-and-applications }
+
+#### `add_rec_def` { #context-add_rec_def .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def add_rec_def(self, f: FuncDecl, args: List[Ast], body: Ast) raises
+```
+
+</div>
+
+Define the body of a recursive function.
+
+After declaring a recursive function or a collection of mutually recursive functions, use this function to provide the definition for the recursive function.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `f` — function declaration.
+- `n` — number of arguments to the function
+- `args` — constants that are used as arguments to the recursive function in the definition.
+- `body` — body of the recursive function
+
+**See also:** [`Context.mk_rec_func_decl`](#context-mk_rec_func_decl)
+
+**C API:** [`Z3_add_rec_def`](c-api.md#z3_add_rec_def) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_app` { #context-mk_app .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_app(self, decl: FuncDecl, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Create a constant or function application.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_fresh_func_decl`](#context-mk_fresh_func_decl), [`Context.mk_func_decl`](#context-mk_func_decl), [`Context.mk_rec_func_decl`](#context-mk_rec_func_decl)
+
+**C API:** [`Z3_mk_app`](c-api.md#z3_mk_app) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_const` { #context-mk_const .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_const(self, name: String, sort: Sort) raises -> Ast
+```
+
+</div>
+
+Declare and create a constant.
+
+This function is a shorthand for:
+
+```c
+Z3_func_decl d = Z3_mk_func_decl(c, s, 0, 0, ty);
+Z3_ast n            = Z3_mk_app(c, d, 0, 0);
+```
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_app`](#context-mk_app), [`Context.mk_fresh_const`](#context-mk_fresh_const), [`Context.mk_func_decl`](#context-mk_func_decl)
+
+**C API:** [`Z3_mk_const`](c-api.md#z3_mk_const) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_fresh_const` { #context-mk_fresh_const .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fresh_const(self, prefix: String, ty: Sort) raises -> Ast
+```
+
+</div>
+
+Declare and create a fresh constant.
+
+This function is a shorthand for:
+
+```c
+Z3_func_decl d = Z3_mk_fresh_func_decl(c, prefix, 0, 0, ty); Z3_ast n = Z3_mk_app(c, d, 0, 0);
+```
+
+<div class="api-meta" markdown="1">
+
+**Note:** If `prefix` is `NULL`, then it is assumed to be the empty string.
+
+**See also:** [`Context.mk_app`](#context-mk_app), [`Context.mk_const`](#context-mk_const), [`Context.mk_fresh_func_decl`](#context-mk_fresh_func_decl), [`Context.mk_func_decl`](#context-mk_func_decl)
+
+**C API:** [`Z3_mk_fresh_const`](c-api.md#z3_mk_fresh_const) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_fresh_func_decl` { #context-mk_fresh_func_decl .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fresh_func_decl(self, prefix: String, domain: List[Sort], range_: Sort) raises -> FuncDecl
+```
+
+</div>
+
+Declare a fresh constant or function.
+
+Z3 will generate an unique name for this function declaration. If prefix is different from `NULL`, then the name generate by Z3 will start with `prefix`.
+
+<div class="api-meta" markdown="1">
+
+**Note:** If `prefix` is `NULL`, then it is assumed to be the empty string.
+
+**See also:** [`Context.mk_func_decl`](#context-mk_func_decl)
+
+**C API:** [`Z3_mk_fresh_func_decl`](c-api.md#z3_mk_fresh_func_decl) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_func_decl` { #context-mk_func_decl .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_func_decl(self, name: String, domain: List[Sort], range_: Sort) raises -> FuncDecl
+```
+
+</div>
+
+Declare a constant or function.
+
+After declaring a constant or function, the function `Z3_mk_app` can be used to create a constant or function application.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `s` — name of the constant or function.
+- `domain_size` — number of arguments. It is 0 when declaring a constant.
+- `domain` — array containing the sort of each argument. The array must contain domain_size elements. It is 0 when declaring a constant.
+- `range` — sort of the constant or the return sort of the function.
+
+**See also:** [`Context.mk_app`](#context-mk_app), [`Context.mk_fresh_func_decl`](#context-mk_fresh_func_decl), [`Context.mk_rec_func_decl`](#context-mk_rec_func_decl)
+
+**C API:** [`Z3_mk_func_decl`](c-api.md#z3_mk_func_decl) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_rec_func_decl` { #context-mk_rec_func_decl .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_rec_func_decl(self, s: Symbol, domain: List[Sort], range_: Sort) raises -> FuncDecl
+```
+
+</div>
+
+Declare a recursive function
+
+After declaring recursive function, it should be associated with a recursive definition `Z3_add_rec_def`. The function `Z3_mk_app` can be used to create a constant or function application.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `s` — name of the function.
+- `domain_size` — number of arguments. It should be greater than 0.
+- `domain` — array containing the sort of each argument. The array must contain domain_size elements.
+- `range` — sort of the constant or the return sort of the function.
+
+**See also:** [`Context.add_rec_def`](#context-add_rec_def), [`Context.mk_app`](#context-mk_app), [`Context.mk_func_decl`](#context-mk_func_decl)
+
+**C API:** [`Z3_mk_rec_func_decl`](c-api.md#z3_mk_rec_func_decl) (`z3_api.h`, `auto`)
+
+</div>
+
+### Propositional Logic and Equality (11) { #context-propositional-logic-and-equality }
+
+#### `mk_and` { #context-mk_and .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_and(self, a: Ast, b: Ast) raises -> Ast
+def mk_and(self, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `args[0] and ... and args[num_args-1]`.
+
+The array `args` must have `num_args` elements. All arguments must have Boolean sort.
+
+<div class="api-meta" markdown="1">
+
+**Note:** The number of arguments must be greater than zero.
+
+**C API:** [`Z3_mk_and`](c-api.md#z3_mk_and) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_distinct` { #context-mk_distinct .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_distinct(self, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `distinct(args[0], ..., args[num_args-1])`.
+
+The `distinct` construct is used for declaring the arguments pairwise distinct. That is, `Forall 0 <= i < j < num_args. not args[i] = args[j]`.
+
+All arguments must have the same sort.
+
+<div class="api-meta" markdown="1">
+
+**Note:** The number of arguments of a distinct construct must be greater than one.
+
+**C API:** [`Z3_mk_distinct`](c-api.md#z3_mk_distinct) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_eq` { #context-mk_eq .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_eq(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `l = r`.
+
+The nodes `l` and `r` must have the same type.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_eq`](c-api.md#z3_mk_eq) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_false` { #context-mk_false .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_false(self) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `false`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_false`](c-api.md#z3_mk_false) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_iff` { #context-mk_iff .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_iff(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `t1 iff t2`.
+
+The nodes `t1` and `t2` must have Boolean sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_iff`](c-api.md#z3_mk_iff) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_implies` { #context-mk_implies .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_implies(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `t1 implies t2`.
+
+The nodes `t1` and `t2` must have Boolean sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_implies`](c-api.md#z3_mk_implies) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_ite` { #context-mk_ite .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_ite(self, cond: Ast, then_t: Ast, else_t: Ast) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing an if-then-else: `ite(t1, t2, t3)`.
+
+The node `t1` must have Boolean sort, `t2` and `t3` must have the same sort. The sort of the new node is equal to the sort of `t2` and `t3`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_ite`](c-api.md#z3_mk_ite) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_not` { #context-mk_not .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_not(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `not(a)`.
+
+The node `a` must have Boolean sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_not`](c-api.md#z3_mk_not) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_or` { #context-mk_or .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_or(self, a: Ast, b: Ast) raises -> Ast
+def mk_or(self, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `args[0] or ... or args[num_args-1]`.
+
+The array `args` must have `num_args` elements. All arguments must have Boolean sort.
+
+<div class="api-meta" markdown="1">
+
+**Note:** The number of arguments must be greater than zero.
+
+**C API:** [`Z3_mk_or`](c-api.md#z3_mk_or) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_true` { #context-mk_true .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_true(self) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `true`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_true`](c-api.md#z3_mk_true) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_xor` { #context-mk_xor .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_xor(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `t1 xor t2`.
+
+The nodes `t1` and `t2` must have Boolean sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_xor`](c-api.md#z3_mk_xor) (`z3_api.h`, `manual`)
+
+</div>
+
+### Integers and Reals (17) { #context-integers-and-reals }
+
+#### `mk_abs` { #context-mk_abs .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_abs(self, arg: Ast) raises -> Ast
+```
+
+</div>
+
+Take the absolute value of an integer
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_abs`](c-api.md#z3_mk_abs) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_add` { #context-mk_add .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_add(self, a: Ast, b: Ast) raises -> Ast
+def mk_add(self, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `args[0] + ... + args[num_args-1]`.
+
+The array `args` must have `num_args` elements. All arguments must have Int, Real, or Complex sort.
+
+<div class="api-meta" markdown="1">
+
+**Note:** The number of arguments must be greater than zero.
+
+**C API:** [`Z3_mk_add`](c-api.md#z3_mk_add) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_div` { #context-mk_div .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_div(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `arg1 div arg2`.
+
+The arguments must have Int, Real, or Complex sort. Int arguments use integer division. Real and Complex arguments use their respective division operations, with Int embedded in Real and Int/Real embedded in Complex. Complex division is lowered to Real component division; at a zero Complex denominator, both components are the same totalized Real `0/0` value.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_div`](c-api.md#z3_mk_div) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_divides` { #context-mk_divides .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_divides(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Create division predicate.
+
+The nodes `t1` and `t2` must be of integer sort. The predicate is true when `t1` divides `t2`. For the predicate to be part of linear integer arithmetic, the first argument `t1` must be a non-zero integer.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_divides`](c-api.md#z3_mk_divides) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_ge` { #context-mk_ge .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_ge(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Create greater than or equal to.
+
+The nodes `t1` and `t2` must have the same sort, and must be int or real.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_ge`](c-api.md#z3_mk_ge) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_gt` { #context-mk_gt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_gt(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Create greater than.
+
+The nodes `t1` and `t2` must have the same sort, and must be int or real.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_gt`](c-api.md#z3_mk_gt) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_int2real` { #context-mk_int2real .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_int2real(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+Coerce an integer to a real.
+
+There is also a converse operation exposed. It follows the semantics prescribed by the SMT-LIB standard.
+
+You can take the floor of a real by creating an auxiliary integer constant `k` and and asserting `mk_int2real(k) <= t1 < mk_int2real(k)+1`.
+
+The node `t1` must have sort integer.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_real2int`](#context-mk_real2int), [`Context.mk_is_int`](#context-mk_is_int)
+
+**C API:** [`Z3_mk_int2real`](c-api.md#z3_mk_int2real) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_is_int` { #context-mk_is_int .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_is_int(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+Check if a real number is an integer.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_int2real`](#context-mk_int2real), [`Context.mk_real2int`](#context-mk_real2int)
+
+**C API:** [`Z3_mk_is_int`](c-api.md#z3_mk_is_int) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_le` { #context-mk_le .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_le(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Create less than or equal to.
+
+The nodes `t1` and `t2` must have the same sort, and must be int or real.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_le`](c-api.md#z3_mk_le) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_lt` { #context-mk_lt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_lt(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Create less than.
+
+The nodes `t1` and `t2` must have the same sort, and must be int or real.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_lt`](c-api.md#z3_mk_lt) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_mod` { #context-mk_mod .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_mod(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `arg1 mod arg2`.
+
+The arguments must have int type.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_mod`](c-api.md#z3_mk_mod) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_mul` { #context-mk_mul .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_mul(self, a: Ast, b: Ast) raises -> Ast
+def mk_mul(self, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `args[0] * ... * args[num_args-1]`.
+
+The array `args` must have `num_args` elements. All arguments must have Int, Real, or Complex sort.
+
+<div class="api-meta" markdown="1">
+
+**Notes:**
+
+- Z3 has limited support for non-linear arithmetic.
+- The number of arguments must be greater than zero.
+
+**C API:** [`Z3_mk_mul`](c-api.md#z3_mk_mul) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_neg` { #context-mk_neg .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_neg(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `- arg`.
+
+The argument must have Int, Real, or Complex sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_unary_minus`](c-api.md#z3_mk_unary_minus) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_pow` { #context-mk_pow .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_pow(self, base: Ast, exp: Ast) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `arg1 ^ arg2`.
+
+The arguments must have int or real type.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_power`](c-api.md#z3_mk_power) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_real2int` { #context-mk_real2int .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_real2int(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+Coerce a real to an integer.
+
+The semantics of this function follows the SMT-LIB standard for the function to_int
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_int2real`](#context-mk_int2real), [`Context.mk_is_int`](#context-mk_is_int)
+
+**C API:** [`Z3_mk_real2int`](c-api.md#z3_mk_real2int) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_rem` { #context-mk_rem .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_rem(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `arg1 rem arg2`.
+
+The arguments must have int type.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_rem`](c-api.md#z3_mk_rem) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_sub` { #context-mk_sub .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_sub(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Create an AST node representing `args[0] - ... - args[num_args - 1]`.
+
+The array `args` must have `num_args` elements. All arguments must have Int, Real, or Complex sort.
+
+<div class="api-meta" markdown="1">
+
+**Note:** The number of arguments must be greater than zero.
+
+**C API:** [`Z3_mk_sub`](c-api.md#z3_mk_sub) (`z3_api.h`, `manual`)
+
+</div>
+
+### Bit-vectors (49) { #context-bit-vectors }
+
+#### `mk_bit2bool` { #context-mk_bit2bool .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bit2bool(self, i: UInt32, t1: Ast) raises -> Ast
+```
+
+</div>
+
+Extracts the bit at position `i` of a bit-vector and yields a boolean.
+
+The node `t1` must have a bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bit2bool`](c-api.md#z3_mk_bit2bool) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bv2int` { #context-mk_bv2int .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bv2int(self, t1: Ast, is_signed: Bool) raises -> Ast
+```
+
+</div>
+
+Create an integer from the bit-vector argument `t1`. If `is_signed` is false, then the bit-vector `t1` is treated as unsigned. So the result is non-negative and in the range `[0..2^N-1]`, where N are the number of bits in `t1`. If `is_signed` is true, `t1` is treated as a signed bit-vector.
+
+The node `t1` must have a bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bv2int`](c-api.md#z3_mk_bv2int) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvadd` { #context-mk_bvadd .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvadd(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Standard two's complement addition.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvadd`](c-api.md#z3_mk_bvadd) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_bvadd_no_overflow` { #context-mk_bvadd_no_overflow .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvadd_no_overflow(self, t1: Ast, t2: Ast, is_signed: Bool) raises -> Ast
+```
+
+</div>
+
+Create a predicate that checks that the bit-wise addition of `t1` and `t2` does not overflow.
+
+The nodes `t1` and `t2` must have the same bit-vector sort. The returned node is of sort Bool.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvadd_no_overflow`](c-api.md#z3_mk_bvadd_no_overflow) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvadd_no_underflow` { #context-mk_bvadd_no_underflow .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvadd_no_underflow(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Create a predicate that checks that the bit-wise signed addition of `t1` and `t2` does not underflow.
+
+The nodes `t1` and `t2` must have the same bit-vector sort. The returned node is of sort Bool.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvadd_no_underflow`](c-api.md#z3_mk_bvadd_no_underflow) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvand` { #context-mk_bvand .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvand(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Bitwise and.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvand`](c-api.md#z3_mk_bvand) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_bvashr` { #context-mk_bvashr .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvashr(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Arithmetic shift right.
+
+It is like logical shift right except that the most significant bits of the result always copy the most significant bit of the second argument.
+
+The semantics of shift operations varies between environments. This definition does not necessarily capture directly the semantics of the programming language or assembly architecture you are modeling.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvashr`](c-api.md#z3_mk_bvashr) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvlshr` { #context-mk_bvlshr .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvlshr(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Logical shift right.
+
+It is equivalent to unsigned division by `2^x` where `x` is the value of the third argument.
+
+NB. The semantics of shift operations varies between environments. This definition does not necessarily capture directly the semantics of the programming language or assembly architecture you are modeling.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvlshr`](c-api.md#z3_mk_bvlshr) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvmul` { #context-mk_bvmul .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvmul(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Standard two's complement multiplication.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvmul`](c-api.md#z3_mk_bvmul) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_bvmul_no_overflow` { #context-mk_bvmul_no_overflow .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvmul_no_overflow(self, t1: Ast, t2: Ast, is_signed: Bool) raises -> Ast
+```
+
+</div>
+
+Create a predicate that checks that the bit-wise multiplication of `t1` and `t2` does not overflow.
+
+The nodes `t1` and `t2` must have the same bit-vector sort. The returned node is of sort Bool.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvmul_no_overflow`](c-api.md#z3_mk_bvmul_no_overflow) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvmul_no_underflow` { #context-mk_bvmul_no_underflow .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvmul_no_underflow(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Create a predicate that checks that the bit-wise signed multiplication of `t1` and `t2` does not underflow.
+
+The nodes `t1` and `t2` must have the same bit-vector sort. The returned node is of sort Bool.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvmul_no_underflow`](c-api.md#z3_mk_bvmul_no_underflow) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvnand` { #context-mk_bvnand .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvnand(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Bitwise nand.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvnand`](c-api.md#z3_mk_bvnand) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvneg` { #context-mk_bvneg .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvneg(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+Standard two's complement unary minus.
+
+The node `t1` must have bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvneg`](c-api.md#z3_mk_bvneg) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_bvneg_no_overflow` { #context-mk_bvneg_no_overflow .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvneg_no_overflow(self, t1: Ast) raises -> Ast
+```
+
+</div>
+
+Check that bit-wise negation does not overflow when `t1` is interpreted as a signed bit-vector.
+
+The node `t1` must have bit-vector sort. The returned node is of sort Bool.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvneg_no_overflow`](c-api.md#z3_mk_bvneg_no_overflow) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvnor` { #context-mk_bvnor .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvnor(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Bitwise nor.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvnor`](c-api.md#z3_mk_bvnor) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvnot` { #context-mk_bvnot .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvnot(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+Bitwise negation.
+
+The node `t1` must have a bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvnot`](c-api.md#z3_mk_bvnot) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_bvor` { #context-mk_bvor .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvor(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Bitwise or.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvor`](c-api.md#z3_mk_bvor) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_bvredand` { #context-mk_bvredand .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvredand(self, t1: Ast) raises -> Ast
+```
+
+</div>
+
+Take conjunction of bits in vector, return vector of length 1.
+
+The node `t1` must have a bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvredand`](c-api.md#z3_mk_bvredand) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvredor` { #context-mk_bvredor .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvredor(self, t1: Ast) raises -> Ast
+```
+
+</div>
+
+Take disjunction of bits in vector, return vector of length 1.
+
+The node `t1` must have a bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvredor`](c-api.md#z3_mk_bvredor) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvsdiv` { #context-mk_bvsdiv .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvsdiv(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Two's complement signed division.
+
+It is defined in the following way:
+
+- The `floor` of `t1/t2` if `t2` is different from zero, and `t1*t2 >= 0`.
+
+- The `ceiling` of `t1/t2` if `t2` is different from zero, and `t1*t2 < 0`.
+
+If `t2` is zero, then the result is undefined.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvsdiv`](c-api.md#z3_mk_bvsdiv) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvsdiv_no_overflow` { #context-mk_bvsdiv_no_overflow .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvsdiv_no_overflow(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Create a predicate that checks that the bit-wise signed division of `t1` and `t2` does not overflow.
+
+The nodes `t1` and `t2` must have the same bit-vector sort. The returned node is of sort Bool.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvsdiv_no_overflow`](c-api.md#z3_mk_bvsdiv_no_overflow) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvsge` { #context-mk_bvsge .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvsge(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Two's complement signed greater than or equal to.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvsge`](c-api.md#z3_mk_bvsge) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvsgt` { #context-mk_bvsgt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvsgt(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Two's complement signed greater than.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvsgt`](c-api.md#z3_mk_bvsgt) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvshl` { #context-mk_bvshl .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvshl(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Shift left.
+
+It is equivalent to multiplication by `2^x` where `x` is the value of the third argument.
+
+NB. The semantics of shift operations varies between environments. This definition does not necessarily capture directly the semantics of the programming language or assembly architecture you are modeling.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvshl`](c-api.md#z3_mk_bvshl) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvsle` { #context-mk_bvsle .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvsle(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Two's complement signed less than or equal to.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvsle`](c-api.md#z3_mk_bvsle) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_bvslt` { #context-mk_bvslt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvslt(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Two's complement signed less than.
+
+It abbreviates:
+
+```c
+(or (and (= (extract[|m-1|:|m-1|] t1) bit1)
+        (= (extract[|m-1|:|m-1|] t2) bit0))
+    (and (= (extract[|m-1|:|m-1|] t1) (extract[|m-1|:|m-1|] t2))
+        (bvult t1 t2)))
+```
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvslt`](c-api.md#z3_mk_bvslt) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_bvsmod` { #context-mk_bvsmod .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvsmod(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Two's complement signed remainder (sign follows divisor).
+
+If `t2` is zero, then the result is undefined.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_bvsrem`](#context-mk_bvsrem)
+
+**C API:** [`Z3_mk_bvsmod`](c-api.md#z3_mk_bvsmod) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvsrem` { #context-mk_bvsrem .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvsrem(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Two's complement signed remainder (sign follows dividend).
+
+It is defined as `t1 - (t1 /s t2) * t2`, where `/s` represents signed division. The most significant bit (sign) of the result is equal to the most significant bit of `t1`.
+
+If `t2` is zero, then the result is undefined.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_bvsmod`](#context-mk_bvsmod)
+
+**C API:** [`Z3_mk_bvsrem`](c-api.md#z3_mk_bvsrem) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvsub` { #context-mk_bvsub .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvsub(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Standard two's complement subtraction.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvsub`](c-api.md#z3_mk_bvsub) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_bvsub_no_overflow` { #context-mk_bvsub_no_overflow .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvsub_no_overflow(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Create a predicate that checks that the bit-wise signed subtraction of `t1` and `t2` does not overflow.
+
+The nodes `t1` and `t2` must have the same bit-vector sort. The returned node is of sort Bool.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvsub_no_overflow`](c-api.md#z3_mk_bvsub_no_overflow) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvsub_no_underflow` { #context-mk_bvsub_no_underflow .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvsub_no_underflow(self, t1: Ast, t2: Ast, is_signed: Bool) raises -> Ast
+```
+
+</div>
+
+Create a predicate that checks that the bit-wise subtraction of `t1` and `t2` does not underflow.
+
+The nodes `t1` and `t2` must have the same bit-vector sort. The returned node is of sort Bool.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvsub_no_underflow`](c-api.md#z3_mk_bvsub_no_underflow) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvudiv` { #context-mk_bvudiv .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvudiv(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Unsigned division.
+
+It is defined as the `floor` of `t1/t2` if `t2` is different from zero. If `t2` is zero, then the result is undefined.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvudiv`](c-api.md#z3_mk_bvudiv) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvuge` { #context-mk_bvuge .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvuge(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Unsigned greater than or equal to.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvuge`](c-api.md#z3_mk_bvuge) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvugt` { #context-mk_bvugt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvugt(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Unsigned greater than.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvugt`](c-api.md#z3_mk_bvugt) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvule` { #context-mk_bvule .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvule(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Unsigned less than or equal to.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvule`](c-api.md#z3_mk_bvule) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_bvult` { #context-mk_bvult .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvult(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Unsigned less than.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvult`](c-api.md#z3_mk_bvult) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_bvurem` { #context-mk_bvurem .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvurem(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Unsigned remainder.
+
+It is defined as `t1 - (t1 /u t2) * t2`, where `/u` represents unsigned division.
+
+If `t2` is zero, then the result is undefined.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvurem`](c-api.md#z3_mk_bvurem) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvxnor` { #context-mk_bvxnor .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvxnor(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Bitwise xnor.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvxnor`](c-api.md#z3_mk_bvxnor) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bvxor` { #context-mk_bvxor .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bvxor(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Bitwise exclusive-or.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_bvxor`](c-api.md#z3_mk_bvxor) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_concat` { #context-mk_concat .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_concat(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Concatenate the given bit-vectors.
+
+The nodes `t1` and `t2` must have (possibly different) bit-vector sorts
+
+The result is a bit-vector of size `n1+n2`, where `n1` (`n2`) is the size of `t1` (`t2`).
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_concat`](c-api.md#z3_mk_concat) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_ext_rotate_left` { #context-mk_ext_rotate_left .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_ext_rotate_left(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Rotate bits of `t1` to the left `t2` times.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_ext_rotate_left`](c-api.md#z3_mk_ext_rotate_left) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_ext_rotate_right` { #context-mk_ext_rotate_right .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_ext_rotate_right(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Rotate bits of `t1` to the right `t2` times.
+
+The nodes `t1` and `t2` must have the same bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_ext_rotate_right`](c-api.md#z3_mk_ext_rotate_right) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_extract` { #context-mk_extract .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_extract(self, high: Int, low: Int, a: Ast) raises -> Ast
+```
+
+</div>
+
+Extract the bits `high` down to `low` from a bit-vector of size `m` to yield a new bit-vector of size `n`, where `n = high - low + 1`.
+
+The node `t1` must have a bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_extract`](c-api.md#z3_mk_extract) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_int2bv` { #context-mk_int2bv .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_int2bv(self, n: UInt32, t1: Ast) raises -> Ast
+```
+
+</div>
+
+Create an `n` bit bit-vector from the integer argument `t1`.
+
+The resulting bit-vector has `n` bits, where the i'th bit (counting from 0 to `n-1`) is 1 if `(t1 div 2^i)` mod 2 is 1.
+
+The node `t1` must have integer sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_int2bv`](c-api.md#z3_mk_int2bv) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_repeat` { #context-mk_repeat .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_repeat(self, i: UInt32, t1: Ast) raises -> Ast
+```
+
+</div>
+
+Repeat the given bit-vector up length `i`.
+
+The node `t1` must have a bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_repeat`](c-api.md#z3_mk_repeat) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_rotate_left` { #context-mk_rotate_left .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_rotate_left(self, i: UInt32, t1: Ast) raises -> Ast
+```
+
+</div>
+
+Rotate bits of `t1` to the left `i` times.
+
+The node `t1` must have a bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_rotate_left`](c-api.md#z3_mk_rotate_left) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_rotate_right` { #context-mk_rotate_right .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_rotate_right(self, i: UInt32, t1: Ast) raises -> Ast
+```
+
+</div>
+
+Rotate bits of `t1` to the right `i` times.
+
+The node `t1` must have a bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_rotate_right`](c-api.md#z3_mk_rotate_right) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_sign_ext` { #context-mk_sign_ext .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_sign_ext(self, i: UInt32, t1: Ast) raises -> Ast
+```
+
+</div>
+
+Sign-extend of the given bit-vector to the (signed) equivalent bit-vector of size `m+i`, where `m` is the size of the given bit-vector.
+
+The node `t1` must have a bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_sign_ext`](c-api.md#z3_mk_sign_ext) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_zero_ext` { #context-mk_zero_ext .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_zero_ext(self, i: UInt32, t1: Ast) raises -> Ast
+```
+
+</div>
+
+Extend the given bit-vector with zeros to the (unsigned) equivalent bit-vector of size `m+i`, where `m` is the size of the given bit-vector.
+
+The node `t1` must have a bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_zero_ext`](c-api.md#z3_mk_zero_ext) (`z3_api.h`, `auto`)
+
+</div>
+
+### Arrays (8) { #context-arrays }
+
+#### `mk_array_default` { #context-mk_array_default .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_array_default(self, array: Ast) raises -> Ast
+```
+
+</div>
+
+Access the array default value. Produces the default range value, for arrays that can be represented as finite maps with a default range value.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `array` — array value whose default range value is accessed.
+
+**C API:** [`Z3_mk_array_default`](c-api.md#z3_mk_array_default) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_as_array` { #context-mk_as_array .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_as_array(self, f: FuncDecl) raises -> Ast
+```
+
+</div>
+
+Create array with the same interpretation as a function. The array satisfies the property (f x) = (select (_ as-array f) x) for every argument x.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_as_array`](c-api.md#z3_mk_as_array) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_const_array` { #context-mk_const_array .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_const_array(self, domain: Sort, v: Ast) raises -> Ast
+```
+
+</div>
+
+Create the constant array.
+
+The resulting term is an array, such that a `select` on an arbitrary index produces the value `v`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `domain` — domain sort for the array.
+- `v` — value that the array maps to.
+
+**C API:** [`Z3_mk_const_array`](c-api.md#z3_mk_const_array) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_map` { #context-mk_map .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_map(self, f: FuncDecl, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Map f on the argument arrays.
+
+The `n` nodes `args` must be of array sorts `[domain_i -> range_i]`. The function declaration `f` must have type `range_1 .. range_n -> range`. `v` must have sort range. The sort of the result is `[domain_i -> range]`.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.array_sort`](#context-array_sort), [`Context.mk_store`](#context-mk_store), [`Context.mk_select`](#context-mk_select)
+
+**C API:** [`Z3_mk_map`](c-api.md#z3_mk_map) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_select` { #context-mk_select .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_select(self, arr: Ast, idx: Ast) raises -> Ast
+```
+
+</div>
+
+Array read. The argument `a` is the array and `i` is the index of the array that gets read.
+
+The node `a` must have an array sort `[domain -> range]`, and `i` must have the sort `domain`. The sort of the result is `range`.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.array_sort`](#context-array_sort), [`Context.mk_store`](#context-mk_store)
+
+**C API:** [`Z3_mk_select`](c-api.md#z3_mk_select) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_select_n` { #context-mk_select_n .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_select_n(self, a: Ast, idxs: List[Ast]) raises -> Ast
+```
+
+</div>
+
+n-ary Array read. The argument `a` is the array and `idxs` are the indices of the array that gets read.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_select_n`](c-api.md#z3_mk_select_n) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_store` { #context-mk_store .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_store(self, arr: Ast, idx: Ast, val: Ast) raises -> Ast
+```
+
+</div>
+
+Array update.
+
+The node `a` must have an array sort `[domain -> range]`, `i` must have sort `domain`, `v` must have sort range. The sort of the result is `[domain -> range]`. The semantics of this function is given by the theory of arrays described in the SMT-LIB standard. See http://smtlib.org for more details. The result of this function is an array that is equal to `a` (with respect to `select`) on all indices except for `i`, where it maps to `v` (and the `select` of `a` with respect to `i` may be a different value).
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.array_sort`](#context-array_sort), [`Context.mk_select`](#context-mk_select)
+
+**C API:** [`Z3_mk_store`](c-api.md#z3_mk_store) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_store_n` { #context-mk_store_n .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_store_n(self, a: Ast, idxs: List[Ast], v: Ast) raises -> Ast
+```
+
+</div>
+
+n-ary Array update.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_store_n`](c-api.md#z3_mk_store_n) (`z3_api.h`, `auto`)
+
+</div>
+
+### Sets (12) { #context-sets }
+
+#### `mk_array_ext` { #context-mk_array_ext .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_array_ext(self, arg1: Ast, arg2: Ast) raises -> Ast
+```
+
+</div>
+
+Create array extensionality index given two arrays with the same sort. The meaning is given by the axiom: (=> (= (select A (array-ext A B)) (select B (array-ext A B))) (= A B))
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_array_ext`](c-api.md#z3_mk_array_ext) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_empty_set` { #context-mk_empty_set .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_empty_set(self, domain: Sort) raises -> Ast
+```
+
+</div>
+
+Create the empty set.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_empty_set`](c-api.md#z3_mk_empty_set) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_full_set` { #context-mk_full_set .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_full_set(self, domain: Sort) raises -> Ast
+```
+
+</div>
+
+Create the full set.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_full_set`](c-api.md#z3_mk_full_set) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_set_add` { #context-mk_set_add .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_set_add(self, set: Ast, elem: Ast) raises -> Ast
+```
+
+</div>
+
+Add an element to a set.
+
+The first argument must be a set, the second an element.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_set_add`](c-api.md#z3_mk_set_add) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_set_complement` { #context-mk_set_complement .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_set_complement(self, arg: Ast) raises -> Ast
+```
+
+</div>
+
+Take the complement of a set.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_set_complement`](c-api.md#z3_mk_set_complement) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_set_del` { #context-mk_set_del .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_set_del(self, set: Ast, elem: Ast) raises -> Ast
+```
+
+</div>
+
+Remove an element to a set.
+
+The first argument must be a set, the second an element.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_set_del`](c-api.md#z3_mk_set_del) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_set_difference` { #context-mk_set_difference .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_set_difference(self, arg1: Ast, arg2: Ast) raises -> Ast
+```
+
+</div>
+
+Take the set difference between two sets.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_set_difference`](c-api.md#z3_mk_set_difference) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_set_intersect` { #context-mk_set_intersect .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_set_intersect(self, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Take the intersection of a list of sets.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_set_intersect`](c-api.md#z3_mk_set_intersect) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_set_member` { #context-mk_set_member .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_set_member(self, elem: Ast, set: Ast) raises -> Ast
+```
+
+</div>
+
+Check for set membership.
+
+The first argument should be an element type of the set.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_set_member`](c-api.md#z3_mk_set_member) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_set_sort` { #context-mk_set_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_set_sort(self, ty: Sort) raises -> Sort
+```
+
+</div>
+
+Create Set type.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_set_sort`](c-api.md#z3_mk_set_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_set_subset` { #context-mk_set_subset .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_set_subset(self, arg1: Ast, arg2: Ast) raises -> Ast
+```
+
+</div>
+
+Check for subsetness of sets.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_set_subset`](c-api.md#z3_mk_set_subset) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_set_union` { #context-mk_set_union .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_set_union(self, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Take the union of a list of sets.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_set_union`](c-api.md#z3_mk_set_union) (`z3_api.h`, `auto`)
+
+</div>
+
+### Finite Sets (14) { #context-finite-sets }
+
+#### `get_finite_set_sort_basis` { #context-get_finite_set_sort_basis .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_finite_set_sort_basis(self, s: Sort) raises -> Sort
+```
+
+</div>
+
+Get the element sort of a finite set sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_finite_set_sort_basis`](c-api.md#z3_get_finite_set_sort_basis) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_finite_set_sort` { #context-is_finite_set_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_finite_set_sort(self, s: Sort) raises -> Bool
+```
+
+</div>
+
+Check if a sort is a finite set sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_finite_set_sort`](c-api.md#z3_is_finite_set_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_finite_set_difference` { #context-mk_finite_set_difference .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_finite_set_difference(self, s1: Ast, s2: Ast) raises -> Ast
+```
+
+</div>
+
+Create the set difference of two finite sets.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_finite_set_difference`](c-api.md#z3_mk_finite_set_difference) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_finite_set_empty` { #context-mk_finite_set_empty .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_finite_set_empty(self, set_sort: Sort) raises -> Ast
+```
+
+</div>
+
+Create an empty finite set of the given sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_finite_set_empty`](c-api.md#z3_mk_finite_set_empty) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_finite_set_filter` { #context-mk_finite_set_filter .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_finite_set_filter(self, f: Ast, set: Ast) raises -> Ast
+```
+
+</div>
+
+Filter a finite set using a predicate.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_finite_set_filter`](c-api.md#z3_mk_finite_set_filter) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_finite_set_intersect` { #context-mk_finite_set_intersect .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_finite_set_intersect(self, s1: Ast, s2: Ast) raises -> Ast
+```
+
+</div>
+
+Create the intersection of two finite sets.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_finite_set_intersect`](c-api.md#z3_mk_finite_set_intersect) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_finite_set_map` { #context-mk_finite_set_map .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_finite_set_map(self, f: Ast, set: Ast) raises -> Ast
+```
+
+</div>
+
+Apply a function to all elements of a finite set.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_finite_set_map`](c-api.md#z3_mk_finite_set_map) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_finite_set_member` { #context-mk_finite_set_member .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_finite_set_member(self, elem: Ast, set: Ast) raises -> Ast
+```
+
+</div>
+
+Check if an element is a member of a finite set.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_finite_set_member`](c-api.md#z3_mk_finite_set_member) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_finite_set_range` { #context-mk_finite_set_range .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_finite_set_range(self, low: Ast, high: Ast) raises -> Ast
+```
+
+</div>
+
+Create a finite set of integers in the range [low, high].
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_finite_set_range`](c-api.md#z3_mk_finite_set_range) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_finite_set_singleton` { #context-mk_finite_set_singleton .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_finite_set_singleton(self, elem: Ast) raises -> Ast
+```
+
+</div>
+
+Create a singleton finite set.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_finite_set_singleton`](c-api.md#z3_mk_finite_set_singleton) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_finite_set_size` { #context-mk_finite_set_size .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_finite_set_size(self, set: Ast) raises -> Ast
+```
+
+</div>
+
+Get the size (cardinality) of a finite set.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_finite_set_size`](c-api.md#z3_mk_finite_set_size) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_finite_set_sort` { #context-mk_finite_set_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_finite_set_sort(self, elem_sort: Sort) raises -> Sort
+```
+
+</div>
+
+Create a finite set sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_finite_set_sort`](c-api.md#z3_mk_finite_set_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_finite_set_subset` { #context-mk_finite_set_subset .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_finite_set_subset(self, s1: Ast, s2: Ast) raises -> Ast
+```
+
+</div>
+
+Check if one finite set is a subset of another.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_finite_set_subset`](c-api.md#z3_mk_finite_set_subset) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_finite_set_union` { #context-mk_finite_set_union .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_finite_set_union(self, s1: Ast, s2: Ast) raises -> Ast
+```
+
+</div>
+
+Create the union of two finite sets.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_finite_set_union`](c-api.md#z3_mk_finite_set_union) (`z3_api.h`, `auto`)
+
+</div>
+
+### Numerals (8) { #context-numerals }
+
+#### `Z3_mk_int` { #context-z3_mk_int .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def Z3_mk_int(self, v: Int32, ty: Sort) raises -> Ast
+```
+
+</div>
+
+Create a numeral of an int, bit-vector, or finite-domain sort.
+
+This function can be used to create numerals that fit in a machine integer. It is slightly faster than `Z3_mk_numeral` since it is not necessary to parse a string.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_numeral`](#context-mk_numeral)
+
+**C API:** [`Z3_mk_int`](c-api.md#z3_mk_int) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bv_numeral` { #context-mk_bv_numeral .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bv_numeral(self, bits: List[Bool]) raises -> Ast
+```
+
+</div>
+
+create a bit-vector numeral from a vector of Booleans.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_numeral`](#context-mk_numeral)
+
+**C API:** [`Z3_mk_bv_numeral`](c-api.md#z3_mk_bv_numeral) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_int` { #context-mk_int .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_int(self, val: Int) raises -> Ast
+```
+
+</div>
+
+Create a numeral of a int, bit-vector, or finite-domain sort.
+
+This function can be used to create numerals that fit in a machine `int64_t` integer. It is slightly faster than `Z3_mk_numeral` since it is not necessary to parse a string.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_numeral`](#context-mk_numeral)
+
+**C API:** [`Z3_mk_int64`](c-api.md#z3_mk_int64) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_numeral` { #context-mk_numeral .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_numeral(self, numeral: String, sort: Sort) raises -> Ast
+```
+
+</div>
+
+Create a numeral of a given sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `numeral` — A string representing the numeral value in decimal notation. The string may be of the form `[num]*[.[num]*][E[+|-][num]+]`. If the given sort is a real, then the numeral can be a rational, that is, a string of the form `[num]* / [num]*` .
+- `ty` — The sort of the numeral. In the current implementation, the given sort can be an int, real, finite-domain, or bit-vectors of arbitrary size.
+
+**See also:** [`Context.Z3_mk_int`](#context-z3_mk_int), [`Context.mk_unsigned_int`](#context-mk_unsigned_int)
+
+**C API:** [`Z3_mk_numeral`](c-api.md#z3_mk_numeral) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_real` { #context-mk_real .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_real(self, val: Int) raises -> Ast
+def mk_real(self, val: Rational) raises -> Ast
+```
+
+</div>
+
+Create a real from a fraction of int64.
+
+Create an exact arbitrary-precision Z3 Real numeral from `apn_mojo.Rational`.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_real_frac`](#context-mk_real_frac)
+
+**C API:** [`Z3_mk_real_int64`](c-api.md#z3_mk_real_int64) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_real_frac` { #context-mk_real_frac .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_real_frac(self, num: Int, den: Int) raises -> Ast
+```
+
+</div>
+
+Create a real from a fraction.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `num` — numerator of rational.
+- `den` — denominator of rational.
+
+**Precondition:** den != 0
+
+**See also:** [`Context.mk_numeral`](#context-mk_numeral), [`Context.Z3_mk_int`](#context-z3_mk_int), [`Context.mk_real`](#context-mk_real), [`Context.mk_unsigned_int`](#context-mk_unsigned_int)
+
+**C API:** [`Z3_mk_real`](c-api.md#z3_mk_real) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_unsigned_int` { #context-mk_unsigned_int .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_unsigned_int(self, v: UInt32, ty: Sort) raises -> Ast
+```
+
+</div>
+
+Create a numeral of a int, bit-vector, or finite-domain sort.
+
+This function can be used to create numerals that fit in a machine unsigned integer. It is slightly faster than `Z3_mk_numeral` since it is not necessary to parse a string.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_numeral`](#context-mk_numeral)
+
+**C API:** [`Z3_mk_unsigned_int`](c-api.md#z3_mk_unsigned_int) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_unsigned_int64` { #context-mk_unsigned_int64 .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_unsigned_int64(self, v: UInt64, ty: Sort) raises -> Ast
+```
+
+</div>
+
+Create a numeral of a int, bit-vector, or finite-domain sort.
+
+This function can be used to create numerals that fit in a machine `uint64_t` integer. It is slightly faster than `Z3_mk_numeral` since it is not necessary to parse a string.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_numeral`](#context-mk_numeral)
+
+**C API:** [`Z3_mk_unsigned_int64`](c-api.md#z3_mk_unsigned_int64) (`z3_api.h`, `auto`)
+
+</div>
+
+### Sequences and regular expressions (69) { #context-sequences-and-regular-expressions }
+
+#### `get_lstring` { #context-get_lstring .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_lstring(self, s: Ast) raises -> List[UInt8]
+```
+
+</div>
+
+Retrieve the string constant stored in `s`. The string can contain escape sequences. Characters in the range 1 to 255 are literal. Characters in the range 0, and 256 above are escaped.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_is_string(c, s)
+
+**C API:** [`Z3_get_lstring`](c-api.md#z3_get_lstring) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `get_re_sort_basis` { #context-get_re_sort_basis .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_re_sort_basis(self, s: Sort) raises -> Sort
+```
+
+</div>
+
+Retrieve basis sort for regex sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_re_sort_basis`](c-api.md#z3_get_re_sort_basis) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_seq_sort_basis` { #context-get_seq_sort_basis .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_seq_sort_basis(self, s: Sort) raises -> Sort
+```
+
+</div>
+
+Retrieve basis sort for sequence sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_seq_sort_basis`](c-api.md#z3_get_seq_sort_basis) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_string` { #context-get_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_string(self, s: Ast) raises -> String
+```
+
+</div>
+
+Retrieve the string constant stored in `s`. Characters outside the basic printable ASCII range are escaped.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_is_string(c, s)
+
+**C API:** [`Z3_get_string`](c-api.md#z3_get_string) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_string_contents` { #context-get_string_contents .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_string_contents(self, s: Ast) raises -> List[UInt32]
+```
+
+</div>
+
+Retrieve the unescaped string constant stored in `s`.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_is_string(c, s)
+- length contains the number of characters in s
+
+**C API:** [`Z3_get_string_contents`](c-api.md#z3_get_string_contents) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `get_string_length` { #context-get_string_length .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_string_length(self, s: Ast) raises -> UInt32
+```
+
+</div>
+
+Retrieve the length of the unescaped string constant stored in `s`.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_is_string(c, s)
+
+**C API:** [`Z3_get_string_length`](c-api.md#z3_get_string_length) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_char_sort` { #context-is_char_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_char_sort(self, s: Sort) raises -> Bool
+```
+
+</div>
+
+Check if `s` is a character sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_char_sort`](c-api.md#z3_is_char_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_re_sort` { #context-is_re_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_re_sort(self, s: Sort) raises -> Bool
+```
+
+</div>
+
+Check if `s` is a regular expression sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_re_sort`](c-api.md#z3_is_re_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_seq_sort` { #context-is_seq_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_seq_sort(self, s: Sort) raises -> Bool
+```
+
+</div>
+
+Check if `s` is a sequence sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_seq_sort`](c-api.md#z3_is_seq_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_string` { #context-is_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_string(self, s: Ast) raises -> Bool
+```
+
+</div>
+
+Determine if `s` is a string constant.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_string`](c-api.md#z3_is_string) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_string_sort` { #context-is_string_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_string_sort(self, s: Sort) raises -> Bool
+```
+
+</div>
+
+Check if `s` is a string sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_string_sort`](c-api.md#z3_is_string_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_char` { #context-mk_char .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_char(self, ch: UInt32) raises -> Ast
+```
+
+</div>
+
+Create a character literal
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_char`](c-api.md#z3_mk_char) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_char_from_bv` { #context-mk_char_from_bv .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_char_from_bv(self, bv: Ast) raises -> Ast
+```
+
+</div>
+
+Create a character from a bit-vector (code point).
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_char_from_bv`](c-api.md#z3_mk_char_from_bv) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_char_is_digit` { #context-mk_char_is_digit .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_char_is_digit(self, ch: Ast) raises -> Ast
+```
+
+</div>
+
+Create a check if the character is a digit.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_char_is_digit`](c-api.md#z3_mk_char_is_digit) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_char_le` { #context-mk_char_le .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_char_le(self, ch1: Ast, ch2: Ast) raises -> Ast
+```
+
+</div>
+
+Create less than or equal to between two characters.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_char_le`](c-api.md#z3_mk_char_le) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_char_sort` { #context-mk_char_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_char_sort(self) raises -> Sort
+```
+
+</div>
+
+Create a sort for unicode characters.
+
+The sort for characters can be changed to ASCII by setting the global parameter `encoding` to `ascii`, or alternative to 16 bit characters by setting `encoding` to `bmp`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_char_sort`](c-api.md#z3_mk_char_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_char_to_bv` { #context-mk_char_to_bv .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_char_to_bv(self, ch: Ast) raises -> Ast
+```
+
+</div>
+
+Create a bit-vector (code point) from character.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_char_to_bv`](c-api.md#z3_mk_char_to_bv) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_char_to_int` { #context-mk_char_to_int .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_char_to_int(self, ch: Ast) raises -> Ast
+```
+
+</div>
+
+Create an integer (code point) from character.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_char_to_int`](c-api.md#z3_mk_char_to_int) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_int_to_str` { #context-mk_int_to_str .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_int_to_str(self, s: Ast) raises -> Ast
+```
+
+</div>
+
+Integer to string conversion.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_int_to_str`](c-api.md#z3_mk_int_to_str) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_lstring` { #context-mk_lstring .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_lstring(self, len_: UInt32, s: String) raises -> Ast
+```
+
+</div>
+
+Create a string constant out of the string that is passed in It takes the length of the string as well to take into account 0 characters. The string is treated as if it is unescaped so a sequence of characters `\u{0}` is treated as 5 characters and not the character 0.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_lstring`](c-api.md#z3_mk_lstring) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_re_allchar` { #context-mk_re_allchar .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_re_allchar(self, regex_sort: Sort) raises -> Ast
+```
+
+</div>
+
+Create a regular expression that accepts all singleton sequences of the regular expression sort
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_re_allchar`](c-api.md#z3_mk_re_allchar) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_re_complement` { #context-mk_re_complement .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_re_complement(self, re: Ast) raises -> Ast
+```
+
+</div>
+
+Create the complement of the regular language `re`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_re_complement`](c-api.md#z3_mk_re_complement) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_re_concat` { #context-mk_re_concat .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_re_concat(self, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Create the concatenation of the regular languages.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** n > 0
+
+**C API:** [`Z3_mk_re_concat`](c-api.md#z3_mk_re_concat) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_re_diff` { #context-mk_re_diff .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_re_diff(self, re1: Ast, re2: Ast) raises -> Ast
+```
+
+</div>
+
+Create the difference of regular expressions.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_re_diff`](c-api.md#z3_mk_re_diff) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_re_empty` { #context-mk_re_empty .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_re_empty(self, re: Sort) raises -> Ast
+```
+
+</div>
+
+Create an empty regular expression of sort `re`.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** re is a regular expression sort.
+
+**C API:** [`Z3_mk_re_empty`](c-api.md#z3_mk_re_empty) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_re_full` { #context-mk_re_full .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_re_full(self, re: Sort) raises -> Ast
+```
+
+</div>
+
+Create an universal regular expression of sort `re`.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** re is a regular expression sort.
+
+**C API:** [`Z3_mk_re_full`](c-api.md#z3_mk_re_full) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_re_intersect` { #context-mk_re_intersect .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_re_intersect(self, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Create the intersection of the regular languages.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** n > 0
+
+**C API:** [`Z3_mk_re_intersect`](c-api.md#z3_mk_re_intersect) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_re_loop` { #context-mk_re_loop .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_re_loop(self, r: Ast, lo: UInt32, hi: UInt32) raises -> Ast
+```
+
+</div>
+
+Create a regular expression loop. The supplied regular expression `r` is repeated between `lo` and `hi` times. The `lo` should be below `hi` with one exception: when supplying the value `hi` as 0, the meaning is to repeat the argument `r` at least `lo` number of times, and with an unbounded upper bound.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_re_loop`](c-api.md#z3_mk_re_loop) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_re_option` { #context-mk_re_option .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_re_option(self, re: Ast) raises -> Ast
+```
+
+</div>
+
+Create the regular language `[re]`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_re_option`](c-api.md#z3_mk_re_option) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_re_plus` { #context-mk_re_plus .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_re_plus(self, re: Ast) raises -> Ast
+```
+
+</div>
+
+Create the regular language `re+`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_re_plus`](c-api.md#z3_mk_re_plus) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_re_power` { #context-mk_re_power .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_re_power(self, re: Ast, n: UInt32) raises -> Ast
+```
+
+</div>
+
+Create a power regular expression.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_re_power`](c-api.md#z3_mk_re_power) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_re_range` { #context-mk_re_range .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_re_range(self, lo: Ast, hi: Ast) raises -> Ast
+```
+
+</div>
+
+Create the range regular expression over two sequences of length 1.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_re_range`](c-api.md#z3_mk_re_range) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_re_sort` { #context-mk_re_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_re_sort(self, seq: Sort) raises -> Sort
+```
+
+</div>
+
+Create a regular expression sort out of a sequence sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_re_sort`](c-api.md#z3_mk_re_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_re_star` { #context-mk_re_star .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_re_star(self, re: Ast) raises -> Ast
+```
+
+</div>
+
+Create the regular language `re*`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_re_star`](c-api.md#z3_mk_re_star) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_re_union` { #context-mk_re_union .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_re_union(self, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Create the union of the regular languages.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** n > 0
+
+**C API:** [`Z3_mk_re_union`](c-api.md#z3_mk_re_union) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_sbv_to_str` { #context-mk_sbv_to_str .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_sbv_to_str(self, s: Ast) raises -> Ast
+```
+
+</div>
+
+Signed bit-vector to string conversion.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_sbv_to_str`](c-api.md#z3_mk_sbv_to_str) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_at` { #context-mk_seq_at .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_at(self, s: Ast, index: Ast) raises -> Ast
+```
+
+</div>
+
+Retrieve from `s` the unit sequence positioned at position `index`. The sequence is empty if the index is out of bounds.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_at`](c-api.md#z3_mk_seq_at) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_concat` { #context-mk_seq_concat .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_concat(self, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Concatenate sequences.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** n > 0
+
+**C API:** [`Z3_mk_seq_concat`](c-api.md#z3_mk_seq_concat) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_contains` { #context-mk_seq_contains .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_contains(self, container: Ast, containee: Ast) raises -> Ast
+```
+
+</div>
+
+Check if `container` contains `containee`.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** `container` and `containee` are the same sequence sorts.
+
+**C API:** [`Z3_mk_seq_contains`](c-api.md#z3_mk_seq_contains) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_empty` { #context-mk_seq_empty .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_empty(self, seq: Sort) raises -> Ast
+```
+
+</div>
+
+Create an empty sequence of the sequence sort `seq`.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** s is a sequence sort.
+
+**C API:** [`Z3_mk_seq_empty`](c-api.md#z3_mk_seq_empty) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_extract` { #context-mk_seq_extract .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_extract(self, s: Ast, offset: Ast, length: Ast) raises -> Ast
+```
+
+</div>
+
+Extract subsequence starting at `offset` of `length`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_extract`](c-api.md#z3_mk_seq_extract) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_foldl` { #context-mk_seq_foldl .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_foldl(self, f: Ast, a: Ast, s: Ast) raises -> Ast
+```
+
+</div>
+
+Create a fold of the function `f` over the sequence `s` with accumulator a.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_foldl`](c-api.md#z3_mk_seq_foldl) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_foldli` { #context-mk_seq_foldli .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_foldli(self, f: Ast, i: Ast, a: Ast, s: Ast) raises -> Ast
+```
+
+</div>
+
+Create a fold with index tracking of the function `f` over the sequence `s` with accumulator `a` starting at index `i`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_foldli`](c-api.md#z3_mk_seq_foldli) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_in_re` { #context-mk_seq_in_re .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_in_re(self, seq: Ast, re: Ast) raises -> Ast
+```
+
+</div>
+
+Check if `seq` is in the language generated by the regular expression `re`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_in_re`](c-api.md#z3_mk_seq_in_re) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_index` { #context-mk_seq_index .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_index(self, s: Ast, substr: Ast, offset: Ast) raises -> Ast
+```
+
+</div>
+
+Return index of the first occurrence of `substr` in `s` starting from offset `offset`. If `s` does not contain `substr`, then the value is -1, if `offset` is the length of `s`, then the value is -1 as well. The value is -1 if `offset` is negative or larger than the length of `s`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_index`](c-api.md#z3_mk_seq_index) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_last_index` { #context-mk_seq_last_index .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_last_index(self, s: Ast, substr: Ast) raises -> Ast
+```
+
+</div>
+
+Return index of the last occurrence of `substr` in `s`. If `s` does not contain `substr`, then the value is -1,
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_last_index`](c-api.md#z3_mk_seq_last_index) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_length` { #context-mk_seq_length .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_length(self, s: Ast) raises -> Ast
+```
+
+</div>
+
+Return the length of the sequence `s`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_length`](c-api.md#z3_mk_seq_length) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_map` { #context-mk_seq_map .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_map(self, f: Ast, s: Ast) raises -> Ast
+```
+
+</div>
+
+Create a map of the function `f` over the sequence `s`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_map`](c-api.md#z3_mk_seq_map) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_mapi` { #context-mk_seq_mapi .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_mapi(self, f: Ast, i: Ast, s: Ast) raises -> Ast
+```
+
+</div>
+
+Create a map of the function `f` over the sequence `s` starting at index `i`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_mapi`](c-api.md#z3_mk_seq_mapi) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_nth` { #context-mk_seq_nth .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_nth(self, s: Ast, index: Ast) raises -> Ast
+```
+
+</div>
+
+Retrieve from `s` the element positioned at position `index`. The function is under-specified if the index is out of bounds.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_nth`](c-api.md#z3_mk_seq_nth) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_power` { #context-mk_seq_power .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_power(self, s: Ast, n: Ast) raises -> Ast
+```
+
+</div>
+
+Create the sequence `s` concatenated `n` times with itself. The result is the empty sequence when `n` is not positive.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_power`](c-api.md#z3_mk_seq_power) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_prefix` { #context-mk_seq_prefix .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_prefix(self, prefix: Ast, s: Ast) raises -> Ast
+```
+
+</div>
+
+Check if `prefix` is a prefix of `s`.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** prefix and s are the same sequence sorts.
+
+**C API:** [`Z3_mk_seq_prefix`](c-api.md#z3_mk_seq_prefix) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_replace` { #context-mk_seq_replace .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_replace(self, s: Ast, src: Ast, dst: Ast) raises -> Ast
+```
+
+</div>
+
+Replace the first occurrence of `src` with `dst` in `s`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_replace`](c-api.md#z3_mk_seq_replace) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_replace_all` { #context-mk_seq_replace_all .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_replace_all(self, s: Ast, src: Ast, dst: Ast) raises -> Ast
+```
+
+</div>
+
+Replace all occurrences of `src` with `dst` in `s`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_replace_all`](c-api.md#z3_mk_seq_replace_all) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_replace_re` { #context-mk_seq_replace_re .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_replace_re(self, s: Ast, re: Ast, dst: Ast) raises -> Ast
+```
+
+</div>
+
+Replace the first occurrence of regular expression `re` with `dst` in `s`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_replace_re`](c-api.md#z3_mk_seq_replace_re) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_replace_re_all` { #context-mk_seq_replace_re_all .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_replace_re_all(self, s: Ast, re: Ast, dst: Ast) raises -> Ast
+```
+
+</div>
+
+Replace all occurrences of regular expression `re` with `dst` in `s`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_replace_re_all`](c-api.md#z3_mk_seq_replace_re_all) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_sort` { #context-mk_seq_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_sort(self, s: Sort) raises -> Sort
+```
+
+</div>
+
+Create a sequence sort out of the sort for the elements.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_sort`](c-api.md#z3_mk_seq_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_suffix` { #context-mk_seq_suffix .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_suffix(self, suffix: Ast, s: Ast) raises -> Ast
+```
+
+</div>
+
+Check if `suffix` is a suffix of `s`.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** `suffix` and `s` are the same sequence sorts.
+
+**C API:** [`Z3_mk_seq_suffix`](c-api.md#z3_mk_seq_suffix) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_to_re` { #context-mk_seq_to_re .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_to_re(self, seq: Ast) raises -> Ast
+```
+
+</div>
+
+Create a regular expression that accepts the sequence `seq`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_to_re`](c-api.md#z3_mk_seq_to_re) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_seq_unit` { #context-mk_seq_unit .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_seq_unit(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+Create a unit sequence of `a`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_seq_unit`](c-api.md#z3_mk_seq_unit) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_str_le` { #context-mk_str_le .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_str_le(self, prefix: Ast, s: Ast) raises -> Ast
+```
+
+</div>
+
+Check if `s1` is equal or lexicographically strictly less than `s2`.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** `s1` and `s2` are strings
+
+**C API:** [`Z3_mk_str_le`](c-api.md#z3_mk_str_le) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_str_lt` { #context-mk_str_lt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_str_lt(self, prefix: Ast, s: Ast) raises -> Ast
+```
+
+</div>
+
+Check if `s1` is lexicographically strictly less than `s2`.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** `s1` and `s2` are strings
+
+**C API:** [`Z3_mk_str_lt`](c-api.md#z3_mk_str_lt) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_str_to_int` { #context-mk_str_to_int .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_str_to_int(self, s: Ast) raises -> Ast
+```
+
+</div>
+
+Convert string to integer.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_str_to_int`](c-api.md#z3_mk_str_to_int) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_string` { #context-mk_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_string(self, s: String) raises -> Ast
+```
+
+</div>
+
+Create a string constant out of the string that is passed in The string may contain escape encoding for non-printable characters or characters outside of the basic printable ASCII range. For example, the escape encoding `\u{0}` represents the character 0 and the encoding `\u{100}` represents the character 256.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_string`](c-api.md#z3_mk_string) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_string_from_code` { #context-mk_string_from_code .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_string_from_code(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+Code to string conversion.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_string_from_code`](c-api.md#z3_mk_string_from_code) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_string_to_code` { #context-mk_string_to_code .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_string_to_code(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+String to code conversion.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_string_to_code`](c-api.md#z3_mk_string_to_code) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_u32string` { #context-mk_u32string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_u32string(self, chars: List[UInt32]) raises -> Ast
+```
+
+</div>
+
+Create a string constant out of the string that is passed in It takes the length of the string as well to take into account 0 characters. The string is unescaped.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_u32string`](c-api.md#z3_mk_u32string) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_ubv_to_str` { #context-mk_ubv_to_str .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_ubv_to_str(self, s: Ast) raises -> Ast
+```
+
+</div>
+
+Unsigned bit-vector to string conversion.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_ubv_to_str`](c-api.md#z3_mk_ubv_to_str) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `string_sort` { #context-string_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def string_sort(self) raises -> Sort
+```
+
+</div>
+
+Create a sort for unicode strings.
+
+The sort for characters can be changed to ASCII by setting the global parameter `encoding` to `ascii`, or alternative to 16 bit characters by setting `encoding` to `bmp`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_string_sort`](c-api.md#z3_mk_string_sort) (`z3_api.h`, `manual`)
+
+</div>
+
+### Special relations (5) { #context-special-relations }
+
+#### `mk_linear_order` { #context-mk_linear_order .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_linear_order(self, a: Sort, id: UInt32) raises -> FuncDecl
+```
+
+</div>
+
+create a linear ordering relation over signature `a`. The relation is identified by the index `id`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_linear_order`](c-api.md#z3_mk_linear_order) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_partial_order` { #context-mk_partial_order .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_partial_order(self, a: Sort, id: UInt32) raises -> FuncDecl
+```
+
+</div>
+
+create a partial ordering relation over signature `a` and index `id`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_partial_order`](c-api.md#z3_mk_partial_order) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_piecewise_linear_order` { #context-mk_piecewise_linear_order .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_piecewise_linear_order(self, a: Sort, id: UInt32) raises -> FuncDecl
+```
+
+</div>
+
+create a piecewise linear ordering relation over signature `a` and index `id`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_piecewise_linear_order`](c-api.md#z3_mk_piecewise_linear_order) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_transitive_closure` { #context-mk_transitive_closure .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_transitive_closure(self, f: FuncDecl) raises -> FuncDecl
+```
+
+</div>
+
+create transitive closure of binary relation.
+
+The resulting relation f+ represents the transitive closure of f.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** f is a binary relation, such that the two arguments have the same sorts.
+
+**C API:** [`Z3_mk_transitive_closure`](c-api.md#z3_mk_transitive_closure) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_tree_order` { #context-mk_tree_order .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_tree_order(self, a: Sort, id: UInt32) raises -> FuncDecl
+```
+
+</div>
+
+create a tree ordering relation over signature `a` identified using index `id`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_tree_order`](c-api.md#z3_mk_tree_order) (`z3_api.h`, `auto`)
+
+</div>
+
+### Quantifiers (12) { #context-quantifiers }
+
+#### `Z3_mk_exists` { #context-z3_mk_exists .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def Z3_mk_exists(self, weight: UInt32, patterns: List[Pattern], sorts: List[Sort], decl_names: List[Symbol], body: Ast) raises -> Ast
+```
+
+</div>
+
+Create an exists formula. Similar to `Z3_mk_forall`.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.mk_pattern`](#context-mk_pattern), [`Context.mk_bound`](#context-mk_bound), [`Context.Z3_mk_forall`](#context-z3_mk_forall), [`Context.mk_quantifier`](#context-mk_quantifier)
+
+**C API:** [`Z3_mk_exists`](c-api.md#z3_mk_exists) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `Z3_mk_forall` { #context-z3_mk_forall .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def Z3_mk_forall(self, weight: UInt32, patterns: List[Pattern], sorts: List[Sort], decl_names: List[Symbol], body: Ast) raises -> Ast
+```
+
+</div>
+
+Create a forall formula. It takes an expression `body` that contains bound variables of the same sorts as the sorts listed in the array `sorts`. The bound variables are de-Bruijn indices created using `Z3_mk_bound`. The array `decl_names` contains the names that the quantified formula uses for the bound variables. Z3 applies the convention that the last element in the `decl_names` and `sorts` array refers to the variable with index 0, the second to last element of `decl_names` and `sorts` refers to the variable with index 1, etc.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `weight` — quantifiers are associated with weights indicating the importance of using the quantifier during instantiation. By default, pass the weight 0.
+- `num_patterns` — number of patterns.
+- `patterns` — array containing the patterns created using `Z3_mk_pattern`.
+- `num_decls` — number of variables to be bound.
+- `sorts` — the sorts of the bound variables.
+- `decl_names` — names of the bound variables
+- `body` — the body of the quantifier.
+
+**See also:** [`Context.mk_pattern`](#context-mk_pattern), [`Context.mk_bound`](#context-mk_bound), [`Context.Z3_mk_exists`](#context-z3_mk_exists)
+
+**C API:** [`Z3_mk_forall`](c-api.md#z3_mk_forall) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_bound` { #context-mk_bound .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_bound(self, index: UInt32, ty: Sort) raises -> Ast
+```
+
+</div>
+
+Create a variable.
+
+Variables are intended to be bound by a scope created by a quantifier. So we call them bound variables even if they appear as free variables in the expression produced by `Z3_mk_bound`.
+
+Bound variables are indexed by de-Bruijn indices. It is perhaps easiest to explain the meaning of de-Bruijn indices by indicating the compilation process from non-de-Bruijn formulas to de-Bruijn format.
+
+```text
+abs(forall (x1) phi) = forall (x1) abs1(phi, x1, 0)
+abs(forall (x1, x2) phi) = abs(forall (x1) abs(forall (x2) phi))
+abs1(x, x, n) = b_n
+abs1(y, x, n) = y
+abs1(f(t1,...,tn), x, n) = f(abs1(t1,x,n), ..., abs1(tn,x,n))
+abs1(forall (x1) phi, x, n) = forall (x1) (abs1(phi, x, n+1))
+```
+
+The last line is significant: the index of a bound variable is different depending on the scope in which it appears. The deeper x appears, the higher is its index.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `index` — de-Bruijn index
+- `ty` — sort of the bound variable
+
+**See also:** [`Context.Z3_mk_forall`](#context-z3_mk_forall), [`Context.Z3_mk_exists`](#context-z3_mk_exists)
+
+**C API:** [`Z3_mk_bound`](c-api.md#z3_mk_bound) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_exists` { #context-mk_exists .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_exists(self, bound_consts: List[Ast], body: Ast) raises -> Ast
+```
+
+</div>
+
+Similar to `Z3_mk_forall_const`.
+
+Create an existential quantifier using a list of constants that will form the set of bound variables.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `weight` — quantifiers are associated with weights indicating the importance of using the quantifier during instantiation. By default, pass the weight 0.
+- `num_bound` — number of constants to be abstracted into bound variables.
+- `bound` — array of constants to be abstracted into bound variables.
+- `num_patterns` — number of patterns.
+- `patterns` — array containing the patterns created using `Z3_mk_pattern`.
+- `body` — the body of the quantifier.
+
+**See also:** [`Context.mk_pattern`](#context-mk_pattern), [`Context.mk_forall`](#context-mk_forall)
+
+**C API:** [`Z3_mk_exists_const`](c-api.md#z3_mk_exists_const) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_forall` { #context-mk_forall .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_forall(self, bound_consts: List[Ast], body: Ast) raises -> Ast
+```
+
+</div>
+
+Create a universal quantifier using a list of constants that will form the set of bound variables.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `weight` — quantifiers are associated with weights indicating the importance of using the quantifier during instantiation. By default, pass the weight 0.
+- `num_bound` — number of constants to be abstracted into bound variables.
+- `bound` — array of constants to be abstracted into bound variables.
+- `num_patterns` — number of patterns.
+- `patterns` — array containing the patterns created using `Z3_mk_pattern`.
+- `body` — the body of the quantifier.
+
+**See also:** [`Context.mk_pattern`](#context-mk_pattern), [`Context.mk_exists`](#context-mk_exists)
+
+**C API:** [`Z3_mk_forall_const`](c-api.md#z3_mk_forall_const) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `mk_lambda` { #context-mk_lambda .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_lambda(self, sorts: List[Sort], decl_names: List[Symbol], body: Ast) raises -> Ast
+```
+
+</div>
+
+Create a lambda expression. It takes an expression `body` that contains bound variables of the same sorts as the sorts listed in the array `sorts`. The bound variables are de-Bruijn indices created using `Z3_mk_bound`. The array `decl_names` contains the names that the quantified formula uses for the bound variables. Z3 applies the convention that the last element in the `decl_names` and `sorts` array refers to the variable with index 0, the second to last element of `decl_names` and `sorts` refers to the variable with index 1, etc. The sort of the resulting expression is `(Array sorts range)` where `range` is the sort of `body`. For example, if the lambda binds two variables of sort `Int` and `Bool`, and the `body` has sort `Real`, the sort of the expression is `(Array Int Bool Real)`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `num_decls` — number of variables to be bound.
+- `sorts` — the sorts of the bound variables.
+- `decl_names` — names of the bound variables
+- `body` — the body of the lambda expression.
+
+**See also:** [`Context.mk_bound`](#context-mk_bound), [`Context.Z3_mk_forall`](#context-z3_mk_forall), [`Context.mk_lambda_const`](#context-mk_lambda_const)
+
+**C API:** [`Z3_mk_lambda`](c-api.md#z3_mk_lambda) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_lambda_const` { #context-mk_lambda_const .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_lambda_const(self, bound: List[App], body: Ast) raises -> Ast
+```
+
+</div>
+
+Create a lambda expression using a list of constants that form the set of bound variables
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `num_bound` — number of constants to be abstracted into bound variables.
+- `bound` — array of constants to be abstracted into bound variables.
+- `body` — the body of the lambda expression.
+
+**See also:** [`Context.mk_bound`](#context-mk_bound), [`Context.Z3_mk_forall`](#context-z3_mk_forall), [`Context.mk_lambda`](#context-mk_lambda)
+
+**C API:** [`Z3_mk_lambda_const`](c-api.md#z3_mk_lambda_const) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_pattern` { #context-mk_pattern .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_pattern(self, terms: List[Ast]) raises -> Pattern
+```
+
+</div>
+
+Create a pattern for quantifier instantiation.
+
+Z3 uses pattern matching to instantiate quantifiers. If a pattern is not provided for a quantifier, then Z3 will automatically compute a set of patterns for it. However, for optimal performance, the user should provide the patterns.
+
+Patterns comprise a list of terms. The list should be non-empty. If the list comprises of more than one term, it is a called a multi-pattern.
+
+In general, one can pass in a list of (multi-)patterns in the quantifier constructor.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.Z3_mk_forall`](#context-z3_mk_forall), [`Context.Z3_mk_exists`](#context-z3_mk_exists)
+
+**C API:** [`Z3_mk_pattern`](c-api.md#z3_mk_pattern) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_quantifier` { #context-mk_quantifier .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_quantifier(self, is_forall: Bool, weight: UInt32, patterns: List[Pattern], sorts: List[Sort], decl_names: List[Symbol], body: Ast) raises -> Ast
+```
+
+</div>
+
+Create a quantifier - universal or existential, with pattern hints. See the documentation for `Z3_mk_forall` for an explanation of the parameters.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `is_forall` — flag to indicate if this is a universal or existential quantifier.
+- `weight` — quantifiers are associated with weights indicating the importance of using the quantifier during instantiation. By default, pass the weight 0.
+- `num_patterns` — number of patterns.
+- `patterns` — array containing the patterns created using `Z3_mk_pattern`.
+- `num_decls` — number of variables to be bound.
+- `sorts` — array of sorts of the bound variables.
+- `decl_names` — names of the bound variables.
+- `body` — the body of the quantifier.
+
+**See also:** [`Context.mk_pattern`](#context-mk_pattern), [`Context.mk_bound`](#context-mk_bound), [`Context.Z3_mk_forall`](#context-z3_mk_forall), [`Context.Z3_mk_exists`](#context-z3_mk_exists)
+
+**C API:** [`Z3_mk_quantifier`](c-api.md#z3_mk_quantifier) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_quantifier_const` { #context-mk_quantifier_const .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_quantifier_const(self, is_forall: Bool, weight: UInt32, bound: List[App], patterns: List[Pattern], body: Ast) raises -> Ast
+```
+
+</div>
+
+Create a universal or existential quantifier using a list of constants that will form the set of bound variables.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_quantifier_const`](c-api.md#z3_mk_quantifier_const) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_quantifier_const_ex` { #context-mk_quantifier_const_ex .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_quantifier_const_ex(self, is_forall: Bool, weight: UInt32, quantifier_id: Symbol, skolem_id: Symbol, bound: List[App], patterns: List[Pattern], no_patterns: List[Ast], body: Ast) raises -> Ast
+```
+
+</div>
+
+Create a universal or existential quantifier using a list of constants that will form the set of bound variables.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_quantifier_const_ex`](c-api.md#z3_mk_quantifier_const_ex) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_quantifier_ex` { #context-mk_quantifier_ex .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_quantifier_ex(self, is_forall: Bool, weight: UInt32, quantifier_id: Symbol, skolem_id: Symbol, patterns: List[Pattern], no_patterns: List[Ast], sorts: List[Sort], decl_names: List[Symbol], body: Ast) raises -> Ast
+```
+
+</div>
+
+Create a quantifier - universal or existential, with pattern hints, no patterns, and attributes
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `is_forall` — flag to indicate if this is a universal or existential quantifier.
+- `quantifier_id` — identifier to identify quantifier
+- `skolem_id` — identifier to identify skolem constants introduced by quantifier.
+- `weight` — quantifiers are associated with weights indicating the importance of using the quantifier during instantiation. By default, pass the weight 0.
+- `num_patterns` — number of patterns.
+- `patterns` — array containing the patterns created using `Z3_mk_pattern`.
+- `num_no_patterns` — number of no_patterns.
+- `no_patterns` — array containing subexpressions to be excluded from inferred patterns.
+- `num_decls` — number of variables to be bound.
+- `sorts` — array of sorts of the bound variables.
+- `decl_names` — names of the bound variables.
+- `body` — the body of the quantifier.
+
+**See also:** [`Context.mk_pattern`](#context-mk_pattern), [`Context.mk_bound`](#context-mk_bound), [`Context.Z3_mk_forall`](#context-z3_mk_forall), [`Context.Z3_mk_exists`](#context-z3_mk_exists)
+
+**C API:** [`Z3_mk_quantifier_ex`](c-api.md#z3_mk_quantifier_ex) (`z3_api.h`, `auto`)
+
+</div>
+
+### Accessors (102) { #context-accessors }
+
+#### `app_to_ast` { #context-app_to_ast .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def app_to_ast(self, a: App) raises -> Ast
+```
+
+</div>
+
+Convert a `Z3_app` into `Z3_ast`. This is just type casting.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_app_to_ast`](c-api.md#z3_app_to_ast) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `datatype_update_field` { #context-datatype_update_field .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def datatype_update_field(self, field_access: FuncDecl, t: Ast, value: Ast) raises -> Ast
+```
+
+</div>
+
+Update record field with a value.
+
+This corresponds to the 'with' construct in OCaml. It has the effect of updating a record field with a given value. The remaining fields are left unchanged. It is the record equivalent of an array store (see `Z3_mk_store`). If the datatype has more than one constructor, then the update function behaves as identity if there is a mismatch between the accessor and constructor. For example ((_ update-field car) nil 1) is nil, while ((_ update-field car) (cons 2 nil) 1) is (cons 1 nil).
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_get_sort_kind(Z3_get_sort(c, t)) == Z3_get_domain(c, field_access, 1) == Z3_DATATYPE_SORT
+- Z3_get_sort(c, value) == Z3_get_range(c, field_access)
+
+**See also:** [`Context.mk_store`](#context-mk_store)
+
+**C API:** [`Z3_datatype_update_field`](c-api.md#z3_datatype_update_field) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `func_decl_to_ast` { #context-func_decl_to_ast .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def func_decl_to_ast(self, f: FuncDecl) raises -> Ast
+```
+
+</div>
+
+Convert a `Z3_func_decl` into `Z3_ast`. This is just type casting.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_func_decl_to_ast`](c-api.md#z3_func_decl_to_ast) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_algebraic_number_lower` { #context-get_algebraic_number_lower .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_algebraic_number_lower(self, a: Ast, precision: UInt32) raises -> Ast
+```
+
+</div>
+
+Return a lower bound for the given real algebraic number. The interval isolating the number is smaller than 1/10^precision. The result is a numeral AST of sort Real.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_is_algebraic_number(c, a)
+
+**C API:** [`Z3_get_algebraic_number_lower`](c-api.md#z3_get_algebraic_number_lower) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_algebraic_number_upper` { #context-get_algebraic_number_upper .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_algebraic_number_upper(self, a: Ast, precision: UInt32) raises -> Ast
+```
+
+</div>
+
+Return a upper bound for the given real algebraic number. The interval isolating the number is smaller than 1/10^precision. The result is a numeral AST of sort Real.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_is_algebraic_number(c, a)
+
+**C API:** [`Z3_get_algebraic_number_upper`](c-api.md#z3_get_algebraic_number_upper) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_app_arg` { #context-get_app_arg .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_app_arg(self, a: App, i: UInt32) raises -> Ast
+```
+
+</div>
+
+Return the i-th argument of the given application.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** i < Z3_get_app_num_args(c, a)
+
+**See also:** [`Context.get_app_num_args`](#context-get_app_num_args)
+
+**C API:** [`Z3_get_app_arg`](c-api.md#z3_get_app_arg) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_app_decl` { #context-get_app_decl .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_app_decl(self, a: App) raises -> FuncDecl
+```
+
+</div>
+
+Return the declaration of a constant or function application.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_app_decl`](c-api.md#z3_get_app_decl) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_app_num_args` { #context-get_app_num_args .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_app_num_args(self, a: App) raises -> UInt32
+```
+
+</div>
+
+Return the number of argument of an application. If `t` is an constant, then the number of arguments is 0.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.get_app_arg`](#context-get_app_arg)
+
+**C API:** [`Z3_get_app_num_args`](c-api.md#z3_get_app_num_args) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_arity` { #context-get_arity .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_arity(self, d: FuncDecl) raises -> UInt32
+```
+
+</div>
+
+Alias for `Z3_get_domain_size`.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.get_domain_size`](#context-get_domain_size)
+
+**C API:** [`Z3_get_arity`](c-api.md#z3_get_arity) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_array_arity` { #context-get_array_arity .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_array_arity(self, s: Sort) raises -> UInt32
+```
+
+</div>
+
+Return the arity (number of dimensions) of the given array sort.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_sort_kind(s) == Z3_ARRAY_SORT
+
+**See also:** [`Context.get_array_sort_domain_n`](#context-get_array_sort_domain_n)
+
+**C API:** [`Z3_get_array_arity`](c-api.md#z3_get_array_arity) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_array_sort_domain` { #context-get_array_sort_domain .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_array_sort_domain(self, t: Sort) raises -> Sort
+```
+
+</div>
+
+Return the domain of the given array sort. In the case of a multi-dimensional array, this function returns the sort of the first dimension.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_sort_kind(c, t) == Z3_ARRAY_SORT
+
+**See also:** [`Context.array_sort`](#context-array_sort), [`Context.get_sort_kind`](#context-get_sort_kind), [`Context.get_array_sort_domain_n`](#context-get_array_sort_domain_n)
+
+**C API:** [`Z3_get_array_sort_domain`](c-api.md#z3_get_array_sort_domain) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_array_sort_domain_n` { #context-get_array_sort_domain_n .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_array_sort_domain_n(self, t: Sort, idx: UInt32) raises -> Sort
+```
+
+</div>
+
+Return the i'th domain sort of an n-dimensional array.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_sort_kind(c, t) == Z3_ARRAY_SORT
+
+**See also:** [`Context.array_sort`](#context-array_sort), [`Context.get_sort_kind`](#context-get_sort_kind), [`Context.get_array_sort_domain`](#context-get_array_sort_domain)
+
+**C API:** [`Z3_get_array_sort_domain_n`](c-api.md#z3_get_array_sort_domain_n) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_array_sort_range` { #context-get_array_sort_range .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_array_sort_range(self, t: Sort) raises -> Sort
+```
+
+</div>
+
+Return the range of the given array sort.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_sort_kind(c, t) == Z3_ARRAY_SORT
+
+**See also:** [`Context.array_sort`](#context-array_sort), [`Context.get_sort_kind`](#context-get_sort_kind)
+
+**C API:** [`Z3_get_array_sort_range`](c-api.md#z3_get_array_sort_range) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_ast_hash` { #context-get_ast_hash .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_ast_hash(self, a: Ast) raises -> UInt32
+```
+
+</div>
+
+Return a hash code for the given AST. The hash code is structural but two different AST objects can map to the same hash. The result of `Z3_get_ast_id` returns an identifier that is unique over the set of live AST objects.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_ast_hash`](c-api.md#z3_get_ast_hash) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_ast_id` { #context-get_ast_id .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_ast_id(self, t: Ast) raises -> UInt32
+```
+
+</div>
+
+Return a unique identifier for `t`. The identifier is unique up to structural equality. Thus, two ast nodes created by the same context and having the same children and same function symbols have the same identifiers. Ast nodes created in the same context, but having different children or different functions have different identifiers. Variables and quantifiers are also assigned different identifiers according to their structure.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_ast_id`](c-api.md#z3_get_ast_id) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_ast_kind` { #context-get_ast_kind .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_ast_kind(self, a: Ast) raises -> AstKind
+```
+
+</div>
+
+Return the kind of the given AST.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_ast_kind`](c-api.md#z3_get_ast_kind) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_bool_value` { #context-get_bool_value .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_bool_value(self, a: Ast) raises -> Lbool
+```
+
+</div>
+
+Return `Z3_L_TRUE` if `a` is true, `Z3_L_FALSE` if it is false, and `Z3_L_UNDEF` otherwise.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_bool_value`](c-api.md#z3_get_bool_value) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_bv_sort_size` { #context-get_bv_sort_size .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_bv_sort_size(self, t: Sort) raises -> UInt32
+```
+
+</div>
+
+Return the size of the given bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_sort_kind(c, t) == Z3_BV_SORT
+
+**See also:** [`Context.bv_sort`](#context-bv_sort), [`Context.get_sort_kind`](#context-get_sort_kind)
+
+**C API:** [`Z3_get_bv_sort_size`](c-api.md#z3_get_bv_sort_size) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_datatype_sort_constructor` { #context-get_datatype_sort_constructor .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_datatype_sort_constructor(self, t: Sort, idx: UInt32) raises -> FuncDecl
+```
+
+</div>
+
+Return idx'th constructor.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_get_sort_kind(t) == Z3_DATATYPE_SORT
+- idx < Z3_get_datatype_sort_num_constructors(c, t)
+
+**See also:** [`Context.get_datatype_sort_num_constructors`](#context-get_datatype_sort_num_constructors), [`Context.get_datatype_sort_recognizer`](#context-get_datatype_sort_recognizer), [`Context.get_datatype_sort_constructor_accessor`](#context-get_datatype_sort_constructor_accessor)
+
+**C API:** [`Z3_get_datatype_sort_constructor`](c-api.md#z3_get_datatype_sort_constructor) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_datatype_sort_constructor_accessor` { #context-get_datatype_sort_constructor_accessor .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_datatype_sort_constructor_accessor(self, t: Sort, idx_c: UInt32, idx_a: UInt32) raises -> FuncDecl
+```
+
+</div>
+
+Return idx_a'th accessor for the idx_c'th constructor.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_get_sort_kind(t) == Z3_DATATYPE_SORT
+- idx_c < Z3_get_datatype_sort_num_constructors(c, t)
+- idx_a < Z3_get_domain_size(c, Z3_get_datatype_sort_constructor(c, idx_c))
+
+**See also:** [`Context.get_datatype_sort_num_constructors`](#context-get_datatype_sort_num_constructors), [`Context.get_datatype_sort_constructor`](#context-get_datatype_sort_constructor), [`Context.get_datatype_sort_recognizer`](#context-get_datatype_sort_recognizer)
+
+**C API:** [`Z3_get_datatype_sort_constructor_accessor`](c-api.md#z3_get_datatype_sort_constructor_accessor) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_datatype_sort_num_constructors` { #context-get_datatype_sort_num_constructors .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_datatype_sort_num_constructors(self, t: Sort) raises -> UInt32
+```
+
+</div>
+
+Return number of constructors for datatype.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_sort_kind(t) == Z3_DATATYPE_SORT
+
+**See also:** [`Context.get_datatype_sort_constructor`](#context-get_datatype_sort_constructor), [`Context.get_datatype_sort_recognizer`](#context-get_datatype_sort_recognizer), [`Context.get_datatype_sort_constructor_accessor`](#context-get_datatype_sort_constructor_accessor)
+
+**C API:** [`Z3_get_datatype_sort_num_constructors`](c-api.md#z3_get_datatype_sort_num_constructors) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_datatype_sort_recognizer` { #context-get_datatype_sort_recognizer .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_datatype_sort_recognizer(self, t: Sort, idx: UInt32) raises -> FuncDecl
+```
+
+</div>
+
+Return idx'th recognizer.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_get_sort_kind(t) == Z3_DATATYPE_SORT
+- idx < Z3_get_datatype_sort_num_constructors(c, t)
+
+**See also:** [`Context.get_datatype_sort_num_constructors`](#context-get_datatype_sort_num_constructors), [`Context.get_datatype_sort_constructor`](#context-get_datatype_sort_constructor), [`Context.get_datatype_sort_constructor_accessor`](#context-get_datatype_sort_constructor_accessor)
+
+**C API:** [`Z3_get_datatype_sort_recognizer`](c-api.md#z3_get_datatype_sort_recognizer) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_decl_ast_parameter` { #context-get_decl_ast_parameter .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_decl_ast_parameter(self, d: FuncDecl, idx: UInt32) raises -> Ast
+```
+
+</div>
+
+Return the expression value associated with an expression parameter.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_decl_parameter_kind(c, d, idx) == Z3_PARAMETER_AST
+
+**C API:** [`Z3_get_decl_ast_parameter`](c-api.md#z3_get_decl_ast_parameter) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_decl_double_parameter` { #context-get_decl_double_parameter .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_decl_double_parameter(self, d: FuncDecl, idx: UInt32) raises -> Float64
+```
+
+</div>
+
+Return the double value associated with an double parameter.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_decl_parameter_kind(c, d, idx) == Z3_PARAMETER_DOUBLE
+
+**C API:** [`Z3_get_decl_double_parameter`](c-api.md#z3_get_decl_double_parameter) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_decl_func_decl_parameter` { #context-get_decl_func_decl_parameter .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_decl_func_decl_parameter(self, d: FuncDecl, idx: UInt32) raises -> FuncDecl
+```
+
+</div>
+
+Return the expression value associated with an expression parameter.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_decl_parameter_kind(c, d, idx) == Z3_PARAMETER_FUNC_DECL
+
+**C API:** [`Z3_get_decl_func_decl_parameter`](c-api.md#z3_get_decl_func_decl_parameter) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_decl_int_parameter` { #context-get_decl_int_parameter .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_decl_int_parameter(self, d: FuncDecl, idx: UInt32) raises -> Int32
+```
+
+</div>
+
+Return the integer value associated with an integer parameter.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_decl_parameter_kind(c, d, idx) == Z3_PARAMETER_INT
+
+**C API:** [`Z3_get_decl_int_parameter`](c-api.md#z3_get_decl_int_parameter) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_decl_kind` { #context-get_decl_kind .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_decl_kind(self, d: FuncDecl) raises -> DeclKind
+```
+
+</div>
+
+Return declaration kind corresponding to declaration.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_decl_kind`](c-api.md#z3_get_decl_kind) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_decl_name` { #context-get_decl_name .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_decl_name(self, d: FuncDecl) raises -> Symbol
+```
+
+</div>
+
+Return the constant declaration name as a symbol.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_decl_name`](c-api.md#z3_get_decl_name) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_decl_num_parameters` { #context-get_decl_num_parameters .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_decl_num_parameters(self, d: FuncDecl) raises -> UInt32
+```
+
+</div>
+
+Return the number of parameters associated with a declaration.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_decl_num_parameters`](c-api.md#z3_get_decl_num_parameters) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_decl_parameter_kind` { #context-get_decl_parameter_kind .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_decl_parameter_kind(self, d: FuncDecl, idx: UInt32) raises -> ParameterKind
+```
+
+</div>
+
+Return the parameter type associated with a declaration.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — the context
+- `d` — the function declaration
+- `idx` — is the index of the named parameter it should be between 0 and the number of parameters.
+
+**C API:** [`Z3_get_decl_parameter_kind`](c-api.md#z3_get_decl_parameter_kind) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_decl_rational_parameter` { #context-get_decl_rational_parameter .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_decl_rational_parameter(self, d: FuncDecl, idx: UInt32) raises -> String
+```
+
+</div>
+
+Return the rational value, as a string, associated with a rational parameter.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_decl_parameter_kind(c, d, idx) == Z3_PARAMETER_RATIONAL
+
+**C API:** [`Z3_get_decl_rational_parameter`](c-api.md#z3_get_decl_rational_parameter) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_decl_sort_parameter` { #context-get_decl_sort_parameter .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_decl_sort_parameter(self, d: FuncDecl, idx: UInt32) raises -> Sort
+```
+
+</div>
+
+Return the sort value associated with a sort parameter.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_decl_parameter_kind(c, d, idx) == Z3_PARAMETER_SORT
+
+**C API:** [`Z3_get_decl_sort_parameter`](c-api.md#z3_get_decl_sort_parameter) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_decl_symbol_parameter` { #context-get_decl_symbol_parameter .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_decl_symbol_parameter(self, d: FuncDecl, idx: UInt32) raises -> Symbol
+```
+
+</div>
+
+Return the double value associated with an double parameter.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_decl_parameter_kind(c, d, idx) == Z3_PARAMETER_SYMBOL
+
+**C API:** [`Z3_get_decl_symbol_parameter`](c-api.md#z3_get_decl_symbol_parameter) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_denominator` { #context-get_denominator .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_denominator(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+Return the denominator (as a numeral AST) of a numeral AST of sort Real.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(c, a) == Z3_NUMERAL_AST
+
+**C API:** [`Z3_get_denominator`](c-api.md#z3_get_denominator) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_depth` { #context-get_depth .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_depth(self, a: Ast) raises -> UInt32
+```
+
+</div>
+
+Safe wrapper for `Z3_get_depth`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_depth`](c-api.md#z3_get_depth) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_domain` { #context-get_domain .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_domain(self, d: FuncDecl, i: UInt32) raises -> Sort
+```
+
+</div>
+
+Return the sort of the i-th parameter of the given function declaration.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** i < Z3_get_domain_size(d)
+
+**See also:** [`Context.get_domain_size`](#context-get_domain_size)
+
+**C API:** [`Z3_get_domain`](c-api.md#z3_get_domain) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_domain_size` { #context-get_domain_size .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_domain_size(self, d: FuncDecl) raises -> UInt32
+```
+
+</div>
+
+Return the number of parameters of the given declaration.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.get_arity`](#context-get_arity)
+
+**C API:** [`Z3_get_domain_size`](c-api.md#z3_get_domain_size) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_finite_domain_sort_size` { #context-get_finite_domain_sort_size .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_finite_domain_sort_size(self, s: Sort) raises -> Optional[UInt64]
+```
+
+</div>
+
+Store the size of the sort in `r`. Return `false` if the call failed. That is, Z3_get_sort_kind(s) == Z3_FINITE_DOMAIN_SORT
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_finite_domain_sort_size`](c-api.md#z3_get_finite_domain_sort_size) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_func_decl_id` { #context-get_func_decl_id .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_func_decl_id(self, f: FuncDecl) raises -> UInt32
+```
+
+</div>
+
+Return a unique identifier for `f`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_func_decl_id`](c-api.md#z3_get_func_decl_id) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_index_value` { #context-get_index_value .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_index_value(self, a: Ast) raises -> UInt32
+```
+
+</div>
+
+Return index of de-Bruijn bound variable.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(a) == Z3_VAR_AST
+
+**C API:** [`Z3_get_index_value`](c-api.md#z3_get_index_value) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_numeral_binary_string` { #context-get_numeral_binary_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_numeral_binary_string(self, a: Ast) raises -> String
+```
+
+</div>
+
+Return numeral value, as a binary string of a numeric constant term
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_get_ast_kind(c, a) == Z3_NUMERAL_AST
+- a represents a non-negative integer
+
+**C API:** [`Z3_get_numeral_binary_string`](c-api.md#z3_get_numeral_binary_string) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_numeral_decimal_string` { #context-get_numeral_decimal_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_numeral_decimal_string(self, a: Ast, precision: UInt32) raises -> String
+```
+
+</div>
+
+Return numeral as a string in decimal notation. The result has at most `precision` decimal places.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(c, a) == Z3_NUMERAL_AST || Z3_is_algebraic_number(c, a)
+
+**C API:** [`Z3_get_numeral_decimal_string`](c-api.md#z3_get_numeral_decimal_string) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_numeral_double` { #context-get_numeral_double .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_numeral_double(self, a: Ast) raises -> Float64
+```
+
+</div>
+
+Return numeral as a double.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(c, a) == Z3_NUMERAL_AST || Z3_is_algebraic_number(c, a)
+
+**C API:** [`Z3_get_numeral_double`](c-api.md#z3_get_numeral_double) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_numeral_int` { #context-get_numeral_int .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_numeral_int(self, v: Ast) raises -> Optional[Int32]
+```
+
+</div>
+
+Similar to `Z3_get_numeral_string`, but only succeeds if the value can fit in a machine int. Return `true` if the call succeeded.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(c, v) == Z3_NUMERAL_AST
+
+**See also:** [`Context.get_numeral_string`](#context-get_numeral_string)
+
+**C API:** [`Z3_get_numeral_int`](c-api.md#z3_get_numeral_int) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_numeral_int64` { #context-get_numeral_int64 .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_numeral_int64(self, v: Ast) raises -> Optional[Int64]
+```
+
+</div>
+
+Similar to `Z3_get_numeral_string`, but only succeeds if the value can fit in a machine `int64_t` int. Return `true` if the call succeeded.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(c, v) == Z3_NUMERAL_AST
+
+**See also:** [`Context.get_numeral_string`](#context-get_numeral_string)
+
+**C API:** [`Z3_get_numeral_int64`](c-api.md#z3_get_numeral_int64) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_numeral_rational_int64` { #context-get_numeral_rational_int64 .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_numeral_rational_int64(self, v: Ast) raises -> Optional[Tuple[Int64, Int64]]
+```
+
+</div>
+
+Similar to `Z3_get_numeral_string`, but only succeeds if the value can fit as a rational number as machine `int64_t` int. Return `true` if the call succeeded.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(c, v) == Z3_NUMERAL_AST
+
+**See also:** [`Context.get_numeral_string`](#context-get_numeral_string)
+
+**C API:** [`Z3_get_numeral_rational_int64`](c-api.md#z3_get_numeral_rational_int64) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_numeral_small` { #context-get_numeral_small .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_numeral_small(self, a: Ast) raises -> Optional[Tuple[Int64, Int64]]
+```
+
+</div>
+
+Return numeral value, as a pair of 64 bit numbers if the representation fits.
+
+Return `true` if the numeral value fits in 64 bit numerals, `false` otherwise.
+
+Equivalent to `Z3_get_numeral_rational_int64` except that for unsupported expression arguments `Z3_get_numeral_small` signals an error while `Z3_get_numeral_rational_int64` returns `false`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `a` — term.
+- `num` — numerator.
+- `den` — denominator.
+
+**Precondition:** Z3_get_ast_kind(a) == Z3_NUMERAL_AST
+
+**C API:** [`Z3_get_numeral_small`](c-api.md#z3_get_numeral_small) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_numeral_string` { #context-get_numeral_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_numeral_string(self, a: Ast) raises -> String
+```
+
+</div>
+
+Return numeral value, as a decimal string of a numeric constant term
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(c, a) == Z3_NUMERAL_AST
+
+**C API:** [`Z3_get_numeral_string`](c-api.md#z3_get_numeral_string) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_numeral_uint` { #context-get_numeral_uint .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_numeral_uint(self, v: Ast) raises -> Optional[UInt32]
+```
+
+</div>
+
+Similar to `Z3_get_numeral_string`, but only succeeds if the value can fit in a machine unsigned int. Return `true` if the call succeeded.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(c, v) == Z3_NUMERAL_AST
+
+**See also:** [`Context.get_numeral_string`](#context-get_numeral_string)
+
+**C API:** [`Z3_get_numeral_uint`](c-api.md#z3_get_numeral_uint) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_numeral_uint64` { #context-get_numeral_uint64 .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_numeral_uint64(self, v: Ast) raises -> Optional[UInt64]
+```
+
+</div>
+
+Similar to `Z3_get_numeral_string`, but only succeeds if the value can fit in a machine `uint64_t` int. Return `true` if the call succeeded.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(c, v) == Z3_NUMERAL_AST
+
+**See also:** [`Context.get_numeral_string`](#context-get_numeral_string)
+
+**C API:** [`Z3_get_numeral_uint64`](c-api.md#z3_get_numeral_uint64) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_numerator` { #context-get_numerator .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_numerator(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+Return the numerator (as a numeral AST) of a numeral AST of sort Real.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(c, a) == Z3_NUMERAL_AST
+
+**C API:** [`Z3_get_numerator`](c-api.md#z3_get_numerator) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_pattern` { #context-get_pattern .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_pattern(self, p: Pattern, idx: UInt32) raises -> Ast
+```
+
+</div>
+
+Return i'th ast in pattern.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_pattern`](c-api.md#z3_get_pattern) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_pattern_num_terms` { #context-get_pattern_num_terms .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_pattern_num_terms(self, p: Pattern) raises -> UInt32
+```
+
+</div>
+
+Return number of terms in pattern.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_pattern_num_terms`](c-api.md#z3_get_pattern_num_terms) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_quantifier_body` { #context-get_quantifier_body .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_quantifier_body(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+Return body of quantifier.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(a) == Z3_QUANTIFIER_AST
+
+**C API:** [`Z3_get_quantifier_body`](c-api.md#z3_get_quantifier_body) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_quantifier_bound_name` { #context-get_quantifier_bound_name .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_quantifier_bound_name(self, a: Ast, i: UInt32) raises -> Symbol
+```
+
+</div>
+
+Return symbol of the i'th bound variable.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(a) == Z3_QUANTIFIER_AST
+
+**C API:** [`Z3_get_quantifier_bound_name`](c-api.md#z3_get_quantifier_bound_name) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_quantifier_bound_sort` { #context-get_quantifier_bound_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_quantifier_bound_sort(self, a: Ast, i: UInt32) raises -> Sort
+```
+
+</div>
+
+Return sort of the i'th bound variable.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(a) == Z3_QUANTIFIER_AST
+
+**C API:** [`Z3_get_quantifier_bound_sort`](c-api.md#z3_get_quantifier_bound_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_quantifier_id` { #context-get_quantifier_id .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_quantifier_id(self, a: Ast) raises -> Symbol
+```
+
+</div>
+
+Obtain id of quantifier.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(a) == Z3_QUANTIFIER_AST
+
+**C API:** [`Z3_get_quantifier_id`](c-api.md#z3_get_quantifier_id) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_quantifier_no_pattern_ast` { #context-get_quantifier_no_pattern_ast .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_quantifier_no_pattern_ast(self, a: Ast, i: UInt32) raises -> Ast
+```
+
+</div>
+
+Return i'th no_pattern.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(a) == Z3_QUANTIFIER_AST
+
+**C API:** [`Z3_get_quantifier_no_pattern_ast`](c-api.md#z3_get_quantifier_no_pattern_ast) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_quantifier_num_bound` { #context-get_quantifier_num_bound .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_quantifier_num_bound(self, a: Ast) raises -> UInt32
+```
+
+</div>
+
+Return number of bound variables of quantifier.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(a) == Z3_QUANTIFIER_AST
+
+**C API:** [`Z3_get_quantifier_num_bound`](c-api.md#z3_get_quantifier_num_bound) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_quantifier_num_no_patterns` { #context-get_quantifier_num_no_patterns .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_quantifier_num_no_patterns(self, a: Ast) raises -> UInt32
+```
+
+</div>
+
+Return number of no_patterns used in quantifier.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(a) == Z3_QUANTIFIER_AST
+
+**C API:** [`Z3_get_quantifier_num_no_patterns`](c-api.md#z3_get_quantifier_num_no_patterns) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_quantifier_num_patterns` { #context-get_quantifier_num_patterns .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_quantifier_num_patterns(self, a: Ast) raises -> UInt32
+```
+
+</div>
+
+Return number of patterns used in quantifier.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(a) == Z3_QUANTIFIER_AST
+
+**C API:** [`Z3_get_quantifier_num_patterns`](c-api.md#z3_get_quantifier_num_patterns) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_quantifier_pattern_ast` { #context-get_quantifier_pattern_ast .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_quantifier_pattern_ast(self, a: Ast, i: UInt32) raises -> Pattern
+```
+
+</div>
+
+Return i'th pattern.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(a) == Z3_QUANTIFIER_AST
+
+**C API:** [`Z3_get_quantifier_pattern_ast`](c-api.md#z3_get_quantifier_pattern_ast) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_quantifier_skolem_id` { #context-get_quantifier_skolem_id .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_quantifier_skolem_id(self, a: Ast) raises -> Symbol
+```
+
+</div>
+
+Obtain skolem id of quantifier.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(a) == Z3_QUANTIFIER_AST
+
+**C API:** [`Z3_get_quantifier_skolem_id`](c-api.md#z3_get_quantifier_skolem_id) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_quantifier_weight` { #context-get_quantifier_weight .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_quantifier_weight(self, a: Ast) raises -> UInt32
+```
+
+</div>
+
+Obtain weight of quantifier.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(a) == Z3_QUANTIFIER_AST
+
+**C API:** [`Z3_get_quantifier_weight`](c-api.md#z3_get_quantifier_weight) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_range` { #context-get_range .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_range(self, d: FuncDecl) raises -> Sort
+```
+
+</div>
+
+Return the range of the given declaration.
+
+If `d` is a constant (i.e., has zero arguments), then this function returns the sort of the constant.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_range`](c-api.md#z3_get_range) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_relation_arity` { #context-get_relation_arity .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_relation_arity(self, s: Sort) raises -> UInt32
+```
+
+</div>
+
+Return arity of relation.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_sort_kind(s) == Z3_RELATION_SORT
+
+**See also:** [`Context.get_relation_column`](#context-get_relation_column)
+
+**C API:** [`Z3_get_relation_arity`](c-api.md#z3_get_relation_arity) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_relation_column` { #context-get_relation_column .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_relation_column(self, s: Sort, col: UInt32) raises -> Sort
+```
+
+</div>
+
+Return sort at i'th column of relation sort.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_get_sort_kind(c, s) == Z3_RELATION_SORT
+- col < Z3_get_relation_arity(c, s)
+
+**See also:** [`Context.get_relation_arity`](#context-get_relation_arity)
+
+**C API:** [`Z3_get_relation_column`](c-api.md#z3_get_relation_column) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_sort` { #context-get_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_sort(self, a: Ast) raises -> Sort
+```
+
+</div>
+
+Return the sort of an AST node.
+
+The AST node must be a constant, application, numeral, bound variable, or quantifier.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_sort`](c-api.md#z3_get_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_sort_id` { #context-get_sort_id .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_sort_id(self, s: Sort) raises -> UInt32
+```
+
+</div>
+
+Return a unique identifier for `s`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_sort_id`](c-api.md#z3_get_sort_id) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_sort_kind` { #context-get_sort_kind .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_sort_kind(self, t: Sort) raises -> SortKind
+```
+
+</div>
+
+Return the sort kind (e.g., array, tuple, int, bool, etc).
+
+<div class="api-meta" markdown="1">
+
+**See also:** `Z3_sort_kind`
+
+**C API:** [`Z3_get_sort_kind`](c-api.md#z3_get_sort_kind) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_sort_name` { #context-get_sort_name .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_sort_name(self, d: Sort) raises -> Symbol
+```
+
+</div>
+
+Return the sort name as a symbol.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_sort_name`](c-api.md#z3_get_sort_name) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_symbol_int` { #context-get_symbol_int .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_symbol_int(self, s: Symbol) raises -> Int32
+```
+
+</div>
+
+Return the symbol int value.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_symbol_kind(s) == Z3_INT_SYMBOL
+
+**See also:** [`Context.mk_int_symbol`](#context-mk_int_symbol)
+
+**C API:** [`Z3_get_symbol_int`](c-api.md#z3_get_symbol_int) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_symbol_kind` { #context-get_symbol_kind .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_symbol_kind(self, s: Symbol) raises -> SymbolKind
+```
+
+</div>
+
+Return `Z3_INT_SYMBOL` if the symbol was constructed using `Z3_mk_int_symbol`, and `Z3_STRING_SYMBOL` if the symbol was constructed using `Z3_mk_string_symbol`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_symbol_kind`](c-api.md#z3_get_symbol_kind) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_symbol_string` { #context-get_symbol_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_symbol_string(self, s: Symbol) raises -> String
+```
+
+</div>
+
+Return the symbol name.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_symbol_kind(s) == Z3_STRING_SYMBOL
+
+**Warning:** The returned buffer is statically allocated by Z3. It will be automatically deallocated when `Z3_del_context` is invoked. So, the buffer is invalidated in the next call to `Z3_get_symbol_string`.
+
+**See also:** [`Context.mk_symbol`](#context-mk_symbol)
+
+**C API:** [`Z3_get_symbol_string`](c-api.md#z3_get_symbol_string) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_tuple_sort_field_decl` { #context-get_tuple_sort_field_decl .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_tuple_sort_field_decl(self, t: Sort, i: UInt32) raises -> FuncDecl
+```
+
+</div>
+
+Return the i-th field declaration (i.e., projection function declaration) of the given tuple sort.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_get_sort_kind(t) == Z3_DATATYPE_SORT
+- i < Z3_get_tuple_sort_num_fields(c, t)
+
+**See also:** [`Context.mk_tuple_sort`](#context-mk_tuple_sort), [`Context.get_sort_kind`](#context-get_sort_kind)
+
+**C API:** [`Z3_get_tuple_sort_field_decl`](c-api.md#z3_get_tuple_sort_field_decl) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_tuple_sort_mk_decl` { #context-get_tuple_sort_mk_decl .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_tuple_sort_mk_decl(self, t: Sort) raises -> FuncDecl
+```
+
+</div>
+
+Return the constructor declaration of the given tuple sort.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_sort_kind(c, t) == Z3_DATATYPE_SORT
+
+**See also:** [`Context.mk_tuple_sort`](#context-mk_tuple_sort), [`Context.get_sort_kind`](#context-get_sort_kind)
+
+**C API:** [`Z3_get_tuple_sort_mk_decl`](c-api.md#z3_get_tuple_sort_mk_decl) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_tuple_sort_num_fields` { #context-get_tuple_sort_num_fields .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_tuple_sort_num_fields(self, t: Sort) raises -> UInt32
+```
+
+</div>
+
+Return the number of fields of the given tuple sort.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_sort_kind(c, t) == Z3_DATATYPE_SORT
+
+**See also:** [`Context.mk_tuple_sort`](#context-mk_tuple_sort), [`Context.get_sort_kind`](#context-get_sort_kind)
+
+**C API:** [`Z3_get_tuple_sort_num_fields`](c-api.md#z3_get_tuple_sort_num_fields) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_algebraic_number` { #context-is_algebraic_number .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_algebraic_number(self, a: Ast) raises -> Bool
+```
+
+</div>
+
+Return `true` if the given AST is a real algebraic number.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_algebraic_number`](c-api.md#z3_is_algebraic_number) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_app` { #context-is_app .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_app(self, a: Ast) raises -> Bool
+```
+
+</div>
+
+Safe wrapper for `Z3_is_app`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_app`](c-api.md#z3_is_app) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_eq_ast` { #context-is_eq_ast .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_eq_ast(self, t1: Ast, t2: Ast) raises -> Bool
+```
+
+</div>
+
+Compare terms.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_eq_ast`](c-api.md#z3_is_eq_ast) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_eq_func_decl` { #context-is_eq_func_decl .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_eq_func_decl(self, f1: FuncDecl, f2: FuncDecl) raises -> Bool
+```
+
+</div>
+
+Compare terms.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_eq_func_decl`](c-api.md#z3_is_eq_func_decl) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_eq_sort` { #context-is_eq_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_eq_sort(self, s1: Sort, s2: Sort) raises -> Bool
+```
+
+</div>
+
+compare sorts.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_eq_sort`](c-api.md#z3_is_eq_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_ground` { #context-is_ground .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_ground(self, a: Ast) raises -> Bool
+```
+
+</div>
+
+Safe wrapper for `Z3_is_ground`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_ground`](c-api.md#z3_is_ground) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_lambda` { #context-is_lambda .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_lambda(self, a: Ast) raises -> Bool
+```
+
+</div>
+
+Determine if ast is a lambda expression.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_ast_kind(a) == Z3_QUANTIFIER_AST
+
+**C API:** [`Z3_is_lambda`](c-api.md#z3_is_lambda) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_numeral_ast` { #context-is_numeral_ast .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_numeral_ast(self, a: Ast) raises -> Bool
+```
+
+</div>
+
+Safe wrapper for `Z3_is_numeral_ast`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_numeral_ast`](c-api.md#z3_is_numeral_ast) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_quantifier_exists` { #context-is_quantifier_exists .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_quantifier_exists(self, a: Ast) raises -> Bool
+```
+
+</div>
+
+Determine if ast is an existential quantifier.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_quantifier_exists`](c-api.md#z3_is_quantifier_exists) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_quantifier_forall` { #context-is_quantifier_forall .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_quantifier_forall(self, a: Ast) raises -> Bool
+```
+
+</div>
+
+Determine if an ast is a universal quantifier.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_quantifier_forall`](c-api.md#z3_is_quantifier_forall) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_recursive_datatype_sort` { #context-is_recursive_datatype_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_recursive_datatype_sort(self, s: Sort) raises -> Bool
+```
+
+</div>
+
+Check if `s` is a recursive datatype sort.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_recursive_datatype_sort`](c-api.md#z3_is_recursive_datatype_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_well_sorted` { #context-is_well_sorted .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_well_sorted(self, t: Ast) raises -> Bool
+```
+
+</div>
+
+Return `true` if the given expression `t` is well sorted.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_is_well_sorted`](c-api.md#z3_is_well_sorted) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_atleast` { #context-mk_atleast .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_atleast(self, args: List[Ast], k: UInt32) raises -> Ast
+```
+
+</div>
+
+Pseudo-Boolean relations.
+
+Encode p1 + p2 + ... + pn >= k
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_atleast`](c-api.md#z3_mk_atleast) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_atmost` { #context-mk_atmost .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_atmost(self, args: List[Ast], k: UInt32) raises -> Ast
+```
+
+</div>
+
+Pseudo-Boolean relations.
+
+Encode p1 + p2 + ... + pn <= k
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_atmost`](c-api.md#z3_mk_atmost) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_pbeq` { #context-mk_pbeq .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_pbeq(self, args: List[Ast], coeffs: List[Int32], k: Int32) raises -> Ast
+```
+
+</div>
+
+Pseudo-Boolean relations.
+
+Encode k1*p1 + k2*p2 + ... + kn*pn = k
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_pbeq`](c-api.md#z3_mk_pbeq) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_pbge` { #context-mk_pbge .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_pbge(self, args: List[Ast], coeffs: List[Int32], k: Int32) raises -> Ast
+```
+
+</div>
+
+Pseudo-Boolean relations.
+
+Encode k1*p1 + k2*p2 + ... + kn*pn >= k
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_pbge`](c-api.md#z3_mk_pbge) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_pble` { #context-mk_pble .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_pble(self, args: List[Ast], coeffs: List[Int32], k: Int32) raises -> Ast
+```
+
+</div>
+
+Pseudo-Boolean relations.
+
+Encode k1*p1 + k2*p2 + ... + kn*pn <= k
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_pble`](c-api.md#z3_mk_pble) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `pattern_to_ast` { #context-pattern_to_ast .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def pattern_to_ast(self, p: Pattern) raises -> Ast
+```
+
+</div>
+
+Convert a Z3_pattern into Z3_ast. This is just type casting.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_pattern_to_ast`](c-api.md#z3_pattern_to_ast) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `simplify` { #context-simplify .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def simplify(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+Interface to simplifier.
+
+Provides an interface to the AST simplifier used by Z3. It returns an AST object which is equal to the argument. The returned AST is simplified using algebraic simplification rules, such as constant propagation (propagating true/false over logical connectives).
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.simplify_ex`](#context-simplify_ex)
+
+**C API:** [`Z3_simplify`](c-api.md#z3_simplify) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `simplify_ex` { #context-simplify_ex .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def simplify_ex(self, a: Ast, p: Params) raises -> Ast
+```
+
+</div>
+
+Interface to simplifier.
+
+Provides an interface to the AST simplifier used by Z3. This procedure is similar to `Z3_simplify`, but the behavior of the simplifier can be configured using the given parameter set.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.simplify`](#context-simplify), [`Context.simplify_get_help`](#context-simplify_get_help), [`Context.simplify_get_param_descrs`](#context-simplify_get_param_descrs)
+
+**C API:** [`Z3_simplify_ex`](c-api.md#z3_simplify_ex) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `simplify_get_help` { #context-simplify_get_help .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def simplify_get_help(self) raises -> String
+```
+
+</div>
+
+Return a string describing all available parameters.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.simplify_ex`](#context-simplify_ex), [`Context.simplify_get_param_descrs`](#context-simplify_get_param_descrs)
+
+**C API:** [`Z3_simplify_get_help`](c-api.md#z3_simplify_get_help) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `simplify_get_param_descrs` { #context-simplify_get_param_descrs .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def simplify_get_param_descrs(self) raises -> ParamDescrs
+```
+
+</div>
+
+Return the parameter description set for the simplify procedure.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.simplify_ex`](#context-simplify_ex), [`Context.simplify_get_help`](#context-simplify_get_help)
+
+**C API:** [`Z3_simplify_get_param_descrs`](c-api.md#z3_simplify_get_param_descrs) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `sort_to_ast` { #context-sort_to_ast .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def sort_to_ast(self, s: Sort) raises -> Ast
+```
+
+</div>
+
+Convert a `Z3_sort` into `Z3_ast`. This is just type casting.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_sort_to_ast`](c-api.md#z3_sort_to_ast) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `to_app` { #context-to_app .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_app(self, a: Ast) raises -> App
+```
+
+</div>
+
+Convert an `ast` into an `APP_AST`. This is just type casting.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** `Z3_get_ast_kind(c, a) == \c Z3_APP_AST`
+
+**C API:** [`Z3_to_app`](c-api.md#z3_to_app) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `to_func_decl` { #context-to_func_decl .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_func_decl(self, a: Ast) raises -> FuncDecl
+```
+
+</div>
+
+Convert an AST into a FUNC_DECL_AST. This is just type casting.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** `Z3_get_ast_kind(c, a) == Z3_FUNC_DECL_AST`
+
+**C API:** [`Z3_to_func_decl`](c-api.md#z3_to_func_decl) (`z3_api.h`, `auto`)
+
+</div>
+
+### Modifiers (5) { #context-modifiers }
+
+#### `substitute` { #context-substitute .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def substitute(self, a: Ast, from_: List[Ast], to: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Substitute every occurrence of `from[i]` in `a` with `to[i]`, for `i` smaller than `num_exprs`. The result is the new AST. The arrays `from` and `to` must have size `num_exprs`. For every `i` smaller than `num_exprs`, we must have that sort of `from[i]` must be equal to sort of `to[i]`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_substitute`](c-api.md#z3_substitute) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `substitute_funs` { #context-substitute_funs .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def substitute_funs(self, a: Ast, from_: List[FuncDecl], to: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Substitute functions in `from` with new expressions in `to`.
+
+The expressions in `to` can have free variables. The free variable in `to` at index 0 refers to the first argument of `from`, the free variable at index 1 corresponds to the second argument.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_substitute_funs`](c-api.md#z3_substitute_funs) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `substitute_vars` { #context-substitute_vars .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def substitute_vars(self, a: Ast, to: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Substitute the variables in `a` with the expressions in `to`. For every `i` smaller than `num_exprs`, the variable with de-Bruijn index `i` is replaced with term `to[i]`. Note that a variable is created using the function `Z3_mk_bound`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_substitute_vars`](c-api.md#z3_substitute_vars) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `translate` { #context-translate .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def translate(self, a: Ast, target: Context) raises -> Ast
+```
+
+</div>
+
+Translate/Copy the AST `a` from context `source` to context `target`. AST `a` must have been created using context `source`.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** source != target
+
+**C API:** [`Z3_translate`](c-api.md#z3_translate) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `update_term` { #context-update_term .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def update_term(self, a: Ast, args: List[Ast]) raises -> Ast
+```
+
+</div>
+
+Update the arguments of term `a` using the arguments `args`. The number of arguments `num_args` should coincide with the number of arguments to `a`. If `a` is a quantifier, then num_args has to be 1.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_update_term`](c-api.md#z3_update_term) (`z3_api.h`, `auto`)
+
+</div>
+
+### Models (5) { #context-models }
+
+#### `add_const_interp` { #context-add_const_interp .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def add_const_interp(self, m: Model, f: FuncDecl, a: Ast) raises
+```
+
+</div>
+
+Add a constant interpretation.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_add_const_interp`](c-api.md#z3_add_const_interp) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `add_func_interp` { #context-add_func_interp .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def add_func_interp(self, m: Model, f: FuncDecl, default_value: Ast) raises -> FuncInterp
+```
+
+</div>
+
+Create a fresh func_interp object, add it to a model for a specified function. It has reference count 0.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — context
+- `m` — model
+- `f` — function declaration
+- `default_value` — default value for function interpretation
+
+**C API:** [`Z3_add_func_interp`](c-api.md#z3_add_func_interp) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_as_array_func_decl` { #context-get_as_array_func_decl .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_as_array_func_decl(self, a: Ast) raises -> FuncDecl
+```
+
+</div>
+
+Return the function declaration `f` associated with a `(_ as_array f)` node.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.is_as_array`](#context-is_as_array)
+
+**C API:** [`Z3_get_as_array_func_decl`](c-api.md#z3_get_as_array_func_decl) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_as_array` { #context-is_as_array .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_as_array(self, a: Ast) raises -> Bool
+```
+
+</div>
+
+The `(_ as-array f)` AST node is a construct for assigning interpretations for arrays in Z3. It is the array such that forall indices `i` we have that `(select (_ as-array f) i)` is equal to `(f i)`. This procedure returns `true` if the `a` is an `as-array` AST node.
+
+Z3 current solvers have minimal support for `as_array` nodes.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.get_as_array_func_decl`](#context-get_as_array_func_decl)
+
+**C API:** [`Z3_is_as_array`](c-api.md#z3_is_as_array) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_model` { #context-mk_model .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_model(self) raises -> Model
+```
+
+</div>
+
+Create a fresh model object. It has reference count 0.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_model`](c-api.md#z3_mk_model) (`z3_api.h`, `auto`)
+
+</div>
+
+### String conversion (6) { #context-string-conversion }
+
+#### `ast_to_string` { #context-ast_to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def ast_to_string(self, a: Ast) raises -> String
+```
+
+</div>
+
+Convert the given AST node into a string.
+
+<div class="api-meta" markdown="1">
+
+**Warning:** The result buffer is statically allocated by Z3. It will be automatically deallocated when `Z3_del_context` is invoked. So, the buffer is invalidated in the next call to `Z3_ast_to_string`.
+
+**See also:** [`Context.pattern_to_string`](#context-pattern_to_string), [`Context.sort_to_string`](#context-sort_to_string)
+
+**C API:** [`Z3_ast_to_string`](c-api.md#z3_ast_to_string) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `benchmark_to_smtlib_string` { #context-benchmark_to_smtlib_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def benchmark_to_smtlib_string(self, name: String, logic: String, status: String, attributes: String, assumptions: List[Ast], formula: Ast) raises -> String
+```
+
+</div>
+
+Convert the given benchmark into SMT-LIB formatted string.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context.
+- `name` — - name of benchmark. The argument is optional.
+- `logic` — - the benchmark logic.
+- `status` — - the status string (sat, unsat, or unknown)
+- `attributes` — - other attributes, such as source, difficulty or category.
+- `num_assumptions` — - number of assumptions.
+- `assumptions` — - auxiliary assumptions.
+- `formula` — - formula to be checked for consistency in conjunction with assumptions.
+
+**Warning:** The result buffer is statically allocated by Z3. It will be automatically deallocated when `Z3_del_context` is invoked. So, the buffer is invalidated in the next call to `Z3_benchmark_to_smtlib_string`.
+
+**C API:** [`Z3_benchmark_to_smtlib_string`](c-api.md#z3_benchmark_to_smtlib_string) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `func_decl_to_string` { #context-func_decl_to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def func_decl_to_string(self, d: FuncDecl) raises -> String
+```
+
+</div>
+
+Safe wrapper for `Z3_func_decl_to_string`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_func_decl_to_string`](c-api.md#z3_func_decl_to_string) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `pattern_to_string` { #context-pattern_to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def pattern_to_string(self, p: Pattern) raises -> String
+```
+
+</div>
+
+Safe wrapper for `Z3_pattern_to_string`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_pattern_to_string`](c-api.md#z3_pattern_to_string) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `set_ast_print_mode` { #context-set_ast_print_mode .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_ast_print_mode(self, mode: AstPrintMode) raises
+```
+
+</div>
+
+Select mode for the format used for pretty-printing AST nodes.
+
+The default mode for pretty printing AST nodes is to produce SMT-LIB style output where common subexpressions are printed at each occurrence. The mode is called `Z3_PRINT_SMTLIB_FULL`. To print shared common subexpressions only once, use the `Z3_PRINT_LOW_LEVEL` mode. To print in way that conforms to SMT-LIB standards and uses let expressions to share common sub-expressions use `Z3_PRINT_SMTLIB2_COMPLIANT`.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.ast_to_string`](#context-ast_to_string), [`Context.pattern_to_string`](#context-pattern_to_string), [`Context.func_decl_to_string`](#context-func_decl_to_string)
+
+**C API:** [`Z3_set_ast_print_mode`](c-api.md#z3_set_ast_print_mode) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `sort_to_string` { #context-sort_to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def sort_to_string(self, s: Sort) raises -> String
+```
+
+</div>
+
+Safe wrapper for `Z3_sort_to_string`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_sort_to_string`](c-api.md#z3_sort_to_string) (`z3_api.h`, `auto`)
+
+</div>
+
+### Parser interface (4) { #context-parser-interface }
+
+#### `eval_smtlib2_string` { #context-eval_smtlib2_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def eval_smtlib2_string(self, str: String) raises -> String
+```
+
+</div>
+
+Parse and evaluate and SMT-LIB2 command sequence. The state from a previous call is saved so the next evaluation builds on top of the previous call.
+
+<div class="api-meta" markdown="1">
+
+**Returns:** output generated from processing commands.
+
+**C API:** [`Z3_eval_smtlib2_string`](c-api.md#z3_eval_smtlib2_string) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_parser_context` { #context-mk_parser_context .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_parser_context(self) raises -> ParserContext
+```
+
+</div>
+
+Create a parser context.
+
+A parser context maintains state between calls to `Z3_parser_context_parse_string` where the caller can pass in a set of SMTLIB2 commands. It maintains all the declarations from previous calls together with of sorts and function declarations (including 0-ary) that are added directly to the context.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_parser_context`](c-api.md#z3_mk_parser_context) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `parse_smtlib2_file` { #context-parse_smtlib2_file .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def parse_smtlib2_file(self, file_name: String, sort_names: List[Symbol], sorts: List[Sort], decl_names: List[Symbol], decls: List[FuncDecl]) raises -> AstVector
+```
+
+</div>
+
+Similar to `Z3_parse_smtlib2_string`, but reads the benchmark from a file.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_parse_smtlib2_file`](c-api.md#z3_parse_smtlib2_file) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `parse_smtlib2_string` { #context-parse_smtlib2_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def parse_smtlib2_string(self, str: String, sort_names: List[Symbol], sorts: List[Sort], decl_names: List[Symbol], decls: List[FuncDecl]) raises -> AstVector
+```
+
+</div>
+
+Parse the given string using the SMT-LIB2 parser.
+
+It returns a formula comprising of the conjunction of assertions in the scope (up to push/pop) at the end of the string.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_parse_smtlib2_string`](c-api.md#z3_parse_smtlib2_string) (`z3_api.h`, `auto`)
+
+</div>
+
+### Error Handling (3) { #context-error-handling }
+
+#### `get_error_code` { #context-get_error_code .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_error_code(self) raises -> ErrorCode
+```
+
+</div>
+
+Return the error code for the last API call.
+
+A call to a Z3 function may return a non Z3_OK error code, when it is not used correctly.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Z3_set_error_handler`](c-api.md#z3_set_error_handler)
+
+**C API:** [`Z3_get_error_code`](c-api.md#z3_get_error_code) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_error_msg` { #context-get_error_msg .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_error_msg(self, err: ErrorCode) raises -> String
+```
+
+</div>
+
+Return a string describing the given error code.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_error_msg`](c-api.md#z3_get_error_msg) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `set_error` { #context-set_error .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_error(self, e: ErrorCode) raises
+```
+
+</div>
+
+Set an error.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_set_error`](c-api.md#z3_set_error) (`z3_api.h`, `auto`)
+
+</div>
+
+### Tactics, Simplifiers and Probes (19) { #context-tactics-simplifiers-and-probes }
+
+#### `get_num_probes` { #context-get_num_probes .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_num_probes(self) raises -> UInt32
+```
+
+</div>
+
+Return the number of builtin probes available in Z3.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.get_probe_name`](#context-get_probe_name)
+
+**C API:** [`Z3_get_num_probes`](c-api.md#z3_get_num_probes) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_num_simplifiers` { #context-get_num_simplifiers .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_num_simplifiers(self) raises -> UInt32
+```
+
+</div>
+
+Return the number of builtin simplifiers available in Z3.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.get_simplifier_name`](#context-get_simplifier_name)
+
+**C API:** [`Z3_get_num_simplifiers`](c-api.md#z3_get_num_simplifiers) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_num_tactics` { #context-get_num_tactics .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_num_tactics(self) raises -> UInt32
+```
+
+</div>
+
+Return the number of builtin tactics available in Z3.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Context.get_tactic_name`](#context-get_tactic_name)
+
+**C API:** [`Z3_get_num_tactics`](c-api.md#z3_get_num_tactics) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_probe_name` { #context-get_probe_name .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_probe_name(self, i: UInt32) raises -> String
+```
+
+</div>
+
+Return the name of the `i` probe.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** i < Z3_get_num_probes(c)
+
+**See also:** [`Context.get_num_probes`](#context-get_num_probes)
+
+**C API:** [`Z3_get_probe_name`](c-api.md#z3_get_probe_name) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_simplifier_name` { #context-get_simplifier_name .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_simplifier_name(self, i: UInt32) raises -> String
+```
+
+</div>
+
+Return the name of the idx simplifier.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** i < Z3_get_num_simplifiers(c)
+
+**See also:** [`Context.get_num_simplifiers`](#context-get_num_simplifiers)
+
+**C API:** [`Z3_get_simplifier_name`](c-api.md#z3_get_simplifier_name) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_tactic_name` { #context-get_tactic_name .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_tactic_name(self, i: UInt32) raises -> String
+```
+
+</div>
+
+Return the name of the idx tactic.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** i < Z3_get_num_tactics(c)
+
+**See also:** [`Context.get_num_tactics`](#context-get_num_tactics)
+
+**C API:** [`Z3_get_tactic_name`](c-api.md#z3_get_tactic_name) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_probe` { #context-mk_probe .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_probe(self, name: String) raises -> Probe
+```
+
+</div>
+
+Return a probe associated with the given name. The complete list of probes may be obtained using the procedures `Z3_get_num_probes` and `Z3_get_probe_name`. It may also be obtained using the command `(help-tactic)` in the SMT 2.0 front-end.
+
+Probes are used to inspect a goal (aka problem) and collect information that may be used to decide which solver and/or preprocessing step will be used.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_probe`](c-api.md#z3_mk_probe) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `mk_simplifier` { #context-mk_simplifier .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_simplifier(self, name: String) raises -> Simplifier
+```
+
+</div>
+
+Return a simplifier associated with the given name. The complete list of simplifiers may be obtained using the procedures `Z3_get_num_simplifiers` and `Z3_get_simplifier_name`. It may also be obtained using the command `(help-simplifier)` in the SMT 2.0 front-end.
+
+Simplifiers are the basic building block for creating custom solvers for specific problem domains.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_simplifier`](c-api.md#z3_mk_simplifier) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `probe_const` { #context-probe_const .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def probe_const(self, val: Float64) raises -> Probe
+```
+
+</div>
+
+Return a probe that always evaluates to val.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_probe_const`](c-api.md#z3_probe_const) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `probe_get_descr` { #context-probe_get_descr .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def probe_get_descr(self, name: String) raises -> String
+```
+
+</div>
+
+Return a string containing a description of the probe with the given name.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_probe_get_descr`](c-api.md#z3_probe_get_descr) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `simplifier_get_descr` { #context-simplifier_get_descr .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def simplifier_get_descr(self, name: String) raises -> String
+```
+
+</div>
+
+Return a string containing a description of the simplifier with the given name.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_simplifier_get_descr`](c-api.md#z3_simplifier_get_descr) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `tactic_cond` { #context-tactic_cond .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def tactic_cond(self, p: Probe, t1: Tactic, t2: Tactic) raises -> Tactic
+```
+
+</div>
+
+Return a tactic that applies `t1` to a given goal if the probe `p` evaluates to true, and `t2` if `p` evaluates to false.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_cond`](c-api.md#z3_tactic_cond) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `tactic_fail` { #context-tactic_fail .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def tactic_fail(self) raises -> Tactic
+```
+
+</div>
+
+Return a tactic that always fails.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_fail`](c-api.md#z3_tactic_fail) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `tactic_fail_if` { #context-tactic_fail_if .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def tactic_fail_if(self, p: Probe) raises -> Tactic
+```
+
+</div>
+
+Return a tactic that fails if the probe `p` evaluates to false.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_fail_if`](c-api.md#z3_tactic_fail_if) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `tactic_fail_if_not_decided` { #context-tactic_fail_if_not_decided .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def tactic_fail_if_not_decided(self) raises -> Tactic
+```
+
+</div>
+
+Return a tactic that fails if the goal is not trivially satisfiable (i.e., empty) or trivially unsatisfiable (i.e., contains false).
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_fail_if_not_decided`](c-api.md#z3_tactic_fail_if_not_decided) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `tactic_get_descr` { #context-tactic_get_descr .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def tactic_get_descr(self, name: String) raises -> String
+```
+
+</div>
+
+Return a string containing a description of the tactic with the given name.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_get_descr`](c-api.md#z3_tactic_get_descr) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `tactic_par_or` { #context-tactic_par_or .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def tactic_par_or(self, ts: List[Tactic]) raises -> Tactic
+```
+
+</div>
+
+Return a tactic that applies the given tactics in parallel.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_par_or`](c-api.md#z3_tactic_par_or) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `tactic_skip` { #context-tactic_skip .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def tactic_skip(self) raises -> Tactic
+```
+
+</div>
+
+Return a tactic that just return the given goal.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_skip`](c-api.md#z3_tactic_skip) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `tactic_when` { #context-tactic_when .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def tactic_when(self, p: Probe, t: Tactic) raises -> Tactic
+```
+
+</div>
+
+Return a tactic that applies `t` to a given goal is the probe `p` evaluates to true. If `p` evaluates to false, then the new tactic behaves like the skip tactic.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_when`](c-api.md#z3_tactic_when) (`z3_api.h`, `auto`)
+
+</div>
+
+### Solvers (3) { #context-solvers }
+
+#### `mk_simple_solver` { #context-mk_simple_solver .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_simple_solver(self) raises -> Solver
+```
+
+</div>
+
+Create a new incremental solver.
+
+This is equivalent to applying the "smt" tactic.
+
+Unlike `Z3_mk_solver`() this solver
+
+- Does not attempt to apply any logic specific tactics.
+- Does not change its behaviour based on whether it used incrementally/non-incrementally.
+
+Note that these differences can result in very different performance compared to `Z3_mk_solver`().
+
+The function `Z3_solver_get_model` retrieves a model if the assertions is satisfiable (i.e., the result is `Z3_L_TRUE`) and model construction is enabled. The function `Z3_solver_get_model` can also be used even if the result is `Z3_L_UNDEF`, but the returned model is not guaranteed to satisfy quantified assertions.
+
+<div class="api-meta" markdown="1">
+
+**Note:** User must use `Z3_solver_inc_ref` and `Z3_solver_dec_ref` to manage solver objects. Even if the context was created using `Z3_mk_context` instead of `Z3_mk_context_rc`.
+
+**See also:** [`Solver.__init__`](#solver-init), [`Solver.for_logic`](#solver-for_logic), [`Tactic.to_solver`](#tactic-to_solver)
+
+**C API:** [`Z3_mk_simple_solver`](c-api.md#z3_mk_simple_solver) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `solver_next_split` { #context-solver_next_split .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def solver_next_split(self, cb: SolverCallback, t: Ast, idx: UInt32, phase: Lbool) raises -> Bool
+```
+
+</div>
+
+Sets the next (registered) expression to split on. The function returns false and ignores the given expression in case the expression is already assigned internally (due to relevancy propagation, this assignments might not have been reported yet by the fixed callback). In case the function is called in the decide callback, it overrides the currently selected variable and phase.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_next_split`](c-api.md#z3_solver_next_split) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `solver_propagate_declare` { #context-solver_propagate_declare .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def solver_propagate_declare(self, name: Symbol, domain: List[Sort], range_: Sort) raises -> FuncDecl
+```
+
+</div>
+
+Create uninterpreted function declaration for the user propagator. When expressions using the function are created by the solver invoke a callback to `Z3_solver_propagate_created` with arguments
+
+1. context and callback solve
+2. declared_expr: expression using function that was used as the top-level symbol
+3. declared_id: a unique identifier (unique within the current scope) to track the expression.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_propagate_declare`](c-api.md#z3_solver_propagate_declare) (`z3_api.h`, `auto`)
+
+</div>
+
+### AST vectors (1) { #context-ast-vectors }
+
+#### `mk_ast_vector` { #context-mk_ast_vector .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_ast_vector(self) raises -> AstVector
+```
+
+</div>
+
+Return an empty AST vector.
+
+<div class="api-meta" markdown="1">
+
+**Note:** Reference counting must be used to manage AST vectors, even when the Z3_context was created using `Z3_mk_context` instead of `Z3_mk_context_rc`.
+
+**C API:** [`Z3_mk_ast_vector`](c-api.md#z3_mk_ast_vector) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+### AST maps (1) { #context-ast-maps }
+
+#### `mk_ast_map` { #context-mk_ast_map .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_ast_map(self) raises -> AstMap
+```
+
+</div>
+
+Return an empty mapping from AST to AST
+
+<div class="api-meta" markdown="1">
+
+**Note:** Reference counting must be used to manage AST maps, even when the Z3_context was created using `Z3_mk_context` instead of `Z3_mk_context_rc`.
+
+**C API:** [`Z3_mk_ast_map`](c-api.md#z3_mk_ast_map) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+### Floating-Point Arithmetic (61) { #context-floating-point-arithmetic }
+
+#### `mk_fpa_abs` { #context-mk_fpa_abs .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_abs(self, t: Ast) raises -> Ast
+```
+
+</div>
+
+Floating-point absolute value
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_is_negative`](#context-mk_fpa_is_negative), [`Context.mk_fpa_is_positive`](#context-mk_fpa_is_positive), [`Context.mk_fpa_neg`](#context-mk_fpa_neg)
+
+**C API:** [`Z3_mk_fpa_abs`](c-api.md#z3_mk_fpa_abs) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_add` { #context-mk_fpa_add .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_add(self, rm: Ast, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Floating-point addition
+
+`rm` must be of RoundingMode sort, `t1` and `t2` must have the same FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `rm` — term of RoundingMode sort
+- `t1` — term of FloatingPoint sort
+- `t2` — term of FloatingPoint sort
+
+**C API:** [`Z3_mk_fpa_add`](c-api.md#z3_mk_fpa_add) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_div` { #context-mk_fpa_div .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_div(self, rm: Ast, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Floating-point division
+
+The nodes `rm` must be of RoundingMode sort, `t1` and `t2` must have the same FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `rm` — term of RoundingMode sort
+- `t1` — term of FloatingPoint sort.
+- `t2` — term of FloatingPoint sort
+
+**C API:** [`Z3_mk_fpa_div`](c-api.md#z3_mk_fpa_div) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_eq` { #context-mk_fpa_eq .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_eq(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Floating-point equality.
+
+Note that this is IEEE 754 equality (as opposed to SMT-LIB `=`).
+
+`t1` and `t2` must have the same FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t1` — term of FloatingPoint sort
+- `t2` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_geq`](#context-mk_fpa_geq), [`Context.mk_fpa_gt`](#context-mk_fpa_gt), [`Context.mk_fpa_leq`](#context-mk_fpa_leq), [`Context.mk_fpa_lt`](#context-mk_fpa_lt)
+
+**C API:** [`Z3_mk_fpa_eq`](c-api.md#z3_mk_fpa_eq) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_fma` { #context-mk_fpa_fma .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_fma(self, rm: Ast, t1: Ast, t2: Ast, t3: Ast) raises -> Ast
+```
+
+</div>
+
+Floating-point fused multiply-add.
+
+The result is `round((t1 * t2) + t3)`.
+
+`rm` must be of RoundingMode sort, `t1`, `t2`, and `t3` must have the same FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `rm` — term of RoundingMode sort
+- `t1` — term of FloatingPoint sort
+- `t2` — term of FloatingPoint sort
+- `t3` — term of FloatingPoint sort
+
+**C API:** [`Z3_mk_fpa_fma`](c-api.md#z3_mk_fpa_fma) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_fp` { #context-mk_fpa_fp .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_fp(self, sgn: Ast, exp: Ast, sig: Ast) raises -> Ast
+```
+
+</div>
+
+Create an expression of FloatingPoint sort from three bit-vector expressions.
+
+This is the operator named `fp' in the SMT FP theory definition. Note that `sgn` is required to be a bit-vector of size 1. Significand and exponent are required to be longer than 1 and 2 respectively. The FloatingPoint sort of the resulting expression is automatically determined from the bit-vector sizes of the arguments. The exponent is assumed to be in IEEE-754 biased representation.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `sgn` — sign
+- `exp` — exponent
+- `sig` — significand
+
+**See also:** [`Context.mk_fpa_numeral_double`](#context-mk_fpa_numeral_double), [`Context.mk_fpa_numeral_float`](#context-mk_fpa_numeral_float), [`Context.mk_fpa_numeral_int`](#context-mk_fpa_numeral_int), [`Context.mk_fpa_numeral_int_uint`](#context-mk_fpa_numeral_int_uint), [`Context.mk_fpa_numeral_int64_uint64`](#context-mk_fpa_numeral_int64_uint64), [`Context.mk_numeral`](#context-mk_numeral)
+
+**C API:** [`Z3_mk_fpa_fp`](c-api.md#z3_mk_fpa_fp) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_geq` { #context-mk_fpa_geq .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_geq(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Floating-point greater than or equal.
+
+`t1` and `t2` must have the same FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t1` — term of FloatingPoint sort
+- `t2` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_eq`](#context-mk_fpa_eq), [`Context.mk_fpa_gt`](#context-mk_fpa_gt), [`Context.mk_fpa_leq`](#context-mk_fpa_leq), [`Context.mk_fpa_lt`](#context-mk_fpa_lt)
+
+**C API:** [`Z3_mk_fpa_geq`](c-api.md#z3_mk_fpa_geq) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_gt` { #context-mk_fpa_gt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_gt(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Floating-point greater than.
+
+`t1` and `t2` must have the same FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t1` — term of FloatingPoint sort
+- `t2` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_eq`](#context-mk_fpa_eq), [`Context.mk_fpa_geq`](#context-mk_fpa_geq), [`Context.mk_fpa_leq`](#context-mk_fpa_leq), [`Context.mk_fpa_lt`](#context-mk_fpa_lt)
+
+**C API:** [`Z3_mk_fpa_gt`](c-api.md#z3_mk_fpa_gt) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_inf` { #context-mk_fpa_inf .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_inf(self, s: Sort, negative: Bool) raises -> Ast
+```
+
+</div>
+
+Create a floating-point infinity of sort `s`.
+
+When `negative` is `true`, -oo will be generated instead of +oo.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `s` — target sort
+- `negative` — indicates whether the result should be negative
+
+**See also:** [`Context.mk_fpa_is_infinite`](#context-mk_fpa_is_infinite), [`Context.mk_fpa_nan`](#context-mk_fpa_nan), [`Context.mk_fpa_zero`](#context-mk_fpa_zero)
+
+**C API:** [`Z3_mk_fpa_inf`](c-api.md#z3_mk_fpa_inf) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_is_infinite` { #context-mk_fpa_is_infinite .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_is_infinite(self, t: Ast) raises -> Ast
+```
+
+</div>
+
+Predicate indicating whether `t` is a floating-point number representing +oo or -oo.
+
+`t` must have FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_inf`](#context-mk_fpa_inf), [`Context.mk_fpa_is_nan`](#context-mk_fpa_is_nan), [`Context.mk_fpa_is_normal`](#context-mk_fpa_is_normal), [`Context.mk_fpa_is_subnormal`](#context-mk_fpa_is_subnormal), [`Context.mk_fpa_is_zero`](#context-mk_fpa_is_zero)
+
+**C API:** [`Z3_mk_fpa_is_infinite`](c-api.md#z3_mk_fpa_is_infinite) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_is_nan` { #context-mk_fpa_is_nan .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_is_nan(self, t: Ast) raises -> Ast
+```
+
+</div>
+
+Predicate indicating whether `t` is a NaN.
+
+`t` must have FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_is_infinite`](#context-mk_fpa_is_infinite), [`Context.mk_fpa_is_normal`](#context-mk_fpa_is_normal), [`Context.mk_fpa_is_subnormal`](#context-mk_fpa_is_subnormal), [`Context.mk_fpa_is_zero`](#context-mk_fpa_is_zero), [`Context.mk_fpa_nan`](#context-mk_fpa_nan)
+
+**C API:** [`Z3_mk_fpa_is_nan`](c-api.md#z3_mk_fpa_is_nan) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_is_negative` { #context-mk_fpa_is_negative .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_is_negative(self, t: Ast) raises -> Ast
+```
+
+</div>
+
+Predicate indicating whether `t` is a negative floating-point number.
+
+`t` must have FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_abs`](#context-mk_fpa_abs), [`Context.mk_fpa_is_positive`](#context-mk_fpa_is_positive), [`Context.mk_fpa_neg`](#context-mk_fpa_neg)
+
+**C API:** [`Z3_mk_fpa_is_negative`](c-api.md#z3_mk_fpa_is_negative) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_is_normal` { #context-mk_fpa_is_normal .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_is_normal(self, t: Ast) raises -> Ast
+```
+
+</div>
+
+Predicate indicating whether `t` is a normal floating-point number.
+
+`t` must have FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_is_infinite`](#context-mk_fpa_is_infinite), [`Context.mk_fpa_is_nan`](#context-mk_fpa_is_nan), [`Context.mk_fpa_is_subnormal`](#context-mk_fpa_is_subnormal), [`Context.mk_fpa_is_zero`](#context-mk_fpa_is_zero)
+
+**C API:** [`Z3_mk_fpa_is_normal`](c-api.md#z3_mk_fpa_is_normal) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_is_positive` { #context-mk_fpa_is_positive .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_is_positive(self, t: Ast) raises -> Ast
+```
+
+</div>
+
+Predicate indicating whether `t` is a positive floating-point number.
+
+`t` must have FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_abs`](#context-mk_fpa_abs), [`Context.mk_fpa_is_negative`](#context-mk_fpa_is_negative), [`Context.mk_fpa_neg`](#context-mk_fpa_neg)
+
+**C API:** [`Z3_mk_fpa_is_positive`](c-api.md#z3_mk_fpa_is_positive) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_is_subnormal` { #context-mk_fpa_is_subnormal .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_is_subnormal(self, t: Ast) raises -> Ast
+```
+
+</div>
+
+Predicate indicating whether `t` is a subnormal floating-point number.
+
+`t` must have FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_is_infinite`](#context-mk_fpa_is_infinite), [`Context.mk_fpa_is_nan`](#context-mk_fpa_is_nan), [`Context.mk_fpa_is_normal`](#context-mk_fpa_is_normal), [`Context.mk_fpa_is_zero`](#context-mk_fpa_is_zero)
+
+**C API:** [`Z3_mk_fpa_is_subnormal`](c-api.md#z3_mk_fpa_is_subnormal) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_is_zero` { #context-mk_fpa_is_zero .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_is_zero(self, t: Ast) raises -> Ast
+```
+
+</div>
+
+Predicate indicating whether `t` is a floating-point number with zero value, i.e., +zero or -zero.
+
+`t` must have FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_is_infinite`](#context-mk_fpa_is_infinite), [`Context.mk_fpa_is_nan`](#context-mk_fpa_is_nan), [`Context.mk_fpa_is_normal`](#context-mk_fpa_is_normal), [`Context.mk_fpa_is_subnormal`](#context-mk_fpa_is_subnormal), [`Context.mk_fpa_zero`](#context-mk_fpa_zero)
+
+**C API:** [`Z3_mk_fpa_is_zero`](c-api.md#z3_mk_fpa_is_zero) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_leq` { #context-mk_fpa_leq .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_leq(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Floating-point less than or equal.
+
+`t1` and `t2` must have the same FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t1` — term of FloatingPoint sort
+- `t2` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_eq`](#context-mk_fpa_eq), [`Context.mk_fpa_geq`](#context-mk_fpa_geq), [`Context.mk_fpa_gt`](#context-mk_fpa_gt), [`Context.mk_fpa_lt`](#context-mk_fpa_lt)
+
+**C API:** [`Z3_mk_fpa_leq`](c-api.md#z3_mk_fpa_leq) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_lt` { #context-mk_fpa_lt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_lt(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Floating-point less than.
+
+`t1` and `t2` must have the same FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t1` — term of FloatingPoint sort
+- `t2` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_eq`](#context-mk_fpa_eq), [`Context.mk_fpa_geq`](#context-mk_fpa_geq), [`Context.mk_fpa_gt`](#context-mk_fpa_gt), [`Context.mk_fpa_leq`](#context-mk_fpa_leq)
+
+**C API:** [`Z3_mk_fpa_lt`](c-api.md#z3_mk_fpa_lt) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_max` { #context-mk_fpa_max .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_max(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Maximum of floating-point numbers.
+
+`t1`, `t2` must have the same FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t1` — term of FloatingPoint sort
+- `t2` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_min`](#context-mk_fpa_min)
+
+**C API:** [`Z3_mk_fpa_max`](c-api.md#z3_mk_fpa_max) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_min` { #context-mk_fpa_min .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_min(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Minimum of floating-point numbers.
+
+`t1`, `t2` must have the same FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t1` — term of FloatingPoint sort
+- `t2` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_max`](#context-mk_fpa_max)
+
+**C API:** [`Z3_mk_fpa_min`](c-api.md#z3_mk_fpa_min) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_mul` { #context-mk_fpa_mul .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_mul(self, rm: Ast, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Floating-point multiplication
+
+`rm` must be of RoundingMode sort, `t1` and `t2` must have the same FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `rm` — term of RoundingMode sort
+- `t1` — term of FloatingPoint sort
+- `t2` — term of FloatingPoint sort
+
+**C API:** [`Z3_mk_fpa_mul`](c-api.md#z3_mk_fpa_mul) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_nan` { #context-mk_fpa_nan .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_nan(self, s: Sort) raises -> Ast
+```
+
+</div>
+
+Create a floating-point NaN of sort `s`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `s` — target sort
+
+**See also:** [`Context.mk_fpa_inf`](#context-mk_fpa_inf), [`Context.mk_fpa_is_nan`](#context-mk_fpa_is_nan), [`Context.mk_fpa_zero`](#context-mk_fpa_zero)
+
+**C API:** [`Z3_mk_fpa_nan`](c-api.md#z3_mk_fpa_nan) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_neg` { #context-mk_fpa_neg .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_neg(self, t: Ast) raises -> Ast
+```
+
+</div>
+
+Floating-point negation
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — term of FloatingPoint sort
+
+**See also:** [`Context.mk_fpa_abs`](#context-mk_fpa_abs), [`Context.mk_fpa_is_negative`](#context-mk_fpa_is_negative), [`Context.mk_fpa_is_positive`](#context-mk_fpa_is_positive)
+
+**C API:** [`Z3_mk_fpa_neg`](c-api.md#z3_mk_fpa_neg) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_numeral_double` { #context-mk_fpa_numeral_double .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_numeral_double(self, v: Float64, ty: Sort) raises -> Ast
+```
+
+</div>
+
+Create a numeral of FloatingPoint sort from a double.
+
+This function is used to create numerals that fit in a double value. It is slightly faster than `Z3_mk_numeral` since it is not necessary to parse a string.
+
+`ty` must be a FloatingPoint sort
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `v` — value
+- `ty` — sort
+
+**See also:** [`Context.mk_fpa_fp`](#context-mk_fpa_fp), [`Context.mk_fpa_numeral_float`](#context-mk_fpa_numeral_float), [`Context.mk_fpa_numeral_int`](#context-mk_fpa_numeral_int), [`Context.mk_fpa_numeral_int_uint`](#context-mk_fpa_numeral_int_uint), [`Context.mk_fpa_numeral_int64_uint64`](#context-mk_fpa_numeral_int64_uint64), [`Context.mk_numeral`](#context-mk_numeral)
+
+**C API:** [`Z3_mk_fpa_numeral_double`](c-api.md#z3_mk_fpa_numeral_double) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_numeral_float` { #context-mk_fpa_numeral_float .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_numeral_float(self, v: Float32, ty: Sort) raises -> Ast
+```
+
+</div>
+
+Create a numeral of FloatingPoint sort from a float.
+
+This function is used to create numerals that fit in a float value. It is slightly faster than `Z3_mk_numeral` since it is not necessary to parse a string.
+
+`ty` must be a FloatingPoint sort
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `v` — value
+- `ty` — sort
+
+**See also:** [`Context.mk_fpa_fp`](#context-mk_fpa_fp), [`Context.mk_fpa_numeral_double`](#context-mk_fpa_numeral_double), [`Context.mk_fpa_numeral_int`](#context-mk_fpa_numeral_int), [`Context.mk_fpa_numeral_int_uint`](#context-mk_fpa_numeral_int_uint), [`Context.mk_fpa_numeral_int64_uint64`](#context-mk_fpa_numeral_int64_uint64), [`Context.mk_numeral`](#context-mk_numeral)
+
+**C API:** [`Z3_mk_fpa_numeral_float`](c-api.md#z3_mk_fpa_numeral_float) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_numeral_int` { #context-mk_fpa_numeral_int .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_numeral_int(self, v: Int32, ty: Sort) raises -> Ast
+```
+
+</div>
+
+Create a numeral of FloatingPoint sort from a signed integer.
+
+`ty` must be a FloatingPoint sort
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `v` — value
+- `ty` — result sort
+
+**See also:** [`Context.mk_fpa_fp`](#context-mk_fpa_fp), [`Context.mk_fpa_numeral_double`](#context-mk_fpa_numeral_double), [`Context.mk_fpa_numeral_float`](#context-mk_fpa_numeral_float), [`Context.mk_fpa_numeral_int_uint`](#context-mk_fpa_numeral_int_uint), [`Context.mk_fpa_numeral_int64_uint64`](#context-mk_fpa_numeral_int64_uint64), [`Context.mk_numeral`](#context-mk_numeral)
+
+**C API:** [`Z3_mk_fpa_numeral_int`](c-api.md#z3_mk_fpa_numeral_int) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_numeral_int64_uint64` { #context-mk_fpa_numeral_int64_uint64 .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_numeral_int64_uint64(self, sgn: Bool, exp: Int64, sig: UInt64, ty: Sort) raises -> Ast
+```
+
+</div>
+
+Create a numeral of FloatingPoint sort from a sign bit and two 64-bit integers.
+
+`ty` must be a FloatingPoint sort
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `sgn` — sign bit (true == negative)
+- `sig` — significand
+- `exp` — exponent
+- `ty` — result sort
+
+**See also:** [`Context.mk_fpa_fp`](#context-mk_fpa_fp), [`Context.mk_fpa_numeral_double`](#context-mk_fpa_numeral_double), [`Context.mk_fpa_numeral_float`](#context-mk_fpa_numeral_float), [`Context.mk_fpa_numeral_int`](#context-mk_fpa_numeral_int), [`Context.mk_fpa_numeral_int_uint`](#context-mk_fpa_numeral_int_uint), [`Context.mk_numeral`](#context-mk_numeral)
+
+**C API:** [`Z3_mk_fpa_numeral_int64_uint64`](c-api.md#z3_mk_fpa_numeral_int64_uint64) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_numeral_int_uint` { #context-mk_fpa_numeral_int_uint .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_numeral_int_uint(self, sgn: Bool, exp: Int32, sig: UInt32, ty: Sort) raises -> Ast
+```
+
+</div>
+
+Create a numeral of FloatingPoint sort from a sign bit and two integers.
+
+`ty` must be a FloatingPoint sort
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `sgn` — sign bit (true == negative)
+- `sig` — significand
+- `exp` — exponent
+- `ty` — result sort
+
+**See also:** [`Context.mk_fpa_fp`](#context-mk_fpa_fp), [`Context.mk_fpa_numeral_double`](#context-mk_fpa_numeral_double), [`Context.mk_fpa_numeral_float`](#context-mk_fpa_numeral_float), [`Context.mk_fpa_numeral_int`](#context-mk_fpa_numeral_int), [`Context.mk_fpa_numeral_int64_uint64`](#context-mk_fpa_numeral_int64_uint64), [`Context.mk_numeral`](#context-mk_numeral)
+
+**C API:** [`Z3_mk_fpa_numeral_int_uint`](c-api.md#z3_mk_fpa_numeral_int_uint) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_rem` { #context-mk_fpa_rem .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_rem(self, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Floating-point remainder
+
+`t1` and `t2` must have the same FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t1` — term of FloatingPoint sort
+- `t2` — term of FloatingPoint sort
+
+**C API:** [`Z3_mk_fpa_rem`](c-api.md#z3_mk_fpa_rem) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_rna` { #context-mk_fpa_rna .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_rna(self) raises -> Ast
+```
+
+</div>
+
+Create a numeral of RoundingMode sort which represents the NearestTiesToAway rounding mode.
+
+This is the same as `Z3_mk_fpa_round_nearest_ties_to_away`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_rounding_mode_sort`](#context-mk_fpa_rounding_mode_sort), [`Context.mk_fpa_rne`](#context-mk_fpa_rne), [`Context.mk_fpa_rtn`](#context-mk_fpa_rtn), [`Context.mk_fpa_rtp`](#context-mk_fpa_rtp), [`Context.mk_fpa_rtz`](#context-mk_fpa_rtz)
+
+**C API:** [`Z3_mk_fpa_rna`](c-api.md#z3_mk_fpa_rna) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_rne` { #context-mk_fpa_rne .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_rne(self) raises -> Ast
+```
+
+</div>
+
+Create a numeral of RoundingMode sort which represents the NearestTiesToEven rounding mode.
+
+This is the same as `Z3_mk_fpa_round_nearest_ties_to_even`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_rounding_mode_sort`](#context-mk_fpa_rounding_mode_sort), [`Context.mk_fpa_rna`](#context-mk_fpa_rna), [`Context.mk_fpa_rtn`](#context-mk_fpa_rtn), [`Context.mk_fpa_rtp`](#context-mk_fpa_rtp), [`Context.mk_fpa_rtz`](#context-mk_fpa_rtz)
+
+**C API:** [`Z3_mk_fpa_rne`](c-api.md#z3_mk_fpa_rne) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_round_nearest_ties_to_away` { #context-mk_fpa_round_nearest_ties_to_away .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_round_nearest_ties_to_away(self) raises -> Ast
+```
+
+</div>
+
+Create a numeral of RoundingMode sort which represents the NearestTiesToAway rounding mode.
+
+This is the same as `Z3_mk_fpa_rna`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_rounding_mode_sort`](#context-mk_fpa_rounding_mode_sort), [`Context.mk_fpa_round_nearest_ties_to_even`](#context-mk_fpa_round_nearest_ties_to_even), [`Context.mk_fpa_round_toward_negative`](#context-mk_fpa_round_toward_negative), [`Context.mk_fpa_round_toward_positive`](#context-mk_fpa_round_toward_positive), [`Context.mk_fpa_round_toward_zero`](#context-mk_fpa_round_toward_zero)
+
+**C API:** [`Z3_mk_fpa_round_nearest_ties_to_away`](c-api.md#z3_mk_fpa_round_nearest_ties_to_away) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_round_nearest_ties_to_even` { #context-mk_fpa_round_nearest_ties_to_even .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_round_nearest_ties_to_even(self) raises -> Ast
+```
+
+</div>
+
+Create a numeral of RoundingMode sort which represents the NearestTiesToEven rounding mode.
+
+This is the same as `Z3_mk_fpa_rne`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_rounding_mode_sort`](#context-mk_fpa_rounding_mode_sort), [`Context.mk_fpa_round_nearest_ties_to_away`](#context-mk_fpa_round_nearest_ties_to_away), [`Context.mk_fpa_round_toward_negative`](#context-mk_fpa_round_toward_negative), [`Context.mk_fpa_round_toward_positive`](#context-mk_fpa_round_toward_positive), [`Context.mk_fpa_round_toward_zero`](#context-mk_fpa_round_toward_zero)
+
+**C API:** [`Z3_mk_fpa_round_nearest_ties_to_even`](c-api.md#z3_mk_fpa_round_nearest_ties_to_even) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_round_to_integral` { #context-mk_fpa_round_to_integral .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_round_to_integral(self, rm: Ast, t: Ast) raises -> Ast
+```
+
+</div>
+
+Floating-point roundToIntegral. Rounds a floating-point number to the closest integer, again represented as a floating-point number.
+
+`t` must be of FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `rm` — term of RoundingMode sort
+- `t` — term of FloatingPoint sort
+
+**C API:** [`Z3_mk_fpa_round_to_integral`](c-api.md#z3_mk_fpa_round_to_integral) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_round_toward_negative` { #context-mk_fpa_round_toward_negative .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_round_toward_negative(self) raises -> Ast
+```
+
+</div>
+
+Create a numeral of RoundingMode sort which represents the TowardNegative rounding mode.
+
+This is the same as `Z3_mk_fpa_rtn`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_rounding_mode_sort`](#context-mk_fpa_rounding_mode_sort), [`Context.mk_fpa_round_nearest_ties_to_away`](#context-mk_fpa_round_nearest_ties_to_away), [`Context.mk_fpa_round_nearest_ties_to_even`](#context-mk_fpa_round_nearest_ties_to_even), [`Context.mk_fpa_round_toward_positive`](#context-mk_fpa_round_toward_positive), [`Context.mk_fpa_round_toward_zero`](#context-mk_fpa_round_toward_zero)
+
+**C API:** [`Z3_mk_fpa_round_toward_negative`](c-api.md#z3_mk_fpa_round_toward_negative) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_round_toward_positive` { #context-mk_fpa_round_toward_positive .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_round_toward_positive(self) raises -> Ast
+```
+
+</div>
+
+Create a numeral of RoundingMode sort which represents the TowardPositive rounding mode.
+
+This is the same as `Z3_mk_fpa_rtp`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_rounding_mode_sort`](#context-mk_fpa_rounding_mode_sort), [`Context.mk_fpa_round_nearest_ties_to_away`](#context-mk_fpa_round_nearest_ties_to_away), [`Context.mk_fpa_round_nearest_ties_to_even`](#context-mk_fpa_round_nearest_ties_to_even), [`Context.mk_fpa_round_toward_negative`](#context-mk_fpa_round_toward_negative), [`Context.mk_fpa_round_toward_zero`](#context-mk_fpa_round_toward_zero)
+
+**C API:** [`Z3_mk_fpa_round_toward_positive`](c-api.md#z3_mk_fpa_round_toward_positive) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_round_toward_zero` { #context-mk_fpa_round_toward_zero .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_round_toward_zero(self) raises -> Ast
+```
+
+</div>
+
+Create a numeral of RoundingMode sort which represents the TowardZero rounding mode.
+
+This is the same as `Z3_mk_fpa_rtz`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_rounding_mode_sort`](#context-mk_fpa_rounding_mode_sort), [`Context.mk_fpa_round_nearest_ties_to_away`](#context-mk_fpa_round_nearest_ties_to_away), [`Context.mk_fpa_round_nearest_ties_to_even`](#context-mk_fpa_round_nearest_ties_to_even), [`Context.mk_fpa_round_toward_negative`](#context-mk_fpa_round_toward_negative), [`Context.mk_fpa_round_toward_positive`](#context-mk_fpa_round_toward_positive)
+
+**C API:** [`Z3_mk_fpa_round_toward_zero`](c-api.md#z3_mk_fpa_round_toward_zero) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_rounding_mode_sort` { #context-mk_fpa_rounding_mode_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_rounding_mode_sort(self) raises -> Sort
+```
+
+</div>
+
+Create the RoundingMode sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_round_nearest_ties_to_away`](#context-mk_fpa_round_nearest_ties_to_away), [`Context.mk_fpa_rna`](#context-mk_fpa_rna), [`Context.mk_fpa_round_nearest_ties_to_even`](#context-mk_fpa_round_nearest_ties_to_even), [`Context.mk_fpa_rne`](#context-mk_fpa_rne), [`Context.mk_fpa_round_toward_negative`](#context-mk_fpa_round_toward_negative), [`Context.mk_fpa_rtn`](#context-mk_fpa_rtn), [`Context.mk_fpa_round_toward_positive`](#context-mk_fpa_round_toward_positive), [`Context.mk_fpa_rtp`](#context-mk_fpa_rtp), [`Context.mk_fpa_round_toward_zero`](#context-mk_fpa_round_toward_zero), [`Context.mk_fpa_rtz`](#context-mk_fpa_rtz)
+
+**C API:** [`Z3_mk_fpa_rounding_mode_sort`](c-api.md#z3_mk_fpa_rounding_mode_sort) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_rtn` { #context-mk_fpa_rtn .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_rtn(self) raises -> Ast
+```
+
+</div>
+
+Create a numeral of RoundingMode sort which represents the TowardNegative rounding mode.
+
+This is the same as `Z3_mk_fpa_round_toward_negative`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_rounding_mode_sort`](#context-mk_fpa_rounding_mode_sort), [`Context.mk_fpa_rna`](#context-mk_fpa_rna), [`Context.mk_fpa_rne`](#context-mk_fpa_rne), [`Context.mk_fpa_rtp`](#context-mk_fpa_rtp), [`Context.mk_fpa_rtz`](#context-mk_fpa_rtz)
+
+**C API:** [`Z3_mk_fpa_rtn`](c-api.md#z3_mk_fpa_rtn) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_rtp` { #context-mk_fpa_rtp .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_rtp(self) raises -> Ast
+```
+
+</div>
+
+Create a numeral of RoundingMode sort which represents the TowardPositive rounding mode.
+
+This is the same as `Z3_mk_fpa_round_toward_positive`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_rounding_mode_sort`](#context-mk_fpa_rounding_mode_sort), [`Context.mk_fpa_rna`](#context-mk_fpa_rna), [`Context.mk_fpa_rne`](#context-mk_fpa_rne), [`Context.mk_fpa_rtn`](#context-mk_fpa_rtn), [`Context.mk_fpa_rtz`](#context-mk_fpa_rtz)
+
+**C API:** [`Z3_mk_fpa_rtp`](c-api.md#z3_mk_fpa_rtp) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_rtz` { #context-mk_fpa_rtz .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_rtz(self) raises -> Ast
+```
+
+</div>
+
+Create a numeral of RoundingMode sort which represents the TowardZero rounding mode.
+
+This is the same as `Z3_mk_fpa_round_toward_zero`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_rounding_mode_sort`](#context-mk_fpa_rounding_mode_sort), [`Context.mk_fpa_rna`](#context-mk_fpa_rna), [`Context.mk_fpa_rne`](#context-mk_fpa_rne), [`Context.mk_fpa_rtn`](#context-mk_fpa_rtn), [`Context.mk_fpa_rtp`](#context-mk_fpa_rtp)
+
+**C API:** [`Z3_mk_fpa_rtz`](c-api.md#z3_mk_fpa_rtz) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_sort` { #context-mk_fpa_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_sort(self, ebits: UInt32, sbits: UInt32) raises -> Sort
+```
+
+</div>
+
+Create a FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `ebits` — number of exponent bits
+- `sbits` — number of significand bits
+
+**Note:** `ebits` must be larger than 1 and `sbits` must be larger than 2.
+
+**See also:** [`Context.mk_fpa_sort_half`](#context-mk_fpa_sort_half), [`Context.mk_fpa_sort_16`](#context-mk_fpa_sort_16), [`Context.mk_fpa_sort_single`](#context-mk_fpa_sort_single), [`Context.mk_fpa_sort_32`](#context-mk_fpa_sort_32), [`Context.mk_fpa_sort_double`](#context-mk_fpa_sort_double), [`Context.mk_fpa_sort_64`](#context-mk_fpa_sort_64), [`Context.mk_fpa_sort_quadruple`](#context-mk_fpa_sort_quadruple), [`Context.mk_fpa_sort_128`](#context-mk_fpa_sort_128)
+
+**C API:** [`Z3_mk_fpa_sort`](c-api.md#z3_mk_fpa_sort) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_sort_128` { #context-mk_fpa_sort_128 .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_sort_128(self) raises -> Sort
+```
+
+</div>
+
+Create the quadruple-precision (128-bit) FloatingPoint sort.
+
+This is the same as `Z3_mk_fpa_sort_quadruple`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_sort`](#context-mk_fpa_sort), [`Context.mk_fpa_sort_16`](#context-mk_fpa_sort_16), [`Context.mk_fpa_sort_32`](#context-mk_fpa_sort_32), [`Context.mk_fpa_sort_64`](#context-mk_fpa_sort_64)
+
+**C API:** [`Z3_mk_fpa_sort_128`](c-api.md#z3_mk_fpa_sort_128) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_sort_16` { #context-mk_fpa_sort_16 .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_sort_16(self) raises -> Sort
+```
+
+</div>
+
+Create the half-precision (16-bit) FloatingPoint sort.
+
+This is the same as `Z3_mk_fpa_sort_half`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_sort`](#context-mk_fpa_sort), [`Context.mk_fpa_sort_32`](#context-mk_fpa_sort_32), [`Context.mk_fpa_sort_64`](#context-mk_fpa_sort_64), [`Context.mk_fpa_sort_128`](#context-mk_fpa_sort_128)
+
+**C API:** [`Z3_mk_fpa_sort_16`](c-api.md#z3_mk_fpa_sort_16) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_sort_32` { #context-mk_fpa_sort_32 .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_sort_32(self) raises -> Sort
+```
+
+</div>
+
+Create the single-precision (32-bit) FloatingPoint sort.
+
+This is the same as `Z3_mk_fpa_sort_single`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_sort`](#context-mk_fpa_sort), [`Context.mk_fpa_sort_16`](#context-mk_fpa_sort_16), [`Context.mk_fpa_sort_64`](#context-mk_fpa_sort_64), [`Context.mk_fpa_sort_128`](#context-mk_fpa_sort_128)
+
+**C API:** [`Z3_mk_fpa_sort_32`](c-api.md#z3_mk_fpa_sort_32) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_sort_64` { #context-mk_fpa_sort_64 .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_sort_64(self) raises -> Sort
+```
+
+</div>
+
+Create the double-precision (64-bit) FloatingPoint sort.
+
+This is the same as `Z3_mk_fpa_sort_double`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_sort`](#context-mk_fpa_sort), [`Context.mk_fpa_sort_16`](#context-mk_fpa_sort_16), [`Context.mk_fpa_sort_32`](#context-mk_fpa_sort_32), [`Context.mk_fpa_sort_128`](#context-mk_fpa_sort_128)
+
+**C API:** [`Z3_mk_fpa_sort_64`](c-api.md#z3_mk_fpa_sort_64) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_sort_double` { #context-mk_fpa_sort_double .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_sort_double(self) raises -> Sort
+```
+
+</div>
+
+Create the double-precision (64-bit) FloatingPoint sort.
+
+This is the same as `Z3_mk_fpa_sort_64`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_sort`](#context-mk_fpa_sort), [`Context.mk_fpa_sort_half`](#context-mk_fpa_sort_half), [`Context.mk_fpa_sort_single`](#context-mk_fpa_sort_single), [`Context.mk_fpa_sort_quadruple`](#context-mk_fpa_sort_quadruple)
+
+**C API:** [`Z3_mk_fpa_sort_double`](c-api.md#z3_mk_fpa_sort_double) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_sort_half` { #context-mk_fpa_sort_half .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_sort_half(self) raises -> Sort
+```
+
+</div>
+
+Create the half-precision (16-bit) FloatingPoint sort.
+
+This is the same as `Z3_mk_fpa_sort_16`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_sort`](#context-mk_fpa_sort), [`Context.mk_fpa_sort_single`](#context-mk_fpa_sort_single), [`Context.mk_fpa_sort_double`](#context-mk_fpa_sort_double), [`Context.mk_fpa_sort_quadruple`](#context-mk_fpa_sort_quadruple)
+
+**C API:** [`Z3_mk_fpa_sort_half`](c-api.md#z3_mk_fpa_sort_half) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_sort_quadruple` { #context-mk_fpa_sort_quadruple .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_sort_quadruple(self) raises -> Sort
+```
+
+</div>
+
+Create the quadruple-precision (128-bit) FloatingPoint sort.
+
+This is the same as `Z3_mk_fpa_sort_128`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+
+**See also:** [`Context.mk_fpa_sort`](#context-mk_fpa_sort), [`Context.mk_fpa_sort_half`](#context-mk_fpa_sort_half), [`Context.mk_fpa_sort_single`](#context-mk_fpa_sort_single), [`Context.mk_fpa_sort_double`](#context-mk_fpa_sort_double)
+
+**C API:** [`Z3_mk_fpa_sort_quadruple`](c-api.md#z3_mk_fpa_sort_quadruple) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_sort_single` { #context-mk_fpa_sort_single .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_sort_single(self) raises -> Sort
+```
+
+</div>
+
+Create the single-precision (32-bit) FloatingPoint sort.
+
+This is the same as `Z3_mk_fpa_sort_32`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+
+**See also:** [`Context.mk_fpa_sort`](#context-mk_fpa_sort), [`Context.mk_fpa_sort_half`](#context-mk_fpa_sort_half), [`Context.mk_fpa_sort_double`](#context-mk_fpa_sort_double), [`Context.mk_fpa_sort_quadruple`](#context-mk_fpa_sort_quadruple)
+
+**C API:** [`Z3_mk_fpa_sort_single`](c-api.md#z3_mk_fpa_sort_single) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_sqrt` { #context-mk_fpa_sqrt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_sqrt(self, rm: Ast, t: Ast) raises -> Ast
+```
+
+</div>
+
+Floating-point square root
+
+`rm` must be of RoundingMode sort, `t` must have FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `rm` — term of RoundingMode sort
+- `t` — term of FloatingPoint sort
+
+**C API:** [`Z3_mk_fpa_sqrt`](c-api.md#z3_mk_fpa_sqrt) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_sub` { #context-mk_fpa_sub .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_sub(self, rm: Ast, t1: Ast, t2: Ast) raises -> Ast
+```
+
+</div>
+
+Floating-point subtraction
+
+`rm` must be of RoundingMode sort, `t1` and `t2` must have the same FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `rm` — term of RoundingMode sort
+- `t1` — term of FloatingPoint sort
+- `t2` — term of FloatingPoint sort
+
+**C API:** [`Z3_mk_fpa_sub`](c-api.md#z3_mk_fpa_sub) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_to_fp_bv` { #context-mk_fpa_to_fp_bv .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_to_fp_bv(self, bv: Ast, s: Sort) raises -> Ast
+```
+
+</div>
+
+Conversion of a single IEEE 754-2008 bit-vector into a floating-point number.
+
+Produces a term that represents the conversion of a bit-vector term `bv` to a floating-point term of sort `s`.
+
+`s` must be a FloatingPoint sort, `t` must be of bit-vector sort, and the bit-vector size of `bv` must be equal to `ebits+sbits` of `s`. The format of the bit-vector is as defined by the IEEE 754-2008 interchange format.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `bv` — a bit-vector term
+- `s` — floating-point sort
+
+**C API:** [`Z3_mk_fpa_to_fp_bv`](c-api.md#z3_mk_fpa_to_fp_bv) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_to_fp_float` { #context-mk_fpa_to_fp_float .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_to_fp_float(self, rm: Ast, t: Ast, s: Sort) raises -> Ast
+```
+
+</div>
+
+Conversion of a FloatingPoint term into another term of different FloatingPoint sort.
+
+Produces a term that represents the conversion of a floating-point term `t` to a floating-point term of sort `s`. If necessary, the result will be rounded according to rounding mode `rm`.
+
+`s` must be a FloatingPoint sort, `rm` must be of RoundingMode sort, `t` must be of floating-point sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `rm` — term of RoundingMode sort
+- `t` — term of FloatingPoint sort
+- `s` — floating-point sort
+
+**C API:** [`Z3_mk_fpa_to_fp_float`](c-api.md#z3_mk_fpa_to_fp_float) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_to_fp_real` { #context-mk_fpa_to_fp_real .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_to_fp_real(self, rm: Ast, t: Ast, s: Sort) raises -> Ast
+```
+
+</div>
+
+Conversion of a term of real sort into a term of FloatingPoint sort.
+
+Produces a term that represents the conversion of term `t` of real sort into a floating-point term of sort `s`. If necessary, the result will be rounded according to rounding mode `rm`.
+
+`s` must be a FloatingPoint sort, `rm` must be of RoundingMode sort, `t` must be of real sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `rm` — term of RoundingMode sort
+- `t` — term of Real sort
+- `s` — floating-point sort
+
+**C API:** [`Z3_mk_fpa_to_fp_real`](c-api.md#z3_mk_fpa_to_fp_real) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_to_fp_signed` { #context-mk_fpa_to_fp_signed .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_to_fp_signed(self, rm: Ast, t: Ast, s: Sort) raises -> Ast
+```
+
+</div>
+
+Conversion of a 2's complement signed bit-vector term into a term of FloatingPoint sort.
+
+Produces a term that represents the conversion of the bit-vector term `t` into a floating-point term of sort `s`. The bit-vector `t` is taken to be in signed 2's complement format. If necessary, the result will be rounded according to rounding mode `rm`.
+
+`s` must be a FloatingPoint sort, `rm` must be of RoundingMode sort, `t` must be of bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `rm` — term of RoundingMode sort
+- `t` — term of bit-vector sort
+- `s` — floating-point sort
+
+**C API:** [`Z3_mk_fpa_to_fp_signed`](c-api.md#z3_mk_fpa_to_fp_signed) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_to_fp_unsigned` { #context-mk_fpa_to_fp_unsigned .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_to_fp_unsigned(self, rm: Ast, t: Ast, s: Sort) raises -> Ast
+```
+
+</div>
+
+Conversion of a 2's complement unsigned bit-vector term into a term of FloatingPoint sort.
+
+Produces a term that represents the conversion of the bit-vector term `t` into a floating-point term of sort `s`. The bit-vector `t` is taken to be in unsigned 2's complement format. If necessary, the result will be rounded according to rounding mode `rm`.
+
+`s` must be a FloatingPoint sort, `rm` must be of RoundingMode sort, `t` must be of bit-vector sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `rm` — term of RoundingMode sort
+- `t` — term of bit-vector sort
+- `s` — floating-point sort
+
+**C API:** [`Z3_mk_fpa_to_fp_unsigned`](c-api.md#z3_mk_fpa_to_fp_unsigned) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_to_real` { #context-mk_fpa_to_real .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_to_real(self, t: Ast) raises -> Ast
+```
+
+</div>
+
+Conversion of a floating-point term into a real-numbered term.
+
+Produces a term that represents the conversion of the floating-point term `t` into a real number. Note that this type of conversion will often result in non-linear constraints over real terms.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — term of FloatingPoint sort
+
+**C API:** [`Z3_mk_fpa_to_real`](c-api.md#z3_mk_fpa_to_real) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_to_sbv` { #context-mk_fpa_to_sbv .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_to_sbv(self, rm: Ast, t: Ast, sz: UInt32) raises -> Ast
+```
+
+</div>
+
+Conversion of a floating-point term into a signed bit-vector.
+
+Produces a term that represents the conversion of the floating-point term `t` into a bit-vector term of size `sz` in signed 2's complement format. If necessary, the result will be rounded according to rounding mode `rm`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `rm` — term of RoundingMode sort
+- `t` — term of FloatingPoint sort
+- `sz` — size of the resulting bit-vector
+
+**C API:** [`Z3_mk_fpa_to_sbv`](c-api.md#z3_mk_fpa_to_sbv) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_to_ubv` { #context-mk_fpa_to_ubv .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_to_ubv(self, rm: Ast, t: Ast, sz: UInt32) raises -> Ast
+```
+
+</div>
+
+Conversion of a floating-point term into an unsigned bit-vector.
+
+Produces a term that represents the conversion of the floating-point term `t` into a bit-vector term of size `sz` in unsigned 2's complement format. If necessary, the result will be rounded according to rounding mode `rm`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `rm` — term of RoundingMode sort
+- `t` — term of FloatingPoint sort
+- `sz` — size of the resulting bit-vector
+
+**C API:** [`Z3_mk_fpa_to_ubv`](c-api.md#z3_mk_fpa_to_ubv) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_zero` { #context-mk_fpa_zero .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_zero(self, s: Sort, negative: Bool) raises -> Ast
+```
+
+</div>
+
+Create a floating-point zero of sort `s`.
+
+When `negative` is `true`, -zero will be generated instead of +zero.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `s` — target sort
+- `negative` — indicates whether the result should be negative
+
+**See also:** [`Context.mk_fpa_inf`](#context-mk_fpa_inf), [`Context.mk_fpa_is_zero`](#context-mk_fpa_is_zero), [`Context.mk_fpa_nan`](#context-mk_fpa_nan)
+
+**C API:** [`Z3_mk_fpa_zero`](c-api.md#z3_mk_fpa_zero) (`z3_fpa.h`, `auto`)
+
+</div>
+
+### Z3-specific floating-point extensions (20) { #context-z3-specific-floating-point-extensions }
+
+#### `fpa_get_ebits` { #context-fpa_get_ebits .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_get_ebits(self, s: Sort) raises -> UInt32
+```
+
+</div>
+
+Retrieves the number of bits reserved for the exponent in a FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `s` — FloatingPoint sort
+
+**See also:** [`Context.fpa_get_sbits`](#context-fpa_get_sbits)
+
+**C API:** [`Z3_fpa_get_ebits`](c-api.md#z3_fpa_get_ebits) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_get_numeral_exponent_bv` { #context-fpa_get_numeral_exponent_bv .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_get_numeral_exponent_bv(self, t: Ast, biased: Bool) raises -> Ast
+```
+
+</div>
+
+Retrieves the exponent of a floating-point literal as a bit-vector expression.
+
+Remarks: This function extracts the exponent in `t`, without normalization. NaN is an invalid arguments.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — a floating-point numeral
+- `biased` — flag to indicate whether the result is in biased representation
+
+**C API:** [`Z3_fpa_get_numeral_exponent_bv`](c-api.md#z3_fpa_get_numeral_exponent_bv) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_get_numeral_exponent_int64` { #context-fpa_get_numeral_exponent_int64 .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_get_numeral_exponent_int64(self, t: Ast, biased: Bool) raises -> Optional[Int64]
+```
+
+</div>
+
+Return the exponent value of a floating-point numeral as a signed 64-bit integer
+
+Remarks: This function extracts the exponent in `t`, without normalization. NaN is an invalid argument.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — a floating-point numeral
+- `n` — exponent
+- `biased` — flag to indicate whether the result is in biased representation
+
+**Returns:** true if `t` corresponds to a floating point numeral, otherwise invokes exception handler or returns false
+
+**C API:** [`Z3_fpa_get_numeral_exponent_int64`](c-api.md#z3_fpa_get_numeral_exponent_int64) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_get_numeral_exponent_string` { #context-fpa_get_numeral_exponent_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_get_numeral_exponent_string(self, t: Ast, biased: Bool) raises -> String
+```
+
+</div>
+
+Return the exponent value of a floating-point numeral as a string.
+
+Remarks: This function extracts the exponent in `t`, without normalization. NaN is an invalid argument.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — a floating-point numeral
+- `biased` — flag to indicate whether the result is in biased representation
+
+**Returns:** true if `t` corresponds to a floating point numeral, otherwise invokes exception handler or returns false
+
+**C API:** [`Z3_fpa_get_numeral_exponent_string`](c-api.md#z3_fpa_get_numeral_exponent_string) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_get_numeral_sign` { #context-fpa_get_numeral_sign .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_get_numeral_sign(self, t: Ast) raises -> Optional[Bool]
+```
+
+</div>
+
+Retrieves the sign of a floating-point literal.
+
+Remarks: sets `sgn` to `false` if `t' is positive and to `true` otherwise, except for NaN, which is an invalid argument.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — a floating-point numeral
+- `sgn` — the retrieved sign
+
+**Returns:** true if `t` corresponds to a floating point numeral, otherwise invokes exception handler or returns false
+
+**C API:** [`Z3_fpa_get_numeral_sign`](c-api.md#z3_fpa_get_numeral_sign) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_get_numeral_sign_bv` { #context-fpa_get_numeral_sign_bv .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_get_numeral_sign_bv(self, t: Ast) raises -> Ast
+```
+
+</div>
+
+Retrieves the sign of a floating-point literal as a bit-vector expression.
+
+Remarks: NaN is an invalid argument.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — a floating-point numeral
+
+**C API:** [`Z3_fpa_get_numeral_sign_bv`](c-api.md#z3_fpa_get_numeral_sign_bv) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_get_numeral_significand_bv` { #context-fpa_get_numeral_significand_bv .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_get_numeral_significand_bv(self, t: Ast) raises -> Ast
+```
+
+</div>
+
+Retrieves the significand of a floating-point literal as a bit-vector expression.
+
+Remarks: NaN is an invalid argument.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — a floating-point numeral
+
+**C API:** [`Z3_fpa_get_numeral_significand_bv`](c-api.md#z3_fpa_get_numeral_significand_bv) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_get_numeral_significand_string` { #context-fpa_get_numeral_significand_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_get_numeral_significand_string(self, t: Ast) raises -> String
+```
+
+</div>
+
+Return the significand value of a floating-point numeral as a string.
+
+Remarks: The significand `s` is always `0.0 <= s < 2.0`; the resulting string is long enough to represent the real significand precisely.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — a floating-point numeral
+
+**Returns:** true if `t` corresponds to a floating point numeral, otherwise invokes exception handler or returns false
+
+**C API:** [`Z3_fpa_get_numeral_significand_string`](c-api.md#z3_fpa_get_numeral_significand_string) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_get_numeral_significand_uint64` { #context-fpa_get_numeral_significand_uint64 .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_get_numeral_significand_uint64(self, t: Ast) raises -> Optional[UInt64]
+```
+
+</div>
+
+Return the significand value of a floating-point numeral as a uint64.
+
+Remarks: This function extracts the significand bits in `t`, without the hidden bit or normalization. Sets the `Z3_INVALID_ARG` error code if the significand does not fit into a `uint64`. NaN is an invalid argument.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — a floating-point numeral
+- `n` — pointer to output uint64
+
+**C API:** [`Z3_fpa_get_numeral_significand_uint64`](c-api.md#z3_fpa_get_numeral_significand_uint64) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_get_sbits` { #context-fpa_get_sbits .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_get_sbits(self, s: Sort) raises -> UInt32
+```
+
+</div>
+
+Retrieves the number of bits reserved for the significand in a FloatingPoint sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `s` — FloatingPoint sort
+
+**See also:** [`Context.fpa_get_ebits`](#context-fpa_get_ebits)
+
+**C API:** [`Z3_fpa_get_sbits`](c-api.md#z3_fpa_get_sbits) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_is_numeral` { #context-fpa_is_numeral .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_is_numeral(self, t: Ast) raises -> Bool
+```
+
+</div>
+
+Checks whether a given ast is a floating-point numeral.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — an ast
+
+**See also:** [`Context.fpa_is_numeral_nan`](#context-fpa_is_numeral_nan), [`Context.fpa_is_numeral_inf`](#context-fpa_is_numeral_inf), [`Context.fpa_is_numeral_normal`](#context-fpa_is_numeral_normal), [`Context.fpa_is_numeral_subnormal`](#context-fpa_is_numeral_subnormal), [`Context.fpa_is_numeral_zero`](#context-fpa_is_numeral_zero)
+
+**C API:** [`Z3_fpa_is_numeral`](c-api.md#z3_fpa_is_numeral) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_is_numeral_inf` { #context-fpa_is_numeral_inf .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_is_numeral_inf(self, t: Ast) raises -> Bool
+```
+
+</div>
+
+Checks whether a given floating-point numeral is a +oo or -oo.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — a floating-point numeral
+
+**See also:** [`Context.fpa_is_numeral_nan`](#context-fpa_is_numeral_nan), [`Context.fpa_is_numeral_normal`](#context-fpa_is_numeral_normal), [`Context.fpa_is_numeral_subnormal`](#context-fpa_is_numeral_subnormal), [`Context.fpa_is_numeral_zero`](#context-fpa_is_numeral_zero)
+
+**C API:** [`Z3_fpa_is_numeral_inf`](c-api.md#z3_fpa_is_numeral_inf) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_is_numeral_nan` { #context-fpa_is_numeral_nan .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_is_numeral_nan(self, t: Ast) raises -> Bool
+```
+
+</div>
+
+Checks whether a given floating-point numeral is a NaN.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — a floating-point numeral
+
+**See also:** [`Context.fpa_is_numeral_inf`](#context-fpa_is_numeral_inf), [`Context.fpa_is_numeral_normal`](#context-fpa_is_numeral_normal), [`Context.fpa_is_numeral_subnormal`](#context-fpa_is_numeral_subnormal), [`Context.fpa_is_numeral_zero`](#context-fpa_is_numeral_zero)
+
+**C API:** [`Z3_fpa_is_numeral_nan`](c-api.md#z3_fpa_is_numeral_nan) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_is_numeral_negative` { #context-fpa_is_numeral_negative .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_is_numeral_negative(self, t: Ast) raises -> Bool
+```
+
+</div>
+
+Checks whether a given floating-point numeral is negative.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — a floating-point numeral
+
+**See also:** [`Context.fpa_is_numeral_positive`](#context-fpa_is_numeral_positive)
+
+**C API:** [`Z3_fpa_is_numeral_negative`](c-api.md#z3_fpa_is_numeral_negative) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_is_numeral_normal` { #context-fpa_is_numeral_normal .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_is_numeral_normal(self, t: Ast) raises -> Bool
+```
+
+</div>
+
+Checks whether a given floating-point numeral is normal.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — a floating-point numeral
+
+**See also:** [`Context.fpa_is_numeral_inf`](#context-fpa_is_numeral_inf), [`Context.fpa_is_numeral_nan`](#context-fpa_is_numeral_nan), [`Context.fpa_is_numeral_subnormal`](#context-fpa_is_numeral_subnormal), [`Context.fpa_is_numeral_zero`](#context-fpa_is_numeral_zero)
+
+**C API:** [`Z3_fpa_is_numeral_normal`](c-api.md#z3_fpa_is_numeral_normal) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_is_numeral_positive` { #context-fpa_is_numeral_positive .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_is_numeral_positive(self, t: Ast) raises -> Bool
+```
+
+</div>
+
+Checks whether a given floating-point numeral is positive.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — a floating-point numeral
+
+**See also:** [`Context.fpa_is_numeral_negative`](#context-fpa_is_numeral_negative)
+
+**C API:** [`Z3_fpa_is_numeral_positive`](c-api.md#z3_fpa_is_numeral_positive) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_is_numeral_subnormal` { #context-fpa_is_numeral_subnormal .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_is_numeral_subnormal(self, t: Ast) raises -> Bool
+```
+
+</div>
+
+Checks whether a given floating-point numeral is subnormal.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — a floating-point numeral
+
+**See also:** [`Context.fpa_is_numeral_inf`](#context-fpa_is_numeral_inf), [`Context.fpa_is_numeral_nan`](#context-fpa_is_numeral_nan), [`Context.fpa_is_numeral_normal`](#context-fpa_is_numeral_normal), [`Context.fpa_is_numeral_zero`](#context-fpa_is_numeral_zero)
+
+**C API:** [`Z3_fpa_is_numeral_subnormal`](c-api.md#z3_fpa_is_numeral_subnormal) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `fpa_is_numeral_zero` { #context-fpa_is_numeral_zero .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def fpa_is_numeral_zero(self, t: Ast) raises -> Bool
+```
+
+</div>
+
+Checks whether a given floating-point numeral is +zero or -zero.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — a floating-point numeral
+
+**See also:** [`Context.fpa_is_numeral_inf`](#context-fpa_is_numeral_inf), [`Context.fpa_is_numeral_nan`](#context-fpa_is_numeral_nan), [`Context.fpa_is_numeral_normal`](#context-fpa_is_numeral_normal), [`Context.fpa_is_numeral_subnormal`](#context-fpa_is_numeral_subnormal)
+
+**C API:** [`Z3_fpa_is_numeral_zero`](c-api.md#z3_fpa_is_numeral_zero) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_to_fp_int_real` { #context-mk_fpa_to_fp_int_real .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_to_fp_int_real(self, rm: Ast, exp: Ast, sig: Ast, s: Sort) raises -> Ast
+```
+
+</div>
+
+Conversion of a real-sorted significand and an integer-sorted exponent into a term of FloatingPoint sort.
+
+Produces a term that represents the conversion of `sig * 2^exp` into a floating-point term of sort `s`. If necessary, the result will be rounded according to rounding mode `rm`.
+
+`s` must be a FloatingPoint sort, `rm` must be of RoundingMode sort, `exp` must be of int sort, `sig` must be of real sort.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `rm` — term of RoundingMode sort
+- `exp` — exponent term of Int sort
+- `sig` — significand term of Real sort
+- `s` — FloatingPoint sort
+
+**C API:** [`Z3_mk_fpa_to_fp_int_real`](c-api.md#z3_mk_fpa_to_fp_int_real) (`z3_fpa.h`, `auto`)
+
+</div>
+
+#### `mk_fpa_to_ieee_bv` { #context-mk_fpa_to_ieee_bv .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fpa_to_ieee_bv(self, t: Ast) raises -> Ast
+```
+
+</div>
+
+Conversion of a floating-point term into a bit-vector term in IEEE 754-2008 format.
+
+`t` must have FloatingPoint sort. The size of the resulting bit-vector is automatically determined.
+
+Note that IEEE 754-2008 allows multiple different representations of NaN. This conversion knows only one NaN and it will always produce the same bit-vector representation of that NaN.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `t` — term of FloatingPoint sort
+
+**C API:** [`Z3_mk_fpa_to_ieee_bv`](c-api.md#z3_mk_fpa_to_ieee_bv) (`z3_fpa.h`, `auto`)
+
+</div>
+
+### Algebraic Numbers (21) { #context-algebraic-numbers }
+
+#### `algebraic_add` { #context-algebraic_add .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_add(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Return the value a + b.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_algebraic_is_value(c, a)
+- Z3_algebraic_is_value(c, b)
+
+**Postcondition:** Z3_algebraic_is_value(c, result)
+
+**C API:** [`Z3_algebraic_add`](c-api.md#z3_algebraic_add) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_div` { #context-algebraic_div .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_div(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Return the value a / b.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_algebraic_is_value(c, a)
+- Z3_algebraic_is_value(c, b)
+- !Z3_algebraic_is_zero(c, b)
+
+**Postcondition:** Z3_algebraic_is_value(c, result)
+
+**C API:** [`Z3_algebraic_div`](c-api.md#z3_algebraic_div) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_eq` { #context-algebraic_eq .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_eq(self, a: Ast, b: Ast) raises -> Bool
+```
+
+</div>
+
+Return `true` if a == b, and `false` otherwise.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_algebraic_is_value(c, a)
+- Z3_algebraic_is_value(c, b)
+
+**C API:** [`Z3_algebraic_eq`](c-api.md#z3_algebraic_eq) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_eval` { #context-algebraic_eval .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_eval(self, p: Ast, a: List[Ast]) raises -> Int32
+```
+
+</div>
+
+Given a multivariate polynomial p(x_0, ..., x_{n-1}), return the sign of p(a[0], ..., a[n-1]).
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- p is a Z3 expression that contains only arithmetic terms and free variables.
+- forall i in [0, n) Z3_algebraic_is_value(c, a[i])
+
+**C API:** [`Z3_algebraic_eval`](c-api.md#z3_algebraic_eval) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_ge` { #context-algebraic_ge .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_ge(self, a: Ast, b: Ast) raises -> Bool
+```
+
+</div>
+
+Return `true` if a >= b, and `false` otherwise.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_algebraic_is_value(c, a)
+- Z3_algebraic_is_value(c, b)
+
+**C API:** [`Z3_algebraic_ge`](c-api.md#z3_algebraic_ge) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_get_i` { #context-algebraic_get_i .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_get_i(self, a: Ast) raises -> UInt32
+```
+
+</div>
+
+Return which root of the polynomial the algebraic number represents.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_is_algebraic_number(c, a)
+
+**C API:** [`Z3_algebraic_get_i`](c-api.md#z3_algebraic_get_i) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_get_poly` { #context-algebraic_get_poly .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_get_poly(self, a: Ast) raises -> AstVector
+```
+
+</div>
+
+Return the coefficients of the defining polynomial.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_is_algebraic_number(c, a)
+
+**C API:** [`Z3_algebraic_get_poly`](c-api.md#z3_algebraic_get_poly) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_gt` { #context-algebraic_gt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_gt(self, a: Ast, b: Ast) raises -> Bool
+```
+
+</div>
+
+Return `true` if a > b, and `false` otherwise.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_algebraic_is_value(c, a)
+- Z3_algebraic_is_value(c, b)
+
+**C API:** [`Z3_algebraic_gt`](c-api.md#z3_algebraic_gt) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_is_neg` { #context-algebraic_is_neg .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_is_neg(self, a: Ast) raises -> Bool
+```
+
+</div>
+
+Return `true` if `a` is negative, and `false` otherwise.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_algebraic_is_value(c, a)
+
+**C API:** [`Z3_algebraic_is_neg`](c-api.md#z3_algebraic_is_neg) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_is_pos` { #context-algebraic_is_pos .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_is_pos(self, a: Ast) raises -> Bool
+```
+
+</div>
+
+Return `true` if `a` is positive, and `false` otherwise.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_algebraic_is_value(c, a)
+
+**C API:** [`Z3_algebraic_is_pos`](c-api.md#z3_algebraic_is_pos) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_is_value` { #context-algebraic_is_value .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_is_value(self, a: Ast) raises -> Bool
+```
+
+</div>
+
+Return `true` if `a` can be used as value in the Z3 real algebraic number package.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_algebraic_is_value`](c-api.md#z3_algebraic_is_value) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_is_zero` { #context-algebraic_is_zero .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_is_zero(self, a: Ast) raises -> Bool
+```
+
+</div>
+
+Return `true` if `a` is zero, and `false` otherwise.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_algebraic_is_value(c, a)
+
+**C API:** [`Z3_algebraic_is_zero`](c-api.md#z3_algebraic_is_zero) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_le` { #context-algebraic_le .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_le(self, a: Ast, b: Ast) raises -> Bool
+```
+
+</div>
+
+Return `true` if a <= b, and `false` otherwise.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_algebraic_is_value(c, a)
+- Z3_algebraic_is_value(c, b)
+
+**C API:** [`Z3_algebraic_le`](c-api.md#z3_algebraic_le) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_lt` { #context-algebraic_lt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_lt(self, a: Ast, b: Ast) raises -> Bool
+```
+
+</div>
+
+Return `true` if a < b, and `false` otherwise.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_algebraic_is_value(c, a)
+- Z3_algebraic_is_value(c, b)
+
+**C API:** [`Z3_algebraic_lt`](c-api.md#z3_algebraic_lt) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_mul` { #context-algebraic_mul .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_mul(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Return the value a * b.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_algebraic_is_value(c, a)
+- Z3_algebraic_is_value(c, b)
+
+**Postcondition:** Z3_algebraic_is_value(c, result)
+
+**C API:** [`Z3_algebraic_mul`](c-api.md#z3_algebraic_mul) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_neq` { #context-algebraic_neq .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_neq(self, a: Ast, b: Ast) raises -> Bool
+```
+
+</div>
+
+Return `true` if a != b, and `false` otherwise.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_algebraic_is_value(c, a)
+- Z3_algebraic_is_value(c, b)
+
+**C API:** [`Z3_algebraic_neq`](c-api.md#z3_algebraic_neq) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_power` { #context-algebraic_power .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_power(self, a: Ast, k: UInt32) raises -> Ast
+```
+
+</div>
+
+Return the a^k
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_algebraic_is_value(c, a)
+
+**Postcondition:** Z3_algebraic_is_value(c, result)
+
+**C API:** [`Z3_algebraic_power`](c-api.md#z3_algebraic_power) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_root` { #context-algebraic_root .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_root(self, a: Ast, k: UInt32) raises -> Ast
+```
+
+</div>
+
+Return the a^(1/k)
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_algebraic_is_value(c, a)
+- k is even => !Z3_algebraic_is_neg(c, a)
+
+**Postcondition:** Z3_algebraic_is_value(c, result)
+
+**C API:** [`Z3_algebraic_root`](c-api.md#z3_algebraic_root) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_roots` { #context-algebraic_roots .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_roots(self, p: Ast, a: List[Ast]) raises -> AstVector
+```
+
+</div>
+
+Given a multivariate polynomial p(x_0, ..., x_{n-1}, x_n), returns the roots of the univariate polynomial p(a[0], ..., a[n-1], x_n).
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- p is a Z3 expression that contains only arithmetic terms and free variables.
+- forall i in [0, n) Z3_algebraic_is_value(c, a[i])
+
+**Postcondition:** forall r in result Z3_algebraic_is_value(c, result)
+
+**C API:** [`Z3_algebraic_roots`](c-api.md#z3_algebraic_roots) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_sign` { #context-algebraic_sign .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_sign(self, a: Ast) raises -> Int32
+```
+
+</div>
+
+Return 1 if `a` is positive, 0 if `a` is zero, and -1 if `a` is negative.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_algebraic_is_value(c, a)
+
+**C API:** [`Z3_algebraic_sign`](c-api.md#z3_algebraic_sign) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+#### `algebraic_sub` { #context-algebraic_sub .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def algebraic_sub(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+Return the value a - b.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- Z3_algebraic_is_value(c, a)
+- Z3_algebraic_is_value(c, b)
+
+**Postcondition:** Z3_algebraic_is_value(c, result)
+
+**C API:** [`Z3_algebraic_sub`](c-api.md#z3_algebraic_sub) (`z3_algebraic.h`, `auto`)
+
+</div>
+
+### Polynomials (1) { #context-polynomials }
+
+#### `polynomial_subresultants` { #context-polynomial_subresultants .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def polynomial_subresultants(self, p: Ast, q: Ast, x: Ast) raises -> AstVector
+```
+
+</div>
+
+Return the nonzero subresultants of `p` and `q` with respect to the "variable" `x`.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** `p`, `q` and `x` are Z3 expressions where `p` and `q` are arithmetic terms. Note that, any subterm that cannot be viewed as a polynomial is assumed to be a variable. Example: `f(a)` is a considered to be a variable in the polynomial `f(a)*f(a) + 2*f(a) + 1`
+
+**C API:** [`Z3_polynomial_subresultants`](c-api.md#z3_polynomial_subresultants) (`z3_polynomial.h`, `auto`)
+
+</div>
+
+### Real Closed Fields (5) { #context-real-closed-fields }
+
+#### `mk_rcf_e` { #context-mk_rcf_e .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_rcf_e(self) raises -> RcfNum
+```
+
+</div>
+
+Return e (Euler's constant)
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_mk_e`](c-api.md#z3_rcf_mk_e) (`z3_rcf.h`, `manual`)
+
+</div>
+
+#### `mk_rcf_infinitesimal` { #context-mk_rcf_infinitesimal .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_rcf_infinitesimal(self) raises -> RcfNum
+```
+
+</div>
+
+Return a new infinitesimal that is smaller than all elements in the Z3 field.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_mk_infinitesimal`](c-api.md#z3_rcf_mk_infinitesimal) (`z3_rcf.h`, `manual`)
+
+</div>
+
+#### `mk_rcf_int` { #context-mk_rcf_int .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_rcf_int(self, val: Int) raises -> RcfNum
+```
+
+</div>
+
+Return a RCF small integer.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_mk_small_int`](c-api.md#z3_rcf_mk_small_int) (`z3_rcf.h`, `manual`)
+
+</div>
+
+#### `mk_rcf_pi` { #context-mk_rcf_pi .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_rcf_pi(self) raises -> RcfNum
+```
+
+</div>
+
+Return Pi
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_mk_pi`](c-api.md#z3_rcf_mk_pi) (`z3_rcf.h`, `manual`)
+
+</div>
+
+#### `mk_rcf_rational` { #context-mk_rcf_rational .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_rcf_rational(self, val: Rational) raises -> RcfNum
+```
+
+</div>
+
+Return a RCF rational using the given string.
+
+Create an exact Real Closed Field number from `apn_mojo.Rational` (`Z3_rcf_mk_rational`).
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_mk_rational`](c-api.md#z3_rcf_mk_rational) (`z3_rcf.h`, `manual`)
+
+</div>
+
+### Fixedpoint facilities (1) { #context-fixedpoint-facilities }
+
+#### `mk_fixedpoint` { #context-mk_fixedpoint .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_fixedpoint(self) raises -> Fixedpoint
+```
+
+</div>
+
+Create a new fixedpoint context.
+
+<div class="api-meta" markdown="1">
+
+**Note:** User must use `Z3_fixedpoint_inc_ref` and `Z3_fixedpoint_dec_ref` to manage fixedpoint objects. Even if the context was created using `Z3_mk_context` instead of `Z3_mk_context_rc`.
+
+**C API:** [`Z3_mk_fixedpoint`](c-api.md#z3_mk_fixedpoint) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+### Spacer facilities (4) { #context-spacer-facilities }
+
+#### `qe_lite` { #context-qe_lite .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def qe_lite(self, vars: AstVector, body: Ast) raises -> Ast
+```
+
+</div>
+
+Best-effort quantifier elimination
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_qe_lite`](c-api.md#z3_qe_lite) (`z3_spacer.h`, `auto`)
+
+</div>
+
+#### `qe_model_project` { #context-qe_model_project .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def qe_model_project(self, m: Model, bound: List[App], body: Ast) raises -> Ast
+```
+
+</div>
+
+Project variables given a model
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_qe_model_project`](c-api.md#z3_qe_model_project) (`z3_spacer.h`, `auto`)
+
+</div>
+
+#### `qe_model_project_skolem` { #context-qe_model_project_skolem .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def qe_model_project_skolem(self, m: Model, bound: List[App], body: Ast, map: AstMap) raises -> Ast
+```
+
+</div>
+
+Project variables given a model
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_qe_model_project_skolem`](c-api.md#z3_qe_model_project_skolem) (`z3_spacer.h`, `auto`)
+
+</div>
+
+#### `qe_model_project_with_witness` { #context-qe_model_project_with_witness .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def qe_model_project_with_witness(self, m: Model, bound: List[App], body: Ast, map: AstMap) raises -> Ast
+```
+
+</div>
+
+Project with witness extraction.
+
+The returned map contains a binding of variables to terms that such that when the binding is used for the formula, it remains true within the model.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_qe_model_project_with_witness`](c-api.md#z3_qe_model_project_with_witness) (`z3_spacer.h`, `auto`)
+
+</div>
+
+## `Config` { #config }
 
 Exposes **2** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `__init__` | `Z3_mk_config` | `z3_api.h` | `manual` |
-| `set_param_value` | `Z3_set_param_value` | `z3_api.h` | `manual` |
+#### `__init__` { #config-init .api-name }
 
-## `Solver`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `add`, `append`, `assert_exprs`, `consequences`, `cube_vars`, `dimacs`, `from_tactic`, `help`, `insert`, `is_null`, `model`, `non_units`, `num_scopes`, `on_clause`, `param_descrs`, `proof`, `set`, `set_param_bool`, `set_param_uint`, `set_rlimit`, `set_seed`, `set_timeout_ms`, `set_unsat_core`, `sexpr`, `solutions`, `statistics`, `to_smt2`, `trail`, `trail_levels`, `units`, `unsat_core` (see [Python API Reference](python-api.md)).
+```mojo
+def __init__(out self) raises
+def __init__(out self, api: CApiPtr, raw: Z3_config)
+def __init__(out self, api: CApiPtr, ctx: Z3_context, owns_ctx: Bool = True)
+```
 
-Exposes **49** Z3 C API bindings.
+</div>
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `__init__` | `Z3_mk_solver` | `z3_api.h` | `manual` |
-| `add_simplifier` | `Z3_solver_add_simplifier` | `z3_api.h` | `auto` |
-| `assert_and_track` | `Z3_solver_assert_and_track` | `z3_api.h` | `manual` |
-| `assert_formula` | `Z3_solver_assert` | `z3_api.h` | `manual` |
-| `assertions` | `Z3_solver_get_assertions` | `z3_api.h` | `manual` |
-| `check` | `Z3_solver_check` | `z3_api.h` | `manual` |
-| `check_assumptions` | `Z3_solver_check_assumptions` | `z3_api.h` | `manual` |
-| `congruence_explain` | `Z3_solver_congruence_explain` | `z3_api.h` | `auto` |
-| `congruence_next` | `Z3_solver_congruence_next` | `z3_api.h` | `auto` |
-| `congruence_root` | `Z3_solver_congruence_root` | `z3_api.h` | `auto` |
-| `cube` | `Z3_solver_cube` | `z3_api.h` | `auto` |
-| `for_logic` | `Z3_mk_solver_for_logic` | `z3_api.h` | `manual` |
-| `from_file` | `Z3_solver_from_file` | `z3_api.h` | `auto` |
-| `from_string` | `Z3_solver_from_string` | `z3_api.h` | `manual` |
-| `get_consequences` | `Z3_solver_get_consequences` | `z3_api.h` | `auto` |
-| `get_help` | `Z3_solver_get_help` | `z3_api.h` | `auto` |
-| `get_implied_equalities` | `Z3_get_implied_equalities` | `z3_api.h` | `manual` |
-| `get_levels` | `Z3_solver_get_levels` | `z3_api.h` | `manual` |
-| `get_model` | `Z3_solver_get_model` | `z3_api.h` | `manual` |
-| `get_non_units` | `Z3_solver_get_non_units` | `z3_api.h` | `auto` |
-| `get_num_scopes` | `Z3_solver_get_num_scopes` | `z3_api.h` | `auto` |
-| `get_param_descrs` | `Z3_solver_get_param_descrs` | `z3_api.h` | `auto` |
-| `get_proof` | `Z3_solver_get_proof` | `z3_api.h` | `auto` |
-| `get_statistics` | `Z3_solver_get_statistics` | `z3_api.h` | `auto` |
-| `get_trail` | `Z3_solver_get_trail` | `z3_api.h` | `auto` |
-| `get_units` | `Z3_solver_get_units` | `z3_api.h` | `auto` |
-| `get_unsat_core` | `Z3_solver_get_unsat_core` | `z3_api.h` | `manual` |
-| `import_model_converter` | `Z3_solver_import_model_converter` | `z3_api.h` | `auto` |
-| `interrupt` | `Z3_solver_interrupt` | `z3_api.h` | `auto` |
-| `pop` | `Z3_solver_pop` | `z3_api.h` | `manual` |
-| `propagate_register` | `Z3_solver_propagate_register` | `z3_api.h` | `auto` |
-| `push` | `Z3_solver_push` | `z3_api.h` | `manual` |
-| `reason_unknown` | `Z3_solver_get_reason_unknown` | `z3_api.h` | `manual` |
-| `register_on_clause` | `Z3_solver_register_on_clause` | `z3_api.h` | `manual` |
-| `reset` | `Z3_solver_reset` | `z3_api.h` | `manual` |
-| `set_initial_value` | `Z3_solver_set_initial_value` | `z3_api.h` | `auto` |
-| `set_params` | `Z3_solver_set_params` | `z3_api.h` | `manual` |
-| `set_propagator` | `Z3_solver_propagate_created` | `z3_api.h` | `manual` |
-| `set_propagator` | `Z3_solver_propagate_decide` | `z3_api.h` | `manual` |
-| `set_propagator` | `Z3_solver_propagate_diseq` | `z3_api.h` | `manual` |
-| `set_propagator` | `Z3_solver_propagate_eq` | `z3_api.h` | `manual` |
-| `set_propagator` | `Z3_solver_propagate_final` | `z3_api.h` | `manual` |
-| `set_propagator` | `Z3_solver_propagate_fixed` | `z3_api.h` | `manual` |
-| `set_propagator` | `Z3_solver_propagate_init` | `z3_api.h` | `manual` |
-| `set_propagator` | `Z3_solver_propagate_on_binding` | `z3_api.h` | `manual` |
-| `solve_for` | `Z3_solver_solve_for` | `z3_api.h` | `auto` |
-| `to_dimacs_string` | `Z3_solver_to_dimacs_string` | `z3_api.h` | `auto` |
-| `to_string` | `Z3_solver_to_string` | `z3_api.h` | `manual` |
-| `translate` | `Z3_solver_translate` | `z3_api.h` | `auto` |
+Create a configuration object for the Z3 context object.
 
-## `Model`
+Configurations are created in order to assign parameters prior to creating contexts for Z3 interaction. For example, if the users wishes to use proof generation, then call:
 
-Pythonic & ergonomic methods: `consts`, `decls`, `evaluate`, `func_interp`, `funcs`, `get_bool`, `get_integer`, `get_rational`, `get_universe`, `is_null`, `num_sorts`, `project`, `sexpr`, `sorts` (see [Python API Reference](python-api.md)).
+`Z3_set_param_value(cfg, "proof", "true")`
+
+The following parameters can be set:
+
+- proof (Boolean) Enable proof generation
+- debug_ref_count (Boolean) Enable debug support for Z3_ast reference counting
+- trace (Boolean) Tracing support for VCC
+- trace_file_name (String) Trace out file for VCC traces
+- timeout (unsigned) default timeout (in milliseconds) used for solvers
+- well_sorted_check type checker
+- auto_config use heuristics to automatically select solver and configure it
+- model model generation for solvers, this parameter can be overwritten when creating a solver
+- model_validate validate models produced by solvers
+- unsat_core unsat-core generation for solvers, this parameter can be overwritten when creating a solver
+- encoding the string encoding used internally (must be either "unicode" - 18 bit, "bmp" - 16 bit or "ascii" - 8 bit)
+
+<div class="api-meta" markdown="1">
+
+**Note:** In previous versions of Z3, the `Z3_config` was used to store global and module configurations. Now, we should use `Z3_global_param_set`.
+
+**See also:** [`Config.set_param_value`](#config-set_param_value), [`Z3_del_config`](c-api.md#z3_del_config)
+
+**C API:** [`Z3_mk_config`](c-api.md#z3_mk_config) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `set_param_value` { #config-set_param_value .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_param_value(self, param_id: String, param_value: String) raises
+```
+
+</div>
+
+Set a configuration parameter.
+
+The following parameters can be set for
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Config.__init__`](#config-init)
+
+**C API:** [`Z3_set_param_value`](c-api.md#z3_set_param_value) (`z3_api.h`, `manual`)
+
+</div>
+
+## `Solver` { #solver }
+
+```mojo
+var s = Solver.for_logic(ctx, "QF_LIA")
+s.assert_formula(ctx.mk_gt(x, ctx.mk_int(0)))
+if s.check().is_sat():
+    var m = s.get_model().value()
+```
+
+Pythonic & ergonomic methods: `add`, `append`, `assert_exprs`, `consequences`, `cube_vars`, `dimacs`, `from_tactic`, `help`, `insert`, `model`, `non_units`, `num_scopes`, `on_clause`, `param_descrs`, `proof`, `set`, `set_param_bool`, `set_param_uint`, `set_rlimit`, `set_seed`, `set_timeout_ms`, `set_unsat_core`, `sexpr`, `solutions`, `statistics`, `to_smt2`, `trail`, `trail_levels`, `units`, `unsat_core` (see [Pythonic API Reference](python-api.md)).
+
+**Commonly used `Solver` methods:**
+
+| Method | Purpose |
+|---|---|
+| [`for_logic`](#solver-for_logic) | Create a new solver customized for the given logic. It behaves like `Z3_mk_solver` if the logic is unknown or unsupported. |
+| [`assert_formula`](#solver-assert_formula) | Assert a constraint into the solver. |
+| [`assert_and_track`](#solver-assert_and_track) | Assert a constraint `a` into the solver, and track it (in the unsat) core using the Boolean constant `p`. |
+| [`check`](#solver-check) | Check whether the assertions in a given solver are consistent or not. |
+| [`check_assumptions`](#solver-check_assumptions) | Check whether the assertions in the given solver and optional assumptions are consistent or not. |
+| [`get_model`](#solver-get_model) | Retrieve the model for the last `Z3_solver_check` or `Z3_solver_check_assumptions` |
+| [`get_unsat_core`](#solver-get_unsat_core) | Retrieve the unsat core for the last `Z3_solver_check_assumptions` The unsat core is a subset of the assumptions `a`. |
+| [`push`](#solver-push) | Create a backtracking point. |
+| [`pop`](#solver-pop) | Backtrack `n` backtracking points. |
+| [`reset`](#solver-reset) | Remove all assertions from the solver. |
+| [`set_params`](#solver-set_params) | Set the given solver using the given parameters. |
+| [`set_propagator`](#solver-set_propagator) | register a callback when a new expression with a registered function is used by the solver The registered function appears at t... |
+
+Exposes **42** methods (49 Z3 C API bindings).
+
+#### `__init__` { #solver-init .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def __init__(out self, ctx: Context) raises
+```
+
+</div>
+
+Create a new solver. This solver is a "combined solver" (see combined_solver module) that internally uses a non-incremental (solver1) and an incremental solver (solver2). This combined solver changes its behaviour based on how it is used and how its parameters are set.
+
+If the solver is used in a non incremental way (i.e. no calls to `Z3_solver_push`() or `Z3_solver_pop`(), and no calls to `Z3_solver_assert`() or `Z3_solver_assert_and_track`() after checking satisfiability without an intervening `Z3_solver_reset`()) then solver1 will be used. This solver will apply Z3's "default" tactic.
+
+The "default" tactic will attempt to probe the logic used by the assertions and will apply a specialized tactic if one is supported. Otherwise the general `(and-then simplify smt)` tactic will be used.
+
+If the solver is used in an incremental way then the combined solver will switch to using solver2 (which behaves similarly to the general "smt" tactic).
+
+Note however it is possible to set the `solver2_timeout`, `solver2_unknown`, and `ignore_solver1` parameters of the combined solver to change its behaviour.
+
+The function `Z3_solver_get_model` retrieves a model if the assertions is satisfiable (i.e., the result is `Z3_L_TRUE`) and model construction is enabled. The function `Z3_solver_get_model` can also be used even if the result is `Z3_L_UNDEF`, but the returned model is not guaranteed to satisfy quantified assertions.
+
+<div class="api-meta" markdown="1">
+
+**Note:** User must use `Z3_solver_inc_ref` and `Z3_solver_dec_ref` to manage solver objects. Even if the context was created using `Z3_mk_context` instead of `Z3_mk_context_rc`.
+
+**See also:** [`Context.mk_simple_solver`](#context-mk_simple_solver), [`Solver.for_logic`](#solver-for_logic), [`Tactic.to_solver`](#tactic-to_solver)
+
+**C API:** [`Z3_mk_solver`](c-api.md#z3_mk_solver) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `add_simplifier` { #solver-add_simplifier .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def add_simplifier(self, simplifier: Simplifier) raises -> Solver
+```
+
+</div>
+
+Attach simplifier to a solver. The solver will use the simplifier for incremental pre-processing.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_add_simplifier`](c-api.md#z3_solver_add_simplifier) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `assert_and_track` { #solver-assert_and_track .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def assert_and_track(self, formula: Ast, tracker: Ast) raises
+```
+
+</div>
+
+Assert a constraint `a` into the solver, and track it (in the unsat) core using the Boolean constant `p`.
+
+This API is an alternative to `Z3_solver_check_assumptions` for extracting unsat cores. Both APIs can be used in the same solver. The unsat core will contain a combination of the Boolean variables provided using Z3_solver_assert_and_track and the Boolean literals provided using `Z3_solver_check_assumptions`.
+
+<div class="api-meta" markdown="1">
+
+**Preconditions:**
+
+- `a` must be a Boolean expression
+- `p` must be a Boolean constant (aka variable).
+
+**See also:** [`Solver.assert_formula`](#solver-assert_formula), [`Solver.reset`](#solver-reset)
+
+**C API:** [`Z3_solver_assert_and_track`](c-api.md#z3_solver_assert_and_track) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `assert_formula` { #solver-assert_formula .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def assert_formula(self, formula: Ast) raises
+```
+
+</div>
+
+Assert a constraint into the solver.
+
+The functions `Z3_solver_check` and `Z3_solver_check_assumptions` should be used to check whether the logical context is consistent or not.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Solver.assert_and_track`](#solver-assert_and_track), [`Solver.reset`](#solver-reset)
+
+**C API:** [`Z3_solver_assert`](c-api.md#z3_solver_assert) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `assertions` { #solver-assertions .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def assertions(self) raises -> List[Ast]
+```
+
+</div>
+
+Return the set of asserted formulas on the solver.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_get_assertions`](c-api.md#z3_solver_get_assertions) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `check` { #solver-check .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def check(self) raises -> CheckResult
+```
+
+</div>
+
+Check whether the assertions in a given solver are consistent or not.
+
+The function `Z3_solver_get_model` retrieves a model if the assertions is satisfiable (i.e., the result is `Z3_L_TRUE`) and model construction is enabled. Note that if the call returns `Z3_L_UNDEF`, Z3 does not ensure that calls to `Z3_solver_get_model` succeed and any models produced in this case are not guaranteed to satisfy the assertions.
+
+The function `Z3_solver_get_proof` retrieves a proof if proof generation was enabled when the context was created, and the assertions are unsatisfiable (i.e., the result is `Z3_L_FALSE`).
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Solver.check_assumptions`](#solver-check_assumptions)
+
+**C API:** [`Z3_solver_check`](c-api.md#z3_solver_check) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `check_assumptions` { #solver-check_assumptions .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def check_assumptions(self, assumptions: List[Ast]) raises -> CheckResult
+```
+
+</div>
+
+Check whether the assertions in the given solver and optional assumptions are consistent or not.
+
+The function `Z3_solver_get_unsat_core` retrieves the subset of the assumptions used in the unsatisfiability proof produced by Z3.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Solver.check`](#solver-check)
+
+**C API:** [`Z3_solver_check_assumptions`](c-api.md#z3_solver_check_assumptions) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `congruence_explain` { #solver-congruence_explain .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def congruence_explain(self, a: Ast, b: Ast) raises -> Ast
+```
+
+</div>
+
+retrieve explanation for congruence.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** root(a) = root(b)
+
+**C API:** [`Z3_solver_congruence_explain`](c-api.md#z3_solver_congruence_explain) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `congruence_next` { #solver-congruence_next .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def congruence_next(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+retrieve the next expression in the congruence class. The set of congruent siblings form a cyclic list. Repeated calls on the siblings will result in returning to the original expression.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_congruence_next`](c-api.md#z3_solver_congruence_next) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `congruence_root` { #solver-congruence_root .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def congruence_root(self, a: Ast) raises -> Ast
+```
+
+</div>
+
+retrieve the congruence closure root of an expression. The root is retrieved relative to the state where the solver was in when it completed. If it completed during a set of case splits, the congruence roots are relative to these case splits. That is, the congruences are not consequences but they are true under the current state.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_congruence_root`](c-api.md#z3_solver_congruence_root) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `cube` { #solver-cube .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def cube(self, vars: AstVector, backtrack_level: UInt32) raises -> AstVector
+```
+
+</div>
+
+extract a next cube for a solver. The last cube is the constant `true` or `false`. The number of (non-constant) cubes is by default 1. For the sat solver cubing is controlled using parameters sat.lookahead.cube.cutoff and sat.lookahead.cube.fraction.
+
+The third argument is a vector of variables that may be used for cubing. The contents of the vector is only used in the first call. The initial list of variables is used in subsequent calls until it returns the unsatisfiable cube. The vector is modified to contain a set of Autarky variables that occur in clauses that are affected by the (last literal in the) cube. These variables could be used by a different cuber (on a different solver object) for further recursive cubing.
+
+The last argument is a backtracking level. It instructs the cube process to backtrack below the indicated level for the next cube.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_cube`](c-api.md#z3_solver_cube) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `for_logic` { #solver-for_logic .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def for_logic(ctx: Context, logic: String) raises -> Solver
+```
+
+</div>
+
+Create a new solver customized for the given logic. It behaves like `Z3_mk_solver` if the logic is unknown or unsupported.
+
+<div class="api-meta" markdown="1">
+
+**Note:** User must use `Z3_solver_inc_ref` and `Z3_solver_dec_ref` to manage solver objects. Even if the context was created using `Z3_mk_context` instead of `Z3_mk_context_rc`.
+
+**See also:** [`Solver.__init__`](#solver-init), [`Context.mk_simple_solver`](#context-mk_simple_solver), [`Tactic.to_solver`](#tactic-to_solver)
+
+**C API:** [`Z3_mk_solver_for_logic`](c-api.md#z3_mk_solver_for_logic) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `from_file` { #solver-from_file .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def from_file(self, file_name: String) raises
+```
+
+</div>
+
+load solver assertions from a file.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Solver.from_string`](#solver-from_string), [`Solver.to_string`](#solver-to_string)
+
+**C API:** [`Z3_solver_from_file`](c-api.md#z3_solver_from_file) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `from_string` { #solver-from_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def from_string(self, smt2: String) raises
+```
+
+</div>
+
+load solver assertions from a string.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Solver.from_file`](#solver-from_file), [`Solver.to_string`](#solver-to_string)
+
+**C API:** [`Z3_solver_from_string`](c-api.md#z3_solver_from_string) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `get_consequences` { #solver-get_consequences .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_consequences(self, assumptions: AstVector, variables: AstVector, consequences: AstVector) raises -> Lbool
+```
+
+</div>
+
+retrieve consequences from solver that determine values of the supplied function symbols.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_get_consequences`](c-api.md#z3_solver_get_consequences) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_help` { #solver-get_help .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_help(self) raises -> String
+```
+
+</div>
+
+Return a string describing all solver available parameters.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Solver.get_param_descrs`](#solver-get_param_descrs), [`Solver.set_params`](#solver-set_params)
+
+**C API:** [`Z3_solver_get_help`](c-api.md#z3_solver_get_help) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_implied_equalities` { #solver-get_implied_equalities .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_implied_equalities(self, terms: List[Ast]) raises -> Tuple[CheckResult, List[UInt32]]
+```
+
+</div>
+
+Retrieve congruence class representatives for terms.
+
+The function can be used for relying on Z3 to identify equal terms under the current set of assumptions. The array of terms and array of class identifiers should have the same length. The class identifiers are numerals that are assigned to the same value for their corresponding terms if the current context forces the terms to be equal. You cannot deduce that terms corresponding to different numerals must be all different, (especially when using non-convex theories). All implied equalities are returned by this call. This means that two terms map to the same class identifier if and only if the current context implies that they are equal.
+
+A side-effect of the function is a satisfiability check on the assertions on the solver that is passed in. The function return `Z3_L_FALSE` if the current assertions are not satisfiable.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_get_implied_equalities`](c-api.md#z3_get_implied_equalities) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `get_levels` { #solver-get_levels .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_levels(self, literals: AstVector) raises -> List[UInt32]
+```
+
+</div>
+
+retrieve the decision depth of Boolean literals (variables or their negations). Assumes a check-sat call and no other calls (to extract models) have been invoked.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_get_levels`](c-api.md#z3_solver_get_levels) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `get_model` { #solver-get_model .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_model(self) raises -> Optional[Model]
+```
+
+</div>
+
+Retrieve the model for the last `Z3_solver_check` or `Z3_solver_check_assumptions`
+
+The error handler is invoked if a model is not available because the commands above were not invoked for the given solver, or if the result was `Z3_L_FALSE`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_get_model`](c-api.md#z3_solver_get_model) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `get_non_units` { #solver-get_non_units .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_non_units(self) raises -> AstVector
+```
+
+</div>
+
+Return the set of non units in the solver state.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_get_non_units`](c-api.md#z3_solver_get_non_units) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_num_scopes` { #solver-get_num_scopes .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_num_scopes(self) raises -> UInt32
+```
+
+</div>
+
+Return the number of backtracking points.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Solver.push`](#solver-push), [`Solver.pop`](#solver-pop)
+
+**C API:** [`Z3_solver_get_num_scopes`](c-api.md#z3_solver_get_num_scopes) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_param_descrs` { #solver-get_param_descrs .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_param_descrs(self) raises -> ParamDescrs
+```
+
+</div>
+
+Return the parameter description set for the given solver object.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Solver.get_help`](#solver-get_help), [`Solver.set_params`](#solver-set_params)
+
+**C API:** [`Z3_solver_get_param_descrs`](c-api.md#z3_solver_get_param_descrs) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_proof` { #solver-get_proof .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_proof(self) raises -> Ast
+```
+
+</div>
+
+Retrieve the proof for the last `Z3_solver_check` or `Z3_solver_check_assumptions`
+
+The error handler is invoked if proof generation is not enabled, or if the commands above were not invoked for the given solver, or if the result was different from `Z3_L_FALSE`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_get_proof`](c-api.md#z3_solver_get_proof) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_statistics` { #solver-get_statistics .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_statistics(self) raises -> Stats
+```
+
+</div>
+
+Return statistics for the given solver.
+
+<div class="api-meta" markdown="1">
+
+**Note:** User must use `Z3_stats_inc_ref` and `Z3_stats_dec_ref` to manage Z3_stats objects.
+
+**C API:** [`Z3_solver_get_statistics`](c-api.md#z3_solver_get_statistics) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_trail` { #solver-get_trail .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_trail(self) raises -> AstVector
+```
+
+</div>
+
+Return the trail modulo model conversion, in order of decision level The decision level can be retrieved using `Z3_solver_get_level` based on the trail.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_get_trail`](c-api.md#z3_solver_get_trail) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_units` { #solver-get_units .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_units(self) raises -> AstVector
+```
+
+</div>
+
+Return the set of units modulo model conversion.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_get_units`](c-api.md#z3_solver_get_units) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_unsat_core` { #solver-get_unsat_core .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_unsat_core(self) raises -> List[Ast]
+```
+
+</div>
+
+Retrieve the unsat core for the last `Z3_solver_check_assumptions` The unsat core is a subset of the assumptions `a`.
+
+By default, the unsat core will not be minimized. Generation of a minimized unsat core can be enabled via the `"sat.core.minimize"` and `"smt.core.minimize"` settings for SAT and SMT cores respectively. Generation of minimized unsat cores will be more expensive.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_get_unsat_core`](c-api.md#z3_solver_get_unsat_core) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `import_model_converter` { #solver-import_model_converter .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def import_model_converter(self, dst: Solver) raises
+```
+
+</div>
+
+Ad-hoc method for importing model conversion from solver.
+
+This method is used for scenarios where `src` has been used to solve a set of formulas and was interrupted. The `dst` solver may be a strengthening of `src` obtained from cubing (assigning a subset of literals or adding constraints over the assertions available in `src`). If `dst` ends up being satisfiable, the model for `dst` may not correspond to a model of the original formula due to inprocessing in `src`. This method is used to take the side-effect of inprocessing into account when returning a model for `dst`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_import_model_converter`](c-api.md#z3_solver_import_model_converter) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `interrupt` { #solver-interrupt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def interrupt(self) raises
+```
+
+</div>
+
+Solver local interrupt. Normally you should use Z3_interrupt to cancel solvers because only one solver is enabled concurrently per context. However, per GitHub issue #1006, there are use cases where it is more convenient to cancel a specific solver. Solvers that are not selected for interrupts are left alone.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_interrupt`](c-api.md#z3_solver_interrupt) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `pop` { #solver-pop .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def pop(self, n: Int = 1) raises
+```
+
+</div>
+
+Backtrack `n` backtracking points.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** n <= Z3_solver_get_num_scopes(c, s)
+
+**See also:** [`Solver.get_num_scopes`](#solver-get_num_scopes), [`Solver.push`](#solver-push)
+
+**C API:** [`Z3_solver_pop`](c-api.md#z3_solver_pop) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `propagate_register` { #solver-propagate_register .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def propagate_register(self, e: Ast) raises
+```
+
+</div>
+
+register an expression to propagate on with the solver. Only expressions of type Bool and type Bit-Vector can be registered for propagation.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_propagate_register`](c-api.md#z3_solver_propagate_register) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `push` { #solver-push .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def push(self) raises
+```
+
+</div>
+
+Create a backtracking point.
+
+The solver contains a stack of assertions.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Solver.get_num_scopes`](#solver-get_num_scopes), [`Solver.pop`](#solver-pop)
+
+**C API:** [`Z3_solver_push`](c-api.md#z3_solver_push) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `reason_unknown` { #solver-reason_unknown .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def reason_unknown(self) raises -> String
+```
+
+</div>
+
+Return a brief justification for an "unknown" result (i.e., `Z3_L_UNDEF`) for the commands `Z3_solver_check` and `Z3_solver_check_assumptions`
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_get_reason_unknown`](c-api.md#z3_solver_get_reason_unknown) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `register_on_clause` { #solver-register_on_clause .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def register_on_clause[H: ClauseHandler](self, handler: ArcPointer[H]) raises
+```
+
+</div>
+
+register a callback to that retrieves assumed, inferred and deleted clauses during search.
+
+Register a `ClauseHandler` called on asserted, inferred, and deleted CDCL(T) clauses (`Z3_solver_register_on_clause`).
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context.
+- `s` — - solver object.
+- `user_context` — - a context used to maintain state for callbacks.
+- `on_clause_eh` — - a callback that is invoked by when a clause is - asserted to the CDCL engine (corresponding to an input clause after pre-processing) - inferred by CDCL(T) using either a SAT or theory conflict/propagation - deleted by the CDCL(T) engine
+
+**C API:** [`Z3_solver_register_on_clause`](c-api.md#z3_solver_register_on_clause) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `reset` { #solver-reset .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def reset(self) raises
+```
+
+</div>
+
+Remove all assertions from the solver.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Solver.assert_formula`](#solver-assert_formula), [`Solver.assert_and_track`](#solver-assert_and_track)
+
+**C API:** [`Z3_solver_reset`](c-api.md#z3_solver_reset) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `set_initial_value` { #solver-set_initial_value .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_initial_value(self, v: Ast, val: Ast) raises
+```
+
+</div>
+
+provide an initialization hint to the solver. The initialization hint is used to calibrate an initial value of the expression that represents a variable. If the variable is Boolean, the initial phase is set according to `value`. If the variable is an integer or real, the initial Simplex tableau is recalibrated to attempt to follow the value assignment.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_set_initial_value`](c-api.md#z3_solver_set_initial_value) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `set_params` { #solver-set_params .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_params(self, params: Params) raises
+```
+
+</div>
+
+Set the given solver using the given parameters.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Solver.get_help`](#solver-get_help), [`Solver.get_param_descrs`](#solver-get_param_descrs)
+
+**C API:** [`Z3_solver_set_params`](c-api.md#z3_solver_set_params) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `set_propagator` { #solver-set_propagator .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_propagator[P: UserPropagator](self, propagator: ArcPointer[P], *, fixed: Bool = False, final: Bool = False, eq: Bool = False, diseq: Bool = False, created: Bool = False, decide: Bool = False, on_binding: Bool = False,) raises
+```
+
+</div>
+
+Attach a `UserPropagator` to this solver and register the selected Z3 callbacks.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_propagate_created`](c-api.md#z3_solver_propagate_created), [`Z3_solver_propagate_decide`](c-api.md#z3_solver_propagate_decide), [`Z3_solver_propagate_diseq`](c-api.md#z3_solver_propagate_diseq), [`Z3_solver_propagate_eq`](c-api.md#z3_solver_propagate_eq), [`Z3_solver_propagate_final`](c-api.md#z3_solver_propagate_final), [`Z3_solver_propagate_fixed`](c-api.md#z3_solver_propagate_fixed), [`Z3_solver_propagate_init`](c-api.md#z3_solver_propagate_init), [`Z3_solver_propagate_on_binding`](c-api.md#z3_solver_propagate_on_binding) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `solve_for` { #solver-solve_for .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def solve_for(self, variables: AstVector, terms: AstVector, guards: AstVector) raises
+```
+
+</div>
+
+retrieve a 'solution' for `variables` as defined by equalities in maintained by solvers. At this point, only linear solution are supported. The solution to `variables` may be presented in triangular form, such that variables used in solutions themselves have solutions.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_solve_for`](c-api.md#z3_solver_solve_for) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `to_dimacs_string` { #solver-to_dimacs_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_dimacs_string(self, include_names: Bool) raises -> String
+```
+
+</div>
+
+Convert a solver into a DIMACS formatted string.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Goal.to_dimacs_string`](#goal-to_dimacs_string)
+
+**C API:** [`Z3_solver_to_dimacs_string`](c-api.md#z3_solver_to_dimacs_string) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `to_string` { #solver-to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_string(self) raises -> String
+```
+
+</div>
+
+Convert a solver into a string.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Solver.from_file`](#solver-from_file), [`Solver.from_string`](#solver-from_string)
+
+**C API:** [`Z3_solver_to_string`](c-api.md#z3_solver_to_string) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `translate` { #solver-translate .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def translate(self, target: Context) raises -> Solver
+```
+
+</div>
+
+Copy a solver `s` from the context `source` to the context `target`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_translate`](c-api.md#z3_solver_translate) (`z3_api.h`, `auto`)
+
+</div>
+
+## `Model` { #model }
+
+```mojo
+var m = s.get_model().value()
+var val = m.eval(x, model_completion=True).value()
+print("x =", val)
+```
+
+Pythonic & ergonomic methods: `consts`, `decls`, `evaluate`, `func_interp`, `funcs`, `get_bool`, `get_integer`, `get_rational`, `get_universe`, `num_sorts`, `project`, `sexpr`, `sorts` (see [Pythonic API Reference](python-api.md)).
+
+**Commonly used `Model` methods:**
+
+| Method | Purpose |
+|---|---|
+| [`eval`](#model-eval) | Evaluate the AST node `t` in the given model. Return `true` if succeeded, and store the result in `v`. |
+| [`get_const_interp`](#model-get_const_interp) | Return the interpretation (i.e., assignment) of constant `a` in the model `m`. |
+| [`get_func_interp`](#model-get_func_interp) | Return the interpretation of the function `f` in the model `m`. |
+| [`const_decl`](#model-const_decl) | Return the i-th constant in the given model. |
+| [`num_consts`](#model-num_consts) | Return the number of constants assigned by the given model. |
+| [`has_interp`](#model-has_interp) | Test if there exists an interpretation (i.e., assignment) for `a` in the model `m`. |
+| [`to_string`](#model-to_string) | Convert the given model into a string. |
+| [`translate`](#model-translate) | translate model from context `c` to context `dst`. |
 
 Exposes **14** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `const_decl` | `Z3_model_get_const_decl` | `z3_api.h` | `manual` |
-| `eval` | `Z3_model_eval` | `z3_api.h` | `manual` |
-| `extrapolate` | `Z3_model_extrapolate` | `z3_spacer.h` | `auto` |
-| `get_const_interp` | `Z3_model_get_const_interp` | `z3_api.h` | `auto` |
-| `get_func_decl` | `Z3_model_get_func_decl` | `z3_api.h` | `auto` |
-| `get_func_interp` | `Z3_model_get_func_interp` | `z3_api.h` | `auto` |
-| `get_num_funcs` | `Z3_model_get_num_funcs` | `z3_api.h` | `auto` |
-| `get_num_sorts` | `Z3_model_get_num_sorts` | `z3_api.h` | `auto` |
-| `get_sort` | `Z3_model_get_sort` | `z3_api.h` | `auto` |
-| `get_sort_universe` | `Z3_model_get_sort_universe` | `z3_api.h` | `auto` |
-| `has_interp` | `Z3_model_has_interp` | `z3_api.h` | `auto` |
-| `num_consts` | `Z3_model_get_num_consts` | `z3_api.h` | `manual` |
-| `to_string` | `Z3_model_to_string` | `z3_api.h` | `manual` |
-| `translate` | `Z3_model_translate` | `z3_api.h` | `auto` |
+#### `const_decl` { #model-const_decl .api-name }
 
-## `Optimize`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `add`, `add_soft`, `append`, `assert_exprs`, `assertions`, `help`, `insert`, `is_null`, `lower`, `lower_values`, `model`, `objectives`, `param_descrs`, `reason_unknown`, `set`, `set_timeout_ms`, `sexpr`, `statistics`, `unsat_core`, `upper`, `upper_values` (see [Python API Reference](python-api.md)).
+```mojo
+def const_decl(self, index: Int) raises -> FuncDecl
+```
+
+</div>
+
+Return the i-th constant in the given model.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** i < Z3_model_get_num_consts(c, m)
+
+**See also:** [`Model.eval`](#model-eval), [`Model.num_consts`](#model-num_consts)
+
+**C API:** [`Z3_model_get_const_decl`](c-api.md#z3_model_get_const_decl) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `eval` { #model-eval .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def eval(self, ast: Ast, model_completion: Bool = True) raises -> Optional[Ast]
+```
+
+</div>
+
+Evaluate the AST node `t` in the given model. Return `true` if succeeded, and store the result in `v`.
+
+If `model_completion` is `true`, then Z3 will assign an interpretation for any constant or function that does not have an interpretation in `m`. These constants and functions were essentially don't cares.
+
+If `model_completion` is `false`, then Z3 will not assign interpretations to constants for functions that do not have interpretations in `m`. Evaluation behaves as the identify function in this case.
+
+The evaluation may fail for the following reasons:
+
+- `t` contains a quantifier.
+
+- the model `m` is partial, that is, it doesn't have a complete interpretation for uninterpreted functions. That is, the option `MODEL_PARTIAL=true` was used.
+
+- `t` is type incorrect.
+
+- `Z3_interrupt` was invoked during evaluation.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_model_eval`](c-api.md#z3_model_eval) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `extrapolate` { #model-extrapolate .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def extrapolate(self, fml: Ast) raises -> Ast
+```
+
+</div>
+
+Extrapolates a model of a formula
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_model_extrapolate`](c-api.md#z3_model_extrapolate) (`z3_spacer.h`, `auto`)
+
+</div>
+
+#### `get_const_interp` { #model-get_const_interp .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_const_interp(self, a: FuncDecl) raises -> Ast
+```
+
+</div>
+
+Return the interpretation (i.e., assignment) of constant `a` in the model `m`. Return `NULL`, if the model does not assign an interpretation for `a`. That should be interpreted as: the value of `a` does not matter.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_arity(c, a) == 0
+
+**C API:** [`Z3_model_get_const_interp`](c-api.md#z3_model_get_const_interp) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_func_decl` { #model-get_func_decl .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_func_decl(self, i: UInt32) raises -> FuncDecl
+```
+
+</div>
+
+Return the declaration of the i-th function in the given model.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** i < Z3_model_get_num_funcs(c, m)
+
+**See also:** [`Model.get_num_funcs`](#model-get_num_funcs)
+
+**C API:** [`Z3_model_get_func_decl`](c-api.md#z3_model_get_func_decl) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_func_interp` { #model-get_func_interp .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_func_interp(self, f: FuncDecl) raises -> FuncInterp
+```
+
+</div>
+
+Return the interpretation of the function `f` in the model `m`. Return `NULL`, if the model does not assign an interpretation for `f`. That should be interpreted as: the `f` does not matter.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_get_arity(c, f) > 0
+
+**Note:** Reference counting must be used to manage Z3_func_interp objects, even when the Z3_context was created using `Z3_mk_context` instead of `Z3_mk_context_rc`.
+
+**C API:** [`Z3_model_get_func_interp`](c-api.md#z3_model_get_func_interp) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_num_funcs` { #model-get_num_funcs .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_num_funcs(self) raises -> UInt32
+```
+
+</div>
+
+Return the number of function interpretations in the given model.
+
+A function interpretation is represented as a finite map and an 'else' value. Each entry in the finite map represents the value of a function given a set of arguments.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Model.get_func_decl`](#model-get_func_decl)
+
+**C API:** [`Z3_model_get_num_funcs`](c-api.md#z3_model_get_num_funcs) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_num_sorts` { #model-get_num_sorts .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_num_sorts(self) raises -> UInt32
+```
+
+</div>
+
+Return the number of uninterpreted sorts that `m` assigns an interpretation to.
+
+Z3 also provides an interpretation for uninterpreted sorts used in a formula. The interpretation for a sort `s` is a finite set of distinct values. We say this finite set is the "universe" of `s`.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Model.get_sort`](#model-get_sort), [`Model.get_sort_universe`](#model-get_sort_universe)
+
+**C API:** [`Z3_model_get_num_sorts`](c-api.md#z3_model_get_num_sorts) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_sort` { #model-get_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_sort(self, i: UInt32) raises -> Sort
+```
+
+</div>
+
+Return a uninterpreted sort that `m` assigns an interpretation.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** i < Z3_model_get_num_sorts(c, m)
+
+**See also:** [`Model.get_num_sorts`](#model-get_num_sorts), [`Model.get_sort_universe`](#model-get_sort_universe)
+
+**C API:** [`Z3_model_get_sort`](c-api.md#z3_model_get_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_sort_universe` { #model-get_sort_universe .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_sort_universe(self, s: Sort) raises -> AstVector
+```
+
+</div>
+
+Return the finite set of distinct values that represent the interpretation for sort `s`.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Model.get_num_sorts`](#model-get_num_sorts), [`Model.get_sort`](#model-get_sort)
+
+**C API:** [`Z3_model_get_sort_universe`](c-api.md#z3_model_get_sort_universe) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `has_interp` { #model-has_interp .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def has_interp(self, a: FuncDecl) raises -> Bool
+```
+
+</div>
+
+Test if there exists an interpretation (i.e., assignment) for `a` in the model `m`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_model_has_interp`](c-api.md#z3_model_has_interp) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `num_consts` { #model-num_consts .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def num_consts(self) raises -> Int
+```
+
+</div>
+
+Return the number of constants assigned by the given model.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Model.const_decl`](#model-const_decl)
+
+**C API:** [`Z3_model_get_num_consts`](c-api.md#z3_model_get_num_consts) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `to_string` { #model-to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_string(self) raises -> String
+```
+
+</div>
+
+Convert the given model into a string.
+
+<div class="api-meta" markdown="1">
+
+**Warning:** The result buffer is statically allocated by Z3. It will be automatically deallocated when `Z3_del_context` is invoked. So, the buffer is invalidated in the next call to `Z3_model_to_string`.
+
+**C API:** [`Z3_model_to_string`](c-api.md#z3_model_to_string) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `translate` { #model-translate .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def translate(self, dst: Context) raises -> Model
+```
+
+</div>
+
+translate model from context `c` to context `dst`.
+
+<div class="api-meta" markdown="1">
+
+**Note:** Use this method for cloning state between contexts. Note that operations on contexts are not thread safe and therefore all operations that related to a given context have to be synchronized (or run in the same thread).
+
+**C API:** [`Z3_model_translate`](c-api.md#z3_model_translate) (`z3_api.h`, `auto`)
+
+</div>
+
+## `Optimize` { #optimize }
+
+```mojo
+var opt = Optimize.create(ctx)
+opt.assert_formula(ctx.mk_le(x, ctx.mk_int(10)))
+var obj = opt.maximize(x)
+if opt.check().is_sat():
+    print("upper =", opt.get_upper(obj))
+```
+
+Pythonic & ergonomic methods: `add`, `add_soft`, `append`, `assert_exprs`, `assertions`, `help`, `insert`, `lower`, `lower_values`, `model`, `objectives`, `param_descrs`, `reason_unknown`, `set`, `set_timeout_ms`, `sexpr`, `statistics`, `unsat_core`, `upper`, `upper_values` (see [Pythonic API Reference](python-api.md)).
+
+**Commonly used `Optimize` methods:**
+
+| Method | Purpose |
+|---|---|
+| [`create`](#optimize-create) | Create a new optimize context. |
+| [`assert_formula`](#optimize-assert_formula) | Assert hard constraint to the optimization context. |
+| [`assert_soft`](#optimize-assert_soft) | Assert soft constraint to the optimization context. |
+| [`maximize`](#optimize-maximize) | Add a maximization constraint. |
+| [`minimize`](#optimize-minimize) | Add a minimization constraint. |
+| [`check`](#optimize-check) | Check consistency and produce optimal values. |
+| [`get_model`](#optimize-get_model) | Retrieve the model for the last `Z3_optimize_check` |
+| [`get_lower`](#optimize-get_lower) | Retrieve lower bound value or approximation for the i'th optimization objective. |
+| [`get_upper`](#optimize-get_upper) | Retrieve upper bound value or approximation for the i'th optimization objective. |
+| [`push`](#optimize-push) | Create a backtracking point. |
+| [`pop`](#optimize-pop) | Backtrack one level. |
+| [`set_on_model`](#optimize-set_on_model) | register a model event handler for new models. |
 
 Exposes **28** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `assert_and_track` | `Z3_optimize_assert_and_track` | `z3_optimization.h` | `auto` |
-| `assert_formula` | `Z3_optimize_assert` | `z3_optimization.h` | `manual` |
-| `assert_soft` | `Z3_optimize_assert_soft` | `z3_optimization.h` | `manual` |
-| `check` | `Z3_optimize_check` | `z3_optimization.h` | `manual` |
-| `create` | `Z3_mk_optimize` | `z3_optimization.h` | `manual` |
-| `from_file` | `Z3_optimize_from_file` | `z3_optimization.h` | `auto` |
-| `from_string` | `Z3_optimize_from_string` | `z3_optimization.h` | `auto` |
-| `get_assertions` | `Z3_optimize_get_assertions` | `z3_optimization.h` | `auto` |
-| `get_help` | `Z3_optimize_get_help` | `z3_optimization.h` | `auto` |
-| `get_lower` | `Z3_optimize_get_lower` | `z3_optimization.h` | `manual` |
-| `get_lower_as_vector` | `Z3_optimize_get_lower_as_vector` | `z3_optimization.h` | `auto` |
-| `get_model` | `Z3_optimize_get_model` | `z3_optimization.h` | `manual` |
-| `get_objectives` | `Z3_optimize_get_objectives` | `z3_optimization.h` | `auto` |
-| `get_param_descrs` | `Z3_optimize_get_param_descrs` | `z3_optimization.h` | `auto` |
-| `get_reason_unknown` | `Z3_optimize_get_reason_unknown` | `z3_optimization.h` | `auto` |
-| `get_statistics` | `Z3_optimize_get_statistics` | `z3_optimization.h` | `auto` |
-| `get_unsat_core` | `Z3_optimize_get_unsat_core` | `z3_optimization.h` | `auto` |
-| `get_upper` | `Z3_optimize_get_upper` | `z3_optimization.h` | `manual` |
-| `get_upper_as_vector` | `Z3_optimize_get_upper_as_vector` | `z3_optimization.h` | `auto` |
-| `maximize` | `Z3_optimize_maximize` | `z3_optimization.h` | `manual` |
-| `minimize` | `Z3_optimize_minimize` | `z3_optimization.h` | `manual` |
-| `pop` | `Z3_optimize_pop` | `z3_optimization.h` | `manual` |
-| `push` | `Z3_optimize_push` | `z3_optimization.h` | `manual` |
-| `set_initial_value` | `Z3_optimize_set_initial_value` | `z3_optimization.h` | `auto` |
-| `set_on_model` | `Z3_optimize_register_model_eh` | `z3_optimization.h` | `manual` |
-| `set_params` | `Z3_optimize_set_params` | `z3_optimization.h` | `manual` |
-| `to_string` | `Z3_optimize_to_string` | `z3_optimization.h` | `manual` |
-| `translate` | `Z3_optimize_translate` | `z3_optimization.h` | `auto` |
+#### `assert_and_track` { #optimize-assert_and_track .api-name }
 
-## `Fixedpoint`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `add`, `append`, `assert_exprs`, `assertions`, `create`, `fact`, `help`, `insert`, `is_null`, `param_descrs`, `parse_file`, `parse_string`, `query_check`, `reason_unknown`, `rule`, `set`, `sexpr`, `statistics` (see [Python API Reference](python-api.md)).
+```mojo
+def assert_and_track(self, a: Ast, t: Ast) raises
+```
+
+</div>
+
+Assert tracked hard constraint to the optimization context.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Optimize.assert_formula`](#optimize-assert_formula), [`Optimize.assert_soft`](#optimize-assert_soft)
+
+**C API:** [`Z3_optimize_assert_and_track`](c-api.md#z3_optimize_assert_and_track) (`z3_optimization.h`, `auto`)
+
+</div>
+
+#### `assert_formula` { #optimize-assert_formula .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def assert_formula(self, formula: Ast) raises
+```
+
+</div>
+
+Assert hard constraint to the optimization context.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Optimize.assert_soft`](#optimize-assert_soft), [`Optimize.assert_and_track`](#optimize-assert_and_track)
+
+**C API:** [`Z3_optimize_assert`](c-api.md#z3_optimize_assert) (`z3_optimization.h`, `manual`)
+
+</div>
+
+#### `assert_soft` { #optimize-assert_soft .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def assert_soft(self, formula: Ast, weight: String = "1", group: String = "") raises -> Int
+```
+
+</div>
+
+Assert soft constraint to the optimization context.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context
+- `o` — - optimization context
+- `a` — - formula
+- `weight` — - a penalty for violating soft constraint. Negative weights convert into rewards.
+- `id` — - optional identifier to group soft constraints
+
+**See also:** [`Optimize.assert_formula`](#optimize-assert_formula), [`Optimize.assert_and_track`](#optimize-assert_and_track)
+
+**C API:** [`Z3_optimize_assert_soft`](c-api.md#z3_optimize_assert_soft) (`z3_optimization.h`, `manual`)
+
+</div>
+
+#### `check` { #optimize-check .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def check(self) raises -> CheckResult
+```
+
+</div>
+
+Check consistency and produce optimal values.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context
+- `o` — - optimization context
+- `num_assumptions` — - number of additional assumptions
+- `assumptions` — - the additional assumptions
+
+**See also:** [`Optimize.get_reason_unknown`](#optimize-get_reason_unknown), [`Optimize.get_model`](#optimize-get_model), [`Optimize.get_statistics`](#optimize-get_statistics), [`Optimize.get_unsat_core`](#optimize-get_unsat_core)
+
+**C API:** [`Z3_optimize_check`](c-api.md#z3_optimize_check) (`z3_optimization.h`, `manual`)
+
+</div>
+
+#### `create` { #optimize-create .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def create(ctx: Context) raises -> Optimize
+```
+
+</div>
+
+Create a new optimize context.
+
+<div class="api-meta" markdown="1">
+
+**Note:** User must use `Z3_optimize_inc_ref` and `Z3_optimize_dec_ref` to manage optimize objects. Even if the context was created using `Z3_mk_context` instead of `Z3_mk_context_rc`.
+
+**C API:** [`Z3_mk_optimize`](c-api.md#z3_mk_optimize) (`z3_optimization.h`, `manual`)
+
+</div>
+
+#### `from_file` { #optimize-from_file .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def from_file(self, s: String) raises
+```
+
+</div>
+
+Parse an SMT-LIB2 file with assertions, soft constraints and optimization objectives. Add the parsed constraints and objectives to the optimization context.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context.
+- `o` — - optimize context.
+- `s` — - path to file containing SMT2 specification.
+
+**See also:** [`Optimize.from_string`](#optimize-from_string), [`Optimize.to_string`](#optimize-to_string)
+
+**C API:** [`Z3_optimize_from_file`](c-api.md#z3_optimize_from_file) (`z3_optimization.h`, `auto`)
+
+</div>
+
+#### `from_string` { #optimize-from_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def from_string(self, s: String) raises
+```
+
+</div>
+
+Parse an SMT-LIB2 string with assertions, soft constraints and optimization objectives. Add the parsed constraints and objectives to the optimization context.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context.
+- `o` — - optimize context.
+- `s` — - string containing SMT2 specification.
+
+**See also:** [`Optimize.from_file`](#optimize-from_file), [`Optimize.to_string`](#optimize-to_string)
+
+**C API:** [`Z3_optimize_from_string`](c-api.md#z3_optimize_from_string) (`z3_optimization.h`, `auto`)
+
+</div>
+
+#### `get_assertions` { #optimize-get_assertions .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_assertions(self) raises -> AstVector
+```
+
+</div>
+
+Return the set of asserted formulas on the optimization context.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_optimize_get_assertions`](c-api.md#z3_optimize_get_assertions) (`z3_optimization.h`, `auto`)
+
+</div>
+
+#### `get_help` { #optimize-get_help .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_help(self) raises -> String
+```
+
+</div>
+
+Return a string containing a description of parameters accepted by optimize.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Optimize.get_param_descrs`](#optimize-get_param_descrs), [`Optimize.set_params`](#optimize-set_params)
+
+**C API:** [`Z3_optimize_get_help`](c-api.md#z3_optimize_get_help) (`z3_optimization.h`, `auto`)
+
+</div>
+
+#### `get_lower` { #optimize-get_lower .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_lower(self, handle: Int) raises -> Ast
+```
+
+</div>
+
+Retrieve lower bound value or approximation for the i'th optimization objective.
+
+An attained, certified irrational algebraic optimum is returned as an exact algebraic numeral by both `Z3_optimize_get_lower` and `Z3_optimize_get_upper`. Use `Z3_get_algebraic_number_lower` and `Z3_get_algebraic_number_upper` to obtain rational approximations.
+
+A certified finite limit that is not attained includes an infinitesimal term: for example, `sqrt(2) - epsilon` for a supremum. The finite part can be algebraic even though the whole expression is not an algebraic numeral. Use `Z3_optimize_get_lower_as_vector` to inspect the finite part and the infinitesimal coefficient separately.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context
+- `o` — - optimization context
+- `idx` — - index of optimization objective
+
+**See also:** [`Optimize.get_upper`](#optimize-get_upper), [`Optimize.get_lower_as_vector`](#optimize-get_lower_as_vector), [`Optimize.get_upper_as_vector`](#optimize-get_upper_as_vector)
+
+**C API:** [`Z3_optimize_get_lower`](c-api.md#z3_optimize_get_lower) (`z3_optimization.h`, `manual`)
+
+</div>
+
+#### `get_lower_as_vector` { #optimize-get_lower_as_vector .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_lower_as_vector(self, idx: UInt32) raises -> AstVector
+```
+
+</div>
+
+Retrieve lower bound value or approximation for the i'th optimization objective. The returned vector is of length 3. Its entries are coefficients `a`, `b`, `c` and encode the result of `Z3_optimize_get_lower` `a * infinity + b + c * epsilon`. The coefficients `a` and `c` are rational numerals. The finite part `b` is a rational numeral or an exact irrational algebraic numeral when such a bound has been certified. For a finite attained optimum, `a` and `c` are zero. A finite open limit has `a` equal to zero and a nonzero infinitesimal coefficient `c`, even when `b` is algebraic.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context
+- `o` — - optimization context
+- `idx` — - index of optimization objective
+
+**See also:** [`Optimize.get_lower`](#optimize-get_lower), [`Optimize.get_upper`](#optimize-get_upper), [`Optimize.get_upper_as_vector`](#optimize-get_upper_as_vector)
+
+**C API:** [`Z3_optimize_get_lower_as_vector`](c-api.md#z3_optimize_get_lower_as_vector) (`z3_optimization.h`, `auto`)
+
+</div>
+
+#### `get_model` { #optimize-get_model .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_model(self) raises -> Optional[Model]
+```
+
+</div>
+
+Retrieve the model for the last `Z3_optimize_check`
+
+The error handler is invoked if a model is not available because the commands above were not invoked for the given optimization solver, or if the result was `Z3_L_FALSE`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_optimize_get_model`](c-api.md#z3_optimize_get_model) (`z3_optimization.h`, `manual`)
+
+</div>
+
+#### `get_objectives` { #optimize-get_objectives .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_objectives(self) raises -> AstVector
+```
+
+</div>
+
+Return objectives on the optimization context. If the objective function is a max-sat objective it is returned as a Pseudo-Boolean (minimization) sum of the form `(+ (if f1 w1 0) (if f2 w2 0) ...)` If the objective function is entered as a maximization objective, then return the corresponding minimization objective. In this way the resulting objective function is always returned as a minimization objective.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_optimize_get_objectives`](c-api.md#z3_optimize_get_objectives) (`z3_optimization.h`, `auto`)
+
+</div>
+
+#### `get_param_descrs` { #optimize-get_param_descrs .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_param_descrs(self) raises -> ParamDescrs
+```
+
+</div>
+
+Return the parameter description set for the given optimize object.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context
+- `o` — - optimization context
+
+**See also:** [`Optimize.get_help`](#optimize-get_help), [`Optimize.set_params`](#optimize-set_params)
+
+**C API:** [`Z3_optimize_get_param_descrs`](c-api.md#z3_optimize_get_param_descrs) (`z3_optimization.h`, `auto`)
+
+</div>
+
+#### `get_reason_unknown` { #optimize-get_reason_unknown .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_reason_unknown(self) raises -> String
+```
+
+</div>
+
+Retrieve a string that describes the last status returned by `Z3_optimize_check`.
+
+Use this method when `Z3_optimize_check` returns `Z3_L_UNDEF`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_optimize_get_reason_unknown`](c-api.md#z3_optimize_get_reason_unknown) (`z3_optimization.h`, `auto`)
+
+</div>
+
+#### `get_statistics` { #optimize-get_statistics .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_statistics(self) raises -> Stats
+```
+
+</div>
+
+Retrieve statistics information from the last call to `Z3_optimize_check`
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_optimize_get_statistics`](c-api.md#z3_optimize_get_statistics) (`z3_optimization.h`, `auto`)
+
+</div>
+
+#### `get_unsat_core` { #optimize-get_unsat_core .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_unsat_core(self) raises -> AstVector
+```
+
+</div>
+
+Retrieve the unsat core for the last `Z3_optimize_check` The unsat core is a subset of the assumptions `a`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_optimize_get_unsat_core`](c-api.md#z3_optimize_get_unsat_core) (`z3_optimization.h`, `auto`)
+
+</div>
+
+#### `get_upper` { #optimize-get_upper .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_upper(self, handle: Int) raises -> Ast
+```
+
+</div>
+
+Retrieve upper bound value or approximation for the i'th optimization objective.
+
+Certified algebraic optima and finite open limits are returned as described for `Z3_optimize_get_lower`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context
+- `o` — - optimization context
+- `idx` — - index of optimization objective
+
+**See also:** [`Optimize.get_lower`](#optimize-get_lower), [`Optimize.get_lower_as_vector`](#optimize-get_lower_as_vector), [`Optimize.get_upper_as_vector`](#optimize-get_upper_as_vector)
+
+**C API:** [`Z3_optimize_get_upper`](c-api.md#z3_optimize_get_upper) (`z3_optimization.h`, `manual`)
+
+</div>
+
+#### `get_upper_as_vector` { #optimize-get_upper_as_vector .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_upper_as_vector(self, idx: UInt32) raises -> AstVector
+```
+
+</div>
+
+Retrieve upper bound value or approximation for the i'th optimization objective.
+
+The returned vector has the same coefficient and algebraic-value semantics as `Z3_optimize_get_lower_as_vector`, and encodes the result of `Z3_optimize_get_upper`.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context
+- `o` — - optimization context
+- `idx` — - index of optimization objective
+
+**See also:** [`Optimize.get_lower`](#optimize-get_lower), [`Optimize.get_upper`](#optimize-get_upper), [`Optimize.get_lower_as_vector`](#optimize-get_lower_as_vector)
+
+**C API:** [`Z3_optimize_get_upper_as_vector`](c-api.md#z3_optimize_get_upper_as_vector) (`z3_optimization.h`, `auto`)
+
+</div>
+
+#### `maximize` { #optimize-maximize .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def maximize(self, expr: Ast) raises -> Int
+```
+
+</div>
+
+Add a maximization constraint.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context
+- `o` — - optimization context
+- `t` — - arithmetical term
+
+**See also:** [`Optimize.minimize`](#optimize-minimize)
+
+**C API:** [`Z3_optimize_maximize`](c-api.md#z3_optimize_maximize) (`z3_optimization.h`, `manual`)
+
+</div>
+
+#### `minimize` { #optimize-minimize .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def minimize(self, expr: Ast) raises -> Int
+```
+
+</div>
+
+Add a minimization constraint.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context
+- `o` — - optimization context
+- `t` — - arithmetical term
+
+**See also:** [`Optimize.maximize`](#optimize-maximize)
+
+**C API:** [`Z3_optimize_minimize`](c-api.md#z3_optimize_minimize) (`z3_optimization.h`, `manual`)
+
+</div>
+
+#### `pop` { #optimize-pop .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def pop(self) raises
+```
+
+</div>
+
+Backtrack one level.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** The number of calls to pop cannot exceed calls to push.
+
+**See also:** [`Optimize.push`](#optimize-push)
+
+**C API:** [`Z3_optimize_pop`](c-api.md#z3_optimize_pop) (`z3_optimization.h`, `manual`)
+
+</div>
+
+#### `push` { #optimize-push .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def push(self) raises
+```
+
+</div>
+
+Create a backtracking point.
+
+The optimize solver contains a set of rules, added facts and assertions. The set of rules, facts and assertions are restored upon calling `Z3_optimize_pop`.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Optimize.pop`](#optimize-pop)
+
+**C API:** [`Z3_optimize_push`](c-api.md#z3_optimize_push) (`z3_optimization.h`, `manual`)
+
+</div>
+
+#### `set_initial_value` { #optimize-set_initial_value .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_initial_value(self, v: Ast, val: Ast) raises
+```
+
+</div>
+
+provide an initialization hint to the solver. The initialization hint is used to calibrate an initial value of the expression that represents a variable. If the variable is Boolean, the initial phase is set according to `value`. If the variable is an integer or real, the initial Simplex tableau is recalibrated to attempt to follow the value assignment.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_optimize_set_initial_value`](c-api.md#z3_optimize_set_initial_value) (`z3_optimization.h`, `auto`)
+
+</div>
+
+#### `set_on_model` { #optimize-set_on_model .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_on_model[H: ModelHandler](self, handler: ArcPointer[H]) raises
+```
+
+</div>
+
+register a model event handler for new models.
+
+Register a `ModelHandler` called whenever optimization finds an improving model (`Z3_optimize_register_model_eh`).
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_optimize_register_model_eh`](c-api.md#z3_optimize_register_model_eh) (`z3_optimization.h`, `manual`)
+
+</div>
+
+#### `set_params` { #optimize-set_params .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_params(self, params: Params) raises
+```
+
+</div>
+
+Set parameters on optimization context, including parameters for the underlying SMT solver.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context
+- `o` — - optimization context
+- `p` — - parameters
+
+**See also:** [`Optimize.get_help`](#optimize-get_help), [`Optimize.get_param_descrs`](#optimize-get_param_descrs)
+
+**C API:** [`Z3_optimize_set_params`](c-api.md#z3_optimize_set_params) (`z3_optimization.h`, `manual`)
+
+</div>
+
+#### `to_string` { #optimize-to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_string(self) raises -> String
+```
+
+</div>
+
+Print the current context as a string.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context.
+- `o` — - optimization context.
+
+**See also:** [`Optimize.from_file`](#optimize-from_file), [`Optimize.from_string`](#optimize-from_string)
+
+**C API:** [`Z3_optimize_to_string`](c-api.md#z3_optimize_to_string) (`z3_optimization.h`, `manual`)
+
+</div>
+
+#### `translate` { #optimize-translate .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def translate(self, target: Context) raises -> Optimize
+```
+
+</div>
+
+Copy an optimization context from a source to a target context.
+
+This function allows translating an optimization context from one Z3_context to another. This is useful when working with multiple contexts and needing to transfer optimization problems between them.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — Source context containing the optimization context to translate
+- `o` — The optimization context to translate from the source context
+- `target` — Target context where the optimization context will be created
+
+**Returns:** A new optimization context in the target context with the same state
+
+**C API:** [`Z3_optimize_translate`](c-api.md#z3_optimize_translate) (`z3_optimization.h`, `auto`)
+
+</div>
+
+## `Fixedpoint` { #fixedpoint }
+
+```mojo
+var fp = Fixedpoint(ctx)
+fp.register_relation(reach)
+fp.add_rule(rule, "step")
+var ans = fp.query(goal)
+```
+
+Pythonic & ergonomic methods: `add`, `append`, `assert_exprs`, `assertions`, `create`, `fact`, `help`, `insert`, `param_descrs`, `parse_file`, `parse_string`, `query_check`, `reason_unknown`, `rule`, `set`, `sexpr`, `statistics` (see [Pythonic API Reference](python-api.md)).
 
 Exposes **29** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `add_constraint` | `Z3_fixedpoint_add_constraint` | `z3_fixedpoint.h` | `auto` |
-| `add_cover` | `Z3_fixedpoint_add_cover` | `z3_fixedpoint.h` | `auto` |
-| `add_fact` | `Z3_fixedpoint_add_fact` | `z3_fixedpoint.h` | `auto` |
-| `add_invariant` | `Z3_fixedpoint_add_invariant` | `z3_spacer.h` | `auto` |
-| `add_rule` | `Z3_fixedpoint_add_rule` | `z3_fixedpoint.h` | `auto` |
-| `assert_` | `Z3_fixedpoint_assert` | `z3_fixedpoint.h` | `auto` |
-| `from_file` | `Z3_fixedpoint_from_file` | `z3_fixedpoint.h` | `auto` |
-| `from_string` | `Z3_fixedpoint_from_string` | `z3_fixedpoint.h` | `auto` |
-| `get_answer` | `Z3_fixedpoint_get_answer` | `z3_fixedpoint.h` | `auto` |
-| `get_assertions` | `Z3_fixedpoint_get_assertions` | `z3_fixedpoint.h` | `auto` |
-| `get_cover_delta` | `Z3_fixedpoint_get_cover_delta` | `z3_fixedpoint.h` | `auto` |
-| `get_ground_sat_answer` | `Z3_fixedpoint_get_ground_sat_answer` | `z3_spacer.h` | `auto` |
-| `get_help` | `Z3_fixedpoint_get_help` | `z3_fixedpoint.h` | `auto` |
-| `get_num_levels` | `Z3_fixedpoint_get_num_levels` | `z3_fixedpoint.h` | `auto` |
-| `get_param_descrs` | `Z3_fixedpoint_get_param_descrs` | `z3_fixedpoint.h` | `auto` |
-| `get_reachable` | `Z3_fixedpoint_get_reachable` | `z3_spacer.h` | `auto` |
-| `get_reason_unknown` | `Z3_fixedpoint_get_reason_unknown` | `z3_fixedpoint.h` | `auto` |
-| `get_rule_names_along_trace` | `Z3_fixedpoint_get_rule_names_along_trace` | `z3_spacer.h` | `auto` |
-| `get_rules` | `Z3_fixedpoint_get_rules` | `z3_fixedpoint.h` | `auto` |
-| `get_rules_along_trace` | `Z3_fixedpoint_get_rules_along_trace` | `z3_spacer.h` | `auto` |
-| `get_statistics` | `Z3_fixedpoint_get_statistics` | `z3_fixedpoint.h` | `auto` |
-| `query` | `Z3_fixedpoint_query` | `z3_fixedpoint.h` | `auto` |
-| `query_from_lvl` | `Z3_fixedpoint_query_from_lvl` | `z3_spacer.h` | `auto` |
-| `query_relations` | `Z3_fixedpoint_query_relations` | `z3_fixedpoint.h` | `auto` |
-| `register_relation` | `Z3_fixedpoint_register_relation` | `z3_fixedpoint.h` | `auto` |
-| `set_params` | `Z3_fixedpoint_set_params` | `z3_fixedpoint.h` | `auto` |
-| `set_predicate_representation` | `Z3_fixedpoint_set_predicate_representation` | `z3_fixedpoint.h` | `auto` |
-| `to_string` | `Z3_fixedpoint_to_string` | `z3_fixedpoint.h` | `auto` |
-| `update_rule` | `Z3_fixedpoint_update_rule` | `z3_fixedpoint.h` | `auto` |
+#### `add_constraint` { #fixedpoint-add_constraint .api-name }
 
-## `Tactic`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `ctx`, `help`, `is_null`, `param_descrs`, `solver` (see [Python API Reference](python-api.md)).
+```mojo
+def add_constraint(self, e: Ast, lvl: UInt32) raises
+```
+
+</div>
+
+Safe wrapper for `Z3_fixedpoint_add_constraint`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_add_constraint`](c-api.md#z3_fixedpoint_add_constraint) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `add_cover` { #fixedpoint-add_cover .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def add_cover(self, level: Int32, pred: FuncDecl, property: Ast) raises
+```
+
+</div>
+
+Add property about the predicate `pred`. Add a property of predicate `pred` at `level`. It gets pushed forward when possible.
+
+Note: level = -1 is treated as the fixedpoint. So passing -1 for the `level` means that the property is true of the fixed-point unfolding with respect to `pred`.
+
+Note: this functionality is PDR specific.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_add_cover`](c-api.md#z3_fixedpoint_add_cover) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `add_fact` { #fixedpoint-add_fact .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def add_fact(self, r: FuncDecl, args: List[UInt32]) raises
+```
+
+</div>
+
+Add a Database fact.
+
+The number of arguments `num_args` should be equal to the number of sorts in the domain of `r`. Each sort in the domain should be an integral (bit-vector, Boolean or or finite domain sort).
+
+The call has the same effect as adding a rule where `r` is applied to the arguments.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context
+- `d` — - fixed point context
+- `r` — - relation signature for the row.
+- `num_args` — - number of columns for the given row.
+- `args` — - array of the row elements.
+
+**C API:** [`Z3_fixedpoint_add_fact`](c-api.md#z3_fixedpoint_add_fact) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `add_invariant` { #fixedpoint-add_invariant .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def add_invariant(self, pred: FuncDecl, property: Ast) raises
+```
+
+</div>
+
+Add an invariant for the predicate `pred`. Add an assumed invariant of predicate `pred`.
+
+Note: this functionality is Spacer specific.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_add_invariant`](c-api.md#z3_fixedpoint_add_invariant) (`z3_spacer.h`, `auto`)
+
+</div>
+
+#### `add_rule` { #fixedpoint-add_rule .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def add_rule(self, rule: Ast, name: String) raises
+def add_rule(self, rule: Ast, name: Symbol) raises
+```
+
+</div>
+
+Add a universal Horn clause as a named rule. The `horn_rule` should be of the form:
+
+```c
+horn_rule ::= (forall (bound-vars) horn_rule)
+           |  (=> atoms horn_rule)
+           |  atom
+```
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_add_rule`](c-api.md#z3_fixedpoint_add_rule) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `assert_` { #fixedpoint-assert .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def assert_(self, axiom: Ast) raises
+```
+
+</div>
+
+Assert a constraint to the fixedpoint context.
+
+The constraints are used as background axioms when the fixedpoint engine uses the PDR mode. They are ignored for standard Datalog mode.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_assert`](c-api.md#z3_fixedpoint_assert) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `from_file` { #fixedpoint-from_file .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def from_file(self, s: String) raises -> AstVector
+```
+
+</div>
+
+Parse an SMT-LIB2 file with fixedpoint rules. Add the rules to the current fixedpoint context. Return the set of queries in the file.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context.
+- `f` — - fixedpoint context.
+- `s` — - path to file containing SMT2 specification.
+
+**See also:** [`Fixedpoint.from_string`](#fixedpoint-from_string), [`Fixedpoint.to_string`](#fixedpoint-to_string)
+
+**C API:** [`Z3_fixedpoint_from_file`](c-api.md#z3_fixedpoint_from_file) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `from_string` { #fixedpoint-from_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def from_string(self, s: String) raises -> AstVector
+```
+
+</div>
+
+Parse an SMT-LIB2 string with fixedpoint rules. Add the rules to the current fixedpoint context. Return the set of queries in the string.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context.
+- `f` — - fixedpoint context.
+- `s` — - string containing SMT2 specification.
+
+**See also:** [`Fixedpoint.from_file`](#fixedpoint-from_file), [`Fixedpoint.to_string`](#fixedpoint-to_string)
+
+**C API:** [`Z3_fixedpoint_from_string`](c-api.md#z3_fixedpoint_from_string) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `get_answer` { #fixedpoint-get_answer .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_answer(self) raises -> Ast
+```
+
+</div>
+
+Retrieve a formula that encodes satisfying answers to the query.
+
+When used in Datalog mode, the returned answer is a disjunction of conjuncts. Each conjunct encodes values of the bound variables of the query that are satisfied. In PDR mode, the returned answer is a single conjunction.
+
+When used in Datalog mode the previous call to `Z3_fixedpoint_query` must have returned `Z3_L_TRUE`. When used with the PDR engine, the previous call must have been either `Z3_L_TRUE` or `Z3_L_FALSE`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_get_answer`](c-api.md#z3_fixedpoint_get_answer) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `get_assertions` { #fixedpoint-get_assertions .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_assertions(self) raises -> AstVector
+```
+
+</div>
+
+Retrieve set of background assertions from fixedpoint context.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_get_assertions`](c-api.md#z3_fixedpoint_get_assertions) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `get_cover_delta` { #fixedpoint-get_cover_delta .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_cover_delta(self, level: Int32, pred: FuncDecl) raises -> Ast
+```
+
+</div>
+
+Retrieve the current cover of `pred` up to `level` unfoldings. Return just the delta that is known at `level`. To obtain the full set of properties of `pred` one should query at `level+1` , `level+2` etc, and include `level=-1`.
+
+Note: this functionality is PDR specific.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_get_cover_delta`](c-api.md#z3_fixedpoint_get_cover_delta) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `get_ground_sat_answer` { #fixedpoint-get_ground_sat_answer .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_ground_sat_answer(self) raises -> Ast
+```
+
+</div>
+
+Retrieve a bottom-up (from query) sequence of ground facts
+
+The previous call to `Z3_fixedpoint_query` must have returned `Z3_L_TRUE`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_get_ground_sat_answer`](c-api.md#z3_fixedpoint_get_ground_sat_answer) (`z3_spacer.h`, `auto`)
+
+</div>
+
+#### `get_help` { #fixedpoint-get_help .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_help(self) raises -> String
+```
+
+</div>
+
+Return a string describing all fixedpoint available parameters.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Fixedpoint.get_param_descrs`](#fixedpoint-get_param_descrs), [`Fixedpoint.set_params`](#fixedpoint-set_params)
+
+**C API:** [`Z3_fixedpoint_get_help`](c-api.md#z3_fixedpoint_get_help) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `get_num_levels` { #fixedpoint-get_num_levels .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_num_levels(self, pred: FuncDecl) raises -> UInt32
+```
+
+</div>
+
+Query the PDR engine for the maximal levels properties are known about predicate.
+
+This call retrieves the maximal number of relevant unfoldings of `pred` with respect to the current exploration state. Note: this functionality is PDR specific.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_get_num_levels`](c-api.md#z3_fixedpoint_get_num_levels) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `get_param_descrs` { #fixedpoint-get_param_descrs .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_param_descrs(self) raises -> ParamDescrs
+```
+
+</div>
+
+Return the parameter description set for the given fixedpoint object.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Fixedpoint.get_help`](#fixedpoint-get_help), [`Fixedpoint.set_params`](#fixedpoint-set_params)
+
+**C API:** [`Z3_fixedpoint_get_param_descrs`](c-api.md#z3_fixedpoint_get_param_descrs) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `get_reachable` { #fixedpoint-get_reachable .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_reachable(self, pred: FuncDecl) raises -> Ast
+```
+
+</div>
+
+Retrieve reachable states of a predicate. Note: this functionality is Spacer specific.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_get_reachable`](c-api.md#z3_fixedpoint_get_reachable) (`z3_spacer.h`, `auto`)
+
+</div>
+
+#### `get_reason_unknown` { #fixedpoint-get_reason_unknown .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_reason_unknown(self) raises -> String
+```
+
+</div>
+
+Retrieve a string that describes the last status returned by `Z3_fixedpoint_query`.
+
+Use this method when `Z3_fixedpoint_query` returns `Z3_L_UNDEF`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_get_reason_unknown`](c-api.md#z3_fixedpoint_get_reason_unknown) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `get_rule_names_along_trace` { #fixedpoint-get_rule_names_along_trace .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_rule_names_along_trace(self) raises -> Symbol
+```
+
+</div>
+
+Obtain the list of rules along the counterexample trace.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_get_rule_names_along_trace`](c-api.md#z3_fixedpoint_get_rule_names_along_trace) (`z3_spacer.h`, `auto`)
+
+</div>
+
+#### `get_rules` { #fixedpoint-get_rules .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_rules(self) raises -> AstVector
+```
+
+</div>
+
+Retrieve set of rules from fixedpoint context.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_get_rules`](c-api.md#z3_fixedpoint_get_rules) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `get_rules_along_trace` { #fixedpoint-get_rules_along_trace .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_rules_along_trace(self) raises -> AstVector
+```
+
+</div>
+
+Obtain the list of rules along the counterexample trace.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_get_rules_along_trace`](c-api.md#z3_fixedpoint_get_rules_along_trace) (`z3_spacer.h`, `auto`)
+
+</div>
+
+#### `get_statistics` { #fixedpoint-get_statistics .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_statistics(self) raises -> Stats
+```
+
+</div>
+
+Retrieve statistics information from the last call to `Z3_fixedpoint_query`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_get_statistics`](c-api.md#z3_fixedpoint_get_statistics) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `query` { #fixedpoint-query .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def query(self, query: Ast) raises -> Lbool
+```
+
+</div>
+
+Pose a query against the asserted rules.
+
+```c
+query ::= (exists (bound-vars) query)
+      |  literals
+```
+
+query returns
+
+- `Z3_L_FALSE` if the query is unsatisfiable.
+- `Z3_L_TRUE` if the query is satisfiable. Obtain the answer by calling `Z3_fixedpoint_get_answer`.
+- `Z3_L_UNDEF` if the query was interrupted, timed out or otherwise failed.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_query`](c-api.md#z3_fixedpoint_query) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `query_from_lvl` { #fixedpoint-query_from_lvl .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def query_from_lvl(self, query: Ast, lvl: UInt32) raises -> Lbool
+```
+
+</div>
+
+Pose a query against the asserted rules at the given level.
+
+```c
+query ::= (exists (bound-vars) query)
+      |  literals
+```
+
+query returns
+
+- `Z3_L_FALSE` if the query is unsatisfiable.
+- `Z3_L_TRUE` if the query is satisfiable. Obtain the answer by calling `Z3_fixedpoint_get_answer`.
+- `Z3_L_UNDEF` if the query was interrupted, timed out or otherwise failed.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_query_from_lvl`](c-api.md#z3_fixedpoint_query_from_lvl) (`z3_spacer.h`, `auto`)
+
+</div>
+
+#### `query_relations` { #fixedpoint-query_relations .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def query_relations(self, relations: List[FuncDecl]) raises -> Lbool
+```
+
+</div>
+
+Pose multiple queries against the asserted rules.
+
+The queries are encoded as relations (function declarations).
+
+query returns
+
+- `Z3_L_FALSE` if the query is unsatisfiable.
+- `Z3_L_TRUE` if the query is satisfiable. Obtain the answer by calling `Z3_fixedpoint_get_answer`.
+- `Z3_L_UNDEF` if the query was interrupted, timed out or otherwise failed.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_query_relations`](c-api.md#z3_fixedpoint_query_relations) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `register_relation` { #fixedpoint-register_relation .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def register_relation(self, f: FuncDecl) raises
+```
+
+</div>
+
+Register relation as Fixedpoint defined. Fixedpoint defined relations have least-fixedpoint semantics. For example, the relation is empty if it does not occur in a head or a fact.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_register_relation`](c-api.md#z3_fixedpoint_register_relation) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `set_params` { #fixedpoint-set_params .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_params(self, p: Params) raises
+```
+
+</div>
+
+Set parameters on fixedpoint context.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Fixedpoint.get_help`](#fixedpoint-get_help), [`Fixedpoint.get_param_descrs`](#fixedpoint-get_param_descrs)
+
+**C API:** [`Z3_fixedpoint_set_params`](c-api.md#z3_fixedpoint_set_params) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `set_predicate_representation` { #fixedpoint-set_predicate_representation .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_predicate_representation(self, f: FuncDecl, relation_kinds: List[Symbol]) raises
+```
+
+</div>
+
+Configure the predicate representation.
+
+It sets the predicate to use a set of domains given by the list of symbols. The domains given by the list of symbols must belong to a set of built-in domains.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_set_predicate_representation`](c-api.md#z3_fixedpoint_set_predicate_representation) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `to_string` { #fixedpoint-to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_string(self, queries: List[Ast]) raises -> String
+```
+
+</div>
+
+Print the current rules and background axioms as a string.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context.
+- `f` — - fixedpoint context.
+- `num_queries` — - number of additional queries to print.
+- `queries` — - additional queries.
+
+**See also:** [`Fixedpoint.from_file`](#fixedpoint-from_file), [`Fixedpoint.from_string`](#fixedpoint-from_string)
+
+**C API:** [`Z3_fixedpoint_to_string`](c-api.md#z3_fixedpoint_to_string) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+#### `update_rule` { #fixedpoint-update_rule .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def update_rule(self, a: Ast, name: Symbol) raises
+```
+
+</div>
+
+Update a named rule. A rule with the same name must have been previously created.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_fixedpoint_update_rule`](c-api.md#z3_fixedpoint_update_rule) (`z3_fixedpoint.h`, `auto`)
+
+</div>
+
+## `Tactic` { #tactic }
+
+```mojo
+var tac = Tactic.create(ctx, "simplify").and_then(Tactic.create(ctx, "qfnra-nlsat"))
+var s = tac.to_solver()
+```
+
+Pythonic & ergonomic methods: `ctx`, `help`, `param_descrs`, `solver` (see [Pythonic API Reference](python-api.md)).
 
 Exposes **12** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `and_then` | `Z3_tactic_and_then` | `z3_api.h` | `manual` |
-| `apply` | `Z3_tactic_apply` | `z3_api.h` | `manual` |
-| `apply_ex` | `Z3_tactic_apply_ex` | `z3_api.h` | `auto` |
-| `create` | `Z3_mk_tactic` | `z3_api.h` | `manual` |
-| `get_help` | `Z3_tactic_get_help` | `z3_api.h` | `auto` |
-| `get_param_descrs` | `Z3_tactic_get_param_descrs` | `z3_api.h` | `auto` |
-| `or_else` | `Z3_tactic_or_else` | `z3_api.h` | `manual` |
-| `par_and_then` | `Z3_tactic_par_and_then` | `z3_api.h` | `auto` |
-| `repeat` | `Z3_tactic_repeat` | `z3_api.h` | `auto` |
-| `to_solver` | `Z3_mk_solver_from_tactic` | `z3_api.h` | `manual` |
-| `try_for` | `Z3_tactic_try_for` | `z3_api.h` | `manual` |
-| `with_params` | `Z3_tactic_using_params` | `z3_api.h` | `manual` |
+#### `and_then` { #tactic-and_then .api-name }
 
-## `Goal`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `add`, `append`, `as_expr`, `assert_exprs`, `dimacs`, `get`, `insert`, `is_null`, `prec`, `sexpr`, `simplify` (see [Python API Reference](python-api.md)).
+```mojo
+def and_then(self, other: Tactic) raises -> Tactic
+```
+
+</div>
+
+Return a tactic that applies `t1` to a given goal and `t2` to every subgoal produced by `t1`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_and_then`](c-api.md#z3_tactic_and_then) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `apply` { #tactic-apply .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def apply(self, goal: Goal) raises -> ApplyResult
+```
+
+</div>
+
+Apply tactic `t` to the goal `g`.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Tactic.apply_ex`](#tactic-apply_ex)
+
+**C API:** [`Z3_tactic_apply`](c-api.md#z3_tactic_apply) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `apply_ex` { #tactic-apply_ex .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def apply_ex(self, g: Goal, p: Params) raises -> ApplyResult
+```
+
+</div>
+
+Apply tactic `t` to the goal `g` using the parameter set `p`.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`Tactic.apply`](#tactic-apply)
+
+**C API:** [`Z3_tactic_apply_ex`](c-api.md#z3_tactic_apply_ex) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `create` { #tactic-create .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def create(ctx: Context, name: String) raises -> Tactic
+```
+
+</div>
+
+Return a tactic associated with the given name. The complete list of tactics may be obtained using the procedures `Z3_get_num_tactics` and `Z3_get_tactic_name`. It may also be obtained using the command `(help-tactic)` in the SMT 2.0 front-end.
+
+Tactics are the basic building block for creating custom solvers for specific problem domains.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_mk_tactic`](c-api.md#z3_mk_tactic) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `get_help` { #tactic-get_help .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_help(self) raises -> String
+```
+
+</div>
+
+Return a string containing a description of parameters accepted by the given tactic.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_get_help`](c-api.md#z3_tactic_get_help) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_param_descrs` { #tactic-get_param_descrs .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_param_descrs(self) raises -> ParamDescrs
+```
+
+</div>
+
+Return the parameter description set for the given tactic object.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_get_param_descrs`](c-api.md#z3_tactic_get_param_descrs) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `or_else` { #tactic-or_else .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def or_else(self, other: Tactic) raises -> Tactic
+```
+
+</div>
+
+Return a tactic that first applies `t1` to a given goal, if it fails then returns the result of `t2` applied to the given goal.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_or_else`](c-api.md#z3_tactic_or_else) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `par_and_then` { #tactic-par_and_then .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def par_and_then(self, t2: Tactic) raises -> Tactic
+```
+
+</div>
+
+Return a tactic that applies `t1` to a given goal and then `t2` to every subgoal produced by `t1`. The subgoals are processed in parallel.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_par_and_then`](c-api.md#z3_tactic_par_and_then) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `repeat` { #tactic-repeat .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def repeat(self, max: UInt32) raises -> Tactic
+```
+
+</div>
+
+Return a tactic that keeps applying `t` until the goal is not modified anymore or the maximum number of iterations `max` is reached.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_repeat`](c-api.md#z3_tactic_repeat) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `to_solver` { #tactic-to_solver .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_solver(self) raises -> Solver
+```
+
+</div>
+
+Create a new solver that is implemented using the given tactic. The solver supports the commands `Z3_solver_push` and `Z3_solver_pop`, but it will always solve each `Z3_solver_check` from scratch.
+
+<div class="api-meta" markdown="1">
+
+**Note:** User must use `Z3_solver_inc_ref` and `Z3_solver_dec_ref` to manage solver objects. Even if the context was created using `Z3_mk_context` instead of `Z3_mk_context_rc`.
+
+**See also:** [`Solver.__init__`](#solver-init), [`Context.mk_simple_solver`](#context-mk_simple_solver), [`Solver.for_logic`](#solver-for_logic)
+
+**C API:** [`Z3_mk_solver_from_tactic`](c-api.md#z3_mk_solver_from_tactic) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `try_for` { #tactic-try_for .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def try_for(self, ms: Int) raises -> Tactic
+```
+
+</div>
+
+Return a tactic that applies `t` to a given goal for `ms` milliseconds. If `t` does not terminate in `ms` milliseconds, then it fails.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_try_for`](c-api.md#z3_tactic_try_for) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `with_params` { #tactic-with_params .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def with_params(self, params: Params) raises -> Tactic
+```
+
+</div>
+
+Return a tactic that applies `t` using the given set of parameters.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_tactic_using_params`](c-api.md#z3_tactic_using_params) (`z3_api.h`, `manual`)
+
+</div>
+
+## `Goal` { #goal }
+
+```mojo
+var g = Goal(ctx)
+g.assert_formula(ctx.mk_lt(ctx.mk_mul(x, x), ctx.mk_int(0)))
+var res = Tactic.create(ctx, "simplify").apply(g)
+```
+
+Pythonic & ergonomic methods: `add`, `append`, `as_expr`, `assert_exprs`, `dimacs`, `get`, `insert`, `prec`, `sexpr`, `simplify` (see [Pythonic API Reference](python-api.md)).
 
 Exposes **15** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `assert_formula` | `Z3_goal_assert` | `z3_api.h` | `manual` |
-| `convert_model` | `Z3_goal_convert_model` | `z3_api.h` | `auto` |
-| `create` | `Z3_mk_goal` | `z3_api.h` | `manual` |
-| `depth` | `Z3_goal_depth` | `z3_api.h` | `auto` |
-| `formula` | `Z3_goal_formula` | `z3_api.h` | `manual` |
-| `inconsistent` | `Z3_goal_inconsistent` | `z3_api.h` | `auto` |
-| `is_decided_sat` | `Z3_goal_is_decided_sat` | `z3_api.h` | `auto` |
-| `is_decided_unsat` | `Z3_goal_is_decided_unsat` | `z3_api.h` | `auto` |
-| `num_exprs` | `Z3_goal_num_exprs` | `z3_api.h` | `auto` |
-| `precision` | `Z3_goal_precision` | `z3_api.h` | `auto` |
-| `reset` | `Z3_goal_reset` | `z3_api.h` | `auto` |
-| `size` | `Z3_goal_size` | `z3_api.h` | `manual` |
-| `to_dimacs_string` | `Z3_goal_to_dimacs_string` | `z3_api.h` | `auto` |
-| `to_string` | `Z3_goal_to_string` | `z3_api.h` | `manual` |
-| `translate` | `Z3_goal_translate` | `z3_api.h` | `auto` |
+#### `assert_formula` { #goal-assert_formula .api-name }
 
-## `ApplyResult`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `is_null` (see [Python API Reference](python-api.md)).
+```mojo
+def assert_formula(self, formula: Ast) raises
+```
+
+</div>
+
+Add a new formula `a` to the given goal. The formula is split according to the following procedure that is applied until a fixed-point: Conjunctions are split into separate formulas. Negations are distributed over disjunctions, resulting in separate formulas. If the goal is `false`, adding new formulas is a no-op. If the formula `a` is `true`, then nothing is added. If the formula `a` is `false`, then the entire goal is replaced by the formula `false`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_goal_assert`](c-api.md#z3_goal_assert) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `convert_model` { #goal-convert_model .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def convert_model(self, m: Model) raises -> Model
+```
+
+</div>
+
+Convert a model of the formulas of a goal to a model of an original goal. The model may be null, in which case the returned model is valid if the goal was established satisfiable.
+
+When using this feature it is advisable to set the parameter `model.compact` to `false`. It is by default true, which erases variables created by the solver from models. Without access to model values for intermediary variables, values of other variables may end up having the wrong values.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_goal_convert_model`](c-api.md#z3_goal_convert_model) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `create` { #goal-create .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def create(ctx: Context, models: Bool = True, unsat_cores: Bool = False, proofs: Bool = False) raises -> Goal
+```
+
+</div>
+
+Create a goal (aka problem). A goal is essentially a set of formulas, that can be solved and/or transformed using tactics and solvers.
+
+If `models` is `true`, then model generation is enabled for the new goal.
+
+If `unsat_cores` is `true`, then unsat core generation is enabled for the new goal.
+
+If `proofs` is `true`, then proof generation is enabled for the new goal. Remark, the Z3 context `c` must have been created with proof generation support.
+
+<div class="api-meta" markdown="1">
+
+**Note:** Reference counting must be used to manage goals, even when the `Z3_context` was created using `Z3_mk_context` instead of `Z3_mk_context_rc`.
+
+**C API:** [`Z3_mk_goal`](c-api.md#z3_mk_goal) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `depth` { #goal-depth .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def depth(self) raises -> UInt32
+```
+
+</div>
+
+Return the depth of the given goal. It tracks how many transformations were applied to it.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_goal_depth`](c-api.md#z3_goal_depth) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `formula` { #goal-formula .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def formula(self, index: Int) raises -> Ast
+```
+
+</div>
+
+Return a formula from the given goal.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** idx < Z3_goal_size(c, g)
+
+**C API:** [`Z3_goal_formula`](c-api.md#z3_goal_formula) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `inconsistent` { #goal-inconsistent .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def inconsistent(self) raises -> Bool
+```
+
+</div>
+
+Return `true` if the given goal contains the formula `false`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_goal_inconsistent`](c-api.md#z3_goal_inconsistent) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_decided_sat` { #goal-is_decided_sat .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_decided_sat(self) raises -> Bool
+```
+
+</div>
+
+Return `true` if the goal is empty, and it is precise or the product of a under approximation.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_goal_is_decided_sat`](c-api.md#z3_goal_is_decided_sat) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_decided_unsat` { #goal-is_decided_unsat .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_decided_unsat(self) raises -> Bool
+```
+
+</div>
+
+Return `true` if the goal contains false, and it is precise or the product of an over approximation.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_goal_is_decided_unsat`](c-api.md#z3_goal_is_decided_unsat) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `num_exprs` { #goal-num_exprs .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def num_exprs(self) raises -> UInt32
+```
+
+</div>
+
+Return the number of formulas, subformulas and terms in the given goal.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_goal_num_exprs`](c-api.md#z3_goal_num_exprs) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `precision` { #goal-precision .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def precision(self) raises -> GoalPrec
+```
+
+</div>
+
+Return the "precision" of the given goal. Goals can be transformed using over and under approximations. A under approximation is applied when the objective is to find a model for a given goal. An over approximation is applied when the objective is to find a proof for a given goal.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_goal_precision`](c-api.md#z3_goal_precision) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `reset` { #goal-reset .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def reset(self) raises
+```
+
+</div>
+
+Erase all formulas from the given goal.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_goal_reset`](c-api.md#z3_goal_reset) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `size` { #goal-size .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def size(self) raises -> Int
+```
+
+</div>
+
+Return the number of formulas in the given goal.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_goal_size`](c-api.md#z3_goal_size) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `to_dimacs_string` { #goal-to_dimacs_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_dimacs_string(self, include_names: Bool) raises -> String
+```
+
+</div>
+
+Convert a goal into a DIMACS formatted string. The goal must be in CNF. You can convert a goal to CNF by applying the tseitin-cnf tactic. Bit-vectors are not automatically converted to Booleans either, so if the caller intends to preserve satisfiability, it should apply bit-blasting tactics. Quantifiers and theory atoms will not be encoded.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_goal_to_dimacs_string`](c-api.md#z3_goal_to_dimacs_string) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `to_string` { #goal-to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_string(self) raises -> String
+```
+
+</div>
+
+Convert a goal into a string.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_goal_to_string`](c-api.md#z3_goal_to_string) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `translate` { #goal-translate .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def translate(self, target: Context) raises -> Goal
+```
+
+</div>
+
+Copy a goal `g` from the context `source` to the context `target`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_goal_translate`](c-api.md#z3_goal_translate) (`z3_api.h`, `auto`)
+
+</div>
+
+## `ApplyResult` { #applyresult }
 
 Exposes **3** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `num_subgoals` | `Z3_apply_result_get_num_subgoals` | `z3_api.h` | `manual` |
-| `subgoal` | `Z3_apply_result_get_subgoal` | `z3_api.h` | `manual` |
-| `to_string` | `Z3_apply_result_to_string` | `z3_api.h` | `auto` |
+#### `num_subgoals` { #applyresult-num_subgoals .api-name }
 
-## `Probe`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `const`, `create`, `ctx`, `is_null` (see [Python API Reference](python-api.md)).
+```mojo
+def num_subgoals(self) raises -> Int
+```
+
+</div>
+
+Return the number of subgoals in the `Z3_apply_result` object returned by `Z3_tactic_apply`.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`ApplyResult.subgoal`](#applyresult-subgoal)
+
+**C API:** [`Z3_apply_result_get_num_subgoals`](c-api.md#z3_apply_result_get_num_subgoals) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `subgoal` { #applyresult-subgoal .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def subgoal(self, index: Int) raises -> Goal
+```
+
+</div>
+
+Return one of the subgoals in the `Z3_apply_result` object returned by `Z3_tactic_apply`.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** i < Z3_apply_result_get_num_subgoals(c, r)
+
+**See also:** [`ApplyResult.num_subgoals`](#applyresult-num_subgoals)
+
+**C API:** [`Z3_apply_result_get_subgoal`](c-api.md#z3_apply_result_get_subgoal) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `to_string` { #applyresult-to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_string(self) raises -> String
+```
+
+</div>
+
+Convert the `Z3_apply_result` object returned by `Z3_tactic_apply` into a string.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_apply_result_to_string`](c-api.md#z3_apply_result_to_string) (`z3_api.h`, `auto`)
+
+</div>
+
+## `Probe` { #probe }
+
+Pythonic & ergonomic methods: `const`, `create`, `ctx` (see [Pythonic API Reference](python-api.md)).
 
 Exposes **9** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `and_` | `Z3_probe_and` | `z3_api.h` | `auto` |
-| `apply` | `Z3_probe_apply` | `z3_api.h` | `auto` |
-| `eq` | `Z3_probe_eq` | `z3_api.h` | `auto` |
-| `ge` | `Z3_probe_ge` | `z3_api.h` | `auto` |
-| `gt` | `Z3_probe_gt` | `z3_api.h` | `auto` |
-| `le` | `Z3_probe_le` | `z3_api.h` | `auto` |
-| `lt` | `Z3_probe_lt` | `z3_api.h` | `auto` |
-| `not_` | `Z3_probe_not` | `z3_api.h` | `auto` |
-| `or_` | `Z3_probe_or` | `z3_api.h` | `auto` |
+#### `and_` { #probe-and .api-name }
 
-## `Simplifier`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `is_null` (see [Python API Reference](python-api.md)).
+```mojo
+def and_(self, p2: Probe) raises -> Probe
+```
+
+</div>
+
+Return a probe that evaluates to "true" when `p1` and `p2` evaluates to true.
+
+<div class="api-meta" markdown="1">
+
+**Note:** For probes, "true" is any value different from 0.0.
+
+**C API:** [`Z3_probe_and`](c-api.md#z3_probe_and) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `apply` { #probe-apply .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def apply(self, g: Goal) raises -> Float64
+```
+
+</div>
+
+Execute the probe over the goal. The probe always produce a double value. "Boolean" probes return 0.0 for false, and a value different from 0.0 for true.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_probe_apply`](c-api.md#z3_probe_apply) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `eq` { #probe-eq .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def eq(self, val: Float64) raises -> Probe
+def eq(self, val: Int) raises -> Probe
+def eq(self, p2: Probe) raises -> Probe
+```
+
+</div>
+
+Return a probe that evaluates to "true" when the value returned by `p1` is equal to the value returned by `p2`.
+
+<div class="api-meta" markdown="1">
+
+**Note:** For probes, "true" is any value different from 0.0.
+
+**C API:** [`Z3_probe_eq`](c-api.md#z3_probe_eq) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `ge` { #probe-ge .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def ge(self, p2: Probe) raises -> Probe
+```
+
+</div>
+
+Return a probe that evaluates to "true" when the value returned by `p1` is greater than or equal to the value returned by `p2`.
+
+<div class="api-meta" markdown="1">
+
+**Note:** For probes, "true" is any value different from 0.0.
+
+**C API:** [`Z3_probe_ge`](c-api.md#z3_probe_ge) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `gt` { #probe-gt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def gt(self, p2: Probe) raises -> Probe
+```
+
+</div>
+
+Return a probe that evaluates to "true" when the value returned by `p1` is greater than the value returned by `p2`.
+
+<div class="api-meta" markdown="1">
+
+**Note:** For probes, "true" is any value different from 0.0.
+
+**C API:** [`Z3_probe_gt`](c-api.md#z3_probe_gt) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `le` { #probe-le .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def le(self, p2: Probe) raises -> Probe
+```
+
+</div>
+
+Return a probe that evaluates to "true" when the value returned by `p1` is less than or equal to the value returned by `p2`.
+
+<div class="api-meta" markdown="1">
+
+**Note:** For probes, "true" is any value different from 0.0.
+
+**C API:** [`Z3_probe_le`](c-api.md#z3_probe_le) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `lt` { #probe-lt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def lt(self, p2: Probe) raises -> Probe
+```
+
+</div>
+
+Return a probe that evaluates to "true" when the value returned by `p1` is less than the value returned by `p2`.
+
+<div class="api-meta" markdown="1">
+
+**Note:** For probes, "true" is any value different from 0.0.
+
+**C API:** [`Z3_probe_lt`](c-api.md#z3_probe_lt) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `not_` { #probe-not .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def not_(self) raises -> Probe
+```
+
+</div>
+
+Return a probe that evaluates to "true" when `p` does not evaluate to true.
+
+<div class="api-meta" markdown="1">
+
+**Note:** For probes, "true" is any value different from 0.0.
+
+**C API:** [`Z3_probe_not`](c-api.md#z3_probe_not) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `or_` { #probe-or .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def or_(self, p2: Probe) raises -> Probe
+```
+
+</div>
+
+Return a probe that evaluates to "true" when `p1` or `p2` evaluates to true.
+
+<div class="api-meta" markdown="1">
+
+**Note:** For probes, "true" is any value different from 0.0.
+
+**C API:** [`Z3_probe_or`](c-api.md#z3_probe_or) (`z3_api.h`, `auto`)
+
+</div>
+
+## `Simplifier` { #simplifier }
 
 Exposes **4** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `and_then` | `Z3_simplifier_and_then` | `z3_api.h` | `auto` |
-| `get_help` | `Z3_simplifier_get_help` | `z3_api.h` | `auto` |
-| `get_param_descrs` | `Z3_simplifier_get_param_descrs` | `z3_api.h` | `auto` |
-| `using_params` | `Z3_simplifier_using_params` | `z3_api.h` | `auto` |
+#### `and_then` { #simplifier-and_then .api-name }
 
-## `Params`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `is_null` (see [Python API Reference](python-api.md)).
+```mojo
+def and_then(self, t2: Simplifier) raises -> Simplifier
+```
+
+</div>
+
+Return a simplifier that applies `t1` to a given goal and `t2` to every subgoal produced by `t1`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_simplifier_and_then`](c-api.md#z3_simplifier_and_then) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_help` { #simplifier-get_help .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_help(self) raises -> String
+```
+
+</div>
+
+Return a string containing a description of parameters accepted by the given simplifier.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_simplifier_get_help`](c-api.md#z3_simplifier_get_help) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_param_descrs` { #simplifier-get_param_descrs .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_param_descrs(self) raises -> ParamDescrs
+```
+
+</div>
+
+Return the parameter description set for the given simplifier object.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_simplifier_get_param_descrs`](c-api.md#z3_simplifier_get_param_descrs) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `using_params` { #simplifier-using_params .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def using_params(self, p: Params) raises -> Simplifier
+```
+
+</div>
+
+Return a simplifier that applies `t` using the given set of parameters.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_simplifier_using_params`](c-api.md#z3_simplifier_using_params) (`z3_api.h`, `auto`)
+
+</div>
+
+## `Params` { #params }
 
 Exposes **7** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `create` | `Z3_mk_params` | `z3_api.h` | `manual` |
-| `set_bool` | `Z3_params_set_bool` | `z3_api.h` | `manual` |
-| `set_double` | `Z3_params_set_double` | `z3_api.h` | `manual` |
-| `set_symbol` | `Z3_params_set_symbol` | `z3_api.h` | `manual` |
-| `set_uint` | `Z3_params_set_uint` | `z3_api.h` | `manual` |
-| `to_string` | `Z3_params_to_string` | `z3_api.h` | `manual` |
-| `validate` | `Z3_params_validate` | `z3_api.h` | `auto` |
+#### `create` { #params-create .api-name }
 
-## `ParamDescrs`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `is_null` (see [Python API Reference](python-api.md)).
+```mojo
+def create(ctx: Context) raises -> Params
+```
+
+</div>
+
+Create a Z3 (empty) parameter set. Starting at Z3 4.0, parameter sets are used to configure many components such as: simplifiers, tactics, solvers, etc.
+
+<div class="api-meta" markdown="1">
+
+**Note:** Reference counting must be used to manage parameter sets, even when the `Z3_context` was created using `Z3_mk_context` instead of `Z3_mk_context_rc`.
+
+**C API:** [`Z3_mk_params`](c-api.md#z3_mk_params) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `set_bool` { #params-set_bool .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_bool(self, key: String, val: Bool) raises
+```
+
+</div>
+
+Add a Boolean parameter `k` with value `v` to the parameter set `p`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_params_set_bool`](c-api.md#z3_params_set_bool) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `set_double` { #params-set_double .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_double(self, key: String, val: Float64) raises
+```
+
+</div>
+
+Add a double parameter `k` with value `v` to the parameter set `p`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_params_set_double`](c-api.md#z3_params_set_double) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `set_symbol` { #params-set_symbol .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_symbol(self, key: String, val: String) raises
+```
+
+</div>
+
+Add a symbol parameter `k` with value `v` to the parameter set `p`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_params_set_symbol`](c-api.md#z3_params_set_symbol) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `set_uint` { #params-set_uint .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_uint(self, key: String, val: Int) raises
+```
+
+</div>
+
+Add a unsigned parameter `k` with value `v` to the parameter set `p`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_params_set_uint`](c-api.md#z3_params_set_uint) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `to_string` { #params-to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_string(self) raises -> String
+```
+
+</div>
+
+Convert a parameter set into a string. This function is mainly used for printing the contents of a parameter set.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_params_to_string`](c-api.md#z3_params_to_string) (`z3_api.h`, `manual`)
+
+</div>
+
+#### `validate` { #params-validate .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def validate(self, d: ParamDescrs) raises
+```
+
+</div>
+
+Validate the parameter set `p` against the parameter description set `d`.
+
+The procedure invokes the error handler if `p` is invalid.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_params_validate`](c-api.md#z3_params_validate) (`z3_api.h`, `auto`)
+
+</div>
+
+## `ParamDescrs` { #paramdescrs }
 
 Exposes **5** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `get_documentation` | `Z3_param_descrs_get_documentation` | `z3_api.h` | `auto` |
-| `get_kind` | `Z3_param_descrs_get_kind` | `z3_api.h` | `auto` |
-| `get_name` | `Z3_param_descrs_get_name` | `z3_api.h` | `auto` |
-| `size` | `Z3_param_descrs_size` | `z3_api.h` | `auto` |
-| `to_string` | `Z3_param_descrs_to_string` | `z3_api.h` | `auto` |
+#### `get_documentation` { #paramdescrs-get_documentation .api-name }
 
-## `Stats`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `entries`, `get_double`, `get_uint`, `is_null` (see [Python API Reference](python-api.md)).
+```mojo
+def get_documentation(self, s: Symbol) raises -> String
+```
+
+</div>
+
+Retrieve documentation string corresponding to parameter name `s`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_param_descrs_get_documentation`](c-api.md#z3_param_descrs_get_documentation) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_kind` { #paramdescrs-get_kind .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_kind(self, n: Symbol) raises -> ParamKind
+```
+
+</div>
+
+Return the kind associated with the given parameter name `n`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_param_descrs_get_kind`](c-api.md#z3_param_descrs_get_kind) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_name` { #paramdescrs-get_name .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_name(self, i: UInt32) raises -> Symbol
+```
+
+</div>
+
+Return the name of the parameter at given index `i`.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** i < Z3_param_descrs_size(c, p)
+
+**C API:** [`Z3_param_descrs_get_name`](c-api.md#z3_param_descrs_get_name) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `size` { #paramdescrs-size .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def size(self) raises -> UInt32
+```
+
+</div>
+
+Return the number of parameters in the given parameter description set.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_param_descrs_size`](c-api.md#z3_param_descrs_size) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `to_string` { #paramdescrs-to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_string(self) raises -> String
+```
+
+</div>
+
+Convert a parameter description set into a string. This function is mainly used for printing the contents of a parameter description set.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_param_descrs_to_string`](c-api.md#z3_param_descrs_to_string) (`z3_api.h`, `auto`)
+
+</div>
+
+## `Stats` { #stats }
+
+Pythonic & ergonomic methods: `entries`, `get_double`, `get_uint` (see [Pythonic API Reference](python-api.md)).
 
 Exposes **7** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `get_double_value` | `Z3_stats_get_double_value` | `z3_api.h` | `auto` |
-| `get_key` | `Z3_stats_get_key` | `z3_api.h` | `auto` |
-| `get_uint_value` | `Z3_stats_get_uint_value` | `z3_api.h` | `auto` |
-| `is_double` | `Z3_stats_is_double` | `z3_api.h` | `auto` |
-| `is_uint` | `Z3_stats_is_uint` | `z3_api.h` | `auto` |
-| `size` | `Z3_stats_size` | `z3_api.h` | `auto` |
-| `to_string` | `Z3_stats_to_string` | `z3_api.h` | `auto` |
+#### `get_double_value` { #stats-get_double_value .api-name }
 
-## `Ast`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `arg`, `as_bool`, `as_integer`, `as_rational`, `children`, `ctx`, `decl`, `decl_kind`, `eq`, `get_id`, `hash`, `hash_code`, `implies`, `is_algebraic_number`, `is_app`, `is_array`, `is_bool`, `is_bv`, `is_complex`, `is_const`, `is_false`, `is_finite_field`, `is_finite_set`, `is_fp`, `is_int`, `is_null`, `is_numeral`, `is_quantifier`, `is_real`, `is_string`, `is_true`, `kind`, `ne`, `num_args`, `sexpr`, `simplify`, `sort`, `sort_kind`, `substitute`, `to_string`, `translate`, `write_to` (see [Python API Reference](python-api.md)).
+```mojo
+def get_double_value(self, idx: UInt32) raises -> Float64
+```
 
-Value/handle wrapper managed by `Context`; see `Context` methods.
+</div>
 
-## `Sort`
+Return the double value of the given statistical data.
 
-Pythonic & ergonomic methods: `ctx`, `get_id`, `is_null`, `kind`, `name`, `sexpr`, `to_string`, `write_to` (see [Python API Reference](python-api.md)).
+<div class="api-meta" markdown="1">
 
-Value/handle wrapper managed by `Context`; see `Context` methods.
+**Precondition:** idx < Z3_stats_size(c, s) && Z3_stats_is_double(c, s)
 
-## `Symbol`
+**C API:** [`Z3_stats_get_double_value`](c-api.md#z3_stats_get_double_value) (`z3_api.h`, `auto`)
 
-Pythonic & ergonomic methods: `is_null`, `kind`, `to_string`, `write_to` (see [Python API Reference](python-api.md)).
+</div>
 
-Value/handle wrapper managed by `Context`; see `Context` methods.
+#### `get_key` { #stats-get_key .api-name }
 
-## `FuncDecl`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `arity`, `ctx`, `domain`, `get_id`, `hash`, `is_null`, `kind`, `name`, `range`, `sexpr` (see [Python API Reference](python-api.md)).
+```mojo
+def get_key(self, idx: UInt32) raises -> String
+```
 
-Value/handle wrapper managed by `Context`; see `Context` methods.
+</div>
 
-## `App`
+Return the key (a string) for a particular statistical data.
 
-Pythonic & ergonomic methods: `is_null` (see [Python API Reference](python-api.md)).
+<div class="api-meta" markdown="1">
 
-Value/handle wrapper managed by `Context`; see `Context` methods.
+**Precondition:** idx < Z3_stats_size(c, s)
 
-## `Pattern`
+**C API:** [`Z3_stats_get_key`](c-api.md#z3_stats_get_key) (`z3_api.h`, `auto`)
 
-Pythonic & ergonomic methods: `is_null` (see [Python API Reference](python-api.md)).
+</div>
 
-Value/handle wrapper managed by `Context`; see `Context` methods.
+#### `get_uint_value` { #stats-get_uint_value .api-name }
 
-## `AstVector`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `is_null`, `to_list` (see [Python API Reference](python-api.md)).
+```mojo
+def get_uint_value(self, idx: UInt32) raises -> UInt32
+```
+
+</div>
+
+Return the unsigned value of the given statistical data.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** idx < Z3_stats_size(c, s) && Z3_stats_is_uint(c, s)
+
+**C API:** [`Z3_stats_get_uint_value`](c-api.md#z3_stats_get_uint_value) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_double` { #stats-is_double .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_double(self, idx: UInt32) raises -> Bool
+```
+
+</div>
+
+Return `true` if the given statistical data is a double.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** idx < Z3_stats_size(c, s)
+
+**C API:** [`Z3_stats_is_double`](c-api.md#z3_stats_is_double) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `is_uint` { #stats-is_uint .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_uint(self, idx: UInt32) raises -> Bool
+```
+
+</div>
+
+Return `true` if the given statistical data is a unsigned integer.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** idx < Z3_stats_size(c, s)
+
+**C API:** [`Z3_stats_is_uint`](c-api.md#z3_stats_is_uint) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `size` { #stats-size .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def size(self) raises -> UInt32
+```
+
+</div>
+
+Return the number of statistical data in `s`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_stats_size`](c-api.md#z3_stats_size) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `to_string` { #stats-to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_string(self) raises -> String
+```
+
+</div>
+
+Convert a statistics into a string.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_stats_to_string`](c-api.md#z3_stats_to_string) (`z3_api.h`, `auto`)
+
+</div>
+
+## `Ast` { #ast }
+
+Pythonic & ergonomic methods: `arg`, `as_bool`, `as_integer`, `as_rational`, `children`, `ctx`, `decl`, `decl_kind`, `eq`, `get_id`, `hash`, `hash_code`, `implies`, `is_algebraic_number`, `is_app`, `is_array`, `is_bool`, `is_bv`, `is_complex`, `is_const`, `is_false`, `is_finite_field`, `is_finite_set`, `is_fp`, `is_int`, `is_numeral`, `is_quantifier`, `is_real`, `is_string`, `is_true`, `kind`, `ne`, `num_args`, `sexpr`, `simplify`, `sort`, `sort_kind`, `substitute`, `to_string`, `translate`, `write_to` (see [Pythonic API Reference](python-api.md)).
+
+Value/handle wrapper managed by `Context`; see [`Context`](#context) methods and [Pythonic API](python-api.md).
+
+## `Sort` { #sort }
+
+Pythonic & ergonomic methods: `ctx`, `get_id`, `kind`, `name`, `sexpr`, `to_string`, `write_to` (see [Pythonic API Reference](python-api.md)).
+
+Value/handle wrapper managed by `Context`; see [`Context`](#context) methods and [Pythonic API](python-api.md).
+
+## `Symbol` { #symbol }
+
+Pythonic & ergonomic methods: `kind`, `to_string`, `write_to` (see [Pythonic API Reference](python-api.md)).
+
+Value/handle wrapper managed by `Context`; see [`Context`](#context) methods and [Pythonic API](python-api.md).
+
+## `FuncDecl` { #funcdecl }
+
+Pythonic & ergonomic methods: `arity`, `ctx`, `domain`, `get_id`, `hash`, `kind`, `name`, `range`, `sexpr` (see [Pythonic API Reference](python-api.md)).
+
+Value/handle wrapper managed by `Context`; see [`Context`](#context) methods and [Pythonic API](python-api.md).
+
+## `App` { #app }
+
+Value/handle wrapper managed by `Context`; see [`Context`](#context) methods and [Pythonic API](python-api.md).
+
+## `Pattern` { #pattern }
+
+Value/handle wrapper managed by `Context`; see [`Context`](#context) methods and [Pythonic API](python-api.md).
+
+## `AstVector` { #astvector }
+
+Pythonic & ergonomic methods: `to_list` (see [Pythonic API Reference](python-api.md)).
 
 Exposes **7** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `get` | `Z3_ast_vector_get` | `z3_ast_containers.h` | `auto` |
-| `push` | `Z3_ast_vector_push` | `z3_ast_containers.h` | `auto` |
-| `resize` | `Z3_ast_vector_resize` | `z3_ast_containers.h` | `auto` |
-| `set` | `Z3_ast_vector_set` | `z3_ast_containers.h` | `auto` |
-| `size` | `Z3_ast_vector_size` | `z3_ast_containers.h` | `auto` |
-| `to_string` | `Z3_ast_vector_to_string` | `z3_ast_containers.h` | `auto` |
-| `translate` | `Z3_ast_vector_translate` | `z3_ast_containers.h` | `auto` |
+#### `get` { #astvector-get .api-name }
 
-## `AstMap`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `is_null` (see [Python API Reference](python-api.md)).
+```mojo
+def get(self, i: UInt32) raises -> Ast
+```
+
+</div>
+
+Return the AST at position `i` in the AST vector `v`.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** i < Z3_ast_vector_size(c, v)
+
+**C API:** [`Z3_ast_vector_get`](c-api.md#z3_ast_vector_get) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+#### `push` { #astvector-push .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def push(self, a: Ast) raises
+```
+
+</div>
+
+Add the AST `a` in the end of the AST vector `v`. The size of `v` is increased by one.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_ast_vector_push`](c-api.md#z3_ast_vector_push) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+#### `resize` { #astvector-resize .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def resize(self, n: UInt32) raises
+```
+
+</div>
+
+Resize the AST vector `v`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_ast_vector_resize`](c-api.md#z3_ast_vector_resize) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+#### `set` { #astvector-set .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set(self, i: UInt32, a: Ast) raises
+```
+
+</div>
+
+Update position `i` of the AST vector `v` with the AST `a`.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** i < Z3_ast_vector_size(c, v)
+
+**C API:** [`Z3_ast_vector_set`](c-api.md#z3_ast_vector_set) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+#### `size` { #astvector-size .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def size(self) raises -> UInt32
+```
+
+</div>
+
+Return the size of the given AST vector.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_ast_vector_size`](c-api.md#z3_ast_vector_size) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+#### `to_string` { #astvector-to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_string(self) raises -> String
+```
+
+</div>
+
+Convert AST vector into a string.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_ast_vector_to_string`](c-api.md#z3_ast_vector_to_string) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+#### `translate` { #astvector-translate .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def translate(self, t: Context) raises -> AstVector
+```
+
+</div>
+
+Translate the AST vector `v` from context `s` into an AST vector in context `t`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_ast_vector_translate`](c-api.md#z3_ast_vector_translate) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+## `AstMap` { #astmap }
 
 Exposes **8** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `contains` | `Z3_ast_map_contains` | `z3_ast_containers.h` | `auto` |
-| `erase` | `Z3_ast_map_erase` | `z3_ast_containers.h` | `auto` |
-| `find` | `Z3_ast_map_find` | `z3_ast_containers.h` | `auto` |
-| `insert` | `Z3_ast_map_insert` | `z3_ast_containers.h` | `auto` |
-| `keys` | `Z3_ast_map_keys` | `z3_ast_containers.h` | `auto` |
-| `reset` | `Z3_ast_map_reset` | `z3_ast_containers.h` | `auto` |
-| `size` | `Z3_ast_map_size` | `z3_ast_containers.h` | `auto` |
-| `to_string` | `Z3_ast_map_to_string` | `z3_ast_containers.h` | `auto` |
+#### `contains` { #astmap-contains .api-name }
 
-## `FuncInterp`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `else_value`, `entries`, `is_null` (see [Python API Reference](python-api.md)).
+```mojo
+def contains(self, k: Ast) raises -> Bool
+```
+
+</div>
+
+Return true if the map `m` contains the AST key `k`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_ast_map_contains`](c-api.md#z3_ast_map_contains) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+#### `erase` { #astmap-erase .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def erase(self, k: Ast) raises
+```
+
+</div>
+
+Erase a key from the map.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_ast_map_erase`](c-api.md#z3_ast_map_erase) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+#### `find` { #astmap-find .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def find(self, k: Ast) raises -> Ast
+```
+
+</div>
+
+Return the value associated with the key `k`.
+
+The procedure invokes the error handler if `k` is not in the map.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_ast_map_find`](c-api.md#z3_ast_map_find) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+#### `insert` { #astmap-insert .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def insert(self, k: Ast, v: Ast) raises
+```
+
+</div>
+
+Store/Replace a new key, value pair in the given map.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_ast_map_insert`](c-api.md#z3_ast_map_insert) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+#### `keys` { #astmap-keys .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def keys(self) raises -> AstVector
+```
+
+</div>
+
+Return the keys stored in the given map.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_ast_map_keys`](c-api.md#z3_ast_map_keys) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+#### `reset` { #astmap-reset .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def reset(self) raises
+```
+
+</div>
+
+Remove all keys from the given map.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_ast_map_reset`](c-api.md#z3_ast_map_reset) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+#### `size` { #astmap-size .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def size(self) raises -> UInt32
+```
+
+</div>
+
+Return the size of the given map.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_ast_map_size`](c-api.md#z3_ast_map_size) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+#### `to_string` { #astmap-to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_string(self) raises -> String
+```
+
+</div>
+
+Convert the given map into a string.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_ast_map_to_string`](c-api.md#z3_ast_map_to_string) (`z3_ast_containers.h`, `auto`)
+
+</div>
+
+## `FuncInterp` { #funcinterp }
+
+Pythonic & ergonomic methods: `else_value`, `entries` (see [Pythonic API Reference](python-api.md)).
 
 Exposes **6** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `add_entry` | `Z3_func_interp_add_entry` | `z3_api.h` | `auto` |
-| `get_arity` | `Z3_func_interp_get_arity` | `z3_api.h` | `auto` |
-| `get_else` | `Z3_func_interp_get_else` | `z3_api.h` | `auto` |
-| `get_entry` | `Z3_func_interp_get_entry` | `z3_api.h` | `auto` |
-| `get_num_entries` | `Z3_func_interp_get_num_entries` | `z3_api.h` | `auto` |
-| `set_else` | `Z3_func_interp_set_else` | `z3_api.h` | `auto` |
+#### `add_entry` { #funcinterp-add_entry .api-name }
 
-## `FuncEntry`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `is_null` (see [Python API Reference](python-api.md)).
+```mojo
+def add_entry(self, args: AstVector, value: Ast) raises
+```
+
+</div>
+
+add a function entry to a function interpretation.
+
+It is assumed that entries added to a function cover disjoint arguments. If an two entries are added with the same arguments, only the second insertion survives and the first inserted entry is removed.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context
+- `fi` — a function interpretation to be updated.
+- `args` — list of arguments. They should be constant values (such as integers) and be of the same types as the domain of the function.
+- `value` — value of the function when the parameters match args.
+
+**C API:** [`Z3_func_interp_add_entry`](c-api.md#z3_func_interp_add_entry) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_arity` { #funcinterp-get_arity .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_arity(self) raises -> UInt32
+```
+
+</div>
+
+Return the arity (number of arguments) of the given function interpretation.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_func_interp_get_arity`](c-api.md#z3_func_interp_get_arity) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_else` { #funcinterp-get_else .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_else(self) raises -> Ast
+```
+
+</div>
+
+Return the 'else' value of the given function interpretation.
+
+A function interpretation is represented as a finite map and an 'else' value. This procedure returns the 'else' value.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_func_interp_get_else`](c-api.md#z3_func_interp_get_else) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_entry` { #funcinterp-get_entry .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_entry(self, i: UInt32) raises -> FuncEntry
+```
+
+</div>
+
+Return a "point" of the given function interpretation. It represents the value of `f` in a particular point.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** i < Z3_func_interp_get_num_entries(c, f)
+
+**See also:** [`FuncInterp.get_num_entries`](#funcinterp-get_num_entries)
+
+**C API:** [`Z3_func_interp_get_entry`](c-api.md#z3_func_interp_get_entry) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_num_entries` { #funcinterp-get_num_entries .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_num_entries(self) raises -> UInt32
+```
+
+</div>
+
+Return the number of entries in the given function interpretation.
+
+A function interpretation is represented as a finite map and an 'else' value. Each entry in the finite map represents the value of a function given a set of arguments. This procedure return the number of element in the finite map of `f`.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`FuncInterp.get_entry`](#funcinterp-get_entry)
+
+**C API:** [`Z3_func_interp_get_num_entries`](c-api.md#z3_func_interp_get_num_entries) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `set_else` { #funcinterp-set_else .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def set_else(self, else_value: Ast) raises
+```
+
+</div>
+
+Return the 'else' value of the given function interpretation.
+
+A function interpretation is represented as a finite map and an 'else' value. This procedure can be used to update the 'else' value.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_func_interp_set_else`](c-api.md#z3_func_interp_set_else) (`z3_api.h`, `auto`)
+
+</div>
+
+## `FuncEntry` { #funcentry }
 
 Exposes **3** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `get_arg` | `Z3_func_entry_get_arg` | `z3_api.h` | `auto` |
-| `get_num_args` | `Z3_func_entry_get_num_args` | `z3_api.h` | `auto` |
-| `get_value` | `Z3_func_entry_get_value` | `z3_api.h` | `auto` |
+#### `get_arg` { #funcentry-get_arg .api-name }
 
-## `ParserContext`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `is_null` (see [Python API Reference](python-api.md)).
+```mojo
+def get_arg(self, i: UInt32) raises -> Ast
+```
+
+</div>
+
+Return an argument of a `Z3_func_entry` object.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** i < Z3_func_entry_get_num_args(c, e)
+
+**See also:** [`FuncEntry.get_num_args`](#funcentry-get_num_args), [`FuncInterp.get_entry`](#funcinterp-get_entry)
+
+**C API:** [`Z3_func_entry_get_arg`](c-api.md#z3_func_entry_get_arg) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_num_args` { #funcentry-get_num_args .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_num_args(self) raises -> UInt32
+```
+
+</div>
+
+Return the number of arguments in a `Z3_func_entry` object.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`FuncEntry.get_arg`](#funcentry-get_arg), [`FuncInterp.get_entry`](#funcinterp-get_entry)
+
+**C API:** [`Z3_func_entry_get_num_args`](c-api.md#z3_func_entry_get_num_args) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `get_value` { #funcentry-get_value .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def get_value(self) raises -> Ast
+```
+
+</div>
+
+Return the value of this point.
+
+A `Z3_func_entry` object represents an element in the finite map used to encode a function interpretation.
+
+<div class="api-meta" markdown="1">
+
+**See also:** [`FuncInterp.get_entry`](#funcinterp-get_entry)
+
+**C API:** [`Z3_func_entry_get_value`](c-api.md#z3_func_entry_get_value) (`z3_api.h`, `auto`)
+
+</div>
+
+## `ParserContext` { #parsercontext }
 
 Exposes **3** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `add_decl` | `Z3_parser_context_add_decl` | `z3_api.h` | `auto` |
-| `add_sort` | `Z3_parser_context_add_sort` | `z3_api.h` | `auto` |
-| `from_string` | `Z3_parser_context_from_string` | `z3_api.h` | `auto` |
+#### `add_decl` { #parsercontext-add_decl .api-name }
 
-## `Constructor`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `is_null` (see [Python API Reference](python-api.md)).
+```mojo
+def add_decl(self, f: FuncDecl) raises
+```
+
+</div>
+
+Add a function declaration.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_parser_context_add_decl`](c-api.md#z3_parser_context_add_decl) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `add_sort` { #parsercontext-add_sort .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def add_sort(self, s: Sort) raises
+```
+
+</div>
+
+Add a sort declaration.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_parser_context_add_sort`](c-api.md#z3_parser_context_add_sort) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `from_string` { #parsercontext-from_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def from_string(self, s: String) raises -> AstVector
+```
+
+</div>
+
+Parse a string of SMTLIB2 commands. Return assertions.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_parser_context_from_string`](c-api.md#z3_parser_context_from_string) (`z3_api.h`, `auto`)
+
+</div>
+
+## `Constructor` { #constructor }
 
 Exposes **1** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `num_fields` | `Z3_constructor_num_fields` | `z3_api.h` | `auto` |
+#### `num_fields` { #constructor-num_fields .api-name }
 
-## `ConstructorList`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `is_null` (see [Python API Reference](python-api.md)).
+```mojo
+def num_fields(self) raises -> UInt32
+```
 
-Value/handle wrapper managed by `Context`; see `Context` methods.
+</div>
 
-## `RcfNum`
+Retrieve the number of fields of a constructor
 
-Pythonic & ergonomic methods: `is_null` (see [Python API Reference](python-api.md)).
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — logical context.
+- `constr` — constructor.
+
+**C API:** [`Z3_constructor_num_fields`](c-api.md#z3_constructor_num_fields) (`z3_api.h`, `auto`)
+
+</div>
+
+## `ConstructorList` { #constructorlist }
+
+Value/handle wrapper managed by `Context`; see [`Context`](#context) methods and [Pythonic API](python-api.md).
+
+## `RcfNum` { #rcfnum }
+
+```mojo
+var coeffs: List[RcfNum] = [ctx.mk_rcf_int(-2), ctx.mk_rcf_int(0), ctx.mk_rcf_int(1)]
+var roots = RcfNum.mk_roots(ctx, coeffs)
+print("sqrt(2) ~=", roots[1].to_decimal(10))
+```
 
 Exposes **31** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `add` | `Z3_rcf_add` | `z3_rcf.h` | `auto` |
-| `coefficient` | `Z3_rcf_coefficient` | `z3_rcf.h` | `auto` |
-| `div` | `Z3_rcf_div` | `z3_rcf.h` | `auto` |
-| `eq` | `Z3_rcf_eq` | `z3_rcf.h` | `auto` |
-| `extension_index` | `Z3_rcf_extension_index` | `z3_rcf.h` | `auto` |
-| `ge` | `Z3_rcf_ge` | `z3_rcf.h` | `auto` |
-| `gt` | `Z3_rcf_gt` | `z3_rcf.h` | `auto` |
-| `infinitesimal_name` | `Z3_rcf_infinitesimal_name` | `z3_rcf.h` | `auto` |
-| `interval` | `Z3_rcf_interval` | `z3_rcf.h` | `manual` |
-| `inv` | `Z3_rcf_inv` | `z3_rcf.h` | `auto` |
-| `is_algebraic` | `Z3_rcf_is_algebraic` | `z3_rcf.h` | `auto` |
-| `is_infinitesimal` | `Z3_rcf_is_infinitesimal` | `z3_rcf.h` | `auto` |
-| `is_rational` | `Z3_rcf_is_rational` | `z3_rcf.h` | `auto` |
-| `is_transcendental` | `Z3_rcf_is_transcendental` | `z3_rcf.h` | `auto` |
-| `le` | `Z3_rcf_le` | `z3_rcf.h` | `auto` |
-| `lt` | `Z3_rcf_lt` | `z3_rcf.h` | `auto` |
-| `mk_roots` | `Z3_rcf_mk_roots` | `z3_rcf.h` | `manual` |
-| `mul` | `Z3_rcf_mul` | `z3_rcf.h` | `auto` |
-| `neg` | `Z3_rcf_neg` | `z3_rcf.h` | `auto` |
-| `neq` | `Z3_rcf_neq` | `z3_rcf.h` | `auto` |
-| `num_coefficients` | `Z3_rcf_num_coefficients` | `z3_rcf.h` | `auto` |
-| `num_sign_condition_coefficients` | `Z3_rcf_num_sign_condition_coefficients` | `z3_rcf.h` | `auto` |
-| `num_sign_conditions` | `Z3_rcf_num_sign_conditions` | `z3_rcf.h` | `auto` |
-| `numerator_denominator` | `Z3_rcf_get_numerator_denominator` | `z3_rcf.h` | `manual` |
-| `power` | `Z3_rcf_power` | `z3_rcf.h` | `auto` |
-| `sign_condition_coefficient` | `Z3_rcf_sign_condition_coefficient` | `z3_rcf.h` | `auto` |
-| `sign_condition_sign` | `Z3_rcf_sign_condition_sign` | `z3_rcf.h` | `auto` |
-| `sub` | `Z3_rcf_sub` | `z3_rcf.h` | `auto` |
-| `to_decimal` | `Z3_rcf_num_to_decimal_string` | `z3_rcf.h` | `manual` |
-| `to_string` | `Z3_rcf_num_to_string` | `z3_rcf.h` | `manual` |
-| `transcendental_name` | `Z3_rcf_transcendental_name` | `z3_rcf.h` | `auto` |
+#### `add` { #rcfnum-add .api-name }
 
-## `SolverCallback`
+<div class="api-signature" markdown="1">
 
-Pythonic & ergonomic methods: `add`, `conflict`, `ctx`, `next_split`, `propagate` (see [Python API Reference](python-api.md)).
+```mojo
+def add(self, b: RcfNum) raises -> RcfNum
+```
+
+</div>
+
+Return the value `a + b`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_add`](c-api.md#z3_rcf_add) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `coefficient` { #rcfnum-coefficient .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def coefficient(self, i: UInt32) raises -> RcfNum
+```
+
+</div>
+
+Extract a coefficient from an algebraic number.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_rcf_is_algebraic(ctx, a);
+
+**C API:** [`Z3_rcf_coefficient`](c-api.md#z3_rcf_coefficient) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `div` { #rcfnum-div .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def div(self, b: RcfNum) raises -> RcfNum
+```
+
+</div>
+
+Return the value `a / b`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_div`](c-api.md#z3_rcf_div) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `eq` { #rcfnum-eq .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def eq(self, b: RcfNum) raises -> Bool
+```
+
+</div>
+
+Return `true` if `a == b`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_eq`](c-api.md#z3_rcf_eq) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `extension_index` { #rcfnum-extension_index .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def extension_index(self) raises -> UInt32
+```
+
+</div>
+
+Return the index of a field extension.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_extension_index`](c-api.md#z3_rcf_extension_index) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `ge` { #rcfnum-ge .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def ge(self, b: RcfNum) raises -> Bool
+```
+
+</div>
+
+Return `true` if `a >= b`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_ge`](c-api.md#z3_rcf_ge) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `gt` { #rcfnum-gt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def gt(self, b: RcfNum) raises -> Bool
+```
+
+</div>
+
+Return `true` if `a > b`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_gt`](c-api.md#z3_rcf_gt) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `infinitesimal_name` { #rcfnum-infinitesimal_name .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def infinitesimal_name(self) raises -> Symbol
+```
+
+</div>
+
+Return the name of an infinitesimal.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_rcf_is_infinitesimal(ctx, a);
+
+**C API:** [`Z3_rcf_infinitesimal_name`](c-api.md#z3_rcf_infinitesimal_name) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `interval` { #rcfnum-interval .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def interval(self) raises -> Tuple[Int32, Bool, Bool, RcfNum, Bool, Bool, RcfNum]
+```
+
+</div>
+
+Extract an interval from an algebraic number.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_rcf_is_algebraic(ctx, a);
+
+**C API:** [`Z3_rcf_interval`](c-api.md#z3_rcf_interval) (`z3_rcf.h`, `manual`)
+
+</div>
+
+#### `inv` { #rcfnum-inv .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def inv(self) raises -> RcfNum
+```
+
+</div>
+
+Return the value `1/a`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_inv`](c-api.md#z3_rcf_inv) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `is_algebraic` { #rcfnum-is_algebraic .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_algebraic(self) raises -> Bool
+```
+
+</div>
+
+Return `true` if `a` represents an algebraic number.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_is_algebraic`](c-api.md#z3_rcf_is_algebraic) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `is_infinitesimal` { #rcfnum-is_infinitesimal .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_infinitesimal(self) raises -> Bool
+```
+
+</div>
+
+Return `true` if `a` represents an infinitesimal.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_is_infinitesimal`](c-api.md#z3_rcf_is_infinitesimal) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `is_rational` { #rcfnum-is_rational .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_rational(self) raises -> Bool
+```
+
+</div>
+
+Return `true` if `a` represents a rational number.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_is_rational`](c-api.md#z3_rcf_is_rational) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `is_transcendental` { #rcfnum-is_transcendental .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def is_transcendental(self) raises -> Bool
+```
+
+</div>
+
+Return `true` if `a` represents a transcendental number.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_is_transcendental`](c-api.md#z3_rcf_is_transcendental) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `le` { #rcfnum-le .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def le(self, b: RcfNum) raises -> Bool
+```
+
+</div>
+
+Return `true` if `a <= b`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_le`](c-api.md#z3_rcf_le) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `lt` { #rcfnum-lt .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def lt(self, b: RcfNum) raises -> Bool
+```
+
+</div>
+
+Return `true` if `a < b`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_lt`](c-api.md#z3_rcf_lt) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `mk_roots` { #rcfnum-mk_roots .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mk_roots(ctx: Context, coeffs: List[RcfNum]) raises -> List[RcfNum]
+```
+
+</div>
+
+Store in roots the roots of the polynomial `a[n-1]*x^{n-1} + ... + a[0]`. The output vector `roots` must have size `n`. It returns the number of roots of the polynomial.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** The input polynomial is not the zero polynomial.
+
+**C API:** [`Z3_rcf_mk_roots`](c-api.md#z3_rcf_mk_roots) (`z3_rcf.h`, `manual`)
+
+</div>
+
+#### `mul` { #rcfnum-mul .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def mul(self, b: RcfNum) raises -> RcfNum
+```
+
+</div>
+
+Return the value `a * b`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_mul`](c-api.md#z3_rcf_mul) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `neg` { #rcfnum-neg .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def neg(self) raises -> RcfNum
+```
+
+</div>
+
+Return the value `-a`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_neg`](c-api.md#z3_rcf_neg) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `neq` { #rcfnum-neq .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def neq(self, b: RcfNum) raises -> Bool
+```
+
+</div>
+
+Return `true` if `a != b`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_neq`](c-api.md#z3_rcf_neq) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `num_coefficients` { #rcfnum-num_coefficients .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def num_coefficients(self) raises -> UInt32
+```
+
+</div>
+
+Return the number of coefficients in an algebraic number.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_rcf_is_algebraic(ctx, a);
+
+**C API:** [`Z3_rcf_num_coefficients`](c-api.md#z3_rcf_num_coefficients) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `num_sign_condition_coefficients` { #rcfnum-num_sign_condition_coefficients .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def num_sign_condition_coefficients(self, i: UInt32) raises -> UInt32
+```
+
+</div>
+
+Return the number of sign condition polynomial coefficients of an algebraic number.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_rcf_is_algebraic(ctx, a);
+
+**C API:** [`Z3_rcf_num_sign_condition_coefficients`](c-api.md#z3_rcf_num_sign_condition_coefficients) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `num_sign_conditions` { #rcfnum-num_sign_conditions .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def num_sign_conditions(self) raises -> UInt32
+```
+
+</div>
+
+Return the number of sign conditions of an algebraic number.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_rcf_is_algebraic(ctx, a);
+
+**C API:** [`Z3_rcf_num_sign_conditions`](c-api.md#z3_rcf_num_sign_conditions) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `numerator_denominator` { #rcfnum-numerator_denominator .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def numerator_denominator(self) raises -> Tuple[RcfNum, RcfNum]
+```
+
+</div>
+
+Extract the "numerator" and "denominator" of the given RCF numeral. We have that `a = n/d`, moreover `n` and `d` are not represented using rational functions.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_get_numerator_denominator`](c-api.md#z3_rcf_get_numerator_denominator) (`z3_rcf.h`, `manual`)
+
+</div>
+
+#### `power` { #rcfnum-power .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def power(self, k: UInt32) raises -> RcfNum
+```
+
+</div>
+
+Return the value `a^k`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_power`](c-api.md#z3_rcf_power) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `sign_condition_coefficient` { #rcfnum-sign_condition_coefficient .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def sign_condition_coefficient(self, i: UInt32, j: UInt32) raises -> RcfNum
+```
+
+</div>
+
+Extract the j-th polynomial coefficient of the i-th sign condition.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_rcf_is_algebraic(ctx, a);
+
+**C API:** [`Z3_rcf_sign_condition_coefficient`](c-api.md#z3_rcf_sign_condition_coefficient) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `sign_condition_sign` { #rcfnum-sign_condition_sign .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def sign_condition_sign(self, i: UInt32) raises -> Int32
+```
+
+</div>
+
+Extract the sign of a sign condition from an algebraic number.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_rcf_is_algebraic(ctx, a);
+
+**C API:** [`Z3_rcf_sign_condition_sign`](c-api.md#z3_rcf_sign_condition_sign) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `sub` { #rcfnum-sub .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def sub(self, b: RcfNum) raises -> RcfNum
+```
+
+</div>
+
+Return the value `a - b`.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_sub`](c-api.md#z3_rcf_sub) (`z3_rcf.h`, `auto`)
+
+</div>
+
+#### `to_decimal` { #rcfnum-to_decimal .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_decimal(self, prec: Int = 15) raises -> String
+```
+
+</div>
+
+Convert the RCF numeral into a string in decimal notation.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_num_to_decimal_string`](c-api.md#z3_rcf_num_to_decimal_string) (`z3_rcf.h`, `manual`)
+
+</div>
+
+#### `to_string` { #rcfnum-to_string .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def to_string(self, compact: Bool = True, html: Bool = False) raises -> String
+```
+
+</div>
+
+Convert the RCF numeral into a string.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_rcf_num_to_string`](c-api.md#z3_rcf_num_to_string) (`z3_rcf.h`, `manual`)
+
+</div>
+
+#### `transcendental_name` { #rcfnum-transcendental_name .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def transcendental_name(self) raises -> Symbol
+```
+
+</div>
+
+Return the name of a transcendental.
+
+<div class="api-meta" markdown="1">
+
+**Precondition:** Z3_rcf_is_transcendtal(ctx, a);
+
+**C API:** [`Z3_rcf_transcendental_name`](c-api.md#z3_rcf_transcendental_name) (`z3_rcf.h`, `auto`)
+
+</div>
+
+## `SolverCallback` { #solvercallback }
+
+Pythonic & ergonomic methods: `add`, `conflict`, `ctx`, `next_split`, `propagate` (see [Pythonic API Reference](python-api.md)).
 
 Exposes **2** Z3 C API bindings.
 
-| Method | C API | Header | Binding |
-|---|---|---|---|
-| `consequence` | `Z3_solver_propagate_consequence` | `z3_api.h` | `auto` |
-| `register_cb` | `Z3_solver_propagate_register_cb` | `z3_api.h` | `auto` |
+#### `consequence` { #solvercallback-consequence .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def consequence(self, fixed: List[Ast], eq_lhs: List[Ast], eq_rhs: List[Ast], conseq: Ast) raises -> Bool
+```
+
+</div>
+
+propagate a consequence based on fixed values and equalities. A client may invoke it during the `propagate_fixed`, `propagate_eq`, `propagate_diseq`, and `propagate_final` callbacks. The callback adds a propagation consequence based on the fixed values passed in `fixed` and equalities between `eq_lhs` and `eq_rhs`.
+
+The solver might discard the propagation in case it is true in the current state. The function returns false in this case; otw. the function returns true. At least one propagation in the final callback has to return true in order to prevent the solver from finishing.
+
+<div class="api-meta" markdown="1">
+
+**Parameters:**
+
+- `c` — - context
+- `cb` — - solver callback
+- `num_fixed` — - number of fixed terms used as premise to propagation
+- `fixed` — - array of length `num_fixed` containing terms that are fixed in the current scope
+- `num_eqs` — - number of equalities used as premise to propagation
+- `eq_lhs` — - left side of equalities
+- `eq_rhs` — - right side of equalities
+- `conseq` — - consequence to propagate. It is typically an atomic formula, but it can be an arbitrary formula.
+
+**C API:** [`Z3_solver_propagate_consequence`](c-api.md#z3_solver_propagate_consequence) (`z3_api.h`, `auto`)
+
+</div>
+
+#### `register_cb` { #solvercallback-register_cb .api-name }
+
+<div class="api-signature" markdown="1">
+
+```mojo
+def register_cb(self, e: Ast) raises
+```
+
+</div>
+
+register an expression to propagate on with the solver. Only expressions of type Bool and type Bit-Vector can be registered for propagation. Unlike `Z3_solver_propagate_register`, this function takes a solver callback context as argument. It can be invoked during a callback to register new expressions.
+
+<div class="api-meta" markdown="1">
+
+**C API:** [`Z3_solver_propagate_register_cb`](c-api.md#z3_solver_propagate_register_cb) (`z3_api.h`, `auto`)
+
+</div>
+

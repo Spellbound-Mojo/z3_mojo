@@ -295,111 +295,133 @@ def Xor(a: Ast, b: Ast) raises -> Ast:
 
 
 def If(cond: Ast, then_ast: Ast, else_ast: Ast) raises -> Ast:
-    """Build an if-then-else expression `(ite cond then_ast else_ast)`."""
+    """Build an if-then-else expression `(ite cond then_ast else_ast)` (branches may be `Ast`, `Int`, `Integer`, `Rational`, or `Bool`)."""
     cond._check_same_ctx(then_ast)
     cond._check_same_ctx(else_ast)
     return cond.ctx().mk_ite(cond, then_ast, else_ast)
 
 
 def If(cond: Ast, then_ast: Ast, else_val: Int) raises -> Ast:
+    """Build `(ite cond then_ast else_val)` coercing `else_val` to the sort of `then_ast`."""
     return If(cond, then_ast, then_ast._coerce_int(else_val))
 
 
 def If(cond: Ast, then_val: Int, else_ast: Ast) raises -> Ast:
+    """Build `(ite cond then_val else_ast)` coercing `then_val` to the sort of `else_ast`."""
     return If(cond, else_ast._coerce_int(then_val), else_ast)
 
 
 def If(cond: Ast, then_ast: Ast, else_val: Integer) raises -> Ast:
+    """Build `(ite cond then_ast else_val)` coercing `else_val` to the sort of `then_ast`."""
     return If(cond, then_ast, then_ast._coerce_integer(else_val))
 
 
 def If(cond: Ast, then_val: Integer, else_ast: Ast) raises -> Ast:
+    """Build `(ite cond then_val else_ast)` coercing `then_val` to the sort of `else_ast`."""
     return If(cond, else_ast._coerce_integer(then_val), else_ast)
 
 
 def If(cond: Ast, then_ast: Ast, else_val: Rational) raises -> Ast:
+    """Build `(ite cond then_ast else_val)` coercing `else_val` to the sort of `then_ast`."""
     return If(cond, then_ast, then_ast._coerce_rational(else_val))
 
 
 def If(cond: Ast, then_val: Rational, else_ast: Ast) raises -> Ast:
+    """Build `(ite cond then_val else_ast)` coercing `then_val` to the sort of `else_ast`."""
     return If(cond, else_ast._coerce_rational(then_val), else_ast)
 
 
 def If(cond: Ast, then_ast: Ast, else_val: Bool) raises -> Ast:
+    """Build `(ite cond then_ast else_val)` coercing `else_val` to `Bool` sort."""
     return If(cond, then_ast, then_ast._coerce_bool(else_val))
 
 
 def If(cond: Ast, then_val: Bool, else_ast: Ast) raises -> Ast:
+    """Build `(ite cond then_val else_ast)` coercing `then_val` to `Bool` sort."""
     return If(cond, else_ast._coerce_bool(then_val), else_ast)
 
 
 def If(cond: Ast, then_val: Int, else_val: Int) raises -> Ast:
+    """Build an `Int`-sorted if-then-else expression from two `Int` literals."""
     var c = cond.ctx()
     return c.mk_ite(cond, c.mk_int(then_val), c.mk_int(else_val))
 
 
 def If(cond: Ast, then_val: Integer, else_val: Integer) raises -> Ast:
+    """Build an `Int`-sorted if-then-else expression from two `Integer` literals."""
     var c = cond.ctx()
     return c.mk_ite(cond, c.mk_integer(then_val), c.mk_integer(else_val))
 
 
 def If(cond: Ast, then_val: Rational, else_val: Rational) raises -> Ast:
+    """Build a `Real`-sorted if-then-else expression from two `Rational` literals."""
     var c = cond.ctx()
     return c.mk_ite(cond, c.mk_real(then_val), c.mk_real(else_val))
 
 
 def If(cond: Ast, then_val: Bool, else_val: Bool) raises -> Ast:
+    """Build a `Bool`-sorted if-then-else expression from two `Bool` literals."""
     var c = cond.ctx()
     return c.mk_ite(cond, c.mk_bool(then_val), c.mk_bool(else_val))
 
 
 def Eq(a: Ast, b: Ast) raises -> Ast:
-    """Build a Z3 equality formula `(= a b)`."""
+    """Build a Z3 equality formula `(= a b)` (accepts `Ast`, `Int`, `Integer`, `Rational`, `Bool`, or `String` RHS)."""
     return a.eq(b)
 
 
 def Eq(a: Ast, b: Int) raises -> Ast:
+    """Build a Z3 equality formula `(= a b)` coercing `Int` literal `b` to the sort of `a`."""
     return a.eq(b)
 
 
 def Eq(a: Ast, b: Integer) raises -> Ast:
+    """Build a Z3 equality formula `(= a b)` coercing `Integer` literal `b` to the sort of `a`."""
     return a.eq(b)
 
 
 def Eq(a: Ast, b: Rational) raises -> Ast:
+    """Build a Z3 equality formula `(= a b)` coercing `Rational` literal `b` to the sort of `a`."""
     return a.eq(b)
 
 
 def Eq(a: Ast, b: Bool) raises -> Ast:
+    """Build a Z3 equality formula `(= a b)` coercing `Bool` literal `b` to `Bool` sort."""
     return a.eq(b)
 
 
 def Eq(a: Ast, b: String) raises -> Ast:
+    """Build a Z3 equality formula `(= a b)` coercing `String` literal `b` to `String` sort."""
     return a.eq(b)
 
 
 def Ne(a: Ast, b: Ast) raises -> Ast:
-    """Build a Z3 disequality formula `(distinct a b)`."""
+    """Build a Z3 disequality formula `(distinct a b)` (accepts `Ast`, `Int`, `Integer`, `Rational`, `Bool`, or `String` RHS)."""
     return a.ne(b)
 
 
 def Ne(a: Ast, b: Int) raises -> Ast:
+    """Build a Z3 disequality formula `(distinct a b)` coercing `Int` literal `b` to the sort of `a`."""
     return a.ne(b)
 
 
 def Ne(a: Ast, b: Integer) raises -> Ast:
+    """Build a Z3 disequality formula `(distinct a b)` coercing `Integer` literal `b` to the sort of `a`."""
     return a.ne(b)
 
 
 def Ne(a: Ast, b: Rational) raises -> Ast:
+    """Build a Z3 disequality formula `(distinct a b)` coercing `Rational` literal `b` to the sort of `a`."""
     return a.ne(b)
 
 
 def Ne(a: Ast, b: Bool) raises -> Ast:
+    """Build a Z3 disequality formula `(distinct a b)` coercing `Bool` literal `b` to `Bool` sort."""
     return a.ne(b)
 
 
 def Ne(a: Ast, b: String) raises -> Ast:
+    """Build a Z3 disequality formula `(distinct a b)` coercing `String` literal `b` to `String` sort."""
     return a.ne(b)
 
 
@@ -651,25 +673,28 @@ def Select(arr: Ast, idx: Int) raises -> Ast:
 
 
 def Store(arr: Ast, idx: Ast, val: Ast) raises -> Ast:
-    """Array store returning an updated array with `arr[idx] = val`."""
+    """Array store returning an updated array with `arr[idx] = val` (accepts `Ast`, `Int`, `Integer`, `Rational`, or `Bool` literals)."""
     arr._check_same_ctx(idx)
     arr._check_same_ctx(val)
     return arr.ctx().mk_store(arr, idx, val)
 
 
 def Store(arr: Ast, idx: Int, val: Ast) raises -> Ast:
+    """Array store with `Int` index coerced to the array domain sort."""
     var c = arr.ctx()
     var dom = c.get_array_sort_domain(arr.sort())
     return Store(arr, _coerce_for_sort(c, dom, idx), val)
 
 
 def Store(arr: Ast, idx: Ast, val: Int) raises -> Ast:
+    """Array store with `Int` value coerced to the array range sort."""
     var c = arr.ctx()
     var rng = c.get_array_sort_range(arr.sort())
     return Store(arr, idx, _coerce_for_sort(c, rng, val))
 
 
 def Store(arr: Ast, idx: Int, val: Int) raises -> Ast:
+    """Array store with `Int` index and value coerced to the array domain and range sorts."""
     var c = arr.ctx()
     var dom = c.get_array_sort_domain(arr.sort())
     var rng = c.get_array_sort_range(arr.sort())
@@ -677,18 +702,21 @@ def Store(arr: Ast, idx: Int, val: Int) raises -> Ast:
 
 
 def Store(arr: Ast, idx: Ast, val: Integer) raises -> Ast:
+    """Array store with `Integer` value coerced to the array range sort."""
     var c = arr.ctx()
     var rng = c.get_array_sort_range(arr.sort())
     return Store(arr, idx, _coerce_for_sort(c, rng, val))
 
 
 def Store(arr: Ast, idx: Ast, val: Rational) raises -> Ast:
+    """Array store with `Rational` value coerced to the array range sort."""
     var c = arr.ctx()
     var rng = c.get_array_sort_range(arr.sort())
     return Store(arr, idx, _coerce_for_sort(c, rng, val))
 
 
 def Store(arr: Ast, idx: Ast, val: Bool) raises -> Ast:
+    """Array store with `Bool` value coerced to the array range sort."""
     var c = arr.ctx()
     var rng = c.get_array_sort_range(arr.sort())
     return Store(arr, idx, _coerce_for_sort(c, rng, val))
@@ -705,88 +733,99 @@ def ToInt(a: Ast) raises -> Ast:
 
 
 def ULT(a: Ast, b: Ast) raises -> Ast:
-    """Unsigned BitVector less-than (`Z3_mk_bvult`)."""
+    """Unsigned BitVector less-than (`Z3_mk_bvult`; RHS may be `Ast`, `Int`, or `Integer`)."""
     a._check_same_ctx(b)
     return a.ctx().mk_bvult(a, b)
 
 
 def ULT(a: Ast, b: Int) raises -> Ast:
+    """Unsigned BitVector less-than with `Int` literal RHS coerced to the sort of `a`."""
     return ULT(a, a._coerce_int(b))
 
 
 def ULT(a: Ast, b: Integer) raises -> Ast:
+    """Unsigned BitVector less-than with `Integer` literal RHS coerced to the sort of `a`."""
     return ULT(a, a._coerce_integer(b))
 
 
 def ULE(a: Ast, b: Ast) raises -> Ast:
-    """Unsigned BitVector less-than-or-equal (`Z3_mk_bvule`)."""
+    """Unsigned BitVector less-than-or-equal (`Z3_mk_bvule`; RHS may be `Ast`, `Int`, or `Integer`)."""
     a._check_same_ctx(b)
     return a.ctx().mk_bvule(a, b)
 
 
 def ULE(a: Ast, b: Int) raises -> Ast:
+    """Unsigned BitVector less-than-or-equal with `Int` literal RHS coerced to the sort of `a`."""
     return ULE(a, a._coerce_int(b))
 
 
 def ULE(a: Ast, b: Integer) raises -> Ast:
+    """Unsigned BitVector less-than-or-equal with `Integer` literal RHS coerced to the sort of `a`."""
     return ULE(a, a._coerce_integer(b))
 
 
 def UGT(a: Ast, b: Ast) raises -> Ast:
-    """Unsigned BitVector greater-than (`Z3_mk_bvugt`)."""
+    """Unsigned BitVector greater-than (`Z3_mk_bvugt`; RHS may be `Ast`, `Int`, or `Integer`)."""
     a._check_same_ctx(b)
     return a.ctx().mk_bvugt(a, b)
 
 
 def UGT(a: Ast, b: Int) raises -> Ast:
+    """Unsigned BitVector greater-than with `Int` literal RHS coerced to the sort of `a`."""
     return UGT(a, a._coerce_int(b))
 
 
 def UGT(a: Ast, b: Integer) raises -> Ast:
+    """Unsigned BitVector greater-than with `Integer` literal RHS coerced to the sort of `a`."""
     return UGT(a, a._coerce_integer(b))
 
 
 def UGE(a: Ast, b: Ast) raises -> Ast:
-    """Unsigned BitVector greater-than-or-equal (`Z3_mk_bvuge`)."""
+    """Unsigned BitVector greater-than-or-equal (`Z3_mk_bvuge`; RHS may be `Ast`, `Int`, or `Integer`)."""
     a._check_same_ctx(b)
     return a.ctx().mk_bvuge(a, b)
 
 
 def UGE(a: Ast, b: Int) raises -> Ast:
+    """Unsigned BitVector greater-than-or-equal with `Int` literal RHS coerced to the sort of `a`."""
     return UGE(a, a._coerce_int(b))
 
 
 def UGE(a: Ast, b: Integer) raises -> Ast:
+    """Unsigned BitVector greater-than-or-equal with `Integer` literal RHS coerced to the sort of `a`."""
     return UGE(a, a._coerce_integer(b))
 
 
 def UDiv(a: Ast, b: Ast) raises -> Ast:
-    """Unsigned BitVector division (`Z3_mk_bvudiv`)."""
+    """Unsigned BitVector division (`Z3_mk_bvudiv`; RHS may be `Ast` or `Int`)."""
     a._check_same_ctx(b)
     return a.ctx().mk_bvudiv(a, b)
 
 
 def UDiv(a: Ast, b: Int) raises -> Ast:
+    """Unsigned BitVector division with `Int` literal RHS coerced to the sort of `a`."""
     return UDiv(a, a._coerce_int(b))
 
 
 def URem(a: Ast, b: Ast) raises -> Ast:
-    """Unsigned BitVector remainder (`Z3_mk_bvurem`)."""
+    """Unsigned BitVector remainder (`Z3_mk_bvurem`; RHS may be `Ast` or `Int`)."""
     a._check_same_ctx(b)
     return a.ctx().mk_bvurem(a, b)
 
 
 def URem(a: Ast, b: Int) raises -> Ast:
+    """Unsigned BitVector remainder with `Int` literal RHS coerced to the sort of `a`."""
     return URem(a, a._coerce_int(b))
 
 
 def LShR(a: Ast, b: Ast) raises -> Ast:
-    """Unsigned (logical) BitVector shift right (`Z3_mk_bvlshr`)."""
+    """Unsigned (logical) BitVector shift right (`Z3_mk_bvlshr`; shift amount may be `Ast` or `Int`)."""
     a._check_same_ctx(b)
     return a.ctx().mk_bvlshr(a, b)
 
 
 def LShR(a: Ast, b: Int) raises -> Ast:
+    """Unsigned (logical) BitVector shift right by an `Int` literal shift amount."""
     return LShR(a, a._coerce_int(b))
 
 
@@ -1298,28 +1337,32 @@ def eq(a: Ast, b: Ast) -> Bool:
 
 
 def set_param(key: String, value: String) raises:
-    """Set a Z3 global parameter (`Z3_global_param_set`)."""
+    """Set a Z3 global parameter (`Z3_global_param_set`; accepts `String`, `Bool`, or `Int` values)."""
     global_param_set(key, value)
 
 
 def set_param(key: String, value: Bool) raises:
+    """Set a Boolean Z3 global parameter (`Z3_global_param_set`)."""
     global_param_set(key, "true" if value else "false")
 
 
 def set_param(key: String, value: Int) raises:
+    """Set an integer Z3 global parameter (`Z3_global_param_set`)."""
     global_param_set(key, String(value))
 
 
 def set_option(key: String, value: String) raises:
-    """Python Z3 alias for `set_param(key, value)`."""
+    """Python Z3 alias for `set_param(key, value)` (accepts `String`, `Bool`, or `Int` values)."""
     global_param_set(key, value)
 
 
 def set_option(key: String, value: Bool) raises:
+    """Python Z3 alias for setting a Boolean Z3 global parameter."""
     global_param_set(key, "true" if value else "false")
 
 
 def set_option(key: String, value: Int) raises:
+    """Python Z3 alias for setting an integer Z3 global parameter."""
     global_param_set(key, String(value))
 
 
@@ -1386,186 +1429,232 @@ def solve_using(tactic: Tactic, constraints: List[Ast]) raises -> Optional[Model
 
 
 def is_app(a: Ast) raises -> Bool:
+    """Return `True` if `a` is an application AST (constants and compound terms)."""
     return a.is_app()
 
 
 def is_app_of(a: Ast, k: DeclKind) raises -> Bool:
+    """Return `True` if `a` is an application AST with declaration kind `k`."""
     return a.is_app() and a.decl_kind() == k
 
 
 def is_const(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a 0-arity application (constant or numeral)."""
     return a.is_const()
 
 
 def is_var(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a de Bruijn bound variable AST."""
     return a.kind() == AstKind.VAR_AST
 
 
 def is_quantifier(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a quantifier (`ForAll`, `Exists`, or `Lambda`)."""
     return a.is_quantifier()
 
 
 def is_bool(a: Ast) raises -> Bool:
+    """Return `True` if `a` has `Bool` sort."""
     return a.is_bool()
 
 
 def is_true(a: Ast) raises -> Bool:
+    """Return `True` if `a` is the Boolean constant `true`."""
     return a.is_true()
 
 
 def is_false(a: Ast) raises -> Bool:
+    """Return `True` if `a` is the Boolean constant `false`."""
     return a.is_false()
 
 
 def is_int(a: Ast) raises -> Bool:
+    """Return `True` if `a` has `Int` sort."""
     return a.is_int()
 
 
 def is_real(a: Ast) raises -> Bool:
+    """Return `True` if `a` has `Real` sort."""
     return a.is_real()
 
 
 def is_arith(a: Ast) raises -> Bool:
+    """Return `True` if `a` has `Int` or `Real` sort."""
     return a.is_int() or a.is_real()
 
 
 def is_bv(a: Ast) raises -> Bool:
+    """Return `True` if `a` has `BitVec` sort."""
     return a.is_bv()
 
 
 def is_string(a: Ast) raises -> Bool:
+    """Return `True` if `a` has `String` sort."""
     return a.is_string()
 
 
 def is_seq(a: Ast) raises -> Bool:
+    """Return `True` if `a` has `Seq` (including `String`) sort."""
     return a.sort_kind() == SortKind.SEQ_SORT
 
 
 def is_re(a: Ast) raises -> Bool:
+    """Return `True` if `a` has regular-expression (`Re`) sort."""
     return a.sort_kind() == SortKind.RE_SORT
 
 
 def is_array(a: Ast) raises -> Bool:
+    """Return `True` if `a` has `Array` sort."""
     return a.is_array()
 
 
 def is_fp(a: Ast) raises -> Bool:
+    """Return `True` if `a` has IEEE-754 `FloatingPoint` sort."""
     return a.is_fp()
 
 
 def is_finite_field(a: Ast) raises -> Bool:
+    """Return `True` if `a` has `FiniteField` sort."""
     return a.is_finite_field()
 
 
 def is_finite_set(a: Ast) raises -> Bool:
+    """Return `True` if `a` has `FiniteSet` sort."""
     return a.is_finite_set()
 
 
 def is_complex(a: Ast) raises -> Bool:
+    """Return `True` if `a` has `Complex` sort."""
     return a.is_complex()
 
 
 def is_int_value(a: Ast) raises -> Bool:
+    """Return `True` if `a` is an `Int` numeral."""
     return a.is_int() and a.is_numeral()
 
 
 def is_rational_value(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a `Real` rational numeral (not an algebraic irrational)."""
     return a.is_real() and a.is_numeral() and not a.is_algebraic_number()
 
 
 def is_algebraic_value(a: Ast) raises -> Bool:
+    """Return `True` if `a` is an irrational real algebraic numeral."""
     return a.is_algebraic_number()
 
 
 def is_bv_value(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a `BitVec` numeral."""
     return a.is_bv() and a.is_numeral()
 
 
 def is_string_value(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a `String` literal value."""
     return a.ctx().is_string(a)
 
 
 def is_and(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a conjunction `(and ...)` application."""
     return is_app_of(a, DeclKind.AND)
 
 
 def is_or(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a disjunction `(or ...)` application."""
     return is_app_of(a, DeclKind.OR)
 
 
 def is_not(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a logical negation `(not ...)` application."""
     return is_app_of(a, DeclKind.NOT)
 
 
 def is_eq(a: Ast) raises -> Bool:
+    """Return `True` if `a` is an equality `(= ...)` application."""
     return is_app_of(a, DeclKind.EQ)
 
 
 def is_distinct(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a distinctness `(distinct ...)` application."""
     return is_app_of(a, DeclKind.DISTINCT)
 
 
 def is_implies(a: Ast) raises -> Bool:
+    """Return `True` if `a` is an implication `(=> ...)` application."""
     return is_app_of(a, DeclKind.IMPLIES)
 
 
 def is_add(a: Ast) raises -> Bool:
+    """Return `True` if `a` is an arithmetic addition `(+ ...)` application."""
     return is_app_of(a, DeclKind.ADD)
 
 
 def is_sub(a: Ast) raises -> Bool:
+    """Return `True` if `a` is an arithmetic subtraction `(- ...)` application."""
     return is_app_of(a, DeclKind.SUB)
 
 
 def is_mul(a: Ast) raises -> Bool:
+    """Return `True` if `a` is an arithmetic multiplication `(* ...)` application."""
     return is_app_of(a, DeclKind.MUL)
 
 
 def is_div(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a real division `(/ ...)` application."""
     return is_app_of(a, DeclKind.DIV)
 
 
 def is_idiv(a: Ast) raises -> Bool:
+    """Return `True` if `a` is an integer division `(div ...)` application."""
     return is_app_of(a, DeclKind.IDIV)
 
 
 def is_mod(a: Ast) raises -> Bool:
+    """Return `True` if `a` is an integer modulo `(mod ...)` application."""
     return is_app_of(a, DeclKind.MOD)
 
 
 def is_lt(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a less-than `(< ...)` application."""
     return is_app_of(a, DeclKind.LT)
 
 
 def is_le(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a less-than-or-equal `(<= ...)` application."""
     return is_app_of(a, DeclKind.LE)
 
 
 def is_gt(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a greater-than `(> ...)` application."""
     return is_app_of(a, DeclKind.GT)
 
 
 def is_ge(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a greater-than-or-equal `(>= ...)` application."""
     return is_app_of(a, DeclKind.GE)
 
 
 def is_select(a: Ast) raises -> Bool:
+    """Return `True` if `a` is an array `(select ...)` application."""
     return is_app_of(a, DeclKind.SELECT)
 
 
 def is_store(a: Ast) raises -> Bool:
+    """Return `True` if `a` is an array `(store ...)` application."""
     return is_app_of(a, DeclKind.STORE)
 
 
 def is_to_real(a: Ast) raises -> Bool:
+    """Return `True` if `a` is an `Int`-to-`Real` conversion `(to_real ...)` application."""
     return is_app_of(a, DeclKind.TO_REAL)
 
 
 def is_to_int(a: Ast) raises -> Bool:
+    """Return `True` if `a` is a `Real`-to-`Int` conversion `(to_int ...)` application."""
     return is_app_of(a, DeclKind.TO_INT)
 
 
 def is_is_int(a: Ast) raises -> Bool:
+    """Return `True` if `a` is an integrality predicate `(is_int ...)` application."""
     return is_app_of(a, DeclKind.IS_INT)
 
 
@@ -1585,31 +1674,37 @@ def mk_not(a: Ast) raises -> Ast:
 
 
 def Update(arr: Ast, idx: Ast, val: Ast) raises -> Ast:
-    """Python Z3 alias for `Store(arr, idx, val)`."""
+    """Python Z3 alias for `Store(arr, idx, val)` (accepts `Ast`, `Int`, `Integer`, `Rational`, or `Bool` literals)."""
     return Store(arr, idx, val)
 
 
 def Update(arr: Ast, idx: Int, val: Ast) raises -> Ast:
+    """Python Z3 alias for `Store(arr, idx, val)` with `Int` index."""
     return Store(arr, idx, val)
 
 
 def Update(arr: Ast, idx: Ast, val: Int) raises -> Ast:
+    """Python Z3 alias for `Store(arr, idx, val)` with `Int` value."""
     return Store(arr, idx, val)
 
 
 def Update(arr: Ast, idx: Int, val: Int) raises -> Ast:
+    """Python Z3 alias for `Store(arr, idx, val)` with `Int` index and value."""
     return Store(arr, idx, val)
 
 
 def Update(arr: Ast, idx: Ast, val: Integer) raises -> Ast:
+    """Python Z3 alias for `Store(arr, idx, val)` with `Integer` value."""
     return Store(arr, idx, val)
 
 
 def Update(arr: Ast, idx: Ast, val: Rational) raises -> Ast:
+    """Python Z3 alias for `Store(arr, idx, val)` with `Rational` value."""
     return Store(arr, idx, val)
 
 
 def Update(arr: Ast, idx: Ast, val: Bool) raises -> Ast:
+    """Python Z3 alias for `Store(arr, idx, val)` with `Bool` value."""
     return Store(arr, idx, val)
 
 

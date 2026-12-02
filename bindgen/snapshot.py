@@ -72,15 +72,18 @@ def build_snapshot():
     c_headers.verify(records)
     c_types = c_headers.types()
     enum_map = enums.values()
+    enum_doc_map = c_headers.enum_docs()
 
     c_functions = {}
     for r in records:
         c_functions[r["name"]] = {
             "header": r["header"],
+            "group": r["group"],
             "returns": r["returns"],
             "params": r["params"],
             "deprecated": r["deprecated"],
             "def_api": r["def_api"],
+            "doc": r["parsed_doc"],
             "library": "libz3",
         }
 
@@ -116,6 +119,7 @@ def build_snapshot():
         "enums": {
             c_enum: {
                 "mojo_name": info["mojo_name"],
+                **({"doc": enum_doc_map[c_enum]} if enum_doc_map.get(c_enum) else {}),
                 "values": {m_name: val for m_name, _, val in info["entries"]},
             }
             for c_enum, info in enum_map.items()

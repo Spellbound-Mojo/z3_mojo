@@ -39,7 +39,7 @@ and any API error Z3 reports raises a Mojo `Error`.
 
 | Layer | Import | Coverage |
 |---|---|---|
-| Ported Python Z3 API | `from z3_mojo import ...` | Familiar Python Z3 classes, method names (`add`, `check() == sat`, `model()`, `solutions()`, `unsat_core()`, `to_smt2()`, `set(...)`, `evaluate`, `project`, `t.solver()`, `g.as_expr()`), `Ast`/`Probe`/`RcfNum` operators, safe callback traits (`UserPropagator`, `ClauseHandler`/`OnClause`, `ModelHandler`/`Optimize.set_on_model`), and 360+ `z3.z3` functions. |
+| Pythonic API | `from z3_mojo import ...` | Familiar Pythonic Z3 classes, method names (`add`, `check() == sat`, `model()`, `solutions()`, `unsat_core()`, `to_smt2()`, `set(...)`, `evaluate`, `project`, `t.solver()`, `g.as_expr()`), `Ast`/`Probe`/`RcfNum` operators, safe callback traits (`UserPropagator`, `ClauseHandler`/`OnClause`, `ModelHandler`/`Optimize.set_on_model`), and 360+ `z3.z3` functions. |
 | Safe C-API wrappers | `from z3_mojo import ...` | All 769 safe `Context` and handle methods covering all 29 Z3 handle types (618 generated, 151 hand-written) and all 10 enums (370 entries). See the [coverage report](reference/coverage.md). |
 | Low-level C API | `from z3_mojo.c import c_api, ...` | All 817 exported `Z3_*` C functions across Z3's nine headers, verified with `cc -Werror`, plus raw `Z3_*` handle types (including raw C callbacks and `Z3_mk_context_rc`). |
 | Exact numbers | `apn_mojo` + `RcfNum` | Arbitrary-precision `apn_mojo.Integer` and `apn_mojo.Rational`, plus `RcfNum` for algebraic roots, `pi`, `e`, and infinitesimals. |
@@ -57,7 +57,7 @@ and any API error Z3 reports raises a Mojo `Error`.
 | Call `Z3_*` C functions directly (`Z3_mk_context_rc`, raw handles) | [Low-level C API guide](guides/c-api.md) |
 | Port Python `z3-solver` code to Mojo | [Python to Mojo migration](guides/python-migration.md) |
 | Run complete Mojo examples (both Pythonic and C API) | [Example gallery](examples/index.md) |
-| Look up Pythonic helpers, operators, traits, and class methods | [Ported Python Z3 API](reference/python-api.md) |
+| Look up Pythonic helpers, operators, traits, and class methods | [Pythonic API](reference/python-api.md) |
 | Look up safe handle structs, `Context.mk_*` methods, or enums | [Safe Handle & Context API](reference/api.md) and [Enums](reference/enums.md) |
 | Look up any of the 817 raw `Z3_*` C functions in `z3_mojo.c` | [Low-Level C API](reference/c-api.md) and [C API coverage](reference/coverage.md) |
 | Understand the generator or bump Z3 | [Architecture](architecture/overview.md) and [Upgrading Z3](architecture/upgrades.md) |

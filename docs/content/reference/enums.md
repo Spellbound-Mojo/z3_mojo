@@ -4,7 +4,9 @@
 
 All **10** Z3 C enumerations (**370** entries) are extracted by compiling and running a probe against `z3.h`. Every enum implements `ImplicitlyCopyable`, `Equatable`, `Hashable`, and `Writable`, and is exported from both `z3_mojo` and `z3_mojo.c`.
 
-## `AstKind` (`Z3_ast_kind`)
+## `AstKind` (`Z3_ast_kind`) { #z3_ast_kind }
+
+The different kinds of Z3 AST (abstract syntax trees). That is, terms, formulas and types.
 
 **7** members.
 
@@ -18,7 +20,9 @@ All **10** Z3 C enumerations (**370** entries) are extracted by compiling and ru
 | `AstKind.FUNC_DECL_AST` | `5` |
 | `AstKind.UNKNOWN_AST` | `1000` |
 
-## `AstPrintMode` (`Z3_ast_print_mode`)
+## `AstPrintMode` (`Z3_ast_print_mode`) { #z3_ast_print_mode }
+
+Z3 pretty printing modes (See `Z3_set_ast_print_mode`).
 
 **3** members.
 
@@ -28,7 +32,9 @@ All **10** Z3 C enumerations (**370** entries) are extracted by compiling and ru
 | `AstPrintMode.LOW_LEVEL` | `1` |
 | `AstPrintMode.SMTLIB2_COMPLIANT` | `2` |
 
-## `DeclKind` (`Z3_decl_kind`)
+## `DeclKind` (`Z3_decl_kind`) { #z3_decl_kind }
+
+The different kinds of interpreted function kinds.
 
 **304** members.
 
@@ -339,7 +345,9 @@ All **10** Z3 C enumerations (**370** entries) are extracted by compiling and ru
 | `DeclKind.FF_NEG` | `53251` |
 | `DeclKind.FF_BITSUM` | `53252` |
 
-## `ErrorCode` (`Z3_error_code`)
+## `ErrorCode` (`Z3_error_code`) { #z3_error_code }
+
+Z3 error codes (See `Z3_get_error_code`).
 
 **13** members.
 
@@ -359,7 +367,9 @@ All **10** Z3 C enumerations (**370** entries) are extracted by compiling and ru
 | `ErrorCode.DEC_REF_ERROR` | `11` |
 | `ErrorCode.EXCEPTION` | `12` |
 
-## `GoalPrec` (`Z3_goal_prec`)
+## `GoalPrec` (`Z3_goal_prec`) { #z3_goal_prec }
+
+A Goal is essentially a set of formulas. Z3 provide APIs for building strategies/tactics for solving and transforming Goals. Some of these transformations apply under/over approximations.
 
 **4** members.
 
@@ -370,7 +380,9 @@ All **10** Z3 C enumerations (**370** entries) are extracted by compiling and ru
 | `GoalPrec.OVER` | `2` |
 | `GoalPrec.UNDER_OVER` | `3` |
 
-## `Lbool` (`Z3_lbool`)
+## `Lbool` (`Z3_lbool`) { #z3_lbool }
+
+Lifted Boolean type: `false`, `undefined`, `true`.
 
 **3** members.
 
@@ -380,7 +392,9 @@ All **10** Z3 C enumerations (**370** entries) are extracted by compiling and ru
 | `Lbool.UNDEF` | `0` |
 | `Lbool.TRUE` | `1` |
 
-## `ParamKind` (`Z3_param_kind`)
+## `ParamKind` (`Z3_param_kind`) { #z3_param_kind }
+
+The different kinds of parameters that can be associated with parameter sets. (see `Z3_mk_params`).
 
 **7** members.
 
@@ -394,7 +408,9 @@ All **10** Z3 C enumerations (**370** entries) are extracted by compiling and ru
 | `ParamKind.OTHER` | `5` |
 | `ParamKind.INVALID` | `6` |
 
-## `ParameterKind` (`Z3_parameter_kind`)
+## `ParameterKind` (`Z3_parameter_kind`) { #z3_parameter_kind }
+
+The different kinds of parameters that can be associated with function symbols.
 
 **9** members.
 
@@ -410,7 +426,9 @@ All **10** Z3 C enumerations (**370** entries) are extracted by compiling and ru
 | `ParameterKind.INTERNAL` | `7` |
 | `ParameterKind.ZSTRING` | `8` |
 
-## `SortKind` (`Z3_sort_kind`)
+## `SortKind` (`Z3_sort_kind`) { #z3_sort_kind }
+
+The different kinds of Z3 types (See `Z3_get_sort_kind`).
 
 **18** members.
 
@@ -435,7 +453,9 @@ All **10** Z3 C enumerations (**370** entries) are extracted by compiling and ru
 | `SortKind.COMPLEX_SORT` | `16` |
 | `SortKind.UNKNOWN_SORT` | `1000` |
 
-## `SymbolKind` (`Z3_symbol_kind`)
+## `SymbolKind` (`Z3_symbol_kind`) { #z3_symbol_kind }
+
+The different kinds of symbol. In Z3, a symbol can be represented using integers and strings (See `Z3_get_symbol_kind`).
 
 **2** members.
 

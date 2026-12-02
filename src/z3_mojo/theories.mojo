@@ -18,79 +18,88 @@ def Length(s: Ast) raises -> Ast:
 
 
 def Contains(s: Ast, sub: Ast) raises -> Ast:
-    """Return a `Bool` formula asserting `s` contains substring/subsequence `sub`."""
+    """Return a `Bool` formula asserting `s` contains substring/subsequence `sub` (`Ast` or `String`)."""
     s._check_same_ctx(sub)
     return s.ctx().mk_seq_contains(s, sub)
 
 
 def Contains(s: Ast, sub: String) raises -> Ast:
+    """Return a `Bool` formula asserting String `s` contains literal substring `sub`."""
     return Contains(s, s.ctx().mk_string(sub))
 
 
 def PrefixOf(prefix: Ast, s: Ast) raises -> Ast:
-    """Return a `Bool` formula asserting `prefix` is a prefix of `s`."""
+    """Return a `Bool` formula asserting `prefix` (`Ast` or `String`) is a prefix of `s`."""
     prefix._check_same_ctx(s)
     return s.ctx().mk_seq_prefix(prefix, s)
 
 
 def PrefixOf(prefix: String, s: Ast) raises -> Ast:
+    """Return a `Bool` formula asserting literal `prefix` is a prefix of String `s`."""
     return PrefixOf(s.ctx().mk_string(prefix), s)
 
 
 def SuffixOf(suffix: Ast, s: Ast) raises -> Ast:
-    """Return a `Bool` formula asserting `suffix` is a suffix of `s`."""
+    """Return a `Bool` formula asserting `suffix` (`Ast` or `String`) is a suffix of `s`."""
     suffix._check_same_ctx(s)
     return s.ctx().mk_seq_suffix(suffix, s)
 
 
 def SuffixOf(suffix: String, s: Ast) raises -> Ast:
+    """Return a `Bool` formula asserting literal `suffix` is a suffix of String `s`."""
     return SuffixOf(s.ctx().mk_string(suffix), s)
 
 
 def IndexOf(s: Ast, sub: Ast, offset: Ast) raises -> Ast:
-    """Return the first index of `sub` in `s` starting at `offset` (or `-1`)."""
+    """Return the first index of `sub` (`Ast` or `String`) in `s` starting at `offset` (`Ast` or `Int`), or `-1`."""
     s._check_same_ctx(sub)
     s._check_same_ctx(offset)
     return s.ctx().mk_seq_index(s, sub, offset)
 
 
 def IndexOf(s: Ast, sub: Ast, offset: Int = 0) raises -> Ast:
+    """Return the first index of `sub` in `s` starting at integer `offset` (or `-1`)."""
     return IndexOf(s, sub, s.ctx().mk_int(offset))
 
 
 def IndexOf(s: Ast, sub: String, offset: Int = 0) raises -> Ast:
+    """Return the first index of literal substring `sub` in `s` starting at integer `offset` (or `-1`)."""
     var c = s.ctx()
     return IndexOf(s, c.mk_string(sub), c.mk_int(offset))
 
 
 def SubString(s: Ast, offset: Ast, length: Ast) raises -> Ast:
-    """Extract a substring/subsequence of `s` starting at `offset` with `length`."""
+    """Extract a substring/subsequence of `s` starting at `offset` with `length` (`Ast` or `Int`)."""
     s._check_same_ctx(offset)
     s._check_same_ctx(length)
     return s.ctx().mk_seq_extract(s, offset, length)
 
 
 def SubString(s: Ast, offset: Int, length: Int) raises -> Ast:
+    """Extract a substring/subsequence of `s` starting at integer `offset` with integer `length`."""
     var c = s.ctx()
     return SubString(s, c.mk_int(offset), c.mk_int(length))
 
 
 def SubString(s: Ast, offset: Ast, length: Int) raises -> Ast:
+    """Extract a substring/subsequence of `s` starting at `Ast` `offset` with integer `length`."""
     return SubString(s, offset, s.ctx().mk_int(length))
 
 
 def SubString(s: Ast, offset: Int, length: Ast) raises -> Ast:
+    """Extract a substring/subsequence of `s` starting at integer `offset` with `Ast` `length`."""
     return SubString(s, s.ctx().mk_int(offset), length)
 
 
 def Replace(s: Ast, src: Ast, dst: Ast) raises -> Ast:
-    """Replace the first occurrence of `src` in `s` with `dst`."""
+    """Replace the first occurrence of `src` in `s` with `dst` (accepts `Ast` or `String` arguments)."""
     s._check_same_ctx(src)
     s._check_same_ctx(dst)
     return s.ctx().mk_seq_replace(s, src, dst)
 
 
 def Replace(s: Ast, src: String, dst: String) raises -> Ast:
+    """Replace the first occurrence of literal `src` in String `s` with literal `dst`."""
     var c = s.ctx()
     return Replace(s, c.mk_string(src), c.mk_string(dst))
 
@@ -340,12 +349,13 @@ def RepeatBitVec(n: Int, a: Ast) raises -> Ast:
 
 
 def SRem(a: Ast, b: Ast) raises -> Ast:
-    """Signed BitVector remainder (`Z3_mk_bvsrem`)."""
+    """Signed BitVector remainder (`Z3_mk_bvsrem`; RHS may be `Ast` or `Int`)."""
     a._check_same_ctx(b)
     return a.ctx().mk_bvsrem(a, b)
 
 
 def SRem(a: Ast, b: Int) raises -> Ast:
+    """Signed BitVector remainder with `Int` literal RHS coerced to the sort of `a`."""
     return SRem(a, a._coerce_int(b))
 
 
@@ -650,30 +660,37 @@ def fpGEQ(a: Ast, b: Ast) raises -> Ast:
 
 
 def fpIsNaN(a: Ast) raises -> Ast:
+    """Predicate asserting IEEE-754 float `a` is NaN (`Z3_mk_fpa_is_nan`)."""
     return a.ctx().mk_fpa_is_nan(a)
 
 
 def fpIsInf(a: Ast) raises -> Ast:
+    """Predicate asserting IEEE-754 float `a` is infinite (`Z3_mk_fpa_is_infinite`)."""
     return a.ctx().mk_fpa_is_infinite(a)
 
 
 def fpIsZero(a: Ast) raises -> Ast:
+    """Predicate asserting IEEE-754 float `a` is `+0.0` or `-0.0` (`Z3_mk_fpa_is_zero`)."""
     return a.ctx().mk_fpa_is_zero(a)
 
 
 def fpIsNormal(a: Ast) raises -> Ast:
+    """Predicate asserting IEEE-754 float `a` is a normal floating-point number (`Z3_mk_fpa_is_normal`)."""
     return a.ctx().mk_fpa_is_normal(a)
 
 
 def fpIsSubnormal(a: Ast) raises -> Ast:
+    """Predicate asserting IEEE-754 float `a` is a subnormal floating-point number (`Z3_mk_fpa_is_subnormal`)."""
     return a.ctx().mk_fpa_is_subnormal(a)
 
 
 def fpIsPositive(a: Ast) raises -> Ast:
+    """Predicate asserting IEEE-754 float `a` is positive (`Z3_mk_fpa_is_positive`)."""
     return a.ctx().mk_fpa_is_positive(a)
 
 
 def fpIsNegative(a: Ast) raises -> Ast:
+    """Predicate asserting IEEE-754 float `a` is negative (`Z3_mk_fpa_is_negative`)."""
     return a.ctx().mk_fpa_is_negative(a)
 
 
@@ -766,6 +783,7 @@ struct DatatypeResult(Movable):
         var field_names: List[List[String]],
         var accessors: List[List[FuncDecl]],
     ):
+        """Initialize a `DatatypeResult` from finalized sort, constructor, recognizer, and accessor metadata."""
         self.sort = sort
         self.ctor_names = ctor_names^
         self.constructors = constructors^
@@ -831,11 +849,13 @@ struct DatatypeField(Copyable, Movable):
     var sort_ref: UInt32
 
     def __init__(out self, name: String, sort: Optional[Sort], sort_ref: UInt32 = UInt32(0)):
+        """Initialize a datatype field descriptor with `name`, optional `sort`, and recursive `sort_ref` index."""
         self.name = name
         self.sort = sort
         self.sort_ref = sort_ref
 
     def __init__(out self, *, copy: Self):
+        """Copy-construct a `DatatypeField` descriptor."""
         self.name = copy.name
         self.sort = copy.sort
         self.sort_ref = copy.sort_ref
@@ -873,6 +893,7 @@ struct Datatype(Copyable, Movable):
     var _field_refs: List[List[UInt32]]
 
     def __init__(out self, name: String, ctx: Context):
+        """Create a new algebraic datatype builder named `name` in `ctx`."""
         self._ctx = ctx.copy()
         self.name = name
         self._ctor_names = List[String]()
@@ -881,6 +902,7 @@ struct Datatype(Copyable, Movable):
         self._field_refs = List[List[UInt32]]()
 
     def __init__(out self, *, copy: Self):
+        """Copy-construct a `Datatype` builder."""
         self._ctx = copy._ctx.copy()
         self.name = copy.name
         self._ctor_names = copy._ctor_names.copy()
@@ -1327,21 +1349,23 @@ def BvXnor(a: Ast, b: Ast) raises -> Ast:
 
 
 def LastIndexOf(s: Ast, sub: Ast) raises -> Ast:
-    """Return the last index of `sub` in `s` (or `-1`)."""
+    """Return the last index of `sub` (`Ast` or `String`) in `s` (or `-1`)."""
     s._check_same_ctx(sub)
     return s.ctx().mk_seq_last_index(s, sub)
 
 
 def LastIndexOf(s: Ast, sub: String) raises -> Ast:
+    """Return the last index of literal substring `sub` in String `s` (or `-1`)."""
     return LastIndexOf(s, s.ctx().mk_string(sub))
 
 
 def SubSeq(s: Ast, offset: Ast, length: Ast) raises -> Ast:
-    """Extract a subsequence of `s` starting at `offset` with `length`."""
+    """Extract a subsequence of `s` starting at `offset` with `length` (`Ast` or `Int`)."""
     return SubString(s, offset, length)
 
 
 def SubSeq(s: Ast, offset: Int, length: Int) raises -> Ast:
+    """Extract a subsequence of `s` starting at integer `offset` with integer `length`."""
     return SubString(s, offset, length)
 
 
@@ -1457,22 +1481,27 @@ def CharIsDigit(ch: Ast) raises -> Ast:
 
 
 def RoundNearestTiesToEven(ctx: Context) raises -> Ast:
+    """Rounding mode: Round Nearest Ties to Even (alias for `RNE(ctx)`)."""
     return RNE(ctx)
 
 
 def RoundNearestTiesToAway(ctx: Context) raises -> Ast:
+    """Rounding mode: Round Nearest Ties to Away (alias for `RNA(ctx)`)."""
     return RNA(ctx)
 
 
 def RoundTowardPositive(ctx: Context) raises -> Ast:
+    """Rounding mode: Round Toward Positive (alias for `RTP(ctx)`)."""
     return RTP(ctx)
 
 
 def RoundTowardNegative(ctx: Context) raises -> Ast:
+    """Rounding mode: Round Toward Negative (alias for `RTN(ctx)`)."""
     return RTN(ctx)
 
 
 def RoundTowardZero(ctx: Context) raises -> Ast:
+    """Rounding mode: Round Toward Zero (alias for `RTZ(ctx)`)."""
     return RTZ(ctx)
 
 

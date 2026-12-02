@@ -14,6 +14,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import textwrap
 
 from . import config
 
@@ -51,9 +52,10 @@ DEF_API_RE = re.compile(r"(?:def_API|extra_API)\s*\(\s*'(Z3_\w+)'\s*,\s*([^,]+?)
 
 
 def _strip_comments(text):
+    text = text.replace("\r\n", "\n")
     text = re.sub(r"/\*.*?\*/", lambda m: "\n" * m.group(0).count("\n"), text, flags=re.S)
     text = re.sub(r"//[^\n]*", "", text)
-    return re.sub(r"(?m)^\s*#[^\n]*", "", text)
+    return re.sub(r"(?m)^[ \t]*#[^\n]*", "", text)
 
 
 def _normalize(ctype):
@@ -119,11 +121,468 @@ def _doc_before(raw_lines, lineno):
         start -= 1
     if start < 0:
         return ""
+    if start == end:
+        line = raw_lines[start].strip().removeprefix("/**").removesuffix("*/").strip()
+        return line
     body = []
-    for line in raw_lines[start : end + 1]:
-        line = line.strip().removeprefix("/**").removesuffix("*/").strip()
-        body.append(re.sub(r"^\*\s?", "", line))
-    return "\n".join(body).strip()
+    for idx in range(start, end + 1):
+        line = raw_lines[idx]
+        if idx == start:
+            pos = line.find("/**")
+            rest = line[pos + 3 :].rstrip()
+            if rest.strip():
+                body.append(rest.strip())
+            continue
+        if idx == end:
+            pos = line.rfind("*/")
+            line = line[:pos]
+        stripped = line.lstrip()
+        if stripped.startswith("*"):
+            body.append(re.sub(r"^\*[ \t]?", "", stripped).rstrip())
+        else:
+            body.append(line.rstrip())
+    return textwrap.dedent("\n".join(body)).strip()
+
+
+_GROUP_NAME_RE = re.compile(r"@name\s+(.+?)(?:\*/|$)")
+
+
+def _group_map(raw_lines):
+    """Map each 0-based line index to its active Doxygen `@name` topic group."""
+    stack = []
+    pending_name = None
+    line_groups = []
+    for line in raw_lines:
+        m = _GROUP_NAME_RE.search(line)
+        if m:
+            pending_name = m.group(1).strip()
+        if "/**@{*/" in line or "/*@{*/" in line:
+            stack.append(pending_name)
+            pending_name = None
+        if "/**@}*/" in line or "/*@}*/" in line:
+            if stack:
+                stack.pop()
+            pending_name = None
+        active = next((g for g in reversed(stack) if g), pending_name or "General")
+        line_groups.append(active)
+    return line_groups
+
+
+def _strip_def_api_calls(text):
+    """Remove all `def_API(...)` and `extra_API(...)` calls (including multi-line)."""
+    out = []
+    i = 0
+    n = len(text)
+    pat = re.compile(r"\b(?:def_API|extra_API)\s*\(")
+    while i < n:
+        m = pat.search(text, i)
+        if not m:
+            out.append(text[i:])
+            break
+        out.append(text[i : m.start()])
+        j = m.end() - 1
+        depth = 0
+        quote = None
+        while j < n:
+            ch = text[j]
+            if quote is not None:
+                if ch == "\\" and j + 1 < n:
+                    j += 2
+                    continue
+                if ch == quote:
+                    quote = None
+            elif ch in ("'", '"'):
+                quote = ch
+            elif ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    j += 1
+                    break
+            j += 1
+        i = j
+    return "".join(out)
+
+
+def _peel_token(tok):
+    """Peel trailing punctuation, unbalanced `)`, and possessive `'s` off an inline code token."""
+    suffix = ""
+    while tok:
+        if tok[-1] in ".,;:?!":
+            suffix = tok[-1] + suffix
+            tok = tok[:-1]
+        elif tok.endswith(")") and tok.count(")") > tok.count("("):
+            suffix = ")" + suffix
+            tok = tok[:-1]
+        elif tok.endswith("'s") and len(tok) > 2:
+            suffix = "'s" + suffix
+            tok = tok[:-2]
+        else:
+            break
+    return tok, suffix
+
+
+def _replace_ccode(text, stash):
+    """Replace `\\ccode{...}` (supporting nested `{}` and `\\,` -> `,`) with stashed inline code."""
+    out = []
+    i = 0
+    n = len(text)
+    marker = "\\ccode{"
+    while i < n:
+        pos = text.find(marker, i)
+        if pos == -1:
+            out.append(text[i:])
+            break
+        out.append(text[i:pos])
+        j = pos + len(marker)
+        depth = 1
+        while j < n and depth > 0:
+            if text[j] == "{":
+                depth += 1
+            elif text[j] == "}":
+                depth -= 1
+            j += 1
+        inner = text[pos + len(marker) : j - 1 if depth == 0 else j]
+        inner = inner.replace("\\,", ",")
+        inner = " ".join(inner.split())
+        out.append(stash(f"`{inner}`"))
+        i = j
+    return "".join(out)
+
+
+def _replace_c_and_p(text, stash):
+    """Replace `\\c <token>` and `\\p <token>` (including across newlines and balanced `(...)`)."""
+    out = []
+    i = 0
+    n = len(text)
+    pat = re.compile(r"(?<![A-Za-z\\])\\[cp]\s+")
+    while i < n:
+        m = pat.search(text, i)
+        if not m:
+            out.append(text[i:])
+            break
+        out.append(text[i : m.start()])
+        j = m.end()
+        if j >= n:
+            i = j
+            break
+        if text[j] == "(":
+            depth = 0
+            k = j
+            while k < n:
+                if text[k] == "(":
+                    depth += 1
+                elif text[k] == ")":
+                    depth -= 1
+                    if depth == 0:
+                        k += 1
+                        break
+                k += 1
+            if depth == 0:
+                expr = " ".join(text[j:k].split())
+                out.append(stash(f"`{expr}`"))
+                i = k
+                continue
+        tok_m = re.match(r"\S+", text[j:])
+        if not tok_m:
+            i = j
+            continue
+        raw_tok = tok_m.group(0)
+        core, suffix = _peel_token(raw_tok)
+        if core:
+            out.append(stash(f"`{core}`") + suffix)
+        else:
+            out.append(raw_tok)
+        i = j + tok_m.end()
+    return "".join(out)
+
+
+_ANGLE_PLACEHOLDER_RE = re.compile(r"<[A-Za-z][A-Za-z0-9_-]*>(?:\.<[A-Za-z][A-Za-z0-9_-]*>)*")
+_HASH_Z3_RE = re.compile(r"(^|[\s(\[{,/\"'])#(Z3_[A-Za-z0-9_]+)")
+_SECTION_TAG_RE = re.compile(
+    r"^\\(brief|param(?:\[[^\]]*\])?|returns|return|pre|post|remark|note|warning|sa|see)(?:\s+(.*)|\s*)$"
+)
+_LIST_ITEM_RE = re.compile(r"^([-*]|\d+\.)\s+(.*)$")
+_SA_STOPWORDS = frozenset({"or", "and", "for", "see", "also", "the", "a", "an", "in", "of", "to"})
+
+
+def _format_inline(text, inline_blocks, inline_see_also=None):
+    """Convert inline Doxygen markup outside fenced code blocks into clean Markdown."""
+    placeholders = {}
+
+    def stash(val):
+        key = f"\x00INL{len(placeholders)}\x00"
+        placeholders[key] = val
+        return key
+
+    # 1. Preserve existing proper inline backtick spans without double-wrapping.
+    text = re.sub(r"`[^`\n]+`", lambda m: stash(m.group(0)), text)
+    # 2. `\ccode{...}` (nested braces + `\,` -> `,`).
+    text = _replace_ccode(text, stash)
+    # 3. `\\u{...}` -> `` `\u{...}` ``.
+    text = re.sub(r"\\\\u\{([^}]+)\}", lambda m: stash(f"`\\u{{{m.group(1)}}}`"), text)
+    # 4. `\c <token>` and `\p <token>`.
+    text = _replace_c_and_p(text, stash)
+    # 5. `\ref <token>`.
+    def _sub_ref(m):
+        core, suffix = _peel_token(m.group(1))
+        return (stash(f"`{core}`") + suffix) if core else m.group(1)
+
+    text = re.sub(r"(?<![A-Za-z\\])\\ref\s+(\S+)", _sub_ref, text)
+    # 6. Inline `\sa <token>` / `\see <token>` embedded mid-sentence.
+    def _sub_inline_sa(m):
+        core, suffix = _peel_token(m.group(1))
+        if core:
+            if inline_see_also is not None and re.match(r"^[A-Za-z_]\w*$", core):
+                inline_see_also.append(core)
+            return stash(f"`{core}`") + suffix
+        return m.group(1)
+
+    text = re.sub(r"(?<![A-Za-z\\])\\(?:sa|see)\s+(\S+)", _sub_inline_sa, text)
+    # 7. `#Z3_identifier` -> `` `Z3_identifier` ``.
+    text = _HASH_Z3_RE.sub(lambda m: m.group(1) + stash(f"`{m.group(2)}`"), text)
+    # 8. Angle-bracket placeholders like `<module-name>.<parameter-name>`.
+    text = _ANGLE_PLACEHOLDER_RE.sub(lambda m: stash(f"`{m.group(0)}`"), text)
+
+    # Restore inline placeholders and inline `\code...\endcode` blocks.
+    for key, val in placeholders.items():
+        text = text.replace(key, val)
+    for key, val in inline_blocks.items():
+        text = text.replace(key, val)
+    return text
+
+
+def _join_paragraph(lines, inline_blocks, inline_see_also=None):
+    joined = _format_inline("\n".join(lines), inline_blocks, inline_see_also)
+    return " ".join(joined.split())
+
+
+def _format_prose_block(lines, inline_blocks, inline_see_also=None):
+    """Format a paragraph or list block into clean Markdown, preserving bullet/numbered lists."""
+    stripped_lines = [ln.strip() for ln in lines if ln.strip()]
+    if not stripped_lines:
+        return ""
+    if not any(_LIST_ITEM_RE.match(ln) for ln in stripped_lines):
+        return _join_paragraph(stripped_lines, inline_blocks, inline_see_also)
+
+    parts = []
+    lead = []
+    items = []  # list of (marker, [text_lines])
+    for ln in stripped_lines:
+        lm = _LIST_ITEM_RE.match(ln)
+        if lm:
+            if lead:
+                parts.append(_join_paragraph(lead, inline_blocks, inline_see_also))
+                lead = []
+            marker = "-" if lm.group(1) in ("-", "*") else lm.group(1)
+            items.append((marker, [lm.group(2)]))
+        elif items:
+            items[-1][1].append(ln)
+        else:
+            lead.append(ln)
+    if lead:
+        parts.append(_join_paragraph(lead, inline_blocks, inline_see_also))
+    if items:
+        rendered_items = [
+            f"{marker} {_join_paragraph(item_lines, inline_blocks, inline_see_also)}"
+            for marker, item_lines in items
+        ]
+        parts.append("\n".join(rendered_items))
+    return "\n\n".join(p for p in parts if p)
+
+
+def _extract_see_also_tokens(text):
+    """Extract referenced identifier names from a `\\sa` / `\\see` clause."""
+    z3_ids = re.findall(r"\bZ3_[A-Za-z0-9_]+\b", text)
+    if z3_ids:
+        return z3_ids
+    tokens = []
+    for raw in re.split(r"[\s,;]+", text):
+        cleaned = raw.lstrip("#").rstrip(".,;:?!)")
+        if re.match(r"^[A-Za-z_]\w*$", cleaned) and cleaned.lower() not in _SA_STOPWORDS:
+            tokens.append(cleaned)
+    return tokens
+
+
+def parse_doxygen(raw_doc):
+    """Parse a raw Z3 Doxygen comment into a clean structured Markdown dict.
+
+    Omits empty fields so `api/z3-api.json` stays compact.
+    """
+    if not raw_doc or not raw_doc.strip():
+        return {}
+
+    text = raw_doc.replace("\r\n", "\n")
+    text = _strip_def_api_calls(text)
+
+    # Extract `\code ... \endcode` and `\verbatim ... \endverbatim` without mutating their bodies.
+    block_codes = {}
+    inline_codes = {}
+
+    def _extract_code_block(m):
+        kind = m.group(1)
+        body = m.group(2)
+        line_start = text.rfind("\n", 0, m.start()) + 1
+        prefix_on_line = text[line_start : m.start()]
+        if kind == "code" and prefix_on_line.strip() and "\n" not in body:
+            key = f"\x00ICODE{len(inline_codes)}\x00"
+            inline_codes[key] = f"`{body.strip()}`"
+            return key
+        lang = "c" if kind == "code" else "text"
+        body_lines = body.split("\n")
+        while body_lines and not body_lines[0].strip():
+            body_lines.pop(0)
+        while body_lines and not body_lines[-1].strip():
+            body_lines.pop()
+        cleaned_body = textwrap.dedent("\n".join(body_lines)).rstrip()
+        key = f"\x00BCODE{len(block_codes)}\x00"
+        block_codes[key] = f"```{lang}\n{cleaned_body}\n```"
+        return f"\n\n{key}\n\n"
+
+    text = re.sub(
+        r"\\(code|verbatim)\b(.*?)\\end\1\b",
+        _extract_code_block,
+        text,
+        flags=re.S,
+    )
+
+    # Group lines into sections and prose/code blocks.
+    sections = []  # list of (kind, lines)
+    cur_kind = None
+    cur_lines = []
+
+    def flush():
+        nonlocal cur_kind, cur_lines
+        if cur_kind is not None:
+            sections.append((cur_kind, cur_lines))
+        cur_kind = None
+        cur_lines = []
+
+    for line in text.split("\n"):
+        stripped = line.strip()
+        if not stripped:
+            flush()
+            continue
+        if stripped in block_codes:
+            flush()
+            sections.append(("code_block", [stripped]))
+            continue
+        tm = _SECTION_TAG_RE.match(stripped)
+        if tm:
+            flush()
+            raw_tag = tm.group(1)
+            tag = "param" if raw_tag.startswith("param") else raw_tag
+            rest = (tm.group(2) or "").strip()
+            cur_kind = tag
+            cur_lines = [rest] if rest else []
+            continue
+        if cur_kind is None:
+            cur_kind = "body"
+            cur_lines = [stripped]
+        else:
+            cur_lines.append(stripped)
+    flush()
+
+    summary = ""
+    detail_parts = []
+    params = []
+    returns_parts = []
+    pre_list = []
+    post_list = []
+    remarks_list = []
+    warnings_list = []
+    see_also_raw = []
+
+    for kind, lines in sections:
+        if kind == "code_block":
+            detail_parts.append(block_codes[lines[0]])
+        elif kind == "brief":
+            formatted = _join_paragraph(lines, inline_codes, see_also_raw)
+            if formatted:
+                if not summary:
+                    summary = formatted
+                else:
+                    detail_parts.append(formatted)
+        elif kind == "body":
+            if not summary and not detail_parts:
+                first_list_idx = next(
+                    (i for i, ln in enumerate(lines) if _LIST_ITEM_RE.match(ln.strip())),
+                    None,
+                )
+                if first_list_idx is None:
+                    formatted = _join_paragraph(lines, inline_codes, see_also_raw)
+                    if formatted:
+                        summary = formatted
+                elif first_list_idx > 0:
+                    lead_fmt = _join_paragraph(lines[:first_list_idx], inline_codes, see_also_raw)
+                    if lead_fmt:
+                        summary = lead_fmt
+                    rest_fmt = _format_prose_block(lines[first_list_idx:], inline_codes, see_also_raw)
+                    if rest_fmt:
+                        detail_parts.append(rest_fmt)
+                else:
+                    formatted = _format_prose_block(lines, inline_codes, see_also_raw)
+                    if formatted:
+                        detail_parts.append(formatted)
+            else:
+                formatted = _format_prose_block(lines, inline_codes, see_also_raw)
+                if formatted:
+                    detail_parts.append(formatted)
+        elif kind == "param":
+            joined_raw = "\n".join(lines).strip()
+            pm = re.match(r"^(\S+)\s*(.*)$", joined_raw, re.S)
+            if pm:
+                pname = pm.group(1)
+                pdesc_lines = pm.group(2).split("\n") if pm.group(2) else []
+                pdesc = _format_prose_block(pdesc_lines, inline_codes, see_also_raw)
+                params.append({"name": pname, "desc": pdesc})
+        elif kind in ("returns", "return"):
+            formatted = _format_prose_block(lines, inline_codes, see_also_raw)
+            if formatted:
+                returns_parts.append(formatted)
+        elif kind == "pre":
+            formatted = _format_prose_block(lines, inline_codes, see_also_raw)
+            if formatted:
+                pre_list.append(formatted)
+        elif kind == "post":
+            formatted = _format_prose_block(lines, inline_codes, see_also_raw)
+            if formatted:
+                post_list.append(formatted)
+        elif kind in ("remark", "note"):
+            formatted = _format_prose_block(lines, inline_codes, see_also_raw)
+            if formatted:
+                remarks_list.append(formatted)
+        elif kind == "warning":
+            formatted = _format_prose_block(lines, inline_codes, see_also_raw)
+            if formatted:
+                warnings_list.append(formatted)
+        elif kind in ("sa", "see"):
+            see_also_raw.extend(_extract_see_also_tokens(" ".join(lines)))
+
+    # Deduplicate see_also preserving order.
+    see_also = list(dict.fromkeys(see_also_raw))
+
+    out = {}
+    if summary:
+        out["summary"] = summary
+    if detail_parts:
+        out["details"] = "\n\n".join(detail_parts)
+    if params:
+        out["params"] = params
+    if returns_parts:
+        out["returns"] = "\n\n".join(returns_parts)
+    if pre_list:
+        out["pre"] = pre_list
+    if post_list:
+        out["post"] = post_list
+    if remarks_list:
+        out["remarks"] = remarks_list
+    if warnings_list:
+        out["warnings"] = warnings_list
+    if see_also:
+        out["see_also"] = see_also
+    return out
 
 
 def _scan_def_apis(include_dir):
@@ -190,9 +649,11 @@ def parse(include_dir=None):
     records = []
     seen = set()
     for rel in HEADERS:
-        raw = (include_dir / rel).read_text(encoding="utf-8")
-        raw_lines = raw.splitlines()
+        raw = (include_dir / rel).read_text(encoding="utf-8").replace("\r\n", "\n")
+        raw_lines = raw.split("\n")
         code = _strip_comments(raw)
+        assert len(raw_lines) == len(code.split("\n")), f"line alignment drift in {rel}"
+        groups = _group_map(raw_lines)
         for m in PROTO_RE.finditer(code):
             name = m.group(2)
             if name in seen:
@@ -215,14 +676,37 @@ def parse(include_dir=None):
                 {
                     "name": name,
                     "header": rel,
+                    "group": groups[lineno] or "General",
                     "returns": _normalize(m.group(1)),
                     "params": params,
                     "deprecated": deprecated,
                     "def_api": da["raw"] if da else None,
                     "doc": doc,
+                    "parsed_doc": parse_doxygen(doc),
                 }
             )
     return records
+
+
+def enum_docs(include_dir=None):
+    """Extract cleaned Doxygen summaries for every `typedef enum { ... } Z3_*;` in the headers."""
+    include_dir = include_dir or config.INCLUDE_DIR
+    out = {}
+    for rel in HEADERS:
+        raw = (include_dir / rel).read_text(encoding="utf-8").replace("\r\n", "\n")
+        raw_lines = raw.split("\n")
+        code = _strip_comments(raw)
+        assert len(raw_lines) == len(code.split("\n")), f"line alignment drift in {rel}"
+        for m in ENUM_TYPEDEF_RE.finditer(code):
+            ename = m.group(2)
+            if ename in out:
+                continue
+            lineno = code.count("\n", 0, m.start())
+            raw_doc = _doc_before(raw_lines, lineno)
+            summary = parse_doxygen(raw_doc).get("summary", "")
+            if summary:
+                out[ename] = summary
+    return out
 
 
 def types(include_dir=None):

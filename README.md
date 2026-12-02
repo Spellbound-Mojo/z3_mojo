@@ -36,7 +36,7 @@ normal Mojo `Error` instead of aborting your process.
 People use Z3 in two very different ways, so `z3_mojo` gives you both layers
 and lets you mix them freely:
 
-### 1. Ported Python Z3 API (`from z3_mojo import ...`)
+### 1. Pythonic API (`from z3_mojo import ...`)
 
 Most users start here. It mirrors `z3-solver` 5.3.3 closely:
 
@@ -125,7 +125,7 @@ or run it locally with `pixi run -e docs docs-serve`.
 | [Low-level C API guide](docs/content/guides/c-api.md) | Working directly with `z3_mojo.c`, `Z3_mk_context_rc`, and FFI helpers |
 | [Python to Mojo migration](docs/content/guides/python-migration.md) | Side-by-side cheat sheet for `z3-solver` users |
 | [Example gallery](docs/content/examples/index.md) | Twelve runnable Mojo examples covering tutorials, callbacks, and both APIs |
-| [Ported Python Z3 API](docs/content/reference/python-api.md) | Full reference for Pythonic helpers, operators, callback traits, and class methods |
+| [Pythonic API](docs/content/reference/python-api.md) | Full reference for Pythonic helpers, operators, callback traits, and class methods |
 | [Safe Handle & Context API](docs/content/reference/api.md) | All 29 safe handle structs and 769 C-API methods |
 | [Low-Level C API](docs/content/reference/c-api.md) | All 817 `Z3_*` functions in `z3_mojo.c`, raw handles, and FFI helpers |
 | [Enums](docs/content/reference/enums.md) & [Coverage](docs/content/reference/coverage.md) | All 10 enums (370 values) and header-by-header C API accounting |

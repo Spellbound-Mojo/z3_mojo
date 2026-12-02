@@ -145,4 +145,4 @@ struct ProgressTracker(ModelHandler):
 ```
 
 See the complete runnable example in `docs/examples/callbacks_and_propagator.mojo`
-and the trait reference in [Ported Python Z3 API Reference](../reference/python-api.md).
+and the trait reference in [Pythonic API Reference](../reference/python-api.md).

@@ -63,7 +63,7 @@ nav:
   - Examples:
       - Example gallery: examples/index.md
   - API reference:
-      - Python Z3 API: reference/python-api.md
+      - Pythonic API: reference/python-api.md
       - Safe handle API: reference/api.md
       - Low-level C API: reference/c-api.md
       - Enums: reference/enums.md

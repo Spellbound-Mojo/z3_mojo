@@ -1,0 +1,60 @@
+name: Package check (modular-community)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/package-check.yml"
+      - "src/**"
+      - "bindgen/**"
+      - "tests/**"
+      - "docs/examples/quickstart.mojo"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        label:
+          - ubuntu-latest
+          - macos-latest
+          - ubuntu-24.04-arm
+    runs-on: ${{ matrix.label }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
+        with:
+          pixi-version: v0.85.0
+          run-install: false
+
+      - name: Build and test modular-community recipe
+        shell: bash
+        env:
+          RATTLER_BUILD_ENABLE_GITHUB_INTEGRATION: true
+          RATTLER_BUILD_COLOR: always
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/mc-check
+          cd /tmp/mc-check
+
+          cat <<'EOF' > pixi.toml
+          [workspace]
+          name = "mc-check"
+          channels = ["conda-forge"]
+          platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+
+          [dependencies]
+          rattler-build = ">=0.30.0,<0.31"
+          EOF
+
+          curl -fsSL https://raw.githubusercontent.com/modular/modular-community/2fa2423deebbab36ad9e87275feb4389ec1c6c74/recipes/z3_mojo/recipe.yaml -o recipe.yaml
+          curl -fsSL https://raw.githubusercontent.com/modular/modular-community/main/variants/variants.yaml -o variants.yaml
+
+          pixi run rattler-build build \
+            --channel conda-forge \
+            --channel https://conda.modular.com/max \
+            --channel https://prefix.dev/modular-community \
+            --variant-config variants.yaml \
+            --recipe recipe.yaml

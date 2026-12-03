@@ -21,14 +21,15 @@ api-diff = { cmd = "python -m bindgen.diff", description = "Markdown summary of 
 bump = { cmd = "python -m bindgen.bump", description = "Move the pin in z3-version.toml to the latest (or given) Z3 release" }
 
 # Tests and packaging.
-test-raw = { cmd = "mojo run -I src tests/test_raw.mojo", description = "Run raw 1-to-1 C API smoke and error-translation tests" }
-test-mojo = { cmd = "mojo run -I src tests/test_z3.mojo", description = "Run Mojo public API, QF_NRA, NRA, Tactics, Optimize, RcfNum, and RAII tests" }
-test-pythonic = { cmd = "mojo run -I src tests/test_pythonic.mojo", description = "Run Pythonic Ast operator and helper tests" }
-test-callbacks = { cmd = "mojo run -I src tests/test_callbacks.mojo", description = "Run User Propagator, OnClause, and Optimize model callback tests" }
+package = { cmd = "mkdir -p build && mojo precompile --Werror src/z3_mojo -o build/z3_mojo.mojoc", description = "Precompile z3_mojo with -Werror" }
+test-raw = { cmd = "mojo run -I build tests/test_raw.mojo", depends-on = ["package"], description = "Run raw 1-to-1 C API smoke and error-translation tests" }
+test-mojo = { cmd = "mojo run -I build tests/test_z3.mojo", depends-on = ["package"], description = "Run Mojo public API, QF_NRA, NRA, Tactics, Optimize, RcfNum, and RAII tests" }
+test-pythonic = { cmd = "mojo run -I build tests/test_pythonic.mojo", depends-on = ["package"], description = "Run Pythonic Ast operator and helper tests" }
+test-callbacks = { cmd = "mojo run -I build tests/test_callbacks.mojo", depends-on = ["package"], description = "Run User Propagator, OnClause, and Optimize model callback tests" }
+test-all = { cmd = "mojo run -I build -I tests tests/test_all.mojo", depends-on = ["package"], description = "Run all Mojo test suites in a single compilation against build/z3_mojo.mojoc" }
 test-bindgen = { cmd = "python -m unittest discover -s tests/bindgen -v", description = "Run bindgen snapshot, diff, override, and packaging unit tests" }
 docs-test = { cmd = "python scripts/run_docs_examples.py", description = "Compile and run every Mojo example in docs/examples/" }
-test = { depends-on = ["test-bindgen", "test-raw", "test-mojo", "test-pythonic", "test-callbacks"], description = "Run all z3_mojo tests" }
-package = { cmd = "mkdir -p build && mojo precompile --Werror src/z3_mojo -o build/z3_mojo.mojoc", description = "Precompile z3_mojo with -Werror" }
+test = { depends-on = ["test-bindgen", "test-all"], description = "Run all z3_mojo tests" }
 
 [dependencies]
 mojo = "==1.2.0"

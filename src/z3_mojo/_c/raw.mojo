@@ -363,6 +363,11 @@ struct Z3_tactic(ImplicitlyCopyable, Movable, Equatable):
         return is_null(self.ptr)
 
 
+comptime _RawFn = _DLCallable[NoneType, MutUntrackedOrigin]
+comptime _FN_COUNT: Int = 817
+comptime _FN_NAMES: StaticString = "Z3_add_const_interp\nZ3_add_func_interp\nZ3_add_rec_def\nZ3_algebraic_add\nZ3_algebraic_div\nZ3_algebraic_eq\nZ3_algebraic_eval\nZ3_algebraic_ge\nZ3_algebraic_get_i\nZ3_algebraic_get_poly\nZ3_algebraic_gt\nZ3_algebraic_is_neg\nZ3_algebraic_is_pos\nZ3_algebraic_is_value\nZ3_algebraic_is_zero\nZ3_algebraic_le\nZ3_algebraic_lt\nZ3_algebraic_mul\nZ3_algebraic_neq\nZ3_algebraic_power\nZ3_algebraic_root\nZ3_algebraic_roots\nZ3_algebraic_sign\nZ3_algebraic_sub\nZ3_app_to_ast\nZ3_append_log\nZ3_apply_result_dec_ref\nZ3_apply_result_get_num_subgoals\nZ3_apply_result_get_subgoal\nZ3_apply_result_inc_ref\nZ3_apply_result_to_string\nZ3_ast_map_contains\nZ3_ast_map_dec_ref\nZ3_ast_map_erase\nZ3_ast_map_find\nZ3_ast_map_inc_ref\nZ3_ast_map_insert\nZ3_ast_map_keys\nZ3_ast_map_reset\nZ3_ast_map_size\nZ3_ast_map_to_string\nZ3_ast_to_string\nZ3_ast_vector_dec_ref\nZ3_ast_vector_get\nZ3_ast_vector_inc_ref\nZ3_ast_vector_push\nZ3_ast_vector_resize\nZ3_ast_vector_set\nZ3_ast_vector_size\nZ3_ast_vector_to_string\nZ3_ast_vector_translate\nZ3_benchmark_to_smtlib_string\nZ3_close_log\nZ3_constructor_num_fields\nZ3_datatype_update_field\nZ3_dec_ref\nZ3_del_config\nZ3_del_constructor\nZ3_del_constructor_list\nZ3_del_context\nZ3_disable_trace\nZ3_enable_concurrent_dec_ref\nZ3_enable_trace\nZ3_eval_smtlib2_string\nZ3_finalize_memory\nZ3_fixedpoint_add_callback\nZ3_fixedpoint_add_constraint\nZ3_fixedpoint_add_cover\nZ3_fixedpoint_add_fact\nZ3_fixedpoint_add_invariant\nZ3_fixedpoint_add_rule\nZ3_fixedpoint_assert\nZ3_fixedpoint_dec_ref\nZ3_fixedpoint_from_file\nZ3_fixedpoint_from_string\nZ3_fixedpoint_get_answer\nZ3_fixedpoint_get_assertions\nZ3_fixedpoint_get_cover_delta\nZ3_fixedpoint_get_ground_sat_answer\nZ3_fixedpoint_get_help\nZ3_fixedpoint_get_num_levels\nZ3_fixedpoint_get_param_descrs\nZ3_fixedpoint_get_reachable\nZ3_fixedpoint_get_reason_unknown\nZ3_fixedpoint_get_rule_names_along_trace\nZ3_fixedpoint_get_rules\nZ3_fixedpoint_get_rules_along_trace\nZ3_fixedpoint_get_statistics\nZ3_fixedpoint_inc_ref\nZ3_fixedpoint_init\nZ3_fixedpoint_query\nZ3_fixedpoint_query_from_lvl\nZ3_fixedpoint_query_relations\nZ3_fixedpoint_register_relation\nZ3_fixedpoint_set_params\nZ3_fixedpoint_set_predicate_representation\nZ3_fixedpoint_set_reduce_app_callback\nZ3_fixedpoint_set_reduce_assign_callback\nZ3_fixedpoint_to_string\nZ3_fixedpoint_update_rule\nZ3_fpa_get_ebits\nZ3_fpa_get_numeral_exponent_bv\nZ3_fpa_get_numeral_exponent_int64\nZ3_fpa_get_numeral_exponent_string\nZ3_fpa_get_numeral_sign\nZ3_fpa_get_numeral_sign_bv\nZ3_fpa_get_numeral_significand_bv\nZ3_fpa_get_numeral_significand_string\nZ3_fpa_get_numeral_significand_uint64\nZ3_fpa_get_sbits\nZ3_fpa_is_numeral\nZ3_fpa_is_numeral_inf\nZ3_fpa_is_numeral_nan\nZ3_fpa_is_numeral_negative\nZ3_fpa_is_numeral_normal\nZ3_fpa_is_numeral_positive\nZ3_fpa_is_numeral_subnormal\nZ3_fpa_is_numeral_zero\nZ3_func_decl_to_ast\nZ3_func_decl_to_string\nZ3_func_entry_dec_ref\nZ3_func_entry_get_arg\nZ3_func_entry_get_num_args\nZ3_func_entry_get_value\nZ3_func_entry_inc_ref\nZ3_func_interp_add_entry\nZ3_func_interp_dec_ref\nZ3_func_interp_get_arity\nZ3_func_interp_get_else\nZ3_func_interp_get_entry\nZ3_func_interp_get_num_entries\nZ3_func_interp_inc_ref\nZ3_func_interp_set_else\nZ3_get_algebraic_number_lower\nZ3_get_algebraic_number_upper\nZ3_get_app_arg\nZ3_get_app_decl\nZ3_get_app_num_args\nZ3_get_arity\nZ3_get_array_arity\nZ3_get_array_sort_domain\nZ3_get_array_sort_domain_n\nZ3_get_array_sort_range\nZ3_get_as_array_func_decl\nZ3_get_ast_hash\nZ3_get_ast_id\nZ3_get_ast_kind\nZ3_get_bool_value\nZ3_get_bv_sort_size\nZ3_get_datatype_sort_constructor\nZ3_get_datatype_sort_constructor_accessor\nZ3_get_datatype_sort_num_constructors\nZ3_get_datatype_sort_recognizer\nZ3_get_decl_ast_parameter\nZ3_get_decl_double_parameter\nZ3_get_decl_func_decl_parameter\nZ3_get_decl_int_parameter\nZ3_get_decl_kind\nZ3_get_decl_name\nZ3_get_decl_num_parameters\nZ3_get_decl_parameter_kind\nZ3_get_decl_rational_parameter\nZ3_get_decl_sort_parameter\nZ3_get_decl_symbol_parameter\nZ3_get_denominator\nZ3_get_depth\nZ3_get_domain\nZ3_get_domain_size\nZ3_get_error_code\nZ3_get_error_msg\nZ3_get_estimated_alloc_size\nZ3_get_finite_domain_sort_size\nZ3_get_finite_field_sort_size\nZ3_get_finite_set_sort_basis\nZ3_get_full_version\nZ3_get_func_decl_id\nZ3_get_global_param_descrs\nZ3_get_implied_equalities\nZ3_get_index_value\nZ3_get_lstring\nZ3_get_num_probes\nZ3_get_num_simplifiers\nZ3_get_num_tactics\nZ3_get_numeral_binary_string\nZ3_get_numeral_decimal_string\nZ3_get_numeral_double\nZ3_get_numeral_int\nZ3_get_numeral_int64\nZ3_get_numeral_rational_int64\nZ3_get_numeral_small\nZ3_get_numeral_string\nZ3_get_numeral_uint\nZ3_get_numeral_uint64\nZ3_get_numerator\nZ3_get_pattern\nZ3_get_pattern_num_terms\nZ3_get_probe_name\nZ3_get_quantifier_body\nZ3_get_quantifier_bound_name\nZ3_get_quantifier_bound_sort\nZ3_get_quantifier_id\nZ3_get_quantifier_no_pattern_ast\nZ3_get_quantifier_num_bound\nZ3_get_quantifier_num_no_patterns\nZ3_get_quantifier_num_patterns\nZ3_get_quantifier_pattern_ast\nZ3_get_quantifier_skolem_id\nZ3_get_quantifier_weight\nZ3_get_range\nZ3_get_re_sort_basis\nZ3_get_relation_arity\nZ3_get_relation_column\nZ3_get_seq_sort_basis\nZ3_get_simplifier_name\nZ3_get_sort\nZ3_get_sort_id\nZ3_get_sort_kind\nZ3_get_sort_name\nZ3_get_string\nZ3_get_string_contents\nZ3_get_string_length\nZ3_get_symbol_int\nZ3_get_symbol_kind\nZ3_get_symbol_string\nZ3_get_tactic_name\nZ3_get_tuple_sort_field_decl\nZ3_get_tuple_sort_mk_decl\nZ3_get_tuple_sort_num_fields\nZ3_get_version\nZ3_global_param_get\nZ3_global_param_reset_all\nZ3_global_param_set\nZ3_goal_assert\nZ3_goal_convert_model\nZ3_goal_dec_ref\nZ3_goal_depth\nZ3_goal_formula\nZ3_goal_inc_ref\nZ3_goal_inconsistent\nZ3_goal_is_decided_sat\nZ3_goal_is_decided_unsat\nZ3_goal_num_exprs\nZ3_goal_precision\nZ3_goal_reset\nZ3_goal_size\nZ3_goal_to_dimacs_string\nZ3_goal_to_string\nZ3_goal_translate\nZ3_inc_ref\nZ3_interrupt\nZ3_is_algebraic_number\nZ3_is_app\nZ3_is_as_array\nZ3_is_char_sort\nZ3_is_eq_ast\nZ3_is_eq_func_decl\nZ3_is_eq_sort\nZ3_is_finite_set_sort\nZ3_is_ground\nZ3_is_lambda\nZ3_is_numeral_ast\nZ3_is_quantifier_exists\nZ3_is_quantifier_forall\nZ3_is_re_sort\nZ3_is_recursive_datatype_sort\nZ3_is_seq_sort\nZ3_is_string\nZ3_is_string_sort\nZ3_is_well_sorted\nZ3_mk_abs\nZ3_mk_add\nZ3_mk_and\nZ3_mk_app\nZ3_mk_array_default\nZ3_mk_array_ext\nZ3_mk_array_sort\nZ3_mk_array_sort_n\nZ3_mk_as_array\nZ3_mk_ast_map\nZ3_mk_ast_vector\nZ3_mk_atleast\nZ3_mk_atmost\nZ3_mk_bit2bool\nZ3_mk_bool_sort\nZ3_mk_bound\nZ3_mk_bv2int\nZ3_mk_bv_numeral\nZ3_mk_bv_sort\nZ3_mk_bvadd\nZ3_mk_bvadd_no_overflow\nZ3_mk_bvadd_no_underflow\nZ3_mk_bvand\nZ3_mk_bvashr\nZ3_mk_bvlshr\nZ3_mk_bvmul\nZ3_mk_bvmul_no_overflow\nZ3_mk_bvmul_no_underflow\nZ3_mk_bvnand\nZ3_mk_bvneg\nZ3_mk_bvneg_no_overflow\nZ3_mk_bvnor\nZ3_mk_bvnot\nZ3_mk_bvor\nZ3_mk_bvredand\nZ3_mk_bvredor\nZ3_mk_bvsdiv\nZ3_mk_bvsdiv_no_overflow\nZ3_mk_bvsge\nZ3_mk_bvsgt\nZ3_mk_bvshl\nZ3_mk_bvsle\nZ3_mk_bvslt\nZ3_mk_bvsmod\nZ3_mk_bvsrem\nZ3_mk_bvsub\nZ3_mk_bvsub_no_overflow\nZ3_mk_bvsub_no_underflow\nZ3_mk_bvudiv\nZ3_mk_bvuge\nZ3_mk_bvugt\nZ3_mk_bvule\nZ3_mk_bvult\nZ3_mk_bvurem\nZ3_mk_bvxnor\nZ3_mk_bvxor\nZ3_mk_char\nZ3_mk_char_from_bv\nZ3_mk_char_is_digit\nZ3_mk_char_le\nZ3_mk_char_sort\nZ3_mk_char_to_bv\nZ3_mk_char_to_int\nZ3_mk_complex\nZ3_mk_complex_sort\nZ3_mk_concat\nZ3_mk_config\nZ3_mk_const\nZ3_mk_const_array\nZ3_mk_constructor\nZ3_mk_constructor_list\nZ3_mk_context\nZ3_mk_context_rc\nZ3_mk_datatype\nZ3_mk_datatype_sort\nZ3_mk_datatypes\nZ3_mk_distinct\nZ3_mk_div\nZ3_mk_divides\nZ3_mk_empty_set\nZ3_mk_enumeration_sort\nZ3_mk_eq\nZ3_mk_exists\nZ3_mk_exists_const\nZ3_mk_ext_rotate_left\nZ3_mk_ext_rotate_right\nZ3_mk_extract\nZ3_mk_false\nZ3_mk_ff_add\nZ3_mk_ff_bitsum\nZ3_mk_ff_mul\nZ3_mk_ff_neg\nZ3_mk_finite_domain_sort\nZ3_mk_finite_field_sort\nZ3_mk_finite_set_difference\nZ3_mk_finite_set_empty\nZ3_mk_finite_set_filter\nZ3_mk_finite_set_intersect\nZ3_mk_finite_set_map\nZ3_mk_finite_set_member\nZ3_mk_finite_set_range\nZ3_mk_finite_set_singleton\nZ3_mk_finite_set_size\nZ3_mk_finite_set_sort\nZ3_mk_finite_set_subset\nZ3_mk_finite_set_union\nZ3_mk_fixedpoint\nZ3_mk_forall\nZ3_mk_forall_const\nZ3_mk_fpa_abs\nZ3_mk_fpa_add\nZ3_mk_fpa_div\nZ3_mk_fpa_eq\nZ3_mk_fpa_fma\nZ3_mk_fpa_fp\nZ3_mk_fpa_geq\nZ3_mk_fpa_gt\nZ3_mk_fpa_inf\nZ3_mk_fpa_is_infinite\nZ3_mk_fpa_is_nan\nZ3_mk_fpa_is_negative\nZ3_mk_fpa_is_normal\nZ3_mk_fpa_is_positive\nZ3_mk_fpa_is_subnormal\nZ3_mk_fpa_is_zero\nZ3_mk_fpa_leq\nZ3_mk_fpa_lt\nZ3_mk_fpa_max\nZ3_mk_fpa_min\nZ3_mk_fpa_mul\nZ3_mk_fpa_nan\nZ3_mk_fpa_neg\nZ3_mk_fpa_numeral_double\nZ3_mk_fpa_numeral_float\nZ3_mk_fpa_numeral_int\nZ3_mk_fpa_numeral_int64_uint64\nZ3_mk_fpa_numeral_int_uint\nZ3_mk_fpa_rem\nZ3_mk_fpa_rna\nZ3_mk_fpa_rne\nZ3_mk_fpa_round_nearest_ties_to_away\nZ3_mk_fpa_round_nearest_ties_to_even\nZ3_mk_fpa_round_to_integral\nZ3_mk_fpa_round_toward_negative\nZ3_mk_fpa_round_toward_positive\nZ3_mk_fpa_round_toward_zero\nZ3_mk_fpa_rounding_mode_sort\nZ3_mk_fpa_rtn\nZ3_mk_fpa_rtp\nZ3_mk_fpa_rtz\nZ3_mk_fpa_sort\nZ3_mk_fpa_sort_128\nZ3_mk_fpa_sort_16\nZ3_mk_fpa_sort_32\nZ3_mk_fpa_sort_64\nZ3_mk_fpa_sort_double\nZ3_mk_fpa_sort_half\nZ3_mk_fpa_sort_quadruple\nZ3_mk_fpa_sort_single\nZ3_mk_fpa_sqrt\nZ3_mk_fpa_sub\nZ3_mk_fpa_to_fp_bv\nZ3_mk_fpa_to_fp_float\nZ3_mk_fpa_to_fp_int_real\nZ3_mk_fpa_to_fp_real\nZ3_mk_fpa_to_fp_signed\nZ3_mk_fpa_to_fp_unsigned\nZ3_mk_fpa_to_ieee_bv\nZ3_mk_fpa_to_real\nZ3_mk_fpa_to_sbv\nZ3_mk_fpa_to_ubv\nZ3_mk_fpa_zero\nZ3_mk_fresh_const\nZ3_mk_fresh_func_decl\nZ3_mk_full_set\nZ3_mk_func_decl\nZ3_mk_ge\nZ3_mk_goal\nZ3_mk_gt\nZ3_mk_iff\nZ3_mk_imag_part\nZ3_mk_implies\nZ3_mk_int\nZ3_mk_int2bv\nZ3_mk_int2real\nZ3_mk_int64\nZ3_mk_int_sort\nZ3_mk_int_symbol\nZ3_mk_int_to_str\nZ3_mk_is_int\nZ3_mk_ite\nZ3_mk_lambda\nZ3_mk_lambda_const\nZ3_mk_le\nZ3_mk_linear_order\nZ3_mk_list_sort\nZ3_mk_lstring\nZ3_mk_lt\nZ3_mk_map\nZ3_mk_mod\nZ3_mk_model\nZ3_mk_mul\nZ3_mk_not\nZ3_mk_numeral\nZ3_mk_optimize\nZ3_mk_or\nZ3_mk_params\nZ3_mk_parser_context\nZ3_mk_partial_order\nZ3_mk_pattern\nZ3_mk_pbeq\nZ3_mk_pbge\nZ3_mk_pble\nZ3_mk_piecewise_linear_order\nZ3_mk_polymorphic_datatype\nZ3_mk_power\nZ3_mk_probe\nZ3_mk_quantifier\nZ3_mk_quantifier_const\nZ3_mk_quantifier_const_ex\nZ3_mk_quantifier_ex\nZ3_mk_re_allchar\nZ3_mk_re_complement\nZ3_mk_re_concat\nZ3_mk_re_diff\nZ3_mk_re_empty\nZ3_mk_re_full\nZ3_mk_re_intersect\nZ3_mk_re_loop\nZ3_mk_re_option\nZ3_mk_re_plus\nZ3_mk_re_power\nZ3_mk_re_range\nZ3_mk_re_sort\nZ3_mk_re_star\nZ3_mk_re_union\nZ3_mk_real\nZ3_mk_real2int\nZ3_mk_real_int64\nZ3_mk_real_part\nZ3_mk_real_sort\nZ3_mk_rec_func_decl\nZ3_mk_rem\nZ3_mk_repeat\nZ3_mk_rotate_left\nZ3_mk_rotate_right\nZ3_mk_sbv_to_str\nZ3_mk_select\nZ3_mk_select_n\nZ3_mk_seq_at\nZ3_mk_seq_concat\nZ3_mk_seq_contains\nZ3_mk_seq_empty\nZ3_mk_seq_extract\nZ3_mk_seq_foldl\nZ3_mk_seq_foldli\nZ3_mk_seq_in_re\nZ3_mk_seq_index\nZ3_mk_seq_last_index\nZ3_mk_seq_length\nZ3_mk_seq_map\nZ3_mk_seq_mapi\nZ3_mk_seq_nth\nZ3_mk_seq_power\nZ3_mk_seq_prefix\nZ3_mk_seq_replace\nZ3_mk_seq_replace_all\nZ3_mk_seq_replace_re\nZ3_mk_seq_replace_re_all\nZ3_mk_seq_sort\nZ3_mk_seq_suffix\nZ3_mk_seq_to_re\nZ3_mk_seq_unit\nZ3_mk_set_add\nZ3_mk_set_complement\nZ3_mk_set_del\nZ3_mk_set_difference\nZ3_mk_set_intersect\nZ3_mk_set_member\nZ3_mk_set_sort\nZ3_mk_set_subset\nZ3_mk_set_union\nZ3_mk_sign_ext\nZ3_mk_simple_solver\nZ3_mk_simplifier\nZ3_mk_solver\nZ3_mk_solver_for_logic\nZ3_mk_solver_from_tactic\nZ3_mk_store\nZ3_mk_store_n\nZ3_mk_str_le\nZ3_mk_str_lt\nZ3_mk_str_to_int\nZ3_mk_string\nZ3_mk_string_from_code\nZ3_mk_string_sort\nZ3_mk_string_symbol\nZ3_mk_string_to_code\nZ3_mk_sub\nZ3_mk_tactic\nZ3_mk_transitive_closure\nZ3_mk_tree_order\nZ3_mk_true\nZ3_mk_tuple_sort\nZ3_mk_type_variable\nZ3_mk_u32string\nZ3_mk_ubv_to_str\nZ3_mk_unary_minus\nZ3_mk_uninterpreted_sort\nZ3_mk_unsigned_int\nZ3_mk_unsigned_int64\nZ3_mk_xor\nZ3_mk_zero_ext\nZ3_model_dec_ref\nZ3_model_eval\nZ3_model_extrapolate\nZ3_model_get_const_decl\nZ3_model_get_const_interp\nZ3_model_get_func_decl\nZ3_model_get_func_interp\nZ3_model_get_num_consts\nZ3_model_get_num_funcs\nZ3_model_get_num_sorts\nZ3_model_get_sort\nZ3_model_get_sort_universe\nZ3_model_has_interp\nZ3_model_inc_ref\nZ3_model_to_string\nZ3_model_translate\nZ3_open_log\nZ3_optimize_assert\nZ3_optimize_assert_and_track\nZ3_optimize_assert_soft\nZ3_optimize_check\nZ3_optimize_dec_ref\nZ3_optimize_from_file\nZ3_optimize_from_string\nZ3_optimize_get_assertions\nZ3_optimize_get_help\nZ3_optimize_get_lower\nZ3_optimize_get_lower_as_vector\nZ3_optimize_get_model\nZ3_optimize_get_objectives\nZ3_optimize_get_param_descrs\nZ3_optimize_get_reason_unknown\nZ3_optimize_get_statistics\nZ3_optimize_get_unsat_core\nZ3_optimize_get_upper\nZ3_optimize_get_upper_as_vector\nZ3_optimize_inc_ref\nZ3_optimize_maximize\nZ3_optimize_minimize\nZ3_optimize_pop\nZ3_optimize_push\nZ3_optimize_register_model_eh\nZ3_optimize_set_initial_value\nZ3_optimize_set_params\nZ3_optimize_to_string\nZ3_optimize_translate\nZ3_param_descrs_dec_ref\nZ3_param_descrs_get_documentation\nZ3_param_descrs_get_kind\nZ3_param_descrs_get_name\nZ3_param_descrs_inc_ref\nZ3_param_descrs_size\nZ3_param_descrs_to_string\nZ3_params_dec_ref\nZ3_params_inc_ref\nZ3_params_set_bool\nZ3_params_set_double\nZ3_params_set_symbol\nZ3_params_set_uint\nZ3_params_to_string\nZ3_params_validate\nZ3_parse_smtlib2_file\nZ3_parse_smtlib2_string\nZ3_parser_context_add_decl\nZ3_parser_context_add_sort\nZ3_parser_context_dec_ref\nZ3_parser_context_from_string\nZ3_parser_context_inc_ref\nZ3_pattern_to_ast\nZ3_pattern_to_string\nZ3_polynomial_subresultants\nZ3_probe_and\nZ3_probe_apply\nZ3_probe_const\nZ3_probe_dec_ref\nZ3_probe_eq\nZ3_probe_ge\nZ3_probe_get_descr\nZ3_probe_gt\nZ3_probe_inc_ref\nZ3_probe_le\nZ3_probe_lt\nZ3_probe_not\nZ3_probe_or\nZ3_qe_lite\nZ3_qe_model_project\nZ3_qe_model_project_skolem\nZ3_qe_model_project_with_witness\nZ3_query_constructor\nZ3_rcf_add\nZ3_rcf_coefficient\nZ3_rcf_del\nZ3_rcf_div\nZ3_rcf_eq\nZ3_rcf_extension_index\nZ3_rcf_ge\nZ3_rcf_get_numerator_denominator\nZ3_rcf_gt\nZ3_rcf_infinitesimal_name\nZ3_rcf_interval\nZ3_rcf_inv\nZ3_rcf_is_algebraic\nZ3_rcf_is_infinitesimal\nZ3_rcf_is_rational\nZ3_rcf_is_transcendental\nZ3_rcf_le\nZ3_rcf_lt\nZ3_rcf_mk_e\nZ3_rcf_mk_infinitesimal\nZ3_rcf_mk_pi\nZ3_rcf_mk_rational\nZ3_rcf_mk_roots\nZ3_rcf_mk_small_int\nZ3_rcf_mul\nZ3_rcf_neg\nZ3_rcf_neq\nZ3_rcf_num_coefficients\nZ3_rcf_num_sign_condition_coefficients\nZ3_rcf_num_sign_conditions\nZ3_rcf_num_to_decimal_string\nZ3_rcf_num_to_string\nZ3_rcf_power\nZ3_rcf_sign_condition_coefficient\nZ3_rcf_sign_condition_sign\nZ3_rcf_sub\nZ3_rcf_transcendental_name\nZ3_reset_memory\nZ3_set_ast_print_mode\nZ3_set_error\nZ3_set_error_handler\nZ3_set_param_value\nZ3_set_proof_check_callback\nZ3_simplifier_and_then\nZ3_simplifier_dec_ref\nZ3_simplifier_get_descr\nZ3_simplifier_get_help\nZ3_simplifier_get_param_descrs\nZ3_simplifier_inc_ref\nZ3_simplifier_using_params\nZ3_simplify\nZ3_simplify_ex\nZ3_simplify_get_help\nZ3_simplify_get_param_descrs\nZ3_solver_add_simplifier\nZ3_solver_assert\nZ3_solver_assert_and_track\nZ3_solver_check\nZ3_solver_check_assumptions\nZ3_solver_congruence_explain\nZ3_solver_congruence_next\nZ3_solver_congruence_root\nZ3_solver_cube\nZ3_solver_dec_ref\nZ3_solver_from_file\nZ3_solver_from_string\nZ3_solver_get_assertions\nZ3_solver_get_consequences\nZ3_solver_get_help\nZ3_solver_get_levels\nZ3_solver_get_model\nZ3_solver_get_non_units\nZ3_solver_get_num_scopes\nZ3_solver_get_param_descrs\nZ3_solver_get_proof\nZ3_solver_get_reason_unknown\nZ3_solver_get_statistics\nZ3_solver_get_trail\nZ3_solver_get_units\nZ3_solver_get_unsat_core\nZ3_solver_import_model_converter\nZ3_solver_inc_ref\nZ3_solver_interrupt\nZ3_solver_next_split\nZ3_solver_pop\nZ3_solver_propagate_consequence\nZ3_solver_propagate_created\nZ3_solver_propagate_decide\nZ3_solver_propagate_declare\nZ3_solver_propagate_diseq\nZ3_solver_propagate_eq\nZ3_solver_propagate_final\nZ3_solver_propagate_fixed\nZ3_solver_propagate_init\nZ3_solver_propagate_on_binding\nZ3_solver_propagate_register\nZ3_solver_propagate_register_cb\nZ3_solver_push\nZ3_solver_register_on_clause\nZ3_solver_reset\nZ3_solver_set_initial_value\nZ3_solver_set_params\nZ3_solver_solve_for\nZ3_solver_to_dimacs_string\nZ3_solver_to_string\nZ3_solver_translate\nZ3_sort_to_ast\nZ3_sort_to_string\nZ3_stats_dec_ref\nZ3_stats_get_double_value\nZ3_stats_get_key\nZ3_stats_get_uint_value\nZ3_stats_inc_ref\nZ3_stats_is_double\nZ3_stats_is_uint\nZ3_stats_size\nZ3_stats_to_string\nZ3_substitute\nZ3_substitute_funs\nZ3_substitute_vars\nZ3_tactic_and_then\nZ3_tactic_apply\nZ3_tactic_apply_ex\nZ3_tactic_cond\nZ3_tactic_dec_ref\nZ3_tactic_fail\nZ3_tactic_fail_if\nZ3_tactic_fail_if_not_decided\nZ3_tactic_get_descr\nZ3_tactic_get_help\nZ3_tactic_get_param_descrs\nZ3_tactic_inc_ref\nZ3_tactic_or_else\nZ3_tactic_par_and_then\nZ3_tactic_par_or\nZ3_tactic_repeat\nZ3_tactic_skip\nZ3_tactic_try_for\nZ3_tactic_using_params\nZ3_tactic_when\nZ3_to_app\nZ3_to_func_decl\nZ3_toggle_warning_messages\nZ3_translate\nZ3_update_param_value\nZ3_update_term"
+
+
 struct CApi(Movable):
     """The loaded Z3 5.3.3 shared library with all 817 C API functions resolved once.
 
@@ -370,6375 +375,4751 @@ struct CApi(Movable):
     """
 
     var _libz3: OwnedDLHandle
-    var _Z3_add_const_interp: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_add_func_interp: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_add_rec_def: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_algebraic_add: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_algebraic_div: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_algebraic_eq: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_algebraic_eval: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_algebraic_ge: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_algebraic_get_i: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_algebraic_get_poly: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_algebraic_gt: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_algebraic_is_neg: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_algebraic_is_pos: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_algebraic_is_value: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_algebraic_is_zero: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_algebraic_le: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_algebraic_lt: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_algebraic_mul: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_algebraic_neq: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_algebraic_power: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_algebraic_root: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_algebraic_roots: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_algebraic_sign: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_algebraic_sub: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_app_to_ast: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_append_log: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_apply_result_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_apply_result_get_num_subgoals: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_apply_result_get_subgoal: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_apply_result_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_apply_result_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_ast_map_contains: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_ast_map_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_ast_map_erase: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_ast_map_find: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_ast_map_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_ast_map_insert: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_ast_map_keys: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_ast_map_reset: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_ast_map_size: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_ast_map_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_ast_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_ast_vector_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_ast_vector_get: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_ast_vector_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_ast_vector_push: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_ast_vector_resize: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_ast_vector_set: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_ast_vector_size: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_ast_vector_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_ast_vector_translate: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_benchmark_to_smtlib_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_close_log: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_constructor_num_fields: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_datatype_update_field: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_del_config: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_del_constructor: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_del_constructor_list: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_del_context: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_disable_trace: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_enable_concurrent_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_enable_trace: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_eval_smtlib2_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_finalize_memory: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_add_callback: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_add_constraint: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_add_cover: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_add_fact: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_add_invariant: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_add_rule: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_assert: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_from_file: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_fixedpoint_from_string: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_fixedpoint_get_answer: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_fixedpoint_get_assertions: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_fixedpoint_get_cover_delta: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_fixedpoint_get_ground_sat_answer: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_fixedpoint_get_help: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_fixedpoint_get_num_levels: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_fixedpoint_get_param_descrs: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_fixedpoint_get_reachable: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_fixedpoint_get_reason_unknown: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_fixedpoint_get_rule_names_along_trace: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_fixedpoint_get_rules: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_fixedpoint_get_rules_along_trace: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_fixedpoint_get_statistics: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_fixedpoint_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_init: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_query: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_fixedpoint_query_from_lvl: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_fixedpoint_query_relations: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_fixedpoint_register_relation: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_set_params: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_set_predicate_representation: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_set_reduce_app_callback: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_set_reduce_assign_callback: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fixedpoint_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_fixedpoint_update_rule: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_fpa_get_ebits: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_fpa_get_numeral_exponent_bv: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_fpa_get_numeral_exponent_int64: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_fpa_get_numeral_exponent_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_fpa_get_numeral_sign: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_fpa_get_numeral_sign_bv: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_fpa_get_numeral_significand_bv: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_fpa_get_numeral_significand_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_fpa_get_numeral_significand_uint64: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_fpa_get_sbits: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_fpa_is_numeral: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_fpa_is_numeral_inf: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_fpa_is_numeral_nan: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_fpa_is_numeral_negative: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_fpa_is_numeral_normal: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_fpa_is_numeral_positive: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_fpa_is_numeral_subnormal: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_fpa_is_numeral_zero: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_func_decl_to_ast: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_func_decl_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_func_entry_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_func_entry_get_arg: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_func_entry_get_num_args: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_func_entry_get_value: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_func_entry_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_func_interp_add_entry: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_func_interp_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_func_interp_get_arity: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_func_interp_get_else: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_func_interp_get_entry: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_func_interp_get_num_entries: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_func_interp_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_func_interp_set_else: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_get_algebraic_number_lower: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_algebraic_number_upper: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_app_arg: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_app_decl: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_app_num_args: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_arity: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_array_arity: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_array_sort_domain: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_array_sort_domain_n: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_array_sort_range: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_as_array_func_decl: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_ast_hash: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_ast_id: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_ast_kind: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_get_bool_value: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_get_bv_sort_size: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_datatype_sort_constructor: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_datatype_sort_constructor_accessor: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_datatype_sort_num_constructors: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_datatype_sort_recognizer: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_decl_ast_parameter: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_decl_double_parameter: _DLCallable[Float64, MutUntrackedOrigin]
-    var _Z3_get_decl_func_decl_parameter: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_decl_int_parameter: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_get_decl_kind: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_get_decl_name: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_decl_num_parameters: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_decl_parameter_kind: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_get_decl_rational_parameter: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_get_decl_sort_parameter: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_decl_symbol_parameter: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_denominator: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_depth: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_domain: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_domain_size: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_error_code: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_get_error_msg: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_get_estimated_alloc_size: _DLCallable[UInt64, MutUntrackedOrigin]
-    var _Z3_get_finite_domain_sort_size: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_get_finite_field_sort_size: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_get_finite_set_sort_basis: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_full_version: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_get_func_decl_id: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_global_param_descrs: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_implied_equalities: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_get_index_value: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_lstring: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_get_num_probes: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_num_simplifiers: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_num_tactics: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_numeral_binary_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_get_numeral_decimal_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_get_numeral_double: _DLCallable[Float64, MutUntrackedOrigin]
-    var _Z3_get_numeral_int: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_get_numeral_int64: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_get_numeral_rational_int64: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_get_numeral_small: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_get_numeral_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_get_numeral_uint: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_get_numeral_uint64: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_get_numerator: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_pattern: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_pattern_num_terms: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_probe_name: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_get_quantifier_body: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_quantifier_bound_name: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_quantifier_bound_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_quantifier_id: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_quantifier_no_pattern_ast: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_quantifier_num_bound: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_quantifier_num_no_patterns: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_quantifier_num_patterns: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_quantifier_pattern_ast: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_quantifier_skolem_id: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_quantifier_weight: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_range: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_re_sort_basis: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_relation_arity: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_relation_column: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_seq_sort_basis: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_simplifier_name: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_get_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_sort_id: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_sort_kind: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_get_sort_name: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_get_string_contents: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_get_string_length: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_symbol_int: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_get_symbol_kind: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_get_symbol_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_get_tactic_name: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_get_tuple_sort_field_decl: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_tuple_sort_mk_decl: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_get_tuple_sort_num_fields: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_get_version: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_global_param_get: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_global_param_reset_all: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_global_param_set: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_goal_assert: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_goal_convert_model: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_goal_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_goal_depth: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_goal_formula: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_goal_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_goal_inconsistent: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_goal_is_decided_sat: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_goal_is_decided_unsat: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_goal_num_exprs: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_goal_precision: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_goal_reset: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_goal_size: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_goal_to_dimacs_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_goal_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_goal_translate: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_interrupt: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_is_algebraic_number: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_app: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_as_array: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_char_sort: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_eq_ast: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_eq_func_decl: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_eq_sort: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_finite_set_sort: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_ground: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_lambda: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_numeral_ast: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_quantifier_exists: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_quantifier_forall: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_re_sort: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_recursive_datatype_sort: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_seq_sort: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_string: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_string_sort: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_is_well_sorted: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_mk_abs: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_add: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_and: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_app: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_array_default: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_array_ext: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_array_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_array_sort_n: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_as_array: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_ast_map: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_ast_vector: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_atleast: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_atmost: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bit2bool: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bool_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bound: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bv2int: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bv_numeral: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bv_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvadd: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvadd_no_overflow: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvadd_no_underflow: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvand: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvashr: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvlshr: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvmul: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvmul_no_overflow: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvmul_no_underflow: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvnand: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvneg: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvneg_no_overflow: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvnor: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvnot: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvor: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvredand: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvredor: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvsdiv: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvsdiv_no_overflow: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvsge: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvsgt: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvshl: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvsle: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvslt: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvsmod: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvsrem: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvsub: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvsub_no_overflow: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvsub_no_underflow: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvudiv: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvuge: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvugt: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvule: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvult: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvurem: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvxnor: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_bvxor: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_char: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_char_from_bv: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_char_is_digit: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_char_le: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_char_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_char_to_bv: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_char_to_int: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_complex: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_complex_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_concat: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_config: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_const: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_const_array: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_constructor: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_constructor_list: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_context: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_context_rc: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_datatype: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_datatype_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_datatypes: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_mk_distinct: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_div: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_divides: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_empty_set: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_enumeration_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_eq: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_exists: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_exists_const: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_ext_rotate_left: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_ext_rotate_right: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_extract: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_false: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_ff_add: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_ff_bitsum: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_ff_mul: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_ff_neg: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_finite_domain_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_finite_field_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_finite_set_difference: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_finite_set_empty: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_finite_set_filter: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_finite_set_intersect: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_finite_set_map: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_finite_set_member: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_finite_set_range: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_finite_set_singleton: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_finite_set_size: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_finite_set_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_finite_set_subset: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_finite_set_union: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fixedpoint: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_forall: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_forall_const: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_abs: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_add: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_div: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_eq: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_fma: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_fp: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_geq: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_gt: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_inf: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_is_infinite: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_is_nan: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_is_negative: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_is_normal: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_is_positive: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_is_subnormal: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_is_zero: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_leq: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_lt: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_max: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_min: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_mul: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_nan: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_neg: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_numeral_double: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_numeral_float: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_numeral_int: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_numeral_int64_uint64: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_numeral_int_uint: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_rem: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_rna: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_rne: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_round_nearest_ties_to_away: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_round_nearest_ties_to_even: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_round_to_integral: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_round_toward_negative: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_round_toward_positive: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_round_toward_zero: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_rounding_mode_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_rtn: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_rtp: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_rtz: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_sort_128: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_sort_16: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_sort_32: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_sort_64: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_sort_double: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_sort_half: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_sort_quadruple: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_sort_single: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_sqrt: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_sub: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_to_fp_bv: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_to_fp_float: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_to_fp_int_real: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_to_fp_real: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_to_fp_signed: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_to_fp_unsigned: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_to_ieee_bv: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_to_real: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_to_sbv: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_to_ubv: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fpa_zero: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fresh_const: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_fresh_func_decl: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_full_set: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_func_decl: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_ge: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_goal: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_gt: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_iff: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_imag_part: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_implies: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_int: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_int2bv: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_int2real: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_int64: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_int_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_int_symbol: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_int_to_str: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_is_int: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_ite: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_lambda: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_lambda_const: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_le: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_linear_order: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_list_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_lstring: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_lt: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_map: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_mod: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_model: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_mul: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_not: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_numeral: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_optimize: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_or: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_params: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_parser_context: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_partial_order: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_pattern: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_pbeq: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_pbge: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_pble: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_piecewise_linear_order: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_polymorphic_datatype: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_power: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_probe: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_quantifier: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_quantifier_const: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_quantifier_const_ex: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_quantifier_ex: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_re_allchar: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_re_complement: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_re_concat: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_re_diff: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_re_empty: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_re_full: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_re_intersect: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_re_loop: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_re_option: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_re_plus: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_re_power: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_re_range: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_re_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_re_star: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_re_union: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_real: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_real2int: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_real_int64: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_real_part: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_real_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_rec_func_decl: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_rem: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_repeat: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_rotate_left: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_rotate_right: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_sbv_to_str: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_select: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_select_n: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_at: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_concat: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_contains: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_empty: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_extract: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_foldl: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_foldli: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_in_re: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_index: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_last_index: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_length: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_map: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_mapi: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_nth: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_power: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_prefix: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_replace: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_replace_all: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_replace_re: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_replace_re_all: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_suffix: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_to_re: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_seq_unit: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_set_add: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_set_complement: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_set_del: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_set_difference: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_set_intersect: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_set_member: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_set_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_set_subset: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_set_union: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_sign_ext: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_simple_solver: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_simplifier: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_solver: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_solver_for_logic: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_solver_from_tactic: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_store: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_store_n: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_str_le: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_str_lt: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_str_to_int: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_string: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_string_from_code: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_string_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_string_symbol: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_string_to_code: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_sub: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_tactic: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_transitive_closure: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_tree_order: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_true: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_tuple_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_type_variable: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_u32string: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_ubv_to_str: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_unary_minus: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_uninterpreted_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_unsigned_int: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_unsigned_int64: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_xor: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_mk_zero_ext: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_model_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_model_eval: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_model_extrapolate: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_model_get_const_decl: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_model_get_const_interp: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_model_get_func_decl: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_model_get_func_interp: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_model_get_num_consts: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_model_get_num_funcs: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_model_get_num_sorts: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_model_get_sort: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_model_get_sort_universe: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_model_has_interp: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_model_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_model_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_model_translate: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_open_log: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_optimize_assert: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_optimize_assert_and_track: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_optimize_assert_soft: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_optimize_check: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_optimize_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_optimize_from_file: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_optimize_from_string: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_optimize_get_assertions: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_optimize_get_help: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_optimize_get_lower: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_optimize_get_lower_as_vector: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_optimize_get_model: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_optimize_get_objectives: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_optimize_get_param_descrs: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_optimize_get_reason_unknown: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_optimize_get_statistics: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_optimize_get_unsat_core: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_optimize_get_upper: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_optimize_get_upper_as_vector: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_optimize_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_optimize_maximize: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_optimize_minimize: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_optimize_pop: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_optimize_push: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_optimize_register_model_eh: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_optimize_set_initial_value: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_optimize_set_params: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_optimize_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_optimize_translate: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_param_descrs_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_param_descrs_get_documentation: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_param_descrs_get_kind: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_param_descrs_get_name: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_param_descrs_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_param_descrs_size: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_param_descrs_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_params_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_params_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_params_set_bool: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_params_set_double: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_params_set_symbol: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_params_set_uint: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_params_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_params_validate: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_parse_smtlib2_file: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_parse_smtlib2_string: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_parser_context_add_decl: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_parser_context_add_sort: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_parser_context_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_parser_context_from_string: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_parser_context_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_pattern_to_ast: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_pattern_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_polynomial_subresultants: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_probe_and: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_probe_apply: _DLCallable[Float64, MutUntrackedOrigin]
-    var _Z3_probe_const: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_probe_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_probe_eq: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_probe_ge: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_probe_get_descr: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_probe_gt: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_probe_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_probe_le: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_probe_lt: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_probe_not: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_probe_or: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_qe_lite: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_qe_model_project: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_qe_model_project_skolem: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_qe_model_project_with_witness: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_query_constructor: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_rcf_add: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_rcf_coefficient: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_rcf_del: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_rcf_div: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_rcf_eq: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_rcf_extension_index: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_rcf_ge: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_rcf_get_numerator_denominator: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_rcf_gt: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_rcf_infinitesimal_name: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_rcf_interval: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_rcf_inv: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_rcf_is_algebraic: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_rcf_is_infinitesimal: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_rcf_is_rational: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_rcf_is_transcendental: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_rcf_le: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_rcf_lt: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_rcf_mk_e: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_rcf_mk_infinitesimal: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_rcf_mk_pi: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_rcf_mk_rational: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_rcf_mk_roots: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_rcf_mk_small_int: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_rcf_mul: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_rcf_neg: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_rcf_neq: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_rcf_num_coefficients: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_rcf_num_sign_condition_coefficients: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_rcf_num_sign_conditions: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_rcf_num_to_decimal_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_rcf_num_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_rcf_power: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_rcf_sign_condition_coefficient: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_rcf_sign_condition_sign: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_rcf_sub: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_rcf_transcendental_name: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_reset_memory: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_set_ast_print_mode: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_set_error: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_set_error_handler: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_set_param_value: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_set_proof_check_callback: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_simplifier_and_then: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_simplifier_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_simplifier_get_descr: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_simplifier_get_help: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_simplifier_get_param_descrs: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_simplifier_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_simplifier_using_params: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_simplify: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_simplify_ex: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_simplify_get_help: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_simplify_get_param_descrs: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_add_simplifier: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_assert: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_assert_and_track: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_check: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_solver_check_assumptions: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_solver_congruence_explain: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_congruence_next: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_congruence_root: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_cube: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_from_file: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_from_string: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_get_assertions: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_get_consequences: _DLCallable[Int32, MutUntrackedOrigin]
-    var _Z3_solver_get_help: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_solver_get_levels: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_get_model: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_get_non_units: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_get_num_scopes: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_solver_get_param_descrs: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_get_proof: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_get_reason_unknown: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_solver_get_statistics: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_get_trail: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_get_units: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_get_unsat_core: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_import_model_converter: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_interrupt: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_next_split: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_solver_pop: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_propagate_consequence: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_solver_propagate_created: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_propagate_decide: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_propagate_declare: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_solver_propagate_diseq: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_propagate_eq: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_propagate_final: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_propagate_fixed: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_propagate_init: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_propagate_on_binding: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_propagate_register: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_propagate_register_cb: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_push: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_register_on_clause: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_reset: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_set_initial_value: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_set_params: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_solve_for: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_solver_to_dimacs_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_solver_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_solver_translate: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_sort_to_ast: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_sort_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_stats_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_stats_get_double_value: _DLCallable[Float64, MutUntrackedOrigin]
-    var _Z3_stats_get_key: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_stats_get_uint_value: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_stats_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_stats_is_double: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_stats_is_uint: _DLCallable[UInt8, MutUntrackedOrigin]
-    var _Z3_stats_size: _DLCallable[UInt32, MutUntrackedOrigin]
-    var _Z3_stats_to_string: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_substitute: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_substitute_funs: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_substitute_vars: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_and_then: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_apply: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_apply_ex: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_cond: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_dec_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_tactic_fail: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_fail_if: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_fail_if_not_decided: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_get_descr: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_tactic_get_help: _DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]
-    var _Z3_tactic_get_param_descrs: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_inc_ref: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_tactic_or_else: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_par_and_then: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_par_or: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_repeat: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_skip: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_try_for: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_using_params: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_tactic_when: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_to_app: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_to_func_decl: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_toggle_warning_messages: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_translate: _DLCallable[Ptr, MutUntrackedOrigin]
-    var _Z3_update_param_value: _DLCallable[NoneType, MutUntrackedOrigin]
-    var _Z3_update_term: _DLCallable[Ptr, MutUntrackedOrigin]
+    var _fns: List[_RawFn]
 
     def __init__(out self) raises:
         self._libz3 = OwnedDLHandle(library_path())
-        self._Z3_add_const_interp = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_add_const_interp"))
-        self._Z3_add_func_interp = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_add_func_interp"))
-        self._Z3_add_rec_def = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_add_rec_def"))
-        self._Z3_algebraic_add = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_algebraic_add"))
-        self._Z3_algebraic_div = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_algebraic_div"))
-        self._Z3_algebraic_eq = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_algebraic_eq"))
-        self._Z3_algebraic_eval = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_algebraic_eval"))
-        self._Z3_algebraic_ge = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_algebraic_ge"))
-        self._Z3_algebraic_get_i = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_algebraic_get_i"))
-        self._Z3_algebraic_get_poly = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_algebraic_get_poly"))
-        self._Z3_algebraic_gt = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_algebraic_gt"))
-        self._Z3_algebraic_is_neg = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_algebraic_is_neg"))
-        self._Z3_algebraic_is_pos = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_algebraic_is_pos"))
-        self._Z3_algebraic_is_value = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_algebraic_is_value"))
-        self._Z3_algebraic_is_zero = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_algebraic_is_zero"))
-        self._Z3_algebraic_le = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_algebraic_le"))
-        self._Z3_algebraic_lt = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_algebraic_lt"))
-        self._Z3_algebraic_mul = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_algebraic_mul"))
-        self._Z3_algebraic_neq = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_algebraic_neq"))
-        self._Z3_algebraic_power = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_algebraic_power"))
-        self._Z3_algebraic_root = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_algebraic_root"))
-        self._Z3_algebraic_roots = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_algebraic_roots"))
-        self._Z3_algebraic_sign = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_algebraic_sign"))
-        self._Z3_algebraic_sub = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_algebraic_sub"))
-        self._Z3_app_to_ast = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_app_to_ast"))
-        self._Z3_append_log = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_append_log"))
-        self._Z3_apply_result_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_apply_result_dec_ref"))
-        self._Z3_apply_result_get_num_subgoals = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_apply_result_get_num_subgoals"))
-        self._Z3_apply_result_get_subgoal = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_apply_result_get_subgoal"))
-        self._Z3_apply_result_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_apply_result_inc_ref"))
-        self._Z3_apply_result_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_apply_result_to_string"))
-        self._Z3_ast_map_contains = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_ast_map_contains"))
-        self._Z3_ast_map_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_ast_map_dec_ref"))
-        self._Z3_ast_map_erase = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_ast_map_erase"))
-        self._Z3_ast_map_find = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_ast_map_find"))
-        self._Z3_ast_map_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_ast_map_inc_ref"))
-        self._Z3_ast_map_insert = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_ast_map_insert"))
-        self._Z3_ast_map_keys = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_ast_map_keys"))
-        self._Z3_ast_map_reset = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_ast_map_reset"))
-        self._Z3_ast_map_size = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_ast_map_size"))
-        self._Z3_ast_map_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_ast_map_to_string"))
-        self._Z3_ast_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_ast_to_string"))
-        self._Z3_ast_vector_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_ast_vector_dec_ref"))
-        self._Z3_ast_vector_get = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_ast_vector_get"))
-        self._Z3_ast_vector_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_ast_vector_inc_ref"))
-        self._Z3_ast_vector_push = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_ast_vector_push"))
-        self._Z3_ast_vector_resize = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_ast_vector_resize"))
-        self._Z3_ast_vector_set = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_ast_vector_set"))
-        self._Z3_ast_vector_size = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_ast_vector_size"))
-        self._Z3_ast_vector_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_ast_vector_to_string"))
-        self._Z3_ast_vector_translate = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_ast_vector_translate"))
-        self._Z3_benchmark_to_smtlib_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_benchmark_to_smtlib_string"))
-        self._Z3_close_log = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_close_log"))
-        self._Z3_constructor_num_fields = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_constructor_num_fields"))
-        self._Z3_datatype_update_field = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_datatype_update_field"))
-        self._Z3_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_dec_ref"))
-        self._Z3_del_config = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_del_config"))
-        self._Z3_del_constructor = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_del_constructor"))
-        self._Z3_del_constructor_list = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_del_constructor_list"))
-        self._Z3_del_context = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_del_context"))
-        self._Z3_disable_trace = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_disable_trace"))
-        self._Z3_enable_concurrent_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_enable_concurrent_dec_ref"))
-        self._Z3_enable_trace = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_enable_trace"))
-        self._Z3_eval_smtlib2_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_eval_smtlib2_string"))
-        self._Z3_finalize_memory = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_finalize_memory"))
-        self._Z3_fixedpoint_add_callback = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_add_callback"))
-        self._Z3_fixedpoint_add_constraint = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_add_constraint"))
-        self._Z3_fixedpoint_add_cover = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_add_cover"))
-        self._Z3_fixedpoint_add_fact = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_add_fact"))
-        self._Z3_fixedpoint_add_invariant = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_add_invariant"))
-        self._Z3_fixedpoint_add_rule = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_add_rule"))
-        self._Z3_fixedpoint_assert = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_assert"))
-        self._Z3_fixedpoint_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_dec_ref"))
-        self._Z3_fixedpoint_from_file = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_fixedpoint_from_file"))
-        self._Z3_fixedpoint_from_string = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_fixedpoint_from_string"))
-        self._Z3_fixedpoint_get_answer = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_fixedpoint_get_answer"))
-        self._Z3_fixedpoint_get_assertions = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_fixedpoint_get_assertions"))
-        self._Z3_fixedpoint_get_cover_delta = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_fixedpoint_get_cover_delta"))
-        self._Z3_fixedpoint_get_ground_sat_answer = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_fixedpoint_get_ground_sat_answer"))
-        self._Z3_fixedpoint_get_help = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_fixedpoint_get_help"))
-        self._Z3_fixedpoint_get_num_levels = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_fixedpoint_get_num_levels"))
-        self._Z3_fixedpoint_get_param_descrs = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_fixedpoint_get_param_descrs"))
-        self._Z3_fixedpoint_get_reachable = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_fixedpoint_get_reachable"))
-        self._Z3_fixedpoint_get_reason_unknown = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_fixedpoint_get_reason_unknown"))
-        self._Z3_fixedpoint_get_rule_names_along_trace = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_fixedpoint_get_rule_names_along_trace"))
-        self._Z3_fixedpoint_get_rules = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_fixedpoint_get_rules"))
-        self._Z3_fixedpoint_get_rules_along_trace = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_fixedpoint_get_rules_along_trace"))
-        self._Z3_fixedpoint_get_statistics = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_fixedpoint_get_statistics"))
-        self._Z3_fixedpoint_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_inc_ref"))
-        self._Z3_fixedpoint_init = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_init"))
-        self._Z3_fixedpoint_query = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_fixedpoint_query"))
-        self._Z3_fixedpoint_query_from_lvl = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_fixedpoint_query_from_lvl"))
-        self._Z3_fixedpoint_query_relations = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_fixedpoint_query_relations"))
-        self._Z3_fixedpoint_register_relation = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_register_relation"))
-        self._Z3_fixedpoint_set_params = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_set_params"))
-        self._Z3_fixedpoint_set_predicate_representation = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_set_predicate_representation"))
-        self._Z3_fixedpoint_set_reduce_app_callback = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_set_reduce_app_callback"))
-        self._Z3_fixedpoint_set_reduce_assign_callback = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_set_reduce_assign_callback"))
-        self._Z3_fixedpoint_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_fixedpoint_to_string"))
-        self._Z3_fixedpoint_update_rule = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_fixedpoint_update_rule"))
-        self._Z3_fpa_get_ebits = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_fpa_get_ebits"))
-        self._Z3_fpa_get_numeral_exponent_bv = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_fpa_get_numeral_exponent_bv"))
-        self._Z3_fpa_get_numeral_exponent_int64 = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_fpa_get_numeral_exponent_int64"))
-        self._Z3_fpa_get_numeral_exponent_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_fpa_get_numeral_exponent_string"))
-        self._Z3_fpa_get_numeral_sign = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_fpa_get_numeral_sign"))
-        self._Z3_fpa_get_numeral_sign_bv = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_fpa_get_numeral_sign_bv"))
-        self._Z3_fpa_get_numeral_significand_bv = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_fpa_get_numeral_significand_bv"))
-        self._Z3_fpa_get_numeral_significand_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_fpa_get_numeral_significand_string"))
-        self._Z3_fpa_get_numeral_significand_uint64 = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_fpa_get_numeral_significand_uint64"))
-        self._Z3_fpa_get_sbits = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_fpa_get_sbits"))
-        self._Z3_fpa_is_numeral = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_fpa_is_numeral"))
-        self._Z3_fpa_is_numeral_inf = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_fpa_is_numeral_inf"))
-        self._Z3_fpa_is_numeral_nan = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_fpa_is_numeral_nan"))
-        self._Z3_fpa_is_numeral_negative = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_fpa_is_numeral_negative"))
-        self._Z3_fpa_is_numeral_normal = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_fpa_is_numeral_normal"))
-        self._Z3_fpa_is_numeral_positive = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_fpa_is_numeral_positive"))
-        self._Z3_fpa_is_numeral_subnormal = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_fpa_is_numeral_subnormal"))
-        self._Z3_fpa_is_numeral_zero = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_fpa_is_numeral_zero"))
-        self._Z3_func_decl_to_ast = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_func_decl_to_ast"))
-        self._Z3_func_decl_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_func_decl_to_string"))
-        self._Z3_func_entry_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_func_entry_dec_ref"))
-        self._Z3_func_entry_get_arg = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_func_entry_get_arg"))
-        self._Z3_func_entry_get_num_args = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_func_entry_get_num_args"))
-        self._Z3_func_entry_get_value = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_func_entry_get_value"))
-        self._Z3_func_entry_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_func_entry_inc_ref"))
-        self._Z3_func_interp_add_entry = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_func_interp_add_entry"))
-        self._Z3_func_interp_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_func_interp_dec_ref"))
-        self._Z3_func_interp_get_arity = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_func_interp_get_arity"))
-        self._Z3_func_interp_get_else = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_func_interp_get_else"))
-        self._Z3_func_interp_get_entry = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_func_interp_get_entry"))
-        self._Z3_func_interp_get_num_entries = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_func_interp_get_num_entries"))
-        self._Z3_func_interp_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_func_interp_inc_ref"))
-        self._Z3_func_interp_set_else = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_func_interp_set_else"))
-        self._Z3_get_algebraic_number_lower = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_algebraic_number_lower"))
-        self._Z3_get_algebraic_number_upper = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_algebraic_number_upper"))
-        self._Z3_get_app_arg = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_app_arg"))
-        self._Z3_get_app_decl = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_app_decl"))
-        self._Z3_get_app_num_args = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_app_num_args"))
-        self._Z3_get_arity = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_arity"))
-        self._Z3_get_array_arity = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_array_arity"))
-        self._Z3_get_array_sort_domain = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_array_sort_domain"))
-        self._Z3_get_array_sort_domain_n = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_array_sort_domain_n"))
-        self._Z3_get_array_sort_range = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_array_sort_range"))
-        self._Z3_get_as_array_func_decl = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_as_array_func_decl"))
-        self._Z3_get_ast_hash = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_ast_hash"))
-        self._Z3_get_ast_id = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_ast_id"))
-        self._Z3_get_ast_kind = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_get_ast_kind"))
-        self._Z3_get_bool_value = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_get_bool_value"))
-        self._Z3_get_bv_sort_size = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_bv_sort_size"))
-        self._Z3_get_datatype_sort_constructor = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_datatype_sort_constructor"))
-        self._Z3_get_datatype_sort_constructor_accessor = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_datatype_sort_constructor_accessor"))
-        self._Z3_get_datatype_sort_num_constructors = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_datatype_sort_num_constructors"))
-        self._Z3_get_datatype_sort_recognizer = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_datatype_sort_recognizer"))
-        self._Z3_get_decl_ast_parameter = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_decl_ast_parameter"))
-        self._Z3_get_decl_double_parameter = rebind[_DLCallable[Float64, MutUntrackedOrigin]](self._libz3.get_function[Float64]("Z3_get_decl_double_parameter"))
-        self._Z3_get_decl_func_decl_parameter = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_decl_func_decl_parameter"))
-        self._Z3_get_decl_int_parameter = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_get_decl_int_parameter"))
-        self._Z3_get_decl_kind = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_get_decl_kind"))
-        self._Z3_get_decl_name = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_decl_name"))
-        self._Z3_get_decl_num_parameters = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_decl_num_parameters"))
-        self._Z3_get_decl_parameter_kind = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_get_decl_parameter_kind"))
-        self._Z3_get_decl_rational_parameter = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_get_decl_rational_parameter"))
-        self._Z3_get_decl_sort_parameter = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_decl_sort_parameter"))
-        self._Z3_get_decl_symbol_parameter = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_decl_symbol_parameter"))
-        self._Z3_get_denominator = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_denominator"))
-        self._Z3_get_depth = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_depth"))
-        self._Z3_get_domain = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_domain"))
-        self._Z3_get_domain_size = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_domain_size"))
-        self._Z3_get_error_code = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_get_error_code"))
-        self._Z3_get_error_msg = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_get_error_msg"))
-        self._Z3_get_estimated_alloc_size = rebind[_DLCallable[UInt64, MutUntrackedOrigin]](self._libz3.get_function[UInt64]("Z3_get_estimated_alloc_size"))
-        self._Z3_get_finite_domain_sort_size = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_get_finite_domain_sort_size"))
-        self._Z3_get_finite_field_sort_size = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_get_finite_field_sort_size"))
-        self._Z3_get_finite_set_sort_basis = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_finite_set_sort_basis"))
-        self._Z3_get_full_version = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_get_full_version"))
-        self._Z3_get_func_decl_id = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_func_decl_id"))
-        self._Z3_get_global_param_descrs = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_global_param_descrs"))
-        self._Z3_get_implied_equalities = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_get_implied_equalities"))
-        self._Z3_get_index_value = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_index_value"))
-        self._Z3_get_lstring = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_get_lstring"))
-        self._Z3_get_num_probes = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_num_probes"))
-        self._Z3_get_num_simplifiers = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_num_simplifiers"))
-        self._Z3_get_num_tactics = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_num_tactics"))
-        self._Z3_get_numeral_binary_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_get_numeral_binary_string"))
-        self._Z3_get_numeral_decimal_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_get_numeral_decimal_string"))
-        self._Z3_get_numeral_double = rebind[_DLCallable[Float64, MutUntrackedOrigin]](self._libz3.get_function[Float64]("Z3_get_numeral_double"))
-        self._Z3_get_numeral_int = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_get_numeral_int"))
-        self._Z3_get_numeral_int64 = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_get_numeral_int64"))
-        self._Z3_get_numeral_rational_int64 = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_get_numeral_rational_int64"))
-        self._Z3_get_numeral_small = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_get_numeral_small"))
-        self._Z3_get_numeral_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_get_numeral_string"))
-        self._Z3_get_numeral_uint = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_get_numeral_uint"))
-        self._Z3_get_numeral_uint64 = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_get_numeral_uint64"))
-        self._Z3_get_numerator = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_numerator"))
-        self._Z3_get_pattern = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_pattern"))
-        self._Z3_get_pattern_num_terms = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_pattern_num_terms"))
-        self._Z3_get_probe_name = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_get_probe_name"))
-        self._Z3_get_quantifier_body = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_quantifier_body"))
-        self._Z3_get_quantifier_bound_name = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_quantifier_bound_name"))
-        self._Z3_get_quantifier_bound_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_quantifier_bound_sort"))
-        self._Z3_get_quantifier_id = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_quantifier_id"))
-        self._Z3_get_quantifier_no_pattern_ast = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_quantifier_no_pattern_ast"))
-        self._Z3_get_quantifier_num_bound = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_quantifier_num_bound"))
-        self._Z3_get_quantifier_num_no_patterns = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_quantifier_num_no_patterns"))
-        self._Z3_get_quantifier_num_patterns = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_quantifier_num_patterns"))
-        self._Z3_get_quantifier_pattern_ast = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_quantifier_pattern_ast"))
-        self._Z3_get_quantifier_skolem_id = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_quantifier_skolem_id"))
-        self._Z3_get_quantifier_weight = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_quantifier_weight"))
-        self._Z3_get_range = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_range"))
-        self._Z3_get_re_sort_basis = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_re_sort_basis"))
-        self._Z3_get_relation_arity = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_relation_arity"))
-        self._Z3_get_relation_column = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_relation_column"))
-        self._Z3_get_seq_sort_basis = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_seq_sort_basis"))
-        self._Z3_get_simplifier_name = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_get_simplifier_name"))
-        self._Z3_get_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_sort"))
-        self._Z3_get_sort_id = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_sort_id"))
-        self._Z3_get_sort_kind = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_get_sort_kind"))
-        self._Z3_get_sort_name = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_sort_name"))
-        self._Z3_get_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_get_string"))
-        self._Z3_get_string_contents = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_get_string_contents"))
-        self._Z3_get_string_length = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_string_length"))
-        self._Z3_get_symbol_int = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_get_symbol_int"))
-        self._Z3_get_symbol_kind = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_get_symbol_kind"))
-        self._Z3_get_symbol_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_get_symbol_string"))
-        self._Z3_get_tactic_name = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_get_tactic_name"))
-        self._Z3_get_tuple_sort_field_decl = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_tuple_sort_field_decl"))
-        self._Z3_get_tuple_sort_mk_decl = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_get_tuple_sort_mk_decl"))
-        self._Z3_get_tuple_sort_num_fields = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_get_tuple_sort_num_fields"))
-        self._Z3_get_version = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_get_version"))
-        self._Z3_global_param_get = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_global_param_get"))
-        self._Z3_global_param_reset_all = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_global_param_reset_all"))
-        self._Z3_global_param_set = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_global_param_set"))
-        self._Z3_goal_assert = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_goal_assert"))
-        self._Z3_goal_convert_model = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_goal_convert_model"))
-        self._Z3_goal_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_goal_dec_ref"))
-        self._Z3_goal_depth = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_goal_depth"))
-        self._Z3_goal_formula = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_goal_formula"))
-        self._Z3_goal_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_goal_inc_ref"))
-        self._Z3_goal_inconsistent = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_goal_inconsistent"))
-        self._Z3_goal_is_decided_sat = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_goal_is_decided_sat"))
-        self._Z3_goal_is_decided_unsat = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_goal_is_decided_unsat"))
-        self._Z3_goal_num_exprs = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_goal_num_exprs"))
-        self._Z3_goal_precision = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_goal_precision"))
-        self._Z3_goal_reset = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_goal_reset"))
-        self._Z3_goal_size = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_goal_size"))
-        self._Z3_goal_to_dimacs_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_goal_to_dimacs_string"))
-        self._Z3_goal_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_goal_to_string"))
-        self._Z3_goal_translate = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_goal_translate"))
-        self._Z3_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_inc_ref"))
-        self._Z3_interrupt = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_interrupt"))
-        self._Z3_is_algebraic_number = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_algebraic_number"))
-        self._Z3_is_app = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_app"))
-        self._Z3_is_as_array = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_as_array"))
-        self._Z3_is_char_sort = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_char_sort"))
-        self._Z3_is_eq_ast = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_eq_ast"))
-        self._Z3_is_eq_func_decl = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_eq_func_decl"))
-        self._Z3_is_eq_sort = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_eq_sort"))
-        self._Z3_is_finite_set_sort = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_finite_set_sort"))
-        self._Z3_is_ground = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_ground"))
-        self._Z3_is_lambda = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_lambda"))
-        self._Z3_is_numeral_ast = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_numeral_ast"))
-        self._Z3_is_quantifier_exists = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_quantifier_exists"))
-        self._Z3_is_quantifier_forall = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_quantifier_forall"))
-        self._Z3_is_re_sort = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_re_sort"))
-        self._Z3_is_recursive_datatype_sort = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_recursive_datatype_sort"))
-        self._Z3_is_seq_sort = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_seq_sort"))
-        self._Z3_is_string = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_string"))
-        self._Z3_is_string_sort = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_string_sort"))
-        self._Z3_is_well_sorted = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_is_well_sorted"))
-        self._Z3_mk_abs = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_abs"))
-        self._Z3_mk_add = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_add"))
-        self._Z3_mk_and = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_and"))
-        self._Z3_mk_app = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_app"))
-        self._Z3_mk_array_default = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_array_default"))
-        self._Z3_mk_array_ext = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_array_ext"))
-        self._Z3_mk_array_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_array_sort"))
-        self._Z3_mk_array_sort_n = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_array_sort_n"))
-        self._Z3_mk_as_array = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_as_array"))
-        self._Z3_mk_ast_map = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_ast_map"))
-        self._Z3_mk_ast_vector = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_ast_vector"))
-        self._Z3_mk_atleast = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_atleast"))
-        self._Z3_mk_atmost = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_atmost"))
-        self._Z3_mk_bit2bool = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bit2bool"))
-        self._Z3_mk_bool_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bool_sort"))
-        self._Z3_mk_bound = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bound"))
-        self._Z3_mk_bv2int = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bv2int"))
-        self._Z3_mk_bv_numeral = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bv_numeral"))
-        self._Z3_mk_bv_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bv_sort"))
-        self._Z3_mk_bvadd = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvadd"))
-        self._Z3_mk_bvadd_no_overflow = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvadd_no_overflow"))
-        self._Z3_mk_bvadd_no_underflow = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvadd_no_underflow"))
-        self._Z3_mk_bvand = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvand"))
-        self._Z3_mk_bvashr = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvashr"))
-        self._Z3_mk_bvlshr = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvlshr"))
-        self._Z3_mk_bvmul = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvmul"))
-        self._Z3_mk_bvmul_no_overflow = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvmul_no_overflow"))
-        self._Z3_mk_bvmul_no_underflow = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvmul_no_underflow"))
-        self._Z3_mk_bvnand = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvnand"))
-        self._Z3_mk_bvneg = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvneg"))
-        self._Z3_mk_bvneg_no_overflow = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvneg_no_overflow"))
-        self._Z3_mk_bvnor = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvnor"))
-        self._Z3_mk_bvnot = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvnot"))
-        self._Z3_mk_bvor = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvor"))
-        self._Z3_mk_bvredand = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvredand"))
-        self._Z3_mk_bvredor = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvredor"))
-        self._Z3_mk_bvsdiv = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvsdiv"))
-        self._Z3_mk_bvsdiv_no_overflow = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvsdiv_no_overflow"))
-        self._Z3_mk_bvsge = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvsge"))
-        self._Z3_mk_bvsgt = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvsgt"))
-        self._Z3_mk_bvshl = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvshl"))
-        self._Z3_mk_bvsle = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvsle"))
-        self._Z3_mk_bvslt = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvslt"))
-        self._Z3_mk_bvsmod = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvsmod"))
-        self._Z3_mk_bvsrem = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvsrem"))
-        self._Z3_mk_bvsub = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvsub"))
-        self._Z3_mk_bvsub_no_overflow = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvsub_no_overflow"))
-        self._Z3_mk_bvsub_no_underflow = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvsub_no_underflow"))
-        self._Z3_mk_bvudiv = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvudiv"))
-        self._Z3_mk_bvuge = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvuge"))
-        self._Z3_mk_bvugt = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvugt"))
-        self._Z3_mk_bvule = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvule"))
-        self._Z3_mk_bvult = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvult"))
-        self._Z3_mk_bvurem = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvurem"))
-        self._Z3_mk_bvxnor = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvxnor"))
-        self._Z3_mk_bvxor = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_bvxor"))
-        self._Z3_mk_char = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_char"))
-        self._Z3_mk_char_from_bv = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_char_from_bv"))
-        self._Z3_mk_char_is_digit = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_char_is_digit"))
-        self._Z3_mk_char_le = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_char_le"))
-        self._Z3_mk_char_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_char_sort"))
-        self._Z3_mk_char_to_bv = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_char_to_bv"))
-        self._Z3_mk_char_to_int = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_char_to_int"))
-        self._Z3_mk_complex = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_complex"))
-        self._Z3_mk_complex_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_complex_sort"))
-        self._Z3_mk_concat = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_concat"))
-        self._Z3_mk_config = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_config"))
-        self._Z3_mk_const = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_const"))
-        self._Z3_mk_const_array = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_const_array"))
-        self._Z3_mk_constructor = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_constructor"))
-        self._Z3_mk_constructor_list = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_constructor_list"))
-        self._Z3_mk_context = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_context"))
-        self._Z3_mk_context_rc = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_context_rc"))
-        self._Z3_mk_datatype = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_datatype"))
-        self._Z3_mk_datatype_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_datatype_sort"))
-        self._Z3_mk_datatypes = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_mk_datatypes"))
-        self._Z3_mk_distinct = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_distinct"))
-        self._Z3_mk_div = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_div"))
-        self._Z3_mk_divides = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_divides"))
-        self._Z3_mk_empty_set = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_empty_set"))
-        self._Z3_mk_enumeration_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_enumeration_sort"))
-        self._Z3_mk_eq = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_eq"))
-        self._Z3_mk_exists = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_exists"))
-        self._Z3_mk_exists_const = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_exists_const"))
-        self._Z3_mk_ext_rotate_left = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_ext_rotate_left"))
-        self._Z3_mk_ext_rotate_right = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_ext_rotate_right"))
-        self._Z3_mk_extract = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_extract"))
-        self._Z3_mk_false = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_false"))
-        self._Z3_mk_ff_add = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_ff_add"))
-        self._Z3_mk_ff_bitsum = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_ff_bitsum"))
-        self._Z3_mk_ff_mul = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_ff_mul"))
-        self._Z3_mk_ff_neg = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_ff_neg"))
-        self._Z3_mk_finite_domain_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_finite_domain_sort"))
-        self._Z3_mk_finite_field_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_finite_field_sort"))
-        self._Z3_mk_finite_set_difference = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_finite_set_difference"))
-        self._Z3_mk_finite_set_empty = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_finite_set_empty"))
-        self._Z3_mk_finite_set_filter = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_finite_set_filter"))
-        self._Z3_mk_finite_set_intersect = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_finite_set_intersect"))
-        self._Z3_mk_finite_set_map = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_finite_set_map"))
-        self._Z3_mk_finite_set_member = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_finite_set_member"))
-        self._Z3_mk_finite_set_range = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_finite_set_range"))
-        self._Z3_mk_finite_set_singleton = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_finite_set_singleton"))
-        self._Z3_mk_finite_set_size = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_finite_set_size"))
-        self._Z3_mk_finite_set_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_finite_set_sort"))
-        self._Z3_mk_finite_set_subset = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_finite_set_subset"))
-        self._Z3_mk_finite_set_union = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_finite_set_union"))
-        self._Z3_mk_fixedpoint = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fixedpoint"))
-        self._Z3_mk_forall = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_forall"))
-        self._Z3_mk_forall_const = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_forall_const"))
-        self._Z3_mk_fpa_abs = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_abs"))
-        self._Z3_mk_fpa_add = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_add"))
-        self._Z3_mk_fpa_div = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_div"))
-        self._Z3_mk_fpa_eq = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_eq"))
-        self._Z3_mk_fpa_fma = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_fma"))
-        self._Z3_mk_fpa_fp = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_fp"))
-        self._Z3_mk_fpa_geq = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_geq"))
-        self._Z3_mk_fpa_gt = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_gt"))
-        self._Z3_mk_fpa_inf = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_inf"))
-        self._Z3_mk_fpa_is_infinite = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_is_infinite"))
-        self._Z3_mk_fpa_is_nan = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_is_nan"))
-        self._Z3_mk_fpa_is_negative = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_is_negative"))
-        self._Z3_mk_fpa_is_normal = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_is_normal"))
-        self._Z3_mk_fpa_is_positive = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_is_positive"))
-        self._Z3_mk_fpa_is_subnormal = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_is_subnormal"))
-        self._Z3_mk_fpa_is_zero = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_is_zero"))
-        self._Z3_mk_fpa_leq = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_leq"))
-        self._Z3_mk_fpa_lt = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_lt"))
-        self._Z3_mk_fpa_max = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_max"))
-        self._Z3_mk_fpa_min = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_min"))
-        self._Z3_mk_fpa_mul = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_mul"))
-        self._Z3_mk_fpa_nan = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_nan"))
-        self._Z3_mk_fpa_neg = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_neg"))
-        self._Z3_mk_fpa_numeral_double = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_numeral_double"))
-        self._Z3_mk_fpa_numeral_float = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_numeral_float"))
-        self._Z3_mk_fpa_numeral_int = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_numeral_int"))
-        self._Z3_mk_fpa_numeral_int64_uint64 = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_numeral_int64_uint64"))
-        self._Z3_mk_fpa_numeral_int_uint = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_numeral_int_uint"))
-        self._Z3_mk_fpa_rem = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_rem"))
-        self._Z3_mk_fpa_rna = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_rna"))
-        self._Z3_mk_fpa_rne = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_rne"))
-        self._Z3_mk_fpa_round_nearest_ties_to_away = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_round_nearest_ties_to_away"))
-        self._Z3_mk_fpa_round_nearest_ties_to_even = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_round_nearest_ties_to_even"))
-        self._Z3_mk_fpa_round_to_integral = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_round_to_integral"))
-        self._Z3_mk_fpa_round_toward_negative = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_round_toward_negative"))
-        self._Z3_mk_fpa_round_toward_positive = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_round_toward_positive"))
-        self._Z3_mk_fpa_round_toward_zero = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_round_toward_zero"))
-        self._Z3_mk_fpa_rounding_mode_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_rounding_mode_sort"))
-        self._Z3_mk_fpa_rtn = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_rtn"))
-        self._Z3_mk_fpa_rtp = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_rtp"))
-        self._Z3_mk_fpa_rtz = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_rtz"))
-        self._Z3_mk_fpa_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_sort"))
-        self._Z3_mk_fpa_sort_128 = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_sort_128"))
-        self._Z3_mk_fpa_sort_16 = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_sort_16"))
-        self._Z3_mk_fpa_sort_32 = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_sort_32"))
-        self._Z3_mk_fpa_sort_64 = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_sort_64"))
-        self._Z3_mk_fpa_sort_double = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_sort_double"))
-        self._Z3_mk_fpa_sort_half = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_sort_half"))
-        self._Z3_mk_fpa_sort_quadruple = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_sort_quadruple"))
-        self._Z3_mk_fpa_sort_single = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_sort_single"))
-        self._Z3_mk_fpa_sqrt = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_sqrt"))
-        self._Z3_mk_fpa_sub = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_sub"))
-        self._Z3_mk_fpa_to_fp_bv = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_to_fp_bv"))
-        self._Z3_mk_fpa_to_fp_float = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_to_fp_float"))
-        self._Z3_mk_fpa_to_fp_int_real = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_to_fp_int_real"))
-        self._Z3_mk_fpa_to_fp_real = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_to_fp_real"))
-        self._Z3_mk_fpa_to_fp_signed = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_to_fp_signed"))
-        self._Z3_mk_fpa_to_fp_unsigned = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_to_fp_unsigned"))
-        self._Z3_mk_fpa_to_ieee_bv = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_to_ieee_bv"))
-        self._Z3_mk_fpa_to_real = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_to_real"))
-        self._Z3_mk_fpa_to_sbv = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_to_sbv"))
-        self._Z3_mk_fpa_to_ubv = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_to_ubv"))
-        self._Z3_mk_fpa_zero = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fpa_zero"))
-        self._Z3_mk_fresh_const = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fresh_const"))
-        self._Z3_mk_fresh_func_decl = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_fresh_func_decl"))
-        self._Z3_mk_full_set = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_full_set"))
-        self._Z3_mk_func_decl = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_func_decl"))
-        self._Z3_mk_ge = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_ge"))
-        self._Z3_mk_goal = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_goal"))
-        self._Z3_mk_gt = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_gt"))
-        self._Z3_mk_iff = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_iff"))
-        self._Z3_mk_imag_part = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_imag_part"))
-        self._Z3_mk_implies = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_implies"))
-        self._Z3_mk_int = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_int"))
-        self._Z3_mk_int2bv = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_int2bv"))
-        self._Z3_mk_int2real = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_int2real"))
-        self._Z3_mk_int64 = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_int64"))
-        self._Z3_mk_int_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_int_sort"))
-        self._Z3_mk_int_symbol = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_int_symbol"))
-        self._Z3_mk_int_to_str = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_int_to_str"))
-        self._Z3_mk_is_int = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_is_int"))
-        self._Z3_mk_ite = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_ite"))
-        self._Z3_mk_lambda = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_lambda"))
-        self._Z3_mk_lambda_const = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_lambda_const"))
-        self._Z3_mk_le = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_le"))
-        self._Z3_mk_linear_order = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_linear_order"))
-        self._Z3_mk_list_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_list_sort"))
-        self._Z3_mk_lstring = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_lstring"))
-        self._Z3_mk_lt = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_lt"))
-        self._Z3_mk_map = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_map"))
-        self._Z3_mk_mod = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_mod"))
-        self._Z3_mk_model = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_model"))
-        self._Z3_mk_mul = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_mul"))
-        self._Z3_mk_not = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_not"))
-        self._Z3_mk_numeral = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_numeral"))
-        self._Z3_mk_optimize = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_optimize"))
-        self._Z3_mk_or = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_or"))
-        self._Z3_mk_params = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_params"))
-        self._Z3_mk_parser_context = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_parser_context"))
-        self._Z3_mk_partial_order = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_partial_order"))
-        self._Z3_mk_pattern = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_pattern"))
-        self._Z3_mk_pbeq = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_pbeq"))
-        self._Z3_mk_pbge = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_pbge"))
-        self._Z3_mk_pble = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_pble"))
-        self._Z3_mk_piecewise_linear_order = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_piecewise_linear_order"))
-        self._Z3_mk_polymorphic_datatype = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_polymorphic_datatype"))
-        self._Z3_mk_power = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_power"))
-        self._Z3_mk_probe = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_probe"))
-        self._Z3_mk_quantifier = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_quantifier"))
-        self._Z3_mk_quantifier_const = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_quantifier_const"))
-        self._Z3_mk_quantifier_const_ex = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_quantifier_const_ex"))
-        self._Z3_mk_quantifier_ex = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_quantifier_ex"))
-        self._Z3_mk_re_allchar = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_re_allchar"))
-        self._Z3_mk_re_complement = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_re_complement"))
-        self._Z3_mk_re_concat = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_re_concat"))
-        self._Z3_mk_re_diff = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_re_diff"))
-        self._Z3_mk_re_empty = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_re_empty"))
-        self._Z3_mk_re_full = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_re_full"))
-        self._Z3_mk_re_intersect = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_re_intersect"))
-        self._Z3_mk_re_loop = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_re_loop"))
-        self._Z3_mk_re_option = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_re_option"))
-        self._Z3_mk_re_plus = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_re_plus"))
-        self._Z3_mk_re_power = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_re_power"))
-        self._Z3_mk_re_range = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_re_range"))
-        self._Z3_mk_re_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_re_sort"))
-        self._Z3_mk_re_star = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_re_star"))
-        self._Z3_mk_re_union = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_re_union"))
-        self._Z3_mk_real = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_real"))
-        self._Z3_mk_real2int = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_real2int"))
-        self._Z3_mk_real_int64 = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_real_int64"))
-        self._Z3_mk_real_part = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_real_part"))
-        self._Z3_mk_real_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_real_sort"))
-        self._Z3_mk_rec_func_decl = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_rec_func_decl"))
-        self._Z3_mk_rem = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_rem"))
-        self._Z3_mk_repeat = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_repeat"))
-        self._Z3_mk_rotate_left = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_rotate_left"))
-        self._Z3_mk_rotate_right = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_rotate_right"))
-        self._Z3_mk_sbv_to_str = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_sbv_to_str"))
-        self._Z3_mk_select = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_select"))
-        self._Z3_mk_select_n = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_select_n"))
-        self._Z3_mk_seq_at = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_at"))
-        self._Z3_mk_seq_concat = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_concat"))
-        self._Z3_mk_seq_contains = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_contains"))
-        self._Z3_mk_seq_empty = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_empty"))
-        self._Z3_mk_seq_extract = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_extract"))
-        self._Z3_mk_seq_foldl = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_foldl"))
-        self._Z3_mk_seq_foldli = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_foldli"))
-        self._Z3_mk_seq_in_re = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_in_re"))
-        self._Z3_mk_seq_index = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_index"))
-        self._Z3_mk_seq_last_index = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_last_index"))
-        self._Z3_mk_seq_length = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_length"))
-        self._Z3_mk_seq_map = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_map"))
-        self._Z3_mk_seq_mapi = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_mapi"))
-        self._Z3_mk_seq_nth = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_nth"))
-        self._Z3_mk_seq_power = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_power"))
-        self._Z3_mk_seq_prefix = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_prefix"))
-        self._Z3_mk_seq_replace = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_replace"))
-        self._Z3_mk_seq_replace_all = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_replace_all"))
-        self._Z3_mk_seq_replace_re = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_replace_re"))
-        self._Z3_mk_seq_replace_re_all = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_replace_re_all"))
-        self._Z3_mk_seq_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_sort"))
-        self._Z3_mk_seq_suffix = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_suffix"))
-        self._Z3_mk_seq_to_re = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_to_re"))
-        self._Z3_mk_seq_unit = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_seq_unit"))
-        self._Z3_mk_set_add = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_set_add"))
-        self._Z3_mk_set_complement = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_set_complement"))
-        self._Z3_mk_set_del = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_set_del"))
-        self._Z3_mk_set_difference = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_set_difference"))
-        self._Z3_mk_set_intersect = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_set_intersect"))
-        self._Z3_mk_set_member = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_set_member"))
-        self._Z3_mk_set_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_set_sort"))
-        self._Z3_mk_set_subset = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_set_subset"))
-        self._Z3_mk_set_union = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_set_union"))
-        self._Z3_mk_sign_ext = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_sign_ext"))
-        self._Z3_mk_simple_solver = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_simple_solver"))
-        self._Z3_mk_simplifier = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_simplifier"))
-        self._Z3_mk_solver = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_solver"))
-        self._Z3_mk_solver_for_logic = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_solver_for_logic"))
-        self._Z3_mk_solver_from_tactic = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_solver_from_tactic"))
-        self._Z3_mk_store = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_store"))
-        self._Z3_mk_store_n = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_store_n"))
-        self._Z3_mk_str_le = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_str_le"))
-        self._Z3_mk_str_lt = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_str_lt"))
-        self._Z3_mk_str_to_int = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_str_to_int"))
-        self._Z3_mk_string = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_string"))
-        self._Z3_mk_string_from_code = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_string_from_code"))
-        self._Z3_mk_string_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_string_sort"))
-        self._Z3_mk_string_symbol = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_string_symbol"))
-        self._Z3_mk_string_to_code = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_string_to_code"))
-        self._Z3_mk_sub = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_sub"))
-        self._Z3_mk_tactic = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_tactic"))
-        self._Z3_mk_transitive_closure = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_transitive_closure"))
-        self._Z3_mk_tree_order = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_tree_order"))
-        self._Z3_mk_true = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_true"))
-        self._Z3_mk_tuple_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_tuple_sort"))
-        self._Z3_mk_type_variable = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_type_variable"))
-        self._Z3_mk_u32string = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_u32string"))
-        self._Z3_mk_ubv_to_str = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_ubv_to_str"))
-        self._Z3_mk_unary_minus = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_unary_minus"))
-        self._Z3_mk_uninterpreted_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_uninterpreted_sort"))
-        self._Z3_mk_unsigned_int = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_unsigned_int"))
-        self._Z3_mk_unsigned_int64 = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_unsigned_int64"))
-        self._Z3_mk_xor = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_xor"))
-        self._Z3_mk_zero_ext = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_mk_zero_ext"))
-        self._Z3_model_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_model_dec_ref"))
-        self._Z3_model_eval = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_model_eval"))
-        self._Z3_model_extrapolate = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_model_extrapolate"))
-        self._Z3_model_get_const_decl = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_model_get_const_decl"))
-        self._Z3_model_get_const_interp = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_model_get_const_interp"))
-        self._Z3_model_get_func_decl = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_model_get_func_decl"))
-        self._Z3_model_get_func_interp = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_model_get_func_interp"))
-        self._Z3_model_get_num_consts = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_model_get_num_consts"))
-        self._Z3_model_get_num_funcs = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_model_get_num_funcs"))
-        self._Z3_model_get_num_sorts = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_model_get_num_sorts"))
-        self._Z3_model_get_sort = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_model_get_sort"))
-        self._Z3_model_get_sort_universe = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_model_get_sort_universe"))
-        self._Z3_model_has_interp = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_model_has_interp"))
-        self._Z3_model_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_model_inc_ref"))
-        self._Z3_model_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_model_to_string"))
-        self._Z3_model_translate = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_model_translate"))
-        self._Z3_open_log = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_open_log"))
-        self._Z3_optimize_assert = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_optimize_assert"))
-        self._Z3_optimize_assert_and_track = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_optimize_assert_and_track"))
-        self._Z3_optimize_assert_soft = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_optimize_assert_soft"))
-        self._Z3_optimize_check = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_optimize_check"))
-        self._Z3_optimize_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_optimize_dec_ref"))
-        self._Z3_optimize_from_file = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_optimize_from_file"))
-        self._Z3_optimize_from_string = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_optimize_from_string"))
-        self._Z3_optimize_get_assertions = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_optimize_get_assertions"))
-        self._Z3_optimize_get_help = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_optimize_get_help"))
-        self._Z3_optimize_get_lower = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_optimize_get_lower"))
-        self._Z3_optimize_get_lower_as_vector = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_optimize_get_lower_as_vector"))
-        self._Z3_optimize_get_model = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_optimize_get_model"))
-        self._Z3_optimize_get_objectives = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_optimize_get_objectives"))
-        self._Z3_optimize_get_param_descrs = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_optimize_get_param_descrs"))
-        self._Z3_optimize_get_reason_unknown = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_optimize_get_reason_unknown"))
-        self._Z3_optimize_get_statistics = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_optimize_get_statistics"))
-        self._Z3_optimize_get_unsat_core = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_optimize_get_unsat_core"))
-        self._Z3_optimize_get_upper = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_optimize_get_upper"))
-        self._Z3_optimize_get_upper_as_vector = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_optimize_get_upper_as_vector"))
-        self._Z3_optimize_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_optimize_inc_ref"))
-        self._Z3_optimize_maximize = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_optimize_maximize"))
-        self._Z3_optimize_minimize = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_optimize_minimize"))
-        self._Z3_optimize_pop = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_optimize_pop"))
-        self._Z3_optimize_push = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_optimize_push"))
-        self._Z3_optimize_register_model_eh = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_optimize_register_model_eh"))
-        self._Z3_optimize_set_initial_value = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_optimize_set_initial_value"))
-        self._Z3_optimize_set_params = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_optimize_set_params"))
-        self._Z3_optimize_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_optimize_to_string"))
-        self._Z3_optimize_translate = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_optimize_translate"))
-        self._Z3_param_descrs_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_param_descrs_dec_ref"))
-        self._Z3_param_descrs_get_documentation = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_param_descrs_get_documentation"))
-        self._Z3_param_descrs_get_kind = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_param_descrs_get_kind"))
-        self._Z3_param_descrs_get_name = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_param_descrs_get_name"))
-        self._Z3_param_descrs_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_param_descrs_inc_ref"))
-        self._Z3_param_descrs_size = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_param_descrs_size"))
-        self._Z3_param_descrs_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_param_descrs_to_string"))
-        self._Z3_params_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_params_dec_ref"))
-        self._Z3_params_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_params_inc_ref"))
-        self._Z3_params_set_bool = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_params_set_bool"))
-        self._Z3_params_set_double = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_params_set_double"))
-        self._Z3_params_set_symbol = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_params_set_symbol"))
-        self._Z3_params_set_uint = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_params_set_uint"))
-        self._Z3_params_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_params_to_string"))
-        self._Z3_params_validate = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_params_validate"))
-        self._Z3_parse_smtlib2_file = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_parse_smtlib2_file"))
-        self._Z3_parse_smtlib2_string = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_parse_smtlib2_string"))
-        self._Z3_parser_context_add_decl = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_parser_context_add_decl"))
-        self._Z3_parser_context_add_sort = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_parser_context_add_sort"))
-        self._Z3_parser_context_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_parser_context_dec_ref"))
-        self._Z3_parser_context_from_string = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_parser_context_from_string"))
-        self._Z3_parser_context_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_parser_context_inc_ref"))
-        self._Z3_pattern_to_ast = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_pattern_to_ast"))
-        self._Z3_pattern_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_pattern_to_string"))
-        self._Z3_polynomial_subresultants = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_polynomial_subresultants"))
-        self._Z3_probe_and = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_probe_and"))
-        self._Z3_probe_apply = rebind[_DLCallable[Float64, MutUntrackedOrigin]](self._libz3.get_function[Float64]("Z3_probe_apply"))
-        self._Z3_probe_const = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_probe_const"))
-        self._Z3_probe_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_probe_dec_ref"))
-        self._Z3_probe_eq = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_probe_eq"))
-        self._Z3_probe_ge = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_probe_ge"))
-        self._Z3_probe_get_descr = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_probe_get_descr"))
-        self._Z3_probe_gt = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_probe_gt"))
-        self._Z3_probe_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_probe_inc_ref"))
-        self._Z3_probe_le = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_probe_le"))
-        self._Z3_probe_lt = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_probe_lt"))
-        self._Z3_probe_not = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_probe_not"))
-        self._Z3_probe_or = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_probe_or"))
-        self._Z3_qe_lite = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_qe_lite"))
-        self._Z3_qe_model_project = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_qe_model_project"))
-        self._Z3_qe_model_project_skolem = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_qe_model_project_skolem"))
-        self._Z3_qe_model_project_with_witness = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_qe_model_project_with_witness"))
-        self._Z3_query_constructor = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_query_constructor"))
-        self._Z3_rcf_add = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_add"))
-        self._Z3_rcf_coefficient = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_coefficient"))
-        self._Z3_rcf_del = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_rcf_del"))
-        self._Z3_rcf_div = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_div"))
-        self._Z3_rcf_eq = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_rcf_eq"))
-        self._Z3_rcf_extension_index = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_rcf_extension_index"))
-        self._Z3_rcf_ge = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_rcf_ge"))
-        self._Z3_rcf_get_numerator_denominator = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_rcf_get_numerator_denominator"))
-        self._Z3_rcf_gt = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_rcf_gt"))
-        self._Z3_rcf_infinitesimal_name = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_infinitesimal_name"))
-        self._Z3_rcf_interval = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_rcf_interval"))
-        self._Z3_rcf_inv = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_inv"))
-        self._Z3_rcf_is_algebraic = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_rcf_is_algebraic"))
-        self._Z3_rcf_is_infinitesimal = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_rcf_is_infinitesimal"))
-        self._Z3_rcf_is_rational = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_rcf_is_rational"))
-        self._Z3_rcf_is_transcendental = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_rcf_is_transcendental"))
-        self._Z3_rcf_le = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_rcf_le"))
-        self._Z3_rcf_lt = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_rcf_lt"))
-        self._Z3_rcf_mk_e = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_mk_e"))
-        self._Z3_rcf_mk_infinitesimal = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_mk_infinitesimal"))
-        self._Z3_rcf_mk_pi = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_mk_pi"))
-        self._Z3_rcf_mk_rational = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_mk_rational"))
-        self._Z3_rcf_mk_roots = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_rcf_mk_roots"))
-        self._Z3_rcf_mk_small_int = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_mk_small_int"))
-        self._Z3_rcf_mul = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_mul"))
-        self._Z3_rcf_neg = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_neg"))
-        self._Z3_rcf_neq = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_rcf_neq"))
-        self._Z3_rcf_num_coefficients = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_rcf_num_coefficients"))
-        self._Z3_rcf_num_sign_condition_coefficients = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_rcf_num_sign_condition_coefficients"))
-        self._Z3_rcf_num_sign_conditions = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_rcf_num_sign_conditions"))
-        self._Z3_rcf_num_to_decimal_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_rcf_num_to_decimal_string"))
-        self._Z3_rcf_num_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_rcf_num_to_string"))
-        self._Z3_rcf_power = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_power"))
-        self._Z3_rcf_sign_condition_coefficient = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_sign_condition_coefficient"))
-        self._Z3_rcf_sign_condition_sign = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_rcf_sign_condition_sign"))
-        self._Z3_rcf_sub = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_sub"))
-        self._Z3_rcf_transcendental_name = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_rcf_transcendental_name"))
-        self._Z3_reset_memory = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_reset_memory"))
-        self._Z3_set_ast_print_mode = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_set_ast_print_mode"))
-        self._Z3_set_error = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_set_error"))
-        self._Z3_set_error_handler = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_set_error_handler"))
-        self._Z3_set_param_value = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_set_param_value"))
-        self._Z3_set_proof_check_callback = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_set_proof_check_callback"))
-        self._Z3_simplifier_and_then = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_simplifier_and_then"))
-        self._Z3_simplifier_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_simplifier_dec_ref"))
-        self._Z3_simplifier_get_descr = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_simplifier_get_descr"))
-        self._Z3_simplifier_get_help = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_simplifier_get_help"))
-        self._Z3_simplifier_get_param_descrs = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_simplifier_get_param_descrs"))
-        self._Z3_simplifier_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_simplifier_inc_ref"))
-        self._Z3_simplifier_using_params = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_simplifier_using_params"))
-        self._Z3_simplify = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_simplify"))
-        self._Z3_simplify_ex = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_simplify_ex"))
-        self._Z3_simplify_get_help = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_simplify_get_help"))
-        self._Z3_simplify_get_param_descrs = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_simplify_get_param_descrs"))
-        self._Z3_solver_add_simplifier = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_add_simplifier"))
-        self._Z3_solver_assert = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_assert"))
-        self._Z3_solver_assert_and_track = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_assert_and_track"))
-        self._Z3_solver_check = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_solver_check"))
-        self._Z3_solver_check_assumptions = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_solver_check_assumptions"))
-        self._Z3_solver_congruence_explain = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_congruence_explain"))
-        self._Z3_solver_congruence_next = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_congruence_next"))
-        self._Z3_solver_congruence_root = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_congruence_root"))
-        self._Z3_solver_cube = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_cube"))
-        self._Z3_solver_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_dec_ref"))
-        self._Z3_solver_from_file = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_from_file"))
-        self._Z3_solver_from_string = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_from_string"))
-        self._Z3_solver_get_assertions = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_get_assertions"))
-        self._Z3_solver_get_consequences = rebind[_DLCallable[Int32, MutUntrackedOrigin]](self._libz3.get_function[Int32]("Z3_solver_get_consequences"))
-        self._Z3_solver_get_help = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_solver_get_help"))
-        self._Z3_solver_get_levels = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_get_levels"))
-        self._Z3_solver_get_model = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_get_model"))
-        self._Z3_solver_get_non_units = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_get_non_units"))
-        self._Z3_solver_get_num_scopes = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_solver_get_num_scopes"))
-        self._Z3_solver_get_param_descrs = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_get_param_descrs"))
-        self._Z3_solver_get_proof = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_get_proof"))
-        self._Z3_solver_get_reason_unknown = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_solver_get_reason_unknown"))
-        self._Z3_solver_get_statistics = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_get_statistics"))
-        self._Z3_solver_get_trail = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_get_trail"))
-        self._Z3_solver_get_units = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_get_units"))
-        self._Z3_solver_get_unsat_core = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_get_unsat_core"))
-        self._Z3_solver_import_model_converter = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_import_model_converter"))
-        self._Z3_solver_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_inc_ref"))
-        self._Z3_solver_interrupt = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_interrupt"))
-        self._Z3_solver_next_split = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_solver_next_split"))
-        self._Z3_solver_pop = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_pop"))
-        self._Z3_solver_propagate_consequence = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_solver_propagate_consequence"))
-        self._Z3_solver_propagate_created = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_propagate_created"))
-        self._Z3_solver_propagate_decide = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_propagate_decide"))
-        self._Z3_solver_propagate_declare = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_propagate_declare"))
-        self._Z3_solver_propagate_diseq = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_propagate_diseq"))
-        self._Z3_solver_propagate_eq = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_propagate_eq"))
-        self._Z3_solver_propagate_final = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_propagate_final"))
-        self._Z3_solver_propagate_fixed = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_propagate_fixed"))
-        self._Z3_solver_propagate_init = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_propagate_init"))
-        self._Z3_solver_propagate_on_binding = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_propagate_on_binding"))
-        self._Z3_solver_propagate_register = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_propagate_register"))
-        self._Z3_solver_propagate_register_cb = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_propagate_register_cb"))
-        self._Z3_solver_push = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_push"))
-        self._Z3_solver_register_on_clause = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_register_on_clause"))
-        self._Z3_solver_reset = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_reset"))
-        self._Z3_solver_set_initial_value = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_set_initial_value"))
-        self._Z3_solver_set_params = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_set_params"))
-        self._Z3_solver_solve_for = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_solver_solve_for"))
-        self._Z3_solver_to_dimacs_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_solver_to_dimacs_string"))
-        self._Z3_solver_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_solver_to_string"))
-        self._Z3_solver_translate = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_solver_translate"))
-        self._Z3_sort_to_ast = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_sort_to_ast"))
-        self._Z3_sort_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_sort_to_string"))
-        self._Z3_stats_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_stats_dec_ref"))
-        self._Z3_stats_get_double_value = rebind[_DLCallable[Float64, MutUntrackedOrigin]](self._libz3.get_function[Float64]("Z3_stats_get_double_value"))
-        self._Z3_stats_get_key = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_stats_get_key"))
-        self._Z3_stats_get_uint_value = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_stats_get_uint_value"))
-        self._Z3_stats_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_stats_inc_ref"))
-        self._Z3_stats_is_double = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_stats_is_double"))
-        self._Z3_stats_is_uint = rebind[_DLCallable[UInt8, MutUntrackedOrigin]](self._libz3.get_function[UInt8]("Z3_stats_is_uint"))
-        self._Z3_stats_size = rebind[_DLCallable[UInt32, MutUntrackedOrigin]](self._libz3.get_function[UInt32]("Z3_stats_size"))
-        self._Z3_stats_to_string = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_stats_to_string"))
-        self._Z3_substitute = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_substitute"))
-        self._Z3_substitute_funs = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_substitute_funs"))
-        self._Z3_substitute_vars = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_substitute_vars"))
-        self._Z3_tactic_and_then = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_and_then"))
-        self._Z3_tactic_apply = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_apply"))
-        self._Z3_tactic_apply_ex = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_apply_ex"))
-        self._Z3_tactic_cond = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_cond"))
-        self._Z3_tactic_dec_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_tactic_dec_ref"))
-        self._Z3_tactic_fail = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_fail"))
-        self._Z3_tactic_fail_if = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_fail_if"))
-        self._Z3_tactic_fail_if_not_decided = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_fail_if_not_decided"))
-        self._Z3_tactic_get_descr = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_tactic_get_descr"))
-        self._Z3_tactic_get_help = rebind[_DLCallable[Pointer[Int8, MutUntrackedOrigin], MutUntrackedOrigin]](self._libz3.get_function[Pointer[Int8, MutUntrackedOrigin]]("Z3_tactic_get_help"))
-        self._Z3_tactic_get_param_descrs = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_get_param_descrs"))
-        self._Z3_tactic_inc_ref = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_tactic_inc_ref"))
-        self._Z3_tactic_or_else = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_or_else"))
-        self._Z3_tactic_par_and_then = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_par_and_then"))
-        self._Z3_tactic_par_or = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_par_or"))
-        self._Z3_tactic_repeat = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_repeat"))
-        self._Z3_tactic_skip = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_skip"))
-        self._Z3_tactic_try_for = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_try_for"))
-        self._Z3_tactic_using_params = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_using_params"))
-        self._Z3_tactic_when = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_tactic_when"))
-        self._Z3_to_app = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_to_app"))
-        self._Z3_to_func_decl = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_to_func_decl"))
-        self._Z3_toggle_warning_messages = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_toggle_warning_messages"))
-        self._Z3_translate = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_translate"))
-        self._Z3_update_param_value = rebind[_DLCallable[NoneType, MutUntrackedOrigin]](self._libz3.get_function[NoneType]("Z3_update_param_value"))
-        self._Z3_update_term = rebind[_DLCallable[Ptr, MutUntrackedOrigin]](self._libz3.get_function[Ptr]("Z3_update_term"))
+        self._fns = List[_RawFn](capacity=_FN_COUNT)
+        for part in _FN_NAMES.split("\n"):
+            var name = String(part)
+            var fn_ptr = self._libz3.get_function[NoneType](name)
+            self._fns.append(rebind[_RawFn](fn_ptr))
+
+    @always_inline
+    def _fn[Ret: RegisterPassable](self, idx: Int) -> _DLCallable[Ret, MutUntrackedOrigin]:
+        return rebind[_DLCallable[Ret, MutUntrackedOrigin]](self._fns.unsafe_ptr()[unsafe_offset=idx])
 
     def _check(self, c: Z3_context) raises:
-        var code = self._Z3_get_error_code(c.ptr)
+        var code = self._fn[Int32](168)(c.ptr)
         if code != ErrorCode.OK.value:
-            var msg = self._Z3_get_error_msg(c.ptr, code)
+            var msg = self._fn[Pointer[Int8, MutUntrackedOrigin]](169)(c.ptr, code)
             raise Error("z3: " + to_string(msg))
 
     def Z3_add_const_interp(self, c: Z3_context, m: Z3_model, f: Z3_func_decl, a: Z3_ast) raises:
         trace("Z3_add_const_interp")
-        self._Z3_add_const_interp(c.ptr, m.ptr, f.ptr, a.ptr)
+        self._fn[NoneType](0)(c.ptr, m.ptr, f.ptr, a.ptr)
         self._check(c)
 
     def Z3_add_func_interp(self, c: Z3_context, m: Z3_model, f: Z3_func_decl, default_value: Z3_ast) raises -> Z3_func_interp:
         trace("Z3_add_func_interp")
-        var result = self._Z3_add_func_interp(c.ptr, m.ptr, f.ptr, default_value.ptr)
+        var result = self._fn[Ptr](1)(c.ptr, m.ptr, f.ptr, default_value.ptr)
         self._check(c)
         return Z3_func_interp(result)
 
     def Z3_add_rec_def(self, c: Z3_context, f: Z3_func_decl, n: UInt32, args: Pointer[mut=True, Z3_ast, _], body: Z3_ast) raises:
         trace("Z3_add_rec_def")
-        self._Z3_add_rec_def(c.ptr, f.ptr, n, args, body.ptr)
+        self._fn[NoneType](2)(c.ptr, f.ptr, n, args, body.ptr)
         self._check(c)
 
     def Z3_algebraic_add(self, c: Z3_context, a: Z3_ast, b: Z3_ast) raises -> Z3_ast:
         trace("Z3_algebraic_add")
-        var result = self._Z3_algebraic_add(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[Ptr](3)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_algebraic_div(self, c: Z3_context, a: Z3_ast, b: Z3_ast) raises -> Z3_ast:
         trace("Z3_algebraic_div")
-        var result = self._Z3_algebraic_div(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[Ptr](4)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_algebraic_eq(self, c: Z3_context, a: Z3_ast, b: Z3_ast) raises -> Bool:
         trace("Z3_algebraic_eq")
-        var result = self._Z3_algebraic_eq(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[UInt8](5)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return result != 0
 
     def Z3_algebraic_eval(self, c: Z3_context, p: Z3_ast, n: UInt32, a: Pointer[mut=True, Z3_ast, _]) raises -> Int32:
         trace("Z3_algebraic_eval")
-        var result = self._Z3_algebraic_eval(c.ptr, p.ptr, n, a)
+        var result = self._fn[Int32](6)(c.ptr, p.ptr, n, a)
         self._check(c)
         return result
 
     def Z3_algebraic_ge(self, c: Z3_context, a: Z3_ast, b: Z3_ast) raises -> Bool:
         trace("Z3_algebraic_ge")
-        var result = self._Z3_algebraic_ge(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[UInt8](7)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return result != 0
 
     def Z3_algebraic_get_i(self, c: Z3_context, a: Z3_ast) raises -> UInt32:
         trace("Z3_algebraic_get_i")
-        var result = self._Z3_algebraic_get_i(c.ptr, a.ptr)
+        var result = self._fn[UInt32](8)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_algebraic_get_poly(self, c: Z3_context, a: Z3_ast) raises -> Z3_ast_vector:
         trace("Z3_algebraic_get_poly")
-        var result = self._Z3_algebraic_get_poly(c.ptr, a.ptr)
+        var result = self._fn[Ptr](9)(c.ptr, a.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_algebraic_gt(self, c: Z3_context, a: Z3_ast, b: Z3_ast) raises -> Bool:
         trace("Z3_algebraic_gt")
-        var result = self._Z3_algebraic_gt(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[UInt8](10)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return result != 0
 
     def Z3_algebraic_is_neg(self, c: Z3_context, a: Z3_ast) raises -> Bool:
         trace("Z3_algebraic_is_neg")
-        var result = self._Z3_algebraic_is_neg(c.ptr, a.ptr)
+        var result = self._fn[UInt8](11)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_algebraic_is_pos(self, c: Z3_context, a: Z3_ast) raises -> Bool:
         trace("Z3_algebraic_is_pos")
-        var result = self._Z3_algebraic_is_pos(c.ptr, a.ptr)
+        var result = self._fn[UInt8](12)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_algebraic_is_value(self, c: Z3_context, a: Z3_ast) raises -> Bool:
         trace("Z3_algebraic_is_value")
-        var result = self._Z3_algebraic_is_value(c.ptr, a.ptr)
+        var result = self._fn[UInt8](13)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_algebraic_is_zero(self, c: Z3_context, a: Z3_ast) raises -> Bool:
         trace("Z3_algebraic_is_zero")
-        var result = self._Z3_algebraic_is_zero(c.ptr, a.ptr)
+        var result = self._fn[UInt8](14)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_algebraic_le(self, c: Z3_context, a: Z3_ast, b: Z3_ast) raises -> Bool:
         trace("Z3_algebraic_le")
-        var result = self._Z3_algebraic_le(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[UInt8](15)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return result != 0
 
     def Z3_algebraic_lt(self, c: Z3_context, a: Z3_ast, b: Z3_ast) raises -> Bool:
         trace("Z3_algebraic_lt")
-        var result = self._Z3_algebraic_lt(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[UInt8](16)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return result != 0
 
     def Z3_algebraic_mul(self, c: Z3_context, a: Z3_ast, b: Z3_ast) raises -> Z3_ast:
         trace("Z3_algebraic_mul")
-        var result = self._Z3_algebraic_mul(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[Ptr](17)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_algebraic_neq(self, c: Z3_context, a: Z3_ast, b: Z3_ast) raises -> Bool:
         trace("Z3_algebraic_neq")
-        var result = self._Z3_algebraic_neq(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[UInt8](18)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return result != 0
 
     def Z3_algebraic_power(self, c: Z3_context, a: Z3_ast, k: UInt32) raises -> Z3_ast:
         trace("Z3_algebraic_power")
-        var result = self._Z3_algebraic_power(c.ptr, a.ptr, k)
+        var result = self._fn[Ptr](19)(c.ptr, a.ptr, k)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_algebraic_root(self, c: Z3_context, a: Z3_ast, k: UInt32) raises -> Z3_ast:
         trace("Z3_algebraic_root")
-        var result = self._Z3_algebraic_root(c.ptr, a.ptr, k)
+        var result = self._fn[Ptr](20)(c.ptr, a.ptr, k)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_algebraic_roots(self, c: Z3_context, p: Z3_ast, n: UInt32, a: Pointer[mut=True, Z3_ast, _]) raises -> Z3_ast_vector:
         trace("Z3_algebraic_roots")
-        var result = self._Z3_algebraic_roots(c.ptr, p.ptr, n, a)
+        var result = self._fn[Ptr](21)(c.ptr, p.ptr, n, a)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_algebraic_sign(self, c: Z3_context, a: Z3_ast) raises -> Int32:
         trace("Z3_algebraic_sign")
-        var result = self._Z3_algebraic_sign(c.ptr, a.ptr)
+        var result = self._fn[Int32](22)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_algebraic_sub(self, c: Z3_context, a: Z3_ast, b: Z3_ast) raises -> Z3_ast:
         trace("Z3_algebraic_sub")
-        var result = self._Z3_algebraic_sub(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[Ptr](23)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_app_to_ast(self, c: Z3_context, a: Z3_app) raises -> Z3_ast:
         trace("Z3_app_to_ast")
-        var result = self._Z3_app_to_ast(c.ptr, a.ptr)
+        var result = self._fn[Ptr](24)(c.ptr, a.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_append_log(self, string: Pointer[Int8, _]):
         trace("Z3_append_log")
-        self._Z3_append_log(string)
+        self._fn[NoneType](25)(string)
 
     def Z3_apply_result_dec_ref(self, c: Z3_context, r: Z3_apply_result):
         trace("Z3_apply_result_dec_ref")
-        self._Z3_apply_result_dec_ref(c.ptr, r.ptr)
+        self._fn[NoneType](26)(c.ptr, r.ptr)
 
     def Z3_apply_result_get_num_subgoals(self, c: Z3_context, r: Z3_apply_result) raises -> UInt32:
         trace("Z3_apply_result_get_num_subgoals")
-        var result = self._Z3_apply_result_get_num_subgoals(c.ptr, r.ptr)
+        var result = self._fn[UInt32](27)(c.ptr, r.ptr)
         self._check(c)
         return result
 
     def Z3_apply_result_get_subgoal(self, c: Z3_context, r: Z3_apply_result, i: UInt32) raises -> Z3_goal:
         trace("Z3_apply_result_get_subgoal")
-        var result = self._Z3_apply_result_get_subgoal(c.ptr, r.ptr, i)
+        var result = self._fn[Ptr](28)(c.ptr, r.ptr, i)
         self._check(c)
         return Z3_goal(result)
 
     def Z3_apply_result_inc_ref(self, c: Z3_context, r: Z3_apply_result) raises:
         trace("Z3_apply_result_inc_ref")
-        self._Z3_apply_result_inc_ref(c.ptr, r.ptr)
+        self._fn[NoneType](29)(c.ptr, r.ptr)
         self._check(c)
 
     def Z3_apply_result_to_string(self, c: Z3_context, r: Z3_apply_result) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_apply_result_to_string")
-        var result = self._Z3_apply_result_to_string(c.ptr, r.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](30)(c.ptr, r.ptr)
         self._check(c)
         return result
 
     def Z3_ast_map_contains(self, c: Z3_context, m: Z3_ast_map, k: Z3_ast) raises -> Bool:
         trace("Z3_ast_map_contains")
-        var result = self._Z3_ast_map_contains(c.ptr, m.ptr, k.ptr)
+        var result = self._fn[UInt8](31)(c.ptr, m.ptr, k.ptr)
         self._check(c)
         return result != 0
 
     def Z3_ast_map_dec_ref(self, c: Z3_context, m: Z3_ast_map):
         trace("Z3_ast_map_dec_ref")
-        self._Z3_ast_map_dec_ref(c.ptr, m.ptr)
+        self._fn[NoneType](32)(c.ptr, m.ptr)
 
     def Z3_ast_map_erase(self, c: Z3_context, m: Z3_ast_map, k: Z3_ast) raises:
         trace("Z3_ast_map_erase")
-        self._Z3_ast_map_erase(c.ptr, m.ptr, k.ptr)
+        self._fn[NoneType](33)(c.ptr, m.ptr, k.ptr)
         self._check(c)
 
     def Z3_ast_map_find(self, c: Z3_context, m: Z3_ast_map, k: Z3_ast) raises -> Z3_ast:
         trace("Z3_ast_map_find")
-        var result = self._Z3_ast_map_find(c.ptr, m.ptr, k.ptr)
+        var result = self._fn[Ptr](34)(c.ptr, m.ptr, k.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_ast_map_inc_ref(self, c: Z3_context, m: Z3_ast_map) raises:
         trace("Z3_ast_map_inc_ref")
-        self._Z3_ast_map_inc_ref(c.ptr, m.ptr)
+        self._fn[NoneType](35)(c.ptr, m.ptr)
         self._check(c)
 
     def Z3_ast_map_insert(self, c: Z3_context, m: Z3_ast_map, k: Z3_ast, v: Z3_ast) raises:
         trace("Z3_ast_map_insert")
-        self._Z3_ast_map_insert(c.ptr, m.ptr, k.ptr, v.ptr)
+        self._fn[NoneType](36)(c.ptr, m.ptr, k.ptr, v.ptr)
         self._check(c)
 
     def Z3_ast_map_keys(self, c: Z3_context, m: Z3_ast_map) raises -> Z3_ast_vector:
         trace("Z3_ast_map_keys")
-        var result = self._Z3_ast_map_keys(c.ptr, m.ptr)
+        var result = self._fn[Ptr](37)(c.ptr, m.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_ast_map_reset(self, c: Z3_context, m: Z3_ast_map) raises:
         trace("Z3_ast_map_reset")
-        self._Z3_ast_map_reset(c.ptr, m.ptr)
+        self._fn[NoneType](38)(c.ptr, m.ptr)
         self._check(c)
 
     def Z3_ast_map_size(self, c: Z3_context, m: Z3_ast_map) raises -> UInt32:
         trace("Z3_ast_map_size")
-        var result = self._Z3_ast_map_size(c.ptr, m.ptr)
+        var result = self._fn[UInt32](39)(c.ptr, m.ptr)
         self._check(c)
         return result
 
     def Z3_ast_map_to_string(self, c: Z3_context, m: Z3_ast_map) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_ast_map_to_string")
-        var result = self._Z3_ast_map_to_string(c.ptr, m.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](40)(c.ptr, m.ptr)
         self._check(c)
         return result
 
     def Z3_ast_to_string(self, c: Z3_context, a: Z3_ast) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_ast_to_string")
-        var result = self._Z3_ast_to_string(c.ptr, a.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](41)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_ast_vector_dec_ref(self, c: Z3_context, v: Z3_ast_vector):
         trace("Z3_ast_vector_dec_ref")
-        self._Z3_ast_vector_dec_ref(c.ptr, v.ptr)
+        self._fn[NoneType](42)(c.ptr, v.ptr)
 
     def Z3_ast_vector_get(self, c: Z3_context, v: Z3_ast_vector, i: UInt32) raises -> Z3_ast:
         trace("Z3_ast_vector_get")
-        var result = self._Z3_ast_vector_get(c.ptr, v.ptr, i)
+        var result = self._fn[Ptr](43)(c.ptr, v.ptr, i)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_ast_vector_inc_ref(self, c: Z3_context, v: Z3_ast_vector) raises:
         trace("Z3_ast_vector_inc_ref")
-        self._Z3_ast_vector_inc_ref(c.ptr, v.ptr)
+        self._fn[NoneType](44)(c.ptr, v.ptr)
         self._check(c)
 
     def Z3_ast_vector_push(self, c: Z3_context, v: Z3_ast_vector, a: Z3_ast) raises:
         trace("Z3_ast_vector_push")
-        self._Z3_ast_vector_push(c.ptr, v.ptr, a.ptr)
+        self._fn[NoneType](45)(c.ptr, v.ptr, a.ptr)
         self._check(c)
 
     def Z3_ast_vector_resize(self, c: Z3_context, v: Z3_ast_vector, n: UInt32) raises:
         trace("Z3_ast_vector_resize")
-        self._Z3_ast_vector_resize(c.ptr, v.ptr, n)
+        self._fn[NoneType](46)(c.ptr, v.ptr, n)
         self._check(c)
 
     def Z3_ast_vector_set(self, c: Z3_context, v: Z3_ast_vector, i: UInt32, a: Z3_ast) raises:
         trace("Z3_ast_vector_set")
-        self._Z3_ast_vector_set(c.ptr, v.ptr, i, a.ptr)
+        self._fn[NoneType](47)(c.ptr, v.ptr, i, a.ptr)
         self._check(c)
 
     def Z3_ast_vector_size(self, c: Z3_context, v: Z3_ast_vector) raises -> UInt32:
         trace("Z3_ast_vector_size")
-        var result = self._Z3_ast_vector_size(c.ptr, v.ptr)
+        var result = self._fn[UInt32](48)(c.ptr, v.ptr)
         self._check(c)
         return result
 
     def Z3_ast_vector_to_string(self, c: Z3_context, v: Z3_ast_vector) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_ast_vector_to_string")
-        var result = self._Z3_ast_vector_to_string(c.ptr, v.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](49)(c.ptr, v.ptr)
         self._check(c)
         return result
 
     def Z3_ast_vector_translate(self, s: Z3_context, v: Z3_ast_vector, t: Z3_context) raises -> Z3_ast_vector:
         trace("Z3_ast_vector_translate")
-        var result = self._Z3_ast_vector_translate(s.ptr, v.ptr, t.ptr)
+        var result = self._fn[Ptr](50)(s.ptr, v.ptr, t.ptr)
         self._check(s)
         return Z3_ast_vector(result)
 
     def Z3_benchmark_to_smtlib_string(self, c: Z3_context, name: Pointer[Int8, _], logic: Pointer[Int8, _], status: Pointer[Int8, _], attributes: Pointer[Int8, _], num_assumptions: UInt32, assumptions: Pointer[Z3_ast, _], formula: Z3_ast) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_benchmark_to_smtlib_string")
-        var result = self._Z3_benchmark_to_smtlib_string(c.ptr, name, logic, status, attributes, num_assumptions, assumptions, formula.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](51)(c.ptr, name, logic, status, attributes, num_assumptions, assumptions, formula.ptr)
         self._check(c)
         return result
 
     def Z3_close_log(self):
         trace("Z3_close_log")
-        self._Z3_close_log()
+        self._fn[NoneType](52)()
 
     def Z3_constructor_num_fields(self, c: Z3_context, constr: Z3_constructor) raises -> UInt32:
         trace("Z3_constructor_num_fields")
-        var result = self._Z3_constructor_num_fields(c.ptr, constr.ptr)
+        var result = self._fn[UInt32](53)(c.ptr, constr.ptr)
         self._check(c)
         return result
 
     def Z3_datatype_update_field(self, c: Z3_context, field_access: Z3_func_decl, t: Z3_ast, value: Z3_ast) raises -> Z3_ast:
         trace("Z3_datatype_update_field")
-        var result = self._Z3_datatype_update_field(c.ptr, field_access.ptr, t.ptr, value.ptr)
+        var result = self._fn[Ptr](54)(c.ptr, field_access.ptr, t.ptr, value.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_dec_ref(self, c: Z3_context, a: Z3_ast):
         trace("Z3_dec_ref")
-        self._Z3_dec_ref(c.ptr, a.ptr)
+        self._fn[NoneType](55)(c.ptr, a.ptr)
 
     def Z3_del_config(self, c: Z3_config):
         trace("Z3_del_config")
-        self._Z3_del_config(c.ptr)
+        self._fn[NoneType](56)(c.ptr)
 
     def Z3_del_constructor(self, c: Z3_context, constr: Z3_constructor):
         trace("Z3_del_constructor")
-        self._Z3_del_constructor(c.ptr, constr.ptr)
+        self._fn[NoneType](57)(c.ptr, constr.ptr)
 
     def Z3_del_constructor_list(self, c: Z3_context, clist: Z3_constructor_list):
         trace("Z3_del_constructor_list")
-        self._Z3_del_constructor_list(c.ptr, clist.ptr)
+        self._fn[NoneType](58)(c.ptr, clist.ptr)
 
     def Z3_del_context(self, c: Z3_context):
         trace("Z3_del_context")
-        self._Z3_del_context(c.ptr)
+        self._fn[NoneType](59)(c.ptr)
 
     def Z3_disable_trace(self, tag: Pointer[Int8, _]):
         trace("Z3_disable_trace")
-        self._Z3_disable_trace(tag)
+        self._fn[NoneType](60)(tag)
 
     def Z3_enable_concurrent_dec_ref(self, c: Z3_context) raises:
         trace("Z3_enable_concurrent_dec_ref")
-        self._Z3_enable_concurrent_dec_ref(c.ptr)
+        self._fn[NoneType](61)(c.ptr)
         self._check(c)
 
     def Z3_enable_trace(self, tag: Pointer[Int8, _]):
         trace("Z3_enable_trace")
-        self._Z3_enable_trace(tag)
+        self._fn[NoneType](62)(tag)
 
     def Z3_eval_smtlib2_string(self, c: Z3_context, str: Pointer[Int8, _]) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_eval_smtlib2_string")
-        var result = self._Z3_eval_smtlib2_string(c.ptr, str)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](63)(c.ptr, str)
         self._check(c)
         return result
 
     def Z3_finalize_memory(self):
         trace("Z3_finalize_memory")
-        self._Z3_finalize_memory()
+        self._fn[NoneType](64)()
 
     def Z3_fixedpoint_add_callback(self, ctx: Z3_context, f: Z3_fixedpoint, state: Pointer[mut=True, NoneType, _], new_lemma_eh: Ptr, predecessor_eh: Ptr, unfold_eh: Ptr) raises:
         trace("Z3_fixedpoint_add_callback")
-        self._Z3_fixedpoint_add_callback(ctx.ptr, f.ptr, state, new_lemma_eh, predecessor_eh, unfold_eh)
+        self._fn[NoneType](65)(ctx.ptr, f.ptr, state, new_lemma_eh, predecessor_eh, unfold_eh)
         self._check(ctx)
 
     def Z3_fixedpoint_add_constraint(self, c: Z3_context, d: Z3_fixedpoint, e: Z3_ast, lvl: UInt32) raises:
         trace("Z3_fixedpoint_add_constraint")
-        self._Z3_fixedpoint_add_constraint(c.ptr, d.ptr, e.ptr, lvl)
+        self._fn[NoneType](66)(c.ptr, d.ptr, e.ptr, lvl)
         self._check(c)
 
     def Z3_fixedpoint_add_cover(self, c: Z3_context, d: Z3_fixedpoint, level: Int32, pred: Z3_func_decl, property: Z3_ast) raises:
         trace("Z3_fixedpoint_add_cover")
-        self._Z3_fixedpoint_add_cover(c.ptr, d.ptr, level, pred.ptr, property.ptr)
+        self._fn[NoneType](67)(c.ptr, d.ptr, level, pred.ptr, property.ptr)
         self._check(c)
 
     def Z3_fixedpoint_add_fact(self, c: Z3_context, d: Z3_fixedpoint, r: Z3_func_decl, num_args: UInt32, args: Pointer[mut=True, UInt32, _]) raises:
         trace("Z3_fixedpoint_add_fact")
-        self._Z3_fixedpoint_add_fact(c.ptr, d.ptr, r.ptr, num_args, args)
+        self._fn[NoneType](68)(c.ptr, d.ptr, r.ptr, num_args, args)
         self._check(c)
 
     def Z3_fixedpoint_add_invariant(self, c: Z3_context, d: Z3_fixedpoint, pred: Z3_func_decl, property: Z3_ast) raises:
         trace("Z3_fixedpoint_add_invariant")
-        self._Z3_fixedpoint_add_invariant(c.ptr, d.ptr, pred.ptr, property.ptr)
+        self._fn[NoneType](69)(c.ptr, d.ptr, pred.ptr, property.ptr)
         self._check(c)
 
     def Z3_fixedpoint_add_rule(self, c: Z3_context, d: Z3_fixedpoint, rule: Z3_ast, name: Z3_symbol) raises:
         trace("Z3_fixedpoint_add_rule")
-        self._Z3_fixedpoint_add_rule(c.ptr, d.ptr, rule.ptr, name.ptr)
+        self._fn[NoneType](70)(c.ptr, d.ptr, rule.ptr, name.ptr)
         self._check(c)
 
     def Z3_fixedpoint_assert(self, c: Z3_context, d: Z3_fixedpoint, axiom: Z3_ast) raises:
         trace("Z3_fixedpoint_assert")
-        self._Z3_fixedpoint_assert(c.ptr, d.ptr, axiom.ptr)
+        self._fn[NoneType](71)(c.ptr, d.ptr, axiom.ptr)
         self._check(c)
 
     def Z3_fixedpoint_dec_ref(self, c: Z3_context, d: Z3_fixedpoint):
         trace("Z3_fixedpoint_dec_ref")
-        self._Z3_fixedpoint_dec_ref(c.ptr, d.ptr)
+        self._fn[NoneType](72)(c.ptr, d.ptr)
 
     def Z3_fixedpoint_from_file(self, c: Z3_context, f: Z3_fixedpoint, s: Pointer[Int8, _]) raises -> Z3_ast_vector:
         trace("Z3_fixedpoint_from_file")
-        var result = self._Z3_fixedpoint_from_file(c.ptr, f.ptr, s)
+        var result = self._fn[Ptr](73)(c.ptr, f.ptr, s)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_fixedpoint_from_string(self, c: Z3_context, f: Z3_fixedpoint, s: Pointer[Int8, _]) raises -> Z3_ast_vector:
         trace("Z3_fixedpoint_from_string")
-        var result = self._Z3_fixedpoint_from_string(c.ptr, f.ptr, s)
+        var result = self._fn[Ptr](74)(c.ptr, f.ptr, s)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_fixedpoint_get_answer(self, c: Z3_context, d: Z3_fixedpoint) raises -> Z3_ast:
         trace("Z3_fixedpoint_get_answer")
-        var result = self._Z3_fixedpoint_get_answer(c.ptr, d.ptr)
+        var result = self._fn[Ptr](75)(c.ptr, d.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_fixedpoint_get_assertions(self, c: Z3_context, f: Z3_fixedpoint) raises -> Z3_ast_vector:
         trace("Z3_fixedpoint_get_assertions")
-        var result = self._Z3_fixedpoint_get_assertions(c.ptr, f.ptr)
+        var result = self._fn[Ptr](76)(c.ptr, f.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_fixedpoint_get_cover_delta(self, c: Z3_context, d: Z3_fixedpoint, level: Int32, pred: Z3_func_decl) raises -> Z3_ast:
         trace("Z3_fixedpoint_get_cover_delta")
-        var result = self._Z3_fixedpoint_get_cover_delta(c.ptr, d.ptr, level, pred.ptr)
+        var result = self._fn[Ptr](77)(c.ptr, d.ptr, level, pred.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_fixedpoint_get_ground_sat_answer(self, c: Z3_context, d: Z3_fixedpoint) raises -> Z3_ast:
         trace("Z3_fixedpoint_get_ground_sat_answer")
-        var result = self._Z3_fixedpoint_get_ground_sat_answer(c.ptr, d.ptr)
+        var result = self._fn[Ptr](78)(c.ptr, d.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_fixedpoint_get_help(self, c: Z3_context, f: Z3_fixedpoint) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_fixedpoint_get_help")
-        var result = self._Z3_fixedpoint_get_help(c.ptr, f.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](79)(c.ptr, f.ptr)
         self._check(c)
         return result
 
     def Z3_fixedpoint_get_num_levels(self, c: Z3_context, d: Z3_fixedpoint, pred: Z3_func_decl) raises -> UInt32:
         trace("Z3_fixedpoint_get_num_levels")
-        var result = self._Z3_fixedpoint_get_num_levels(c.ptr, d.ptr, pred.ptr)
+        var result = self._fn[UInt32](80)(c.ptr, d.ptr, pred.ptr)
         self._check(c)
         return result
 
     def Z3_fixedpoint_get_param_descrs(self, c: Z3_context, f: Z3_fixedpoint) raises -> Z3_param_descrs:
         trace("Z3_fixedpoint_get_param_descrs")
-        var result = self._Z3_fixedpoint_get_param_descrs(c.ptr, f.ptr)
+        var result = self._fn[Ptr](81)(c.ptr, f.ptr)
         self._check(c)
         return Z3_param_descrs(result)
 
     def Z3_fixedpoint_get_reachable(self, c: Z3_context, d: Z3_fixedpoint, pred: Z3_func_decl) raises -> Z3_ast:
         trace("Z3_fixedpoint_get_reachable")
-        var result = self._Z3_fixedpoint_get_reachable(c.ptr, d.ptr, pred.ptr)
+        var result = self._fn[Ptr](82)(c.ptr, d.ptr, pred.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_fixedpoint_get_reason_unknown(self, c: Z3_context, d: Z3_fixedpoint) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_fixedpoint_get_reason_unknown")
-        var result = self._Z3_fixedpoint_get_reason_unknown(c.ptr, d.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](83)(c.ptr, d.ptr)
         self._check(c)
         return result
 
     def Z3_fixedpoint_get_rule_names_along_trace(self, c: Z3_context, d: Z3_fixedpoint) raises -> Z3_symbol:
         trace("Z3_fixedpoint_get_rule_names_along_trace")
-        var result = self._Z3_fixedpoint_get_rule_names_along_trace(c.ptr, d.ptr)
+        var result = self._fn[Ptr](84)(c.ptr, d.ptr)
         self._check(c)
         return Z3_symbol(result)
 
     def Z3_fixedpoint_get_rules(self, c: Z3_context, f: Z3_fixedpoint) raises -> Z3_ast_vector:
         trace("Z3_fixedpoint_get_rules")
-        var result = self._Z3_fixedpoint_get_rules(c.ptr, f.ptr)
+        var result = self._fn[Ptr](85)(c.ptr, f.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_fixedpoint_get_rules_along_trace(self, c: Z3_context, d: Z3_fixedpoint) raises -> Z3_ast_vector:
         trace("Z3_fixedpoint_get_rules_along_trace")
-        var result = self._Z3_fixedpoint_get_rules_along_trace(c.ptr, d.ptr)
+        var result = self._fn[Ptr](86)(c.ptr, d.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_fixedpoint_get_statistics(self, c: Z3_context, d: Z3_fixedpoint) raises -> Z3_stats:
         trace("Z3_fixedpoint_get_statistics")
-        var result = self._Z3_fixedpoint_get_statistics(c.ptr, d.ptr)
+        var result = self._fn[Ptr](87)(c.ptr, d.ptr)
         self._check(c)
         return Z3_stats(result)
 
     def Z3_fixedpoint_inc_ref(self, c: Z3_context, d: Z3_fixedpoint) raises:
         trace("Z3_fixedpoint_inc_ref")
-        self._Z3_fixedpoint_inc_ref(c.ptr, d.ptr)
+        self._fn[NoneType](88)(c.ptr, d.ptr)
         self._check(c)
 
     def Z3_fixedpoint_init(self, c: Z3_context, d: Z3_fixedpoint, state: Pointer[mut=True, NoneType, _]) raises:
         trace("Z3_fixedpoint_init")
-        self._Z3_fixedpoint_init(c.ptr, d.ptr, state)
+        self._fn[NoneType](89)(c.ptr, d.ptr, state)
         self._check(c)
 
     def Z3_fixedpoint_query(self, c: Z3_context, d: Z3_fixedpoint, query: Z3_ast) raises -> Lbool:
         trace("Z3_fixedpoint_query")
-        var result = self._Z3_fixedpoint_query(c.ptr, d.ptr, query.ptr)
+        var result = self._fn[Int32](90)(c.ptr, d.ptr, query.ptr)
         self._check(c)
         return Lbool(result)
 
     def Z3_fixedpoint_query_from_lvl(self, c: Z3_context, d: Z3_fixedpoint, query: Z3_ast, lvl: UInt32) raises -> Lbool:
         trace("Z3_fixedpoint_query_from_lvl")
-        var result = self._Z3_fixedpoint_query_from_lvl(c.ptr, d.ptr, query.ptr, lvl)
+        var result = self._fn[Int32](91)(c.ptr, d.ptr, query.ptr, lvl)
         self._check(c)
         return Lbool(result)
 
     def Z3_fixedpoint_query_relations(self, c: Z3_context, d: Z3_fixedpoint, num_relations: UInt32, relations: Pointer[Z3_func_decl, _]) raises -> Lbool:
         trace("Z3_fixedpoint_query_relations")
-        var result = self._Z3_fixedpoint_query_relations(c.ptr, d.ptr, num_relations, relations)
+        var result = self._fn[Int32](92)(c.ptr, d.ptr, num_relations, relations)
         self._check(c)
         return Lbool(result)
 
     def Z3_fixedpoint_register_relation(self, c: Z3_context, d: Z3_fixedpoint, f: Z3_func_decl) raises:
         trace("Z3_fixedpoint_register_relation")
-        self._Z3_fixedpoint_register_relation(c.ptr, d.ptr, f.ptr)
+        self._fn[NoneType](93)(c.ptr, d.ptr, f.ptr)
         self._check(c)
 
     def Z3_fixedpoint_set_params(self, c: Z3_context, f: Z3_fixedpoint, p: Z3_params) raises:
         trace("Z3_fixedpoint_set_params")
-        self._Z3_fixedpoint_set_params(c.ptr, f.ptr, p.ptr)
+        self._fn[NoneType](94)(c.ptr, f.ptr, p.ptr)
         self._check(c)
 
     def Z3_fixedpoint_set_predicate_representation(self, c: Z3_context, d: Z3_fixedpoint, f: Z3_func_decl, num_relations: UInt32, relation_kinds: Pointer[Z3_symbol, _]) raises:
         trace("Z3_fixedpoint_set_predicate_representation")
-        self._Z3_fixedpoint_set_predicate_representation(c.ptr, d.ptr, f.ptr, num_relations, relation_kinds)
+        self._fn[NoneType](95)(c.ptr, d.ptr, f.ptr, num_relations, relation_kinds)
         self._check(c)
 
     def Z3_fixedpoint_set_reduce_app_callback(self, c: Z3_context, d: Z3_fixedpoint, cb: Ptr) raises:
         trace("Z3_fixedpoint_set_reduce_app_callback")
-        self._Z3_fixedpoint_set_reduce_app_callback(c.ptr, d.ptr, cb)
+        self._fn[NoneType](96)(c.ptr, d.ptr, cb)
         self._check(c)
 
     def Z3_fixedpoint_set_reduce_assign_callback(self, c: Z3_context, d: Z3_fixedpoint, cb: Ptr) raises:
         trace("Z3_fixedpoint_set_reduce_assign_callback")
-        self._Z3_fixedpoint_set_reduce_assign_callback(c.ptr, d.ptr, cb)
+        self._fn[NoneType](97)(c.ptr, d.ptr, cb)
         self._check(c)
 
     def Z3_fixedpoint_to_string(self, c: Z3_context, f: Z3_fixedpoint, num_queries: UInt32, queries: Pointer[mut=True, Z3_ast, _]) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_fixedpoint_to_string")
-        var result = self._Z3_fixedpoint_to_string(c.ptr, f.ptr, num_queries, queries)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](98)(c.ptr, f.ptr, num_queries, queries)
         self._check(c)
         return result
 
     def Z3_fixedpoint_update_rule(self, c: Z3_context, d: Z3_fixedpoint, a: Z3_ast, name: Z3_symbol) raises:
         trace("Z3_fixedpoint_update_rule")
-        self._Z3_fixedpoint_update_rule(c.ptr, d.ptr, a.ptr, name.ptr)
+        self._fn[NoneType](99)(c.ptr, d.ptr, a.ptr, name.ptr)
         self._check(c)
 
     def Z3_fpa_get_ebits(self, c: Z3_context, s: Z3_sort) raises -> UInt32:
         trace("Z3_fpa_get_ebits")
-        var result = self._Z3_fpa_get_ebits(c.ptr, s.ptr)
+        var result = self._fn[UInt32](100)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_fpa_get_numeral_exponent_bv(self, c: Z3_context, t: Z3_ast, biased: Bool) raises -> Z3_ast:
         trace("Z3_fpa_get_numeral_exponent_bv")
-        var result = self._Z3_fpa_get_numeral_exponent_bv(c.ptr, t.ptr, UInt8(1) if biased else UInt8(0))
+        var result = self._fn[Ptr](101)(c.ptr, t.ptr, UInt8(1) if biased else UInt8(0))
         self._check(c)
         return Z3_ast(result)
 
     def Z3_fpa_get_numeral_exponent_int64(self, c: Z3_context, t: Z3_ast, n: Pointer[mut=True, Int64, _], biased: Bool) raises -> Bool:
         trace("Z3_fpa_get_numeral_exponent_int64")
-        var result = self._Z3_fpa_get_numeral_exponent_int64(c.ptr, t.ptr, n, UInt8(1) if biased else UInt8(0))
+        var result = self._fn[UInt8](102)(c.ptr, t.ptr, n, UInt8(1) if biased else UInt8(0))
         self._check(c)
         return result != 0
 
     def Z3_fpa_get_numeral_exponent_string(self, c: Z3_context, t: Z3_ast, biased: Bool) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_fpa_get_numeral_exponent_string")
-        var result = self._Z3_fpa_get_numeral_exponent_string(c.ptr, t.ptr, UInt8(1) if biased else UInt8(0))
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](103)(c.ptr, t.ptr, UInt8(1) if biased else UInt8(0))
         self._check(c)
         return result
 
     def Z3_fpa_get_numeral_sign(self, c: Z3_context, t: Z3_ast, sgn: Pointer[mut=True, UInt8, _]) raises -> Bool:
         trace("Z3_fpa_get_numeral_sign")
-        var result = self._Z3_fpa_get_numeral_sign(c.ptr, t.ptr, sgn)
+        var result = self._fn[UInt8](104)(c.ptr, t.ptr, sgn)
         self._check(c)
         return result != 0
 
     def Z3_fpa_get_numeral_sign_bv(self, c: Z3_context, t: Z3_ast) raises -> Z3_ast:
         trace("Z3_fpa_get_numeral_sign_bv")
-        var result = self._Z3_fpa_get_numeral_sign_bv(c.ptr, t.ptr)
+        var result = self._fn[Ptr](105)(c.ptr, t.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_fpa_get_numeral_significand_bv(self, c: Z3_context, t: Z3_ast) raises -> Z3_ast:
         trace("Z3_fpa_get_numeral_significand_bv")
-        var result = self._Z3_fpa_get_numeral_significand_bv(c.ptr, t.ptr)
+        var result = self._fn[Ptr](106)(c.ptr, t.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_fpa_get_numeral_significand_string(self, c: Z3_context, t: Z3_ast) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_fpa_get_numeral_significand_string")
-        var result = self._Z3_fpa_get_numeral_significand_string(c.ptr, t.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](107)(c.ptr, t.ptr)
         self._check(c)
         return result
 
     def Z3_fpa_get_numeral_significand_uint64(self, c: Z3_context, t: Z3_ast, n: Pointer[mut=True, UInt64, _]) raises -> Bool:
         trace("Z3_fpa_get_numeral_significand_uint64")
-        var result = self._Z3_fpa_get_numeral_significand_uint64(c.ptr, t.ptr, n)
+        var result = self._fn[UInt8](108)(c.ptr, t.ptr, n)
         self._check(c)
         return result != 0
 
     def Z3_fpa_get_sbits(self, c: Z3_context, s: Z3_sort) raises -> UInt32:
         trace("Z3_fpa_get_sbits")
-        var result = self._Z3_fpa_get_sbits(c.ptr, s.ptr)
+        var result = self._fn[UInt32](109)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_fpa_is_numeral(self, c: Z3_context, t: Z3_ast) raises -> Bool:
         trace("Z3_fpa_is_numeral")
-        var result = self._Z3_fpa_is_numeral(c.ptr, t.ptr)
+        var result = self._fn[UInt8](110)(c.ptr, t.ptr)
         self._check(c)
         return result != 0
 
     def Z3_fpa_is_numeral_inf(self, c: Z3_context, t: Z3_ast) raises -> Bool:
         trace("Z3_fpa_is_numeral_inf")
-        var result = self._Z3_fpa_is_numeral_inf(c.ptr, t.ptr)
+        var result = self._fn[UInt8](111)(c.ptr, t.ptr)
         self._check(c)
         return result != 0
 
     def Z3_fpa_is_numeral_nan(self, c: Z3_context, t: Z3_ast) raises -> Bool:
         trace("Z3_fpa_is_numeral_nan")
-        var result = self._Z3_fpa_is_numeral_nan(c.ptr, t.ptr)
+        var result = self._fn[UInt8](112)(c.ptr, t.ptr)
         self._check(c)
         return result != 0
 
     def Z3_fpa_is_numeral_negative(self, c: Z3_context, t: Z3_ast) raises -> Bool:
         trace("Z3_fpa_is_numeral_negative")
-        var result = self._Z3_fpa_is_numeral_negative(c.ptr, t.ptr)
+        var result = self._fn[UInt8](113)(c.ptr, t.ptr)
         self._check(c)
         return result != 0
 
     def Z3_fpa_is_numeral_normal(self, c: Z3_context, t: Z3_ast) raises -> Bool:
         trace("Z3_fpa_is_numeral_normal")
-        var result = self._Z3_fpa_is_numeral_normal(c.ptr, t.ptr)
+        var result = self._fn[UInt8](114)(c.ptr, t.ptr)
         self._check(c)
         return result != 0
 
     def Z3_fpa_is_numeral_positive(self, c: Z3_context, t: Z3_ast) raises -> Bool:
         trace("Z3_fpa_is_numeral_positive")
-        var result = self._Z3_fpa_is_numeral_positive(c.ptr, t.ptr)
+        var result = self._fn[UInt8](115)(c.ptr, t.ptr)
         self._check(c)
         return result != 0
 
     def Z3_fpa_is_numeral_subnormal(self, c: Z3_context, t: Z3_ast) raises -> Bool:
         trace("Z3_fpa_is_numeral_subnormal")
-        var result = self._Z3_fpa_is_numeral_subnormal(c.ptr, t.ptr)
+        var result = self._fn[UInt8](116)(c.ptr, t.ptr)
         self._check(c)
         return result != 0
 
     def Z3_fpa_is_numeral_zero(self, c: Z3_context, t: Z3_ast) raises -> Bool:
         trace("Z3_fpa_is_numeral_zero")
-        var result = self._Z3_fpa_is_numeral_zero(c.ptr, t.ptr)
+        var result = self._fn[UInt8](117)(c.ptr, t.ptr)
         self._check(c)
         return result != 0
 
     def Z3_func_decl_to_ast(self, c: Z3_context, f: Z3_func_decl) raises -> Z3_ast:
         trace("Z3_func_decl_to_ast")
-        var result = self._Z3_func_decl_to_ast(c.ptr, f.ptr)
+        var result = self._fn[Ptr](118)(c.ptr, f.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_func_decl_to_string(self, c: Z3_context, d: Z3_func_decl) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_func_decl_to_string")
-        var result = self._Z3_func_decl_to_string(c.ptr, d.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](119)(c.ptr, d.ptr)
         self._check(c)
         return result
 
     def Z3_func_entry_dec_ref(self, c: Z3_context, e: Z3_func_entry):
         trace("Z3_func_entry_dec_ref")
-        self._Z3_func_entry_dec_ref(c.ptr, e.ptr)
+        self._fn[NoneType](120)(c.ptr, e.ptr)
 
     def Z3_func_entry_get_arg(self, c: Z3_context, e: Z3_func_entry, i: UInt32) raises -> Z3_ast:
         trace("Z3_func_entry_get_arg")
-        var result = self._Z3_func_entry_get_arg(c.ptr, e.ptr, i)
+        var result = self._fn[Ptr](121)(c.ptr, e.ptr, i)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_func_entry_get_num_args(self, c: Z3_context, e: Z3_func_entry) raises -> UInt32:
         trace("Z3_func_entry_get_num_args")
-        var result = self._Z3_func_entry_get_num_args(c.ptr, e.ptr)
+        var result = self._fn[UInt32](122)(c.ptr, e.ptr)
         self._check(c)
         return result
 
     def Z3_func_entry_get_value(self, c: Z3_context, e: Z3_func_entry) raises -> Z3_ast:
         trace("Z3_func_entry_get_value")
-        var result = self._Z3_func_entry_get_value(c.ptr, e.ptr)
+        var result = self._fn[Ptr](123)(c.ptr, e.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_func_entry_inc_ref(self, c: Z3_context, e: Z3_func_entry) raises:
         trace("Z3_func_entry_inc_ref")
-        self._Z3_func_entry_inc_ref(c.ptr, e.ptr)
+        self._fn[NoneType](124)(c.ptr, e.ptr)
         self._check(c)
 
     def Z3_func_interp_add_entry(self, c: Z3_context, fi: Z3_func_interp, args: Z3_ast_vector, value: Z3_ast) raises:
         trace("Z3_func_interp_add_entry")
-        self._Z3_func_interp_add_entry(c.ptr, fi.ptr, args.ptr, value.ptr)
+        self._fn[NoneType](125)(c.ptr, fi.ptr, args.ptr, value.ptr)
         self._check(c)
 
     def Z3_func_interp_dec_ref(self, c: Z3_context, f: Z3_func_interp):
         trace("Z3_func_interp_dec_ref")
-        self._Z3_func_interp_dec_ref(c.ptr, f.ptr)
+        self._fn[NoneType](126)(c.ptr, f.ptr)
 
     def Z3_func_interp_get_arity(self, c: Z3_context, f: Z3_func_interp) raises -> UInt32:
         trace("Z3_func_interp_get_arity")
-        var result = self._Z3_func_interp_get_arity(c.ptr, f.ptr)
+        var result = self._fn[UInt32](127)(c.ptr, f.ptr)
         self._check(c)
         return result
 
     def Z3_func_interp_get_else(self, c: Z3_context, f: Z3_func_interp) raises -> Z3_ast:
         trace("Z3_func_interp_get_else")
-        var result = self._Z3_func_interp_get_else(c.ptr, f.ptr)
+        var result = self._fn[Ptr](128)(c.ptr, f.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_func_interp_get_entry(self, c: Z3_context, f: Z3_func_interp, i: UInt32) raises -> Z3_func_entry:
         trace("Z3_func_interp_get_entry")
-        var result = self._Z3_func_interp_get_entry(c.ptr, f.ptr, i)
+        var result = self._fn[Ptr](129)(c.ptr, f.ptr, i)
         self._check(c)
         return Z3_func_entry(result)
 
     def Z3_func_interp_get_num_entries(self, c: Z3_context, f: Z3_func_interp) raises -> UInt32:
         trace("Z3_func_interp_get_num_entries")
-        var result = self._Z3_func_interp_get_num_entries(c.ptr, f.ptr)
+        var result = self._fn[UInt32](130)(c.ptr, f.ptr)
         self._check(c)
         return result
 
     def Z3_func_interp_inc_ref(self, c: Z3_context, f: Z3_func_interp) raises:
         trace("Z3_func_interp_inc_ref")
-        self._Z3_func_interp_inc_ref(c.ptr, f.ptr)
+        self._fn[NoneType](131)(c.ptr, f.ptr)
         self._check(c)
 
     def Z3_func_interp_set_else(self, c: Z3_context, f: Z3_func_interp, else_value: Z3_ast) raises:
         trace("Z3_func_interp_set_else")
-        self._Z3_func_interp_set_else(c.ptr, f.ptr, else_value.ptr)
+        self._fn[NoneType](132)(c.ptr, f.ptr, else_value.ptr)
         self._check(c)
 
     def Z3_get_algebraic_number_lower(self, c: Z3_context, a: Z3_ast, precision: UInt32) raises -> Z3_ast:
         trace("Z3_get_algebraic_number_lower")
-        var result = self._Z3_get_algebraic_number_lower(c.ptr, a.ptr, precision)
+        var result = self._fn[Ptr](133)(c.ptr, a.ptr, precision)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_get_algebraic_number_upper(self, c: Z3_context, a: Z3_ast, precision: UInt32) raises -> Z3_ast:
         trace("Z3_get_algebraic_number_upper")
-        var result = self._Z3_get_algebraic_number_upper(c.ptr, a.ptr, precision)
+        var result = self._fn[Ptr](134)(c.ptr, a.ptr, precision)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_get_app_arg(self, c: Z3_context, a: Z3_app, i: UInt32) raises -> Z3_ast:
         trace("Z3_get_app_arg")
-        var result = self._Z3_get_app_arg(c.ptr, a.ptr, i)
+        var result = self._fn[Ptr](135)(c.ptr, a.ptr, i)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_get_app_decl(self, c: Z3_context, a: Z3_app) raises -> Z3_func_decl:
         trace("Z3_get_app_decl")
-        var result = self._Z3_get_app_decl(c.ptr, a.ptr)
+        var result = self._fn[Ptr](136)(c.ptr, a.ptr)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_get_app_num_args(self, c: Z3_context, a: Z3_app) raises -> UInt32:
         trace("Z3_get_app_num_args")
-        var result = self._Z3_get_app_num_args(c.ptr, a.ptr)
+        var result = self._fn[UInt32](137)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_get_arity(self, c: Z3_context, d: Z3_func_decl) raises -> UInt32:
         trace("Z3_get_arity")
-        var result = self._Z3_get_arity(c.ptr, d.ptr)
+        var result = self._fn[UInt32](138)(c.ptr, d.ptr)
         self._check(c)
         return result
 
     def Z3_get_array_arity(self, c: Z3_context, s: Z3_sort) raises -> UInt32:
         trace("Z3_get_array_arity")
-        var result = self._Z3_get_array_arity(c.ptr, s.ptr)
+        var result = self._fn[UInt32](139)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_get_array_sort_domain(self, c: Z3_context, t: Z3_sort) raises -> Z3_sort:
         trace("Z3_get_array_sort_domain")
-        var result = self._Z3_get_array_sort_domain(c.ptr, t.ptr)
+        var result = self._fn[Ptr](140)(c.ptr, t.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_get_array_sort_domain_n(self, c: Z3_context, t: Z3_sort, idx: UInt32) raises -> Z3_sort:
         trace("Z3_get_array_sort_domain_n")
-        var result = self._Z3_get_array_sort_domain_n(c.ptr, t.ptr, idx)
+        var result = self._fn[Ptr](141)(c.ptr, t.ptr, idx)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_get_array_sort_range(self, c: Z3_context, t: Z3_sort) raises -> Z3_sort:
         trace("Z3_get_array_sort_range")
-        var result = self._Z3_get_array_sort_range(c.ptr, t.ptr)
+        var result = self._fn[Ptr](142)(c.ptr, t.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_get_as_array_func_decl(self, c: Z3_context, a: Z3_ast) raises -> Z3_func_decl:
         trace("Z3_get_as_array_func_decl")
-        var result = self._Z3_get_as_array_func_decl(c.ptr, a.ptr)
+        var result = self._fn[Ptr](143)(c.ptr, a.ptr)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_get_ast_hash(self, c: Z3_context, a: Z3_ast) raises -> UInt32:
         trace("Z3_get_ast_hash")
-        var result = self._Z3_get_ast_hash(c.ptr, a.ptr)
+        var result = self._fn[UInt32](144)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_get_ast_id(self, c: Z3_context, t: Z3_ast) raises -> UInt32:
         trace("Z3_get_ast_id")
-        var result = self._Z3_get_ast_id(c.ptr, t.ptr)
+        var result = self._fn[UInt32](145)(c.ptr, t.ptr)
         self._check(c)
         return result
 
     def Z3_get_ast_kind(self, c: Z3_context, a: Z3_ast) raises -> AstKind:
         trace("Z3_get_ast_kind")
-        var result = self._Z3_get_ast_kind(c.ptr, a.ptr)
+        var result = self._fn[Int32](146)(c.ptr, a.ptr)
         self._check(c)
         return AstKind(result)
 
     def Z3_get_bool_value(self, c: Z3_context, a: Z3_ast) raises -> Lbool:
         trace("Z3_get_bool_value")
-        var result = self._Z3_get_bool_value(c.ptr, a.ptr)
+        var result = self._fn[Int32](147)(c.ptr, a.ptr)
         self._check(c)
         return Lbool(result)
 
     def Z3_get_bv_sort_size(self, c: Z3_context, t: Z3_sort) raises -> UInt32:
         trace("Z3_get_bv_sort_size")
-        var result = self._Z3_get_bv_sort_size(c.ptr, t.ptr)
+        var result = self._fn[UInt32](148)(c.ptr, t.ptr)
         self._check(c)
         return result
 
     def Z3_get_datatype_sort_constructor(self, c: Z3_context, t: Z3_sort, idx: UInt32) raises -> Z3_func_decl:
         trace("Z3_get_datatype_sort_constructor")
-        var result = self._Z3_get_datatype_sort_constructor(c.ptr, t.ptr, idx)
+        var result = self._fn[Ptr](149)(c.ptr, t.ptr, idx)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_get_datatype_sort_constructor_accessor(self, c: Z3_context, t: Z3_sort, idx_c: UInt32, idx_a: UInt32) raises -> Z3_func_decl:
         trace("Z3_get_datatype_sort_constructor_accessor")
-        var result = self._Z3_get_datatype_sort_constructor_accessor(c.ptr, t.ptr, idx_c, idx_a)
+        var result = self._fn[Ptr](150)(c.ptr, t.ptr, idx_c, idx_a)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_get_datatype_sort_num_constructors(self, c: Z3_context, t: Z3_sort) raises -> UInt32:
         trace("Z3_get_datatype_sort_num_constructors")
-        var result = self._Z3_get_datatype_sort_num_constructors(c.ptr, t.ptr)
+        var result = self._fn[UInt32](151)(c.ptr, t.ptr)
         self._check(c)
         return result
 
     def Z3_get_datatype_sort_recognizer(self, c: Z3_context, t: Z3_sort, idx: UInt32) raises -> Z3_func_decl:
         trace("Z3_get_datatype_sort_recognizer")
-        var result = self._Z3_get_datatype_sort_recognizer(c.ptr, t.ptr, idx)
+        var result = self._fn[Ptr](152)(c.ptr, t.ptr, idx)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_get_decl_ast_parameter(self, c: Z3_context, d: Z3_func_decl, idx: UInt32) raises -> Z3_ast:
         trace("Z3_get_decl_ast_parameter")
-        var result = self._Z3_get_decl_ast_parameter(c.ptr, d.ptr, idx)
+        var result = self._fn[Ptr](153)(c.ptr, d.ptr, idx)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_get_decl_double_parameter(self, c: Z3_context, d: Z3_func_decl, idx: UInt32) raises -> Float64:
         trace("Z3_get_decl_double_parameter")
-        var result = self._Z3_get_decl_double_parameter(c.ptr, d.ptr, idx)
+        var result = self._fn[Float64](154)(c.ptr, d.ptr, idx)
         self._check(c)
         return result
 
     def Z3_get_decl_func_decl_parameter(self, c: Z3_context, d: Z3_func_decl, idx: UInt32) raises -> Z3_func_decl:
         trace("Z3_get_decl_func_decl_parameter")
-        var result = self._Z3_get_decl_func_decl_parameter(c.ptr, d.ptr, idx)
+        var result = self._fn[Ptr](155)(c.ptr, d.ptr, idx)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_get_decl_int_parameter(self, c: Z3_context, d: Z3_func_decl, idx: UInt32) raises -> Int32:
         trace("Z3_get_decl_int_parameter")
-        var result = self._Z3_get_decl_int_parameter(c.ptr, d.ptr, idx)
+        var result = self._fn[Int32](156)(c.ptr, d.ptr, idx)
         self._check(c)
         return result
 
     def Z3_get_decl_kind(self, c: Z3_context, d: Z3_func_decl) raises -> DeclKind:
         trace("Z3_get_decl_kind")
-        var result = self._Z3_get_decl_kind(c.ptr, d.ptr)
+        var result = self._fn[Int32](157)(c.ptr, d.ptr)
         self._check(c)
         return DeclKind(result)
 
     def Z3_get_decl_name(self, c: Z3_context, d: Z3_func_decl) raises -> Z3_symbol:
         trace("Z3_get_decl_name")
-        var result = self._Z3_get_decl_name(c.ptr, d.ptr)
+        var result = self._fn[Ptr](158)(c.ptr, d.ptr)
         self._check(c)
         return Z3_symbol(result)
 
     def Z3_get_decl_num_parameters(self, c: Z3_context, d: Z3_func_decl) raises -> UInt32:
         trace("Z3_get_decl_num_parameters")
-        var result = self._Z3_get_decl_num_parameters(c.ptr, d.ptr)
+        var result = self._fn[UInt32](159)(c.ptr, d.ptr)
         self._check(c)
         return result
 
     def Z3_get_decl_parameter_kind(self, c: Z3_context, d: Z3_func_decl, idx: UInt32) raises -> ParameterKind:
         trace("Z3_get_decl_parameter_kind")
-        var result = self._Z3_get_decl_parameter_kind(c.ptr, d.ptr, idx)
+        var result = self._fn[Int32](160)(c.ptr, d.ptr, idx)
         self._check(c)
         return ParameterKind(result)
 
     def Z3_get_decl_rational_parameter(self, c: Z3_context, d: Z3_func_decl, idx: UInt32) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_get_decl_rational_parameter")
-        var result = self._Z3_get_decl_rational_parameter(c.ptr, d.ptr, idx)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](161)(c.ptr, d.ptr, idx)
         self._check(c)
         return result
 
     def Z3_get_decl_sort_parameter(self, c: Z3_context, d: Z3_func_decl, idx: UInt32) raises -> Z3_sort:
         trace("Z3_get_decl_sort_parameter")
-        var result = self._Z3_get_decl_sort_parameter(c.ptr, d.ptr, idx)
+        var result = self._fn[Ptr](162)(c.ptr, d.ptr, idx)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_get_decl_symbol_parameter(self, c: Z3_context, d: Z3_func_decl, idx: UInt32) raises -> Z3_symbol:
         trace("Z3_get_decl_symbol_parameter")
-        var result = self._Z3_get_decl_symbol_parameter(c.ptr, d.ptr, idx)
+        var result = self._fn[Ptr](163)(c.ptr, d.ptr, idx)
         self._check(c)
         return Z3_symbol(result)
 
     def Z3_get_denominator(self, c: Z3_context, a: Z3_ast) raises -> Z3_ast:
         trace("Z3_get_denominator")
-        var result = self._Z3_get_denominator(c.ptr, a.ptr)
+        var result = self._fn[Ptr](164)(c.ptr, a.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_get_depth(self, c: Z3_context, a: Z3_ast) raises -> UInt32:
         trace("Z3_get_depth")
-        var result = self._Z3_get_depth(c.ptr, a.ptr)
+        var result = self._fn[UInt32](165)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_get_domain(self, c: Z3_context, d: Z3_func_decl, i: UInt32) raises -> Z3_sort:
         trace("Z3_get_domain")
-        var result = self._Z3_get_domain(c.ptr, d.ptr, i)
+        var result = self._fn[Ptr](166)(c.ptr, d.ptr, i)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_get_domain_size(self, c: Z3_context, d: Z3_func_decl) raises -> UInt32:
         trace("Z3_get_domain_size")
-        var result = self._Z3_get_domain_size(c.ptr, d.ptr)
+        var result = self._fn[UInt32](167)(c.ptr, d.ptr)
         self._check(c)
         return result
 
     def Z3_get_error_code(self, c: Z3_context) -> ErrorCode:
         trace("Z3_get_error_code")
-        var result = self._Z3_get_error_code(c.ptr)
+        var result = self._fn[Int32](168)(c.ptr)
         return ErrorCode(result)
 
     def Z3_get_error_msg(self, c: Z3_context, err: ErrorCode) -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_get_error_msg")
-        var result = self._Z3_get_error_msg(c.ptr, err.value)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](169)(c.ptr, err.value)
         return result
 
     def Z3_get_estimated_alloc_size(self) -> UInt64:
         trace("Z3_get_estimated_alloc_size")
-        var result = self._Z3_get_estimated_alloc_size()
+        var result = self._fn[UInt64](170)()
         return result
 
     def Z3_get_finite_domain_sort_size(self, c: Z3_context, s: Z3_sort, r: Pointer[mut=True, UInt64, _]) raises -> Bool:
         trace("Z3_get_finite_domain_sort_size")
-        var result = self._Z3_get_finite_domain_sort_size(c.ptr, s.ptr, r)
+        var result = self._fn[UInt8](171)(c.ptr, s.ptr, r)
         self._check(c)
         return result != 0
 
     def Z3_get_finite_field_sort_size(self, c: Z3_context, s: Z3_sort) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_get_finite_field_sort_size")
-        var result = self._Z3_get_finite_field_sort_size(c.ptr, s.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](172)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_get_finite_set_sort_basis(self, c: Z3_context, s: Z3_sort) raises -> Z3_sort:
         trace("Z3_get_finite_set_sort_basis")
-        var result = self._Z3_get_finite_set_sort_basis(c.ptr, s.ptr)
+        var result = self._fn[Ptr](173)(c.ptr, s.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_get_full_version(self) -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_get_full_version")
-        var result = self._Z3_get_full_version()
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](174)()
         return result
 
     def Z3_get_func_decl_id(self, c: Z3_context, f: Z3_func_decl) raises -> UInt32:
         trace("Z3_get_func_decl_id")
-        var result = self._Z3_get_func_decl_id(c.ptr, f.ptr)
+        var result = self._fn[UInt32](175)(c.ptr, f.ptr)
         self._check(c)
         return result
 
     def Z3_get_global_param_descrs(self, c: Z3_context) raises -> Z3_param_descrs:
         trace("Z3_get_global_param_descrs")
-        var result = self._Z3_get_global_param_descrs(c.ptr)
+        var result = self._fn[Ptr](176)(c.ptr)
         self._check(c)
         return Z3_param_descrs(result)
 
     def Z3_get_implied_equalities(self, c: Z3_context, s: Z3_solver, num_terms: UInt32, terms: Pointer[Z3_ast, _], class_ids: Pointer[mut=True, UInt32, _]) raises -> Lbool:
         trace("Z3_get_implied_equalities")
-        var result = self._Z3_get_implied_equalities(c.ptr, s.ptr, num_terms, terms, class_ids)
+        var result = self._fn[Int32](177)(c.ptr, s.ptr, num_terms, terms, class_ids)
         self._check(c)
         return Lbool(result)
 
     def Z3_get_index_value(self, c: Z3_context, a: Z3_ast) raises -> UInt32:
         trace("Z3_get_index_value")
-        var result = self._Z3_get_index_value(c.ptr, a.ptr)
+        var result = self._fn[UInt32](178)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_get_lstring(self, c: Z3_context, s: Z3_ast, length: Pointer[mut=True, UInt32, _]) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_get_lstring")
-        var result = self._Z3_get_lstring(c.ptr, s.ptr, length)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](179)(c.ptr, s.ptr, length)
         self._check(c)
         return result
 
     def Z3_get_num_probes(self, c: Z3_context) raises -> UInt32:
         trace("Z3_get_num_probes")
-        var result = self._Z3_get_num_probes(c.ptr)
+        var result = self._fn[UInt32](180)(c.ptr)
         self._check(c)
         return result
 
     def Z3_get_num_simplifiers(self, c: Z3_context) raises -> UInt32:
         trace("Z3_get_num_simplifiers")
-        var result = self._Z3_get_num_simplifiers(c.ptr)
+        var result = self._fn[UInt32](181)(c.ptr)
         self._check(c)
         return result
 
     def Z3_get_num_tactics(self, c: Z3_context) raises -> UInt32:
         trace("Z3_get_num_tactics")
-        var result = self._Z3_get_num_tactics(c.ptr)
+        var result = self._fn[UInt32](182)(c.ptr)
         self._check(c)
         return result
 
     def Z3_get_numeral_binary_string(self, c: Z3_context, a: Z3_ast) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_get_numeral_binary_string")
-        var result = self._Z3_get_numeral_binary_string(c.ptr, a.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](183)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_get_numeral_decimal_string(self, c: Z3_context, a: Z3_ast, precision: UInt32) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_get_numeral_decimal_string")
-        var result = self._Z3_get_numeral_decimal_string(c.ptr, a.ptr, precision)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](184)(c.ptr, a.ptr, precision)
         self._check(c)
         return result
 
     def Z3_get_numeral_double(self, c: Z3_context, a: Z3_ast) raises -> Float64:
         trace("Z3_get_numeral_double")
-        var result = self._Z3_get_numeral_double(c.ptr, a.ptr)
+        var result = self._fn[Float64](185)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_get_numeral_int(self, c: Z3_context, v: Z3_ast, i: Pointer[mut=True, Int32, _]) raises -> Bool:
         trace("Z3_get_numeral_int")
-        var result = self._Z3_get_numeral_int(c.ptr, v.ptr, i)
+        var result = self._fn[UInt8](186)(c.ptr, v.ptr, i)
         self._check(c)
         return result != 0
 
     def Z3_get_numeral_int64(self, c: Z3_context, v: Z3_ast, i: Pointer[mut=True, Int64, _]) raises -> Bool:
         trace("Z3_get_numeral_int64")
-        var result = self._Z3_get_numeral_int64(c.ptr, v.ptr, i)
+        var result = self._fn[UInt8](187)(c.ptr, v.ptr, i)
         self._check(c)
         return result != 0
 
     def Z3_get_numeral_rational_int64(self, c: Z3_context, v: Z3_ast, num: Pointer[mut=True, Int64, _], den: Pointer[mut=True, Int64, _]) raises -> Bool:
         trace("Z3_get_numeral_rational_int64")
-        var result = self._Z3_get_numeral_rational_int64(c.ptr, v.ptr, num, den)
+        var result = self._fn[UInt8](188)(c.ptr, v.ptr, num, den)
         self._check(c)
         return result != 0
 
     def Z3_get_numeral_small(self, c: Z3_context, a: Z3_ast, num: Pointer[mut=True, Int64, _], den: Pointer[mut=True, Int64, _]) raises -> Bool:
         trace("Z3_get_numeral_small")
-        var result = self._Z3_get_numeral_small(c.ptr, a.ptr, num, den)
+        var result = self._fn[UInt8](189)(c.ptr, a.ptr, num, den)
         self._check(c)
         return result != 0
 
     def Z3_get_numeral_string(self, c: Z3_context, a: Z3_ast) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_get_numeral_string")
-        var result = self._Z3_get_numeral_string(c.ptr, a.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](190)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_get_numeral_uint(self, c: Z3_context, v: Z3_ast, u: Pointer[mut=True, UInt32, _]) raises -> Bool:
         trace("Z3_get_numeral_uint")
-        var result = self._Z3_get_numeral_uint(c.ptr, v.ptr, u)
+        var result = self._fn[UInt8](191)(c.ptr, v.ptr, u)
         self._check(c)
         return result != 0
 
     def Z3_get_numeral_uint64(self, c: Z3_context, v: Z3_ast, u: Pointer[mut=True, UInt64, _]) raises -> Bool:
         trace("Z3_get_numeral_uint64")
-        var result = self._Z3_get_numeral_uint64(c.ptr, v.ptr, u)
+        var result = self._fn[UInt8](192)(c.ptr, v.ptr, u)
         self._check(c)
         return result != 0
 
     def Z3_get_numerator(self, c: Z3_context, a: Z3_ast) raises -> Z3_ast:
         trace("Z3_get_numerator")
-        var result = self._Z3_get_numerator(c.ptr, a.ptr)
+        var result = self._fn[Ptr](193)(c.ptr, a.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_get_pattern(self, c: Z3_context, p: Z3_pattern, idx: UInt32) raises -> Z3_ast:
         trace("Z3_get_pattern")
-        var result = self._Z3_get_pattern(c.ptr, p.ptr, idx)
+        var result = self._fn[Ptr](194)(c.ptr, p.ptr, idx)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_get_pattern_num_terms(self, c: Z3_context, p: Z3_pattern) raises -> UInt32:
         trace("Z3_get_pattern_num_terms")
-        var result = self._Z3_get_pattern_num_terms(c.ptr, p.ptr)
+        var result = self._fn[UInt32](195)(c.ptr, p.ptr)
         self._check(c)
         return result
 
     def Z3_get_probe_name(self, c: Z3_context, i: UInt32) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_get_probe_name")
-        var result = self._Z3_get_probe_name(c.ptr, i)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](196)(c.ptr, i)
         self._check(c)
         return result
 
     def Z3_get_quantifier_body(self, c: Z3_context, a: Z3_ast) raises -> Z3_ast:
         trace("Z3_get_quantifier_body")
-        var result = self._Z3_get_quantifier_body(c.ptr, a.ptr)
+        var result = self._fn[Ptr](197)(c.ptr, a.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_get_quantifier_bound_name(self, c: Z3_context, a: Z3_ast, i: UInt32) raises -> Z3_symbol:
         trace("Z3_get_quantifier_bound_name")
-        var result = self._Z3_get_quantifier_bound_name(c.ptr, a.ptr, i)
+        var result = self._fn[Ptr](198)(c.ptr, a.ptr, i)
         self._check(c)
         return Z3_symbol(result)
 
     def Z3_get_quantifier_bound_sort(self, c: Z3_context, a: Z3_ast, i: UInt32) raises -> Z3_sort:
         trace("Z3_get_quantifier_bound_sort")
-        var result = self._Z3_get_quantifier_bound_sort(c.ptr, a.ptr, i)
+        var result = self._fn[Ptr](199)(c.ptr, a.ptr, i)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_get_quantifier_id(self, c: Z3_context, a: Z3_ast) raises -> Z3_symbol:
         trace("Z3_get_quantifier_id")
-        var result = self._Z3_get_quantifier_id(c.ptr, a.ptr)
+        var result = self._fn[Ptr](200)(c.ptr, a.ptr)
         self._check(c)
         return Z3_symbol(result)
 
     def Z3_get_quantifier_no_pattern_ast(self, c: Z3_context, a: Z3_ast, i: UInt32) raises -> Z3_ast:
         trace("Z3_get_quantifier_no_pattern_ast")
-        var result = self._Z3_get_quantifier_no_pattern_ast(c.ptr, a.ptr, i)
+        var result = self._fn[Ptr](201)(c.ptr, a.ptr, i)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_get_quantifier_num_bound(self, c: Z3_context, a: Z3_ast) raises -> UInt32:
         trace("Z3_get_quantifier_num_bound")
-        var result = self._Z3_get_quantifier_num_bound(c.ptr, a.ptr)
+        var result = self._fn[UInt32](202)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_get_quantifier_num_no_patterns(self, c: Z3_context, a: Z3_ast) raises -> UInt32:
         trace("Z3_get_quantifier_num_no_patterns")
-        var result = self._Z3_get_quantifier_num_no_patterns(c.ptr, a.ptr)
+        var result = self._fn[UInt32](203)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_get_quantifier_num_patterns(self, c: Z3_context, a: Z3_ast) raises -> UInt32:
         trace("Z3_get_quantifier_num_patterns")
-        var result = self._Z3_get_quantifier_num_patterns(c.ptr, a.ptr)
+        var result = self._fn[UInt32](204)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_get_quantifier_pattern_ast(self, c: Z3_context, a: Z3_ast, i: UInt32) raises -> Z3_pattern:
         trace("Z3_get_quantifier_pattern_ast")
-        var result = self._Z3_get_quantifier_pattern_ast(c.ptr, a.ptr, i)
+        var result = self._fn[Ptr](205)(c.ptr, a.ptr, i)
         self._check(c)
         return Z3_pattern(result)
 
     def Z3_get_quantifier_skolem_id(self, c: Z3_context, a: Z3_ast) raises -> Z3_symbol:
         trace("Z3_get_quantifier_skolem_id")
-        var result = self._Z3_get_quantifier_skolem_id(c.ptr, a.ptr)
+        var result = self._fn[Ptr](206)(c.ptr, a.ptr)
         self._check(c)
         return Z3_symbol(result)
 
     def Z3_get_quantifier_weight(self, c: Z3_context, a: Z3_ast) raises -> UInt32:
         trace("Z3_get_quantifier_weight")
-        var result = self._Z3_get_quantifier_weight(c.ptr, a.ptr)
+        var result = self._fn[UInt32](207)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_get_range(self, c: Z3_context, d: Z3_func_decl) raises -> Z3_sort:
         trace("Z3_get_range")
-        var result = self._Z3_get_range(c.ptr, d.ptr)
+        var result = self._fn[Ptr](208)(c.ptr, d.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_get_re_sort_basis(self, c: Z3_context, s: Z3_sort) raises -> Z3_sort:
         trace("Z3_get_re_sort_basis")
-        var result = self._Z3_get_re_sort_basis(c.ptr, s.ptr)
+        var result = self._fn[Ptr](209)(c.ptr, s.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_get_relation_arity(self, c: Z3_context, s: Z3_sort) raises -> UInt32:
         trace("Z3_get_relation_arity")
-        var result = self._Z3_get_relation_arity(c.ptr, s.ptr)
+        var result = self._fn[UInt32](210)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_get_relation_column(self, c: Z3_context, s: Z3_sort, col: UInt32) raises -> Z3_sort:
         trace("Z3_get_relation_column")
-        var result = self._Z3_get_relation_column(c.ptr, s.ptr, col)
+        var result = self._fn[Ptr](211)(c.ptr, s.ptr, col)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_get_seq_sort_basis(self, c: Z3_context, s: Z3_sort) raises -> Z3_sort:
         trace("Z3_get_seq_sort_basis")
-        var result = self._Z3_get_seq_sort_basis(c.ptr, s.ptr)
+        var result = self._fn[Ptr](212)(c.ptr, s.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_get_simplifier_name(self, c: Z3_context, i: UInt32) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_get_simplifier_name")
-        var result = self._Z3_get_simplifier_name(c.ptr, i)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](213)(c.ptr, i)
         self._check(c)
         return result
 
     def Z3_get_sort(self, c: Z3_context, a: Z3_ast) raises -> Z3_sort:
         trace("Z3_get_sort")
-        var result = self._Z3_get_sort(c.ptr, a.ptr)
+        var result = self._fn[Ptr](214)(c.ptr, a.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_get_sort_id(self, c: Z3_context, s: Z3_sort) raises -> UInt32:
         trace("Z3_get_sort_id")
-        var result = self._Z3_get_sort_id(c.ptr, s.ptr)
+        var result = self._fn[UInt32](215)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_get_sort_kind(self, c: Z3_context, t: Z3_sort) raises -> SortKind:
         trace("Z3_get_sort_kind")
-        var result = self._Z3_get_sort_kind(c.ptr, t.ptr)
+        var result = self._fn[Int32](216)(c.ptr, t.ptr)
         self._check(c)
         return SortKind(result)
 
     def Z3_get_sort_name(self, c: Z3_context, d: Z3_sort) raises -> Z3_symbol:
         trace("Z3_get_sort_name")
-        var result = self._Z3_get_sort_name(c.ptr, d.ptr)
+        var result = self._fn[Ptr](217)(c.ptr, d.ptr)
         self._check(c)
         return Z3_symbol(result)
 
     def Z3_get_string(self, c: Z3_context, s: Z3_ast) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_get_string")
-        var result = self._Z3_get_string(c.ptr, s.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](218)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_get_string_contents(self, c: Z3_context, s: Z3_ast, length: UInt32, contents: Pointer[mut=True, UInt32, _]) raises:
         trace("Z3_get_string_contents")
-        self._Z3_get_string_contents(c.ptr, s.ptr, length, contents)
+        self._fn[NoneType](219)(c.ptr, s.ptr, length, contents)
         self._check(c)
 
     def Z3_get_string_length(self, c: Z3_context, s: Z3_ast) raises -> UInt32:
         trace("Z3_get_string_length")
-        var result = self._Z3_get_string_length(c.ptr, s.ptr)
+        var result = self._fn[UInt32](220)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_get_symbol_int(self, c: Z3_context, s: Z3_symbol) raises -> Int32:
         trace("Z3_get_symbol_int")
-        var result = self._Z3_get_symbol_int(c.ptr, s.ptr)
+        var result = self._fn[Int32](221)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_get_symbol_kind(self, c: Z3_context, s: Z3_symbol) raises -> SymbolKind:
         trace("Z3_get_symbol_kind")
-        var result = self._Z3_get_symbol_kind(c.ptr, s.ptr)
+        var result = self._fn[Int32](222)(c.ptr, s.ptr)
         self._check(c)
         return SymbolKind(result)
 
     def Z3_get_symbol_string(self, c: Z3_context, s: Z3_symbol) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_get_symbol_string")
-        var result = self._Z3_get_symbol_string(c.ptr, s.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](223)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_get_tactic_name(self, c: Z3_context, i: UInt32) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_get_tactic_name")
-        var result = self._Z3_get_tactic_name(c.ptr, i)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](224)(c.ptr, i)
         self._check(c)
         return result
 
     def Z3_get_tuple_sort_field_decl(self, c: Z3_context, t: Z3_sort, i: UInt32) raises -> Z3_func_decl:
         trace("Z3_get_tuple_sort_field_decl")
-        var result = self._Z3_get_tuple_sort_field_decl(c.ptr, t.ptr, i)
+        var result = self._fn[Ptr](225)(c.ptr, t.ptr, i)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_get_tuple_sort_mk_decl(self, c: Z3_context, t: Z3_sort) raises -> Z3_func_decl:
         trace("Z3_get_tuple_sort_mk_decl")
-        var result = self._Z3_get_tuple_sort_mk_decl(c.ptr, t.ptr)
+        var result = self._fn[Ptr](226)(c.ptr, t.ptr)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_get_tuple_sort_num_fields(self, c: Z3_context, t: Z3_sort) raises -> UInt32:
         trace("Z3_get_tuple_sort_num_fields")
-        var result = self._Z3_get_tuple_sort_num_fields(c.ptr, t.ptr)
+        var result = self._fn[UInt32](227)(c.ptr, t.ptr)
         self._check(c)
         return result
 
     def Z3_get_version(self, major: Pointer[mut=True, UInt32, _], minor: Pointer[mut=True, UInt32, _], build_number: Pointer[mut=True, UInt32, _], revision_number: Pointer[mut=True, UInt32, _]):
         trace("Z3_get_version")
-        self._Z3_get_version(major, minor, build_number, revision_number)
+        self._fn[NoneType](228)(major, minor, build_number, revision_number)
 
     def Z3_global_param_get(self, param_id: Pointer[Int8, _], param_value: Pointer[mut=True, Pointer[Int8, MutUntrackedOrigin], _]) -> Bool:
         trace("Z3_global_param_get")
-        var result = self._Z3_global_param_get(param_id, param_value)
+        var result = self._fn[UInt8](229)(param_id, param_value)
         return result != 0
 
     def Z3_global_param_reset_all(self):
         trace("Z3_global_param_reset_all")
-        self._Z3_global_param_reset_all()
+        self._fn[NoneType](230)()
 
     def Z3_global_param_set(self, param_id: Pointer[Int8, _], param_value: Pointer[Int8, _]):
         trace("Z3_global_param_set")
-        self._Z3_global_param_set(param_id, param_value)
+        self._fn[NoneType](231)(param_id, param_value)
 
     def Z3_goal_assert(self, c: Z3_context, g: Z3_goal, a: Z3_ast) raises:
         trace("Z3_goal_assert")
-        self._Z3_goal_assert(c.ptr, g.ptr, a.ptr)
+        self._fn[NoneType](232)(c.ptr, g.ptr, a.ptr)
         self._check(c)
 
     def Z3_goal_convert_model(self, c: Z3_context, g: Z3_goal, m: Z3_model) raises -> Z3_model:
         trace("Z3_goal_convert_model")
-        var result = self._Z3_goal_convert_model(c.ptr, g.ptr, m.ptr)
+        var result = self._fn[Ptr](233)(c.ptr, g.ptr, m.ptr)
         self._check(c)
         return Z3_model(result)
 
     def Z3_goal_dec_ref(self, c: Z3_context, g: Z3_goal):
         trace("Z3_goal_dec_ref")
-        self._Z3_goal_dec_ref(c.ptr, g.ptr)
+        self._fn[NoneType](234)(c.ptr, g.ptr)
 
     def Z3_goal_depth(self, c: Z3_context, g: Z3_goal) raises -> UInt32:
         trace("Z3_goal_depth")
-        var result = self._Z3_goal_depth(c.ptr, g.ptr)
+        var result = self._fn[UInt32](235)(c.ptr, g.ptr)
         self._check(c)
         return result
 
     def Z3_goal_formula(self, c: Z3_context, g: Z3_goal, idx: UInt32) raises -> Z3_ast:
         trace("Z3_goal_formula")
-        var result = self._Z3_goal_formula(c.ptr, g.ptr, idx)
+        var result = self._fn[Ptr](236)(c.ptr, g.ptr, idx)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_goal_inc_ref(self, c: Z3_context, g: Z3_goal) raises:
         trace("Z3_goal_inc_ref")
-        self._Z3_goal_inc_ref(c.ptr, g.ptr)
+        self._fn[NoneType](237)(c.ptr, g.ptr)
         self._check(c)
 
     def Z3_goal_inconsistent(self, c: Z3_context, g: Z3_goal) raises -> Bool:
         trace("Z3_goal_inconsistent")
-        var result = self._Z3_goal_inconsistent(c.ptr, g.ptr)
+        var result = self._fn[UInt8](238)(c.ptr, g.ptr)
         self._check(c)
         return result != 0
 
     def Z3_goal_is_decided_sat(self, c: Z3_context, g: Z3_goal) raises -> Bool:
         trace("Z3_goal_is_decided_sat")
-        var result = self._Z3_goal_is_decided_sat(c.ptr, g.ptr)
+        var result = self._fn[UInt8](239)(c.ptr, g.ptr)
         self._check(c)
         return result != 0
 
     def Z3_goal_is_decided_unsat(self, c: Z3_context, g: Z3_goal) raises -> Bool:
         trace("Z3_goal_is_decided_unsat")
-        var result = self._Z3_goal_is_decided_unsat(c.ptr, g.ptr)
+        var result = self._fn[UInt8](240)(c.ptr, g.ptr)
         self._check(c)
         return result != 0
 
     def Z3_goal_num_exprs(self, c: Z3_context, g: Z3_goal) raises -> UInt32:
         trace("Z3_goal_num_exprs")
-        var result = self._Z3_goal_num_exprs(c.ptr, g.ptr)
+        var result = self._fn[UInt32](241)(c.ptr, g.ptr)
         self._check(c)
         return result
 
     def Z3_goal_precision(self, c: Z3_context, g: Z3_goal) raises -> GoalPrec:
         trace("Z3_goal_precision")
-        var result = self._Z3_goal_precision(c.ptr, g.ptr)
+        var result = self._fn[Int32](242)(c.ptr, g.ptr)
         self._check(c)
         return GoalPrec(result)
 
     def Z3_goal_reset(self, c: Z3_context, g: Z3_goal) raises:
         trace("Z3_goal_reset")
-        self._Z3_goal_reset(c.ptr, g.ptr)
+        self._fn[NoneType](243)(c.ptr, g.ptr)
         self._check(c)
 
     def Z3_goal_size(self, c: Z3_context, g: Z3_goal) raises -> UInt32:
         trace("Z3_goal_size")
-        var result = self._Z3_goal_size(c.ptr, g.ptr)
+        var result = self._fn[UInt32](244)(c.ptr, g.ptr)
         self._check(c)
         return result
 
     def Z3_goal_to_dimacs_string(self, c: Z3_context, g: Z3_goal, include_names: Bool) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_goal_to_dimacs_string")
-        var result = self._Z3_goal_to_dimacs_string(c.ptr, g.ptr, UInt8(1) if include_names else UInt8(0))
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](245)(c.ptr, g.ptr, UInt8(1) if include_names else UInt8(0))
         self._check(c)
         return result
 
     def Z3_goal_to_string(self, c: Z3_context, g: Z3_goal) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_goal_to_string")
-        var result = self._Z3_goal_to_string(c.ptr, g.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](246)(c.ptr, g.ptr)
         self._check(c)
         return result
 
     def Z3_goal_translate(self, source: Z3_context, g: Z3_goal, target: Z3_context) raises -> Z3_goal:
         trace("Z3_goal_translate")
-        var result = self._Z3_goal_translate(source.ptr, g.ptr, target.ptr)
+        var result = self._fn[Ptr](247)(source.ptr, g.ptr, target.ptr)
         self._check(source)
         return Z3_goal(result)
 
     def Z3_inc_ref(self, c: Z3_context, a: Z3_ast) raises:
         trace("Z3_inc_ref")
-        self._Z3_inc_ref(c.ptr, a.ptr)
+        self._fn[NoneType](248)(c.ptr, a.ptr)
         self._check(c)
 
     def Z3_interrupt(self, c: Z3_context) raises:
         trace("Z3_interrupt")
-        self._Z3_interrupt(c.ptr)
+        self._fn[NoneType](249)(c.ptr)
         self._check(c)
 
     def Z3_is_algebraic_number(self, c: Z3_context, a: Z3_ast) raises -> Bool:
         trace("Z3_is_algebraic_number")
-        var result = self._Z3_is_algebraic_number(c.ptr, a.ptr)
+        var result = self._fn[UInt8](250)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_app(self, c: Z3_context, a: Z3_ast) raises -> Bool:
         trace("Z3_is_app")
-        var result = self._Z3_is_app(c.ptr, a.ptr)
+        var result = self._fn[UInt8](251)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_as_array(self, c: Z3_context, a: Z3_ast) raises -> Bool:
         trace("Z3_is_as_array")
-        var result = self._Z3_is_as_array(c.ptr, a.ptr)
+        var result = self._fn[UInt8](252)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_char_sort(self, c: Z3_context, s: Z3_sort) raises -> Bool:
         trace("Z3_is_char_sort")
-        var result = self._Z3_is_char_sort(c.ptr, s.ptr)
+        var result = self._fn[UInt8](253)(c.ptr, s.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_eq_ast(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Bool:
         trace("Z3_is_eq_ast")
-        var result = self._Z3_is_eq_ast(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[UInt8](254)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_eq_func_decl(self, c: Z3_context, f1: Z3_func_decl, f2: Z3_func_decl) raises -> Bool:
         trace("Z3_is_eq_func_decl")
-        var result = self._Z3_is_eq_func_decl(c.ptr, f1.ptr, f2.ptr)
+        var result = self._fn[UInt8](255)(c.ptr, f1.ptr, f2.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_eq_sort(self, c: Z3_context, s1: Z3_sort, s2: Z3_sort) raises -> Bool:
         trace("Z3_is_eq_sort")
-        var result = self._Z3_is_eq_sort(c.ptr, s1.ptr, s2.ptr)
+        var result = self._fn[UInt8](256)(c.ptr, s1.ptr, s2.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_finite_set_sort(self, c: Z3_context, s: Z3_sort) raises -> Bool:
         trace("Z3_is_finite_set_sort")
-        var result = self._Z3_is_finite_set_sort(c.ptr, s.ptr)
+        var result = self._fn[UInt8](257)(c.ptr, s.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_ground(self, c: Z3_context, a: Z3_ast) raises -> Bool:
         trace("Z3_is_ground")
-        var result = self._Z3_is_ground(c.ptr, a.ptr)
+        var result = self._fn[UInt8](258)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_lambda(self, c: Z3_context, a: Z3_ast) raises -> Bool:
         trace("Z3_is_lambda")
-        var result = self._Z3_is_lambda(c.ptr, a.ptr)
+        var result = self._fn[UInt8](259)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_numeral_ast(self, c: Z3_context, a: Z3_ast) raises -> Bool:
         trace("Z3_is_numeral_ast")
-        var result = self._Z3_is_numeral_ast(c.ptr, a.ptr)
+        var result = self._fn[UInt8](260)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_quantifier_exists(self, c: Z3_context, a: Z3_ast) raises -> Bool:
         trace("Z3_is_quantifier_exists")
-        var result = self._Z3_is_quantifier_exists(c.ptr, a.ptr)
+        var result = self._fn[UInt8](261)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_quantifier_forall(self, c: Z3_context, a: Z3_ast) raises -> Bool:
         trace("Z3_is_quantifier_forall")
-        var result = self._Z3_is_quantifier_forall(c.ptr, a.ptr)
+        var result = self._fn[UInt8](262)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_re_sort(self, c: Z3_context, s: Z3_sort) raises -> Bool:
         trace("Z3_is_re_sort")
-        var result = self._Z3_is_re_sort(c.ptr, s.ptr)
+        var result = self._fn[UInt8](263)(c.ptr, s.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_recursive_datatype_sort(self, c: Z3_context, s: Z3_sort) raises -> Bool:
         trace("Z3_is_recursive_datatype_sort")
-        var result = self._Z3_is_recursive_datatype_sort(c.ptr, s.ptr)
+        var result = self._fn[UInt8](264)(c.ptr, s.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_seq_sort(self, c: Z3_context, s: Z3_sort) raises -> Bool:
         trace("Z3_is_seq_sort")
-        var result = self._Z3_is_seq_sort(c.ptr, s.ptr)
+        var result = self._fn[UInt8](265)(c.ptr, s.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_string(self, c: Z3_context, s: Z3_ast) raises -> Bool:
         trace("Z3_is_string")
-        var result = self._Z3_is_string(c.ptr, s.ptr)
+        var result = self._fn[UInt8](266)(c.ptr, s.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_string_sort(self, c: Z3_context, s: Z3_sort) raises -> Bool:
         trace("Z3_is_string_sort")
-        var result = self._Z3_is_string_sort(c.ptr, s.ptr)
+        var result = self._fn[UInt8](267)(c.ptr, s.ptr)
         self._check(c)
         return result != 0
 
     def Z3_is_well_sorted(self, c: Z3_context, t: Z3_ast) raises -> Bool:
         trace("Z3_is_well_sorted")
-        var result = self._Z3_is_well_sorted(c.ptr, t.ptr)
+        var result = self._fn[UInt8](268)(c.ptr, t.ptr)
         self._check(c)
         return result != 0
 
     def Z3_mk_abs(self, c: Z3_context, arg: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_abs")
-        var result = self._Z3_mk_abs(c.ptr, arg.ptr)
+        var result = self._fn[Ptr](269)(c.ptr, arg.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_add(self, c: Z3_context, num_args: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_add")
-        var result = self._Z3_mk_add(c.ptr, num_args, args)
+        var result = self._fn[Ptr](270)(c.ptr, num_args, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_and(self, c: Z3_context, num_args: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_and")
-        var result = self._Z3_mk_and(c.ptr, num_args, args)
+        var result = self._fn[Ptr](271)(c.ptr, num_args, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_app(self, c: Z3_context, d: Z3_func_decl, num_args: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_app")
-        var result = self._Z3_mk_app(c.ptr, d.ptr, num_args, args)
+        var result = self._fn[Ptr](272)(c.ptr, d.ptr, num_args, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_array_default(self, c: Z3_context, array: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_array_default")
-        var result = self._Z3_mk_array_default(c.ptr, array.ptr)
+        var result = self._fn[Ptr](273)(c.ptr, array.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_array_ext(self, c: Z3_context, arg1: Z3_ast, arg2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_array_ext")
-        var result = self._Z3_mk_array_ext(c.ptr, arg1.ptr, arg2.ptr)
+        var result = self._fn[Ptr](274)(c.ptr, arg1.ptr, arg2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_array_sort(self, c: Z3_context, domain: Z3_sort, range: Z3_sort) raises -> Z3_sort:
         trace("Z3_mk_array_sort")
-        var result = self._Z3_mk_array_sort(c.ptr, domain.ptr, range.ptr)
+        var result = self._fn[Ptr](275)(c.ptr, domain.ptr, range.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_array_sort_n(self, c: Z3_context, n: UInt32, domain: Pointer[Z3_sort, _], range: Z3_sort) raises -> Z3_sort:
         trace("Z3_mk_array_sort_n")
-        var result = self._Z3_mk_array_sort_n(c.ptr, n, domain, range.ptr)
+        var result = self._fn[Ptr](276)(c.ptr, n, domain, range.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_as_array(self, c: Z3_context, f: Z3_func_decl) raises -> Z3_ast:
         trace("Z3_mk_as_array")
-        var result = self._Z3_mk_as_array(c.ptr, f.ptr)
+        var result = self._fn[Ptr](277)(c.ptr, f.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_ast_map(self, c: Z3_context) raises -> Z3_ast_map:
         trace("Z3_mk_ast_map")
-        var result = self._Z3_mk_ast_map(c.ptr)
+        var result = self._fn[Ptr](278)(c.ptr)
         self._check(c)
         return Z3_ast_map(result)
 
     def Z3_mk_ast_vector(self, c: Z3_context) raises -> Z3_ast_vector:
         trace("Z3_mk_ast_vector")
-        var result = self._Z3_mk_ast_vector(c.ptr)
+        var result = self._fn[Ptr](279)(c.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_mk_atleast(self, c: Z3_context, num_args: UInt32, args: Pointer[Z3_ast, _], k: UInt32) raises -> Z3_ast:
         trace("Z3_mk_atleast")
-        var result = self._Z3_mk_atleast(c.ptr, num_args, args, k)
+        var result = self._fn[Ptr](280)(c.ptr, num_args, args, k)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_atmost(self, c: Z3_context, num_args: UInt32, args: Pointer[Z3_ast, _], k: UInt32) raises -> Z3_ast:
         trace("Z3_mk_atmost")
-        var result = self._Z3_mk_atmost(c.ptr, num_args, args, k)
+        var result = self._fn[Ptr](281)(c.ptr, num_args, args, k)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bit2bool(self, c: Z3_context, i: UInt32, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bit2bool")
-        var result = self._Z3_mk_bit2bool(c.ptr, i, t1.ptr)
+        var result = self._fn[Ptr](282)(c.ptr, i, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bool_sort(self, c: Z3_context) raises -> Z3_sort:
         trace("Z3_mk_bool_sort")
-        var result = self._Z3_mk_bool_sort(c.ptr)
+        var result = self._fn[Ptr](283)(c.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_bound(self, c: Z3_context, index: UInt32, ty: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_bound")
-        var result = self._Z3_mk_bound(c.ptr, index, ty.ptr)
+        var result = self._fn[Ptr](284)(c.ptr, index, ty.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bv2int(self, c: Z3_context, t1: Z3_ast, is_signed: Bool) raises -> Z3_ast:
         trace("Z3_mk_bv2int")
-        var result = self._Z3_mk_bv2int(c.ptr, t1.ptr, UInt8(1) if is_signed else UInt8(0))
+        var result = self._fn[Ptr](285)(c.ptr, t1.ptr, UInt8(1) if is_signed else UInt8(0))
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bv_numeral(self, c: Z3_context, sz: UInt32, bits: Pointer[UInt8, _]) raises -> Z3_ast:
         trace("Z3_mk_bv_numeral")
-        var result = self._Z3_mk_bv_numeral(c.ptr, sz, bits)
+        var result = self._fn[Ptr](286)(c.ptr, sz, bits)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bv_sort(self, c: Z3_context, sz: UInt32) raises -> Z3_sort:
         trace("Z3_mk_bv_sort")
-        var result = self._Z3_mk_bv_sort(c.ptr, sz)
+        var result = self._fn[Ptr](287)(c.ptr, sz)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_bvadd(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvadd")
-        var result = self._Z3_mk_bvadd(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](288)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvadd_no_overflow(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast, is_signed: Bool) raises -> Z3_ast:
         trace("Z3_mk_bvadd_no_overflow")
-        var result = self._Z3_mk_bvadd_no_overflow(c.ptr, t1.ptr, t2.ptr, UInt8(1) if is_signed else UInt8(0))
+        var result = self._fn[Ptr](289)(c.ptr, t1.ptr, t2.ptr, UInt8(1) if is_signed else UInt8(0))
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvadd_no_underflow(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvadd_no_underflow")
-        var result = self._Z3_mk_bvadd_no_underflow(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](290)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvand(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvand")
-        var result = self._Z3_mk_bvand(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](291)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvashr(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvashr")
-        var result = self._Z3_mk_bvashr(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](292)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvlshr(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvlshr")
-        var result = self._Z3_mk_bvlshr(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](293)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvmul(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvmul")
-        var result = self._Z3_mk_bvmul(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](294)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvmul_no_overflow(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast, is_signed: Bool) raises -> Z3_ast:
         trace("Z3_mk_bvmul_no_overflow")
-        var result = self._Z3_mk_bvmul_no_overflow(c.ptr, t1.ptr, t2.ptr, UInt8(1) if is_signed else UInt8(0))
+        var result = self._fn[Ptr](295)(c.ptr, t1.ptr, t2.ptr, UInt8(1) if is_signed else UInt8(0))
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvmul_no_underflow(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvmul_no_underflow")
-        var result = self._Z3_mk_bvmul_no_underflow(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](296)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvnand(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvnand")
-        var result = self._Z3_mk_bvnand(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](297)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvneg(self, c: Z3_context, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvneg")
-        var result = self._Z3_mk_bvneg(c.ptr, t1.ptr)
+        var result = self._fn[Ptr](298)(c.ptr, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvneg_no_overflow(self, c: Z3_context, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvneg_no_overflow")
-        var result = self._Z3_mk_bvneg_no_overflow(c.ptr, t1.ptr)
+        var result = self._fn[Ptr](299)(c.ptr, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvnor(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvnor")
-        var result = self._Z3_mk_bvnor(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](300)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvnot(self, c: Z3_context, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvnot")
-        var result = self._Z3_mk_bvnot(c.ptr, t1.ptr)
+        var result = self._fn[Ptr](301)(c.ptr, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvor(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvor")
-        var result = self._Z3_mk_bvor(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](302)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvredand(self, c: Z3_context, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvredand")
-        var result = self._Z3_mk_bvredand(c.ptr, t1.ptr)
+        var result = self._fn[Ptr](303)(c.ptr, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvredor(self, c: Z3_context, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvredor")
-        var result = self._Z3_mk_bvredor(c.ptr, t1.ptr)
+        var result = self._fn[Ptr](304)(c.ptr, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvsdiv(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvsdiv")
-        var result = self._Z3_mk_bvsdiv(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](305)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvsdiv_no_overflow(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvsdiv_no_overflow")
-        var result = self._Z3_mk_bvsdiv_no_overflow(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](306)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvsge(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvsge")
-        var result = self._Z3_mk_bvsge(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](307)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvsgt(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvsgt")
-        var result = self._Z3_mk_bvsgt(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](308)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvshl(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvshl")
-        var result = self._Z3_mk_bvshl(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](309)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvsle(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvsle")
-        var result = self._Z3_mk_bvsle(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](310)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvslt(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvslt")
-        var result = self._Z3_mk_bvslt(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](311)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvsmod(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvsmod")
-        var result = self._Z3_mk_bvsmod(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](312)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvsrem(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvsrem")
-        var result = self._Z3_mk_bvsrem(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](313)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvsub(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvsub")
-        var result = self._Z3_mk_bvsub(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](314)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvsub_no_overflow(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvsub_no_overflow")
-        var result = self._Z3_mk_bvsub_no_overflow(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](315)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvsub_no_underflow(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast, is_signed: Bool) raises -> Z3_ast:
         trace("Z3_mk_bvsub_no_underflow")
-        var result = self._Z3_mk_bvsub_no_underflow(c.ptr, t1.ptr, t2.ptr, UInt8(1) if is_signed else UInt8(0))
+        var result = self._fn[Ptr](316)(c.ptr, t1.ptr, t2.ptr, UInt8(1) if is_signed else UInt8(0))
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvudiv(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvudiv")
-        var result = self._Z3_mk_bvudiv(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](317)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvuge(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvuge")
-        var result = self._Z3_mk_bvuge(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](318)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvugt(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvugt")
-        var result = self._Z3_mk_bvugt(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](319)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvule(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvule")
-        var result = self._Z3_mk_bvule(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](320)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvult(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvult")
-        var result = self._Z3_mk_bvult(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](321)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvurem(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvurem")
-        var result = self._Z3_mk_bvurem(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](322)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvxnor(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvxnor")
-        var result = self._Z3_mk_bvxnor(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](323)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_bvxor(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_bvxor")
-        var result = self._Z3_mk_bvxor(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](324)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_char(self, c: Z3_context, ch: UInt32) raises -> Z3_ast:
         trace("Z3_mk_char")
-        var result = self._Z3_mk_char(c.ptr, ch)
+        var result = self._fn[Ptr](325)(c.ptr, ch)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_char_from_bv(self, c: Z3_context, bv: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_char_from_bv")
-        var result = self._Z3_mk_char_from_bv(c.ptr, bv.ptr)
+        var result = self._fn[Ptr](326)(c.ptr, bv.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_char_is_digit(self, c: Z3_context, ch: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_char_is_digit")
-        var result = self._Z3_mk_char_is_digit(c.ptr, ch.ptr)
+        var result = self._fn[Ptr](327)(c.ptr, ch.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_char_le(self, c: Z3_context, ch1: Z3_ast, ch2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_char_le")
-        var result = self._Z3_mk_char_le(c.ptr, ch1.ptr, ch2.ptr)
+        var result = self._fn[Ptr](328)(c.ptr, ch1.ptr, ch2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_char_sort(self, c: Z3_context) raises -> Z3_sort:
         trace("Z3_mk_char_sort")
-        var result = self._Z3_mk_char_sort(c.ptr)
+        var result = self._fn[Ptr](329)(c.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_char_to_bv(self, c: Z3_context, ch: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_char_to_bv")
-        var result = self._Z3_mk_char_to_bv(c.ptr, ch.ptr)
+        var result = self._fn[Ptr](330)(c.ptr, ch.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_char_to_int(self, c: Z3_context, ch: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_char_to_int")
-        var result = self._Z3_mk_char_to_int(c.ptr, ch.ptr)
+        var result = self._fn[Ptr](331)(c.ptr, ch.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_complex(self, c: Z3_context, re: Z3_ast, im: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_complex")
-        var result = self._Z3_mk_complex(c.ptr, re.ptr, im.ptr)
+        var result = self._fn[Ptr](332)(c.ptr, re.ptr, im.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_complex_sort(self, c: Z3_context) raises -> Z3_sort:
         trace("Z3_mk_complex_sort")
-        var result = self._Z3_mk_complex_sort(c.ptr)
+        var result = self._fn[Ptr](333)(c.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_concat(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_concat")
-        var result = self._Z3_mk_concat(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](334)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_config(self) -> Z3_config:
         trace("Z3_mk_config")
-        var result = self._Z3_mk_config()
+        var result = self._fn[Ptr](335)()
         return Z3_config(result)
 
     def Z3_mk_const(self, c: Z3_context, s: Z3_symbol, ty: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_const")
-        var result = self._Z3_mk_const(c.ptr, s.ptr, ty.ptr)
+        var result = self._fn[Ptr](336)(c.ptr, s.ptr, ty.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_const_array(self, c: Z3_context, domain: Z3_sort, v: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_const_array")
-        var result = self._Z3_mk_const_array(c.ptr, domain.ptr, v.ptr)
+        var result = self._fn[Ptr](337)(c.ptr, domain.ptr, v.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_constructor(self, c: Z3_context, name: Z3_symbol, recognizer: Z3_symbol, num_fields: UInt32, field_names: Pointer[Z3_symbol, _], sorts: Pointer[Z3_sort, _], sort_refs: Pointer[mut=True, UInt32, _]) raises -> Z3_constructor:
         trace("Z3_mk_constructor")
-        var result = self._Z3_mk_constructor(c.ptr, name.ptr, recognizer.ptr, num_fields, field_names, sorts, sort_refs)
+        var result = self._fn[Ptr](338)(c.ptr, name.ptr, recognizer.ptr, num_fields, field_names, sorts, sort_refs)
         self._check(c)
         return Z3_constructor(result)
 
     def Z3_mk_constructor_list(self, c: Z3_context, num_constructors: UInt32, constructors: Pointer[Z3_constructor, _]) raises -> Z3_constructor_list:
         trace("Z3_mk_constructor_list")
-        var result = self._Z3_mk_constructor_list(c.ptr, num_constructors, constructors)
+        var result = self._fn[Ptr](339)(c.ptr, num_constructors, constructors)
         self._check(c)
         return Z3_constructor_list(result)
 
     def Z3_mk_context(self, c: Z3_config) -> Z3_context:
         trace("Z3_mk_context")
-        var result = self._Z3_mk_context(c.ptr)
+        var result = self._fn[Ptr](340)(c.ptr)
         return Z3_context(result)
 
     def Z3_mk_context_rc(self, c: Z3_config) -> Z3_context:
         trace("Z3_mk_context_rc")
-        var result = self._Z3_mk_context_rc(c.ptr)
+        var result = self._fn[Ptr](341)(c.ptr)
         return Z3_context(result)
 
     def Z3_mk_datatype(self, c: Z3_context, name: Z3_symbol, num_constructors: UInt32, constructors: Pointer[mut=True, Z3_constructor, _]) raises -> Z3_sort:
         trace("Z3_mk_datatype")
-        var result = self._Z3_mk_datatype(c.ptr, name.ptr, num_constructors, constructors)
+        var result = self._fn[Ptr](342)(c.ptr, name.ptr, num_constructors, constructors)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_datatype_sort(self, c: Z3_context, name: Z3_symbol, num_params: UInt32, params: Pointer[Z3_sort, _]) raises -> Z3_sort:
         trace("Z3_mk_datatype_sort")
-        var result = self._Z3_mk_datatype_sort(c.ptr, name.ptr, num_params, params)
+        var result = self._fn[Ptr](343)(c.ptr, name.ptr, num_params, params)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_datatypes(self, c: Z3_context, num_sorts: UInt32, sort_names: Pointer[Z3_symbol, _], sorts: Pointer[mut=True, Z3_sort, _], constructor_lists: Pointer[mut=True, Z3_constructor_list, _]) raises:
         trace("Z3_mk_datatypes")
-        self._Z3_mk_datatypes(c.ptr, num_sorts, sort_names, sorts, constructor_lists)
+        self._fn[NoneType](344)(c.ptr, num_sorts, sort_names, sorts, constructor_lists)
         self._check(c)
 
     def Z3_mk_distinct(self, c: Z3_context, num_args: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_distinct")
-        var result = self._Z3_mk_distinct(c.ptr, num_args, args)
+        var result = self._fn[Ptr](345)(c.ptr, num_args, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_div(self, c: Z3_context, arg1: Z3_ast, arg2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_div")
-        var result = self._Z3_mk_div(c.ptr, arg1.ptr, arg2.ptr)
+        var result = self._fn[Ptr](346)(c.ptr, arg1.ptr, arg2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_divides(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_divides")
-        var result = self._Z3_mk_divides(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](347)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_empty_set(self, c: Z3_context, domain: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_empty_set")
-        var result = self._Z3_mk_empty_set(c.ptr, domain.ptr)
+        var result = self._fn[Ptr](348)(c.ptr, domain.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_enumeration_sort(self, c: Z3_context, name: Z3_symbol, n: UInt32, enum_names: Pointer[Z3_symbol, _], enum_consts: Pointer[mut=True, Z3_func_decl, _], enum_testers: Pointer[mut=True, Z3_func_decl, _]) raises -> Z3_sort:
         trace("Z3_mk_enumeration_sort")
-        var result = self._Z3_mk_enumeration_sort(c.ptr, name.ptr, n, enum_names, enum_consts, enum_testers)
+        var result = self._fn[Ptr](349)(c.ptr, name.ptr, n, enum_names, enum_consts, enum_testers)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_eq(self, c: Z3_context, l: Z3_ast, r: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_eq")
-        var result = self._Z3_mk_eq(c.ptr, l.ptr, r.ptr)
+        var result = self._fn[Ptr](350)(c.ptr, l.ptr, r.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_exists(self, c: Z3_context, weight: UInt32, num_patterns: UInt32, patterns: Pointer[Z3_pattern, _], num_decls: UInt32, sorts: Pointer[Z3_sort, _], decl_names: Pointer[Z3_symbol, _], body: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_exists")
-        var result = self._Z3_mk_exists(c.ptr, weight, num_patterns, patterns, num_decls, sorts, decl_names, body.ptr)
+        var result = self._fn[Ptr](351)(c.ptr, weight, num_patterns, patterns, num_decls, sorts, decl_names, body.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_exists_const(self, c: Z3_context, weight: UInt32, num_bound: UInt32, bound: Pointer[Z3_app, _], num_patterns: UInt32, patterns: Pointer[Z3_pattern, _], body: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_exists_const")
-        var result = self._Z3_mk_exists_const(c.ptr, weight, num_bound, bound, num_patterns, patterns, body.ptr)
+        var result = self._fn[Ptr](352)(c.ptr, weight, num_bound, bound, num_patterns, patterns, body.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_ext_rotate_left(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_ext_rotate_left")
-        var result = self._Z3_mk_ext_rotate_left(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](353)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_ext_rotate_right(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_ext_rotate_right")
-        var result = self._Z3_mk_ext_rotate_right(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](354)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_extract(self, c: Z3_context, high: UInt32, low: UInt32, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_extract")
-        var result = self._Z3_mk_extract(c.ptr, high, low, t1.ptr)
+        var result = self._fn[Ptr](355)(c.ptr, high, low, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_false(self, c: Z3_context) raises -> Z3_ast:
         trace("Z3_mk_false")
-        var result = self._Z3_mk_false(c.ptr)
+        var result = self._fn[Ptr](356)(c.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_ff_add(self, c: Z3_context, n: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_ff_add")
-        var result = self._Z3_mk_ff_add(c.ptr, n, args)
+        var result = self._fn[Ptr](357)(c.ptr, n, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_ff_bitsum(self, c: Z3_context, n: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_ff_bitsum")
-        var result = self._Z3_mk_ff_bitsum(c.ptr, n, args)
+        var result = self._fn[Ptr](358)(c.ptr, n, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_ff_mul(self, c: Z3_context, n: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_ff_mul")
-        var result = self._Z3_mk_ff_mul(c.ptr, n, args)
+        var result = self._fn[Ptr](359)(c.ptr, n, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_ff_neg(self, c: Z3_context, a: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_ff_neg")
-        var result = self._Z3_mk_ff_neg(c.ptr, a.ptr)
+        var result = self._fn[Ptr](360)(c.ptr, a.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_finite_domain_sort(self, c: Z3_context, name: Z3_symbol, size: UInt64) raises -> Z3_sort:
         trace("Z3_mk_finite_domain_sort")
-        var result = self._Z3_mk_finite_domain_sort(c.ptr, name.ptr, size)
+        var result = self._fn[Ptr](361)(c.ptr, name.ptr, size)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_finite_field_sort(self, c: Z3_context, prime: Pointer[Int8, _]) raises -> Z3_sort:
         trace("Z3_mk_finite_field_sort")
-        var result = self._Z3_mk_finite_field_sort(c.ptr, prime)
+        var result = self._fn[Ptr](362)(c.ptr, prime)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_finite_set_difference(self, c: Z3_context, s1: Z3_ast, s2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_finite_set_difference")
-        var result = self._Z3_mk_finite_set_difference(c.ptr, s1.ptr, s2.ptr)
+        var result = self._fn[Ptr](363)(c.ptr, s1.ptr, s2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_finite_set_empty(self, c: Z3_context, set_sort: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_finite_set_empty")
-        var result = self._Z3_mk_finite_set_empty(c.ptr, set_sort.ptr)
+        var result = self._fn[Ptr](364)(c.ptr, set_sort.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_finite_set_filter(self, c: Z3_context, f: Z3_ast, set: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_finite_set_filter")
-        var result = self._Z3_mk_finite_set_filter(c.ptr, f.ptr, set.ptr)
+        var result = self._fn[Ptr](365)(c.ptr, f.ptr, set.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_finite_set_intersect(self, c: Z3_context, s1: Z3_ast, s2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_finite_set_intersect")
-        var result = self._Z3_mk_finite_set_intersect(c.ptr, s1.ptr, s2.ptr)
+        var result = self._fn[Ptr](366)(c.ptr, s1.ptr, s2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_finite_set_map(self, c: Z3_context, f: Z3_ast, set: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_finite_set_map")
-        var result = self._Z3_mk_finite_set_map(c.ptr, f.ptr, set.ptr)
+        var result = self._fn[Ptr](367)(c.ptr, f.ptr, set.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_finite_set_member(self, c: Z3_context, elem: Z3_ast, set: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_finite_set_member")
-        var result = self._Z3_mk_finite_set_member(c.ptr, elem.ptr, set.ptr)
+        var result = self._fn[Ptr](368)(c.ptr, elem.ptr, set.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_finite_set_range(self, c: Z3_context, low: Z3_ast, high: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_finite_set_range")
-        var result = self._Z3_mk_finite_set_range(c.ptr, low.ptr, high.ptr)
+        var result = self._fn[Ptr](369)(c.ptr, low.ptr, high.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_finite_set_singleton(self, c: Z3_context, elem: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_finite_set_singleton")
-        var result = self._Z3_mk_finite_set_singleton(c.ptr, elem.ptr)
+        var result = self._fn[Ptr](370)(c.ptr, elem.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_finite_set_size(self, c: Z3_context, set: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_finite_set_size")
-        var result = self._Z3_mk_finite_set_size(c.ptr, set.ptr)
+        var result = self._fn[Ptr](371)(c.ptr, set.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_finite_set_sort(self, c: Z3_context, elem_sort: Z3_sort) raises -> Z3_sort:
         trace("Z3_mk_finite_set_sort")
-        var result = self._Z3_mk_finite_set_sort(c.ptr, elem_sort.ptr)
+        var result = self._fn[Ptr](372)(c.ptr, elem_sort.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_finite_set_subset(self, c: Z3_context, s1: Z3_ast, s2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_finite_set_subset")
-        var result = self._Z3_mk_finite_set_subset(c.ptr, s1.ptr, s2.ptr)
+        var result = self._fn[Ptr](373)(c.ptr, s1.ptr, s2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_finite_set_union(self, c: Z3_context, s1: Z3_ast, s2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_finite_set_union")
-        var result = self._Z3_mk_finite_set_union(c.ptr, s1.ptr, s2.ptr)
+        var result = self._fn[Ptr](374)(c.ptr, s1.ptr, s2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fixedpoint(self, c: Z3_context) raises -> Z3_fixedpoint:
         trace("Z3_mk_fixedpoint")
-        var result = self._Z3_mk_fixedpoint(c.ptr)
+        var result = self._fn[Ptr](375)(c.ptr)
         self._check(c)
         return Z3_fixedpoint(result)
 
     def Z3_mk_forall(self, c: Z3_context, weight: UInt32, num_patterns: UInt32, patterns: Pointer[Z3_pattern, _], num_decls: UInt32, sorts: Pointer[Z3_sort, _], decl_names: Pointer[Z3_symbol, _], body: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_forall")
-        var result = self._Z3_mk_forall(c.ptr, weight, num_patterns, patterns, num_decls, sorts, decl_names, body.ptr)
+        var result = self._fn[Ptr](376)(c.ptr, weight, num_patterns, patterns, num_decls, sorts, decl_names, body.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_forall_const(self, c: Z3_context, weight: UInt32, num_bound: UInt32, bound: Pointer[Z3_app, _], num_patterns: UInt32, patterns: Pointer[Z3_pattern, _], body: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_forall_const")
-        var result = self._Z3_mk_forall_const(c.ptr, weight, num_bound, bound, num_patterns, patterns, body.ptr)
+        var result = self._fn[Ptr](377)(c.ptr, weight, num_bound, bound, num_patterns, patterns, body.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_abs(self, c: Z3_context, t: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_abs")
-        var result = self._Z3_mk_fpa_abs(c.ptr, t.ptr)
+        var result = self._fn[Ptr](378)(c.ptr, t.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_add(self, c: Z3_context, rm: Z3_ast, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_add")
-        var result = self._Z3_mk_fpa_add(c.ptr, rm.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](379)(c.ptr, rm.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_div(self, c: Z3_context, rm: Z3_ast, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_div")
-        var result = self._Z3_mk_fpa_div(c.ptr, rm.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](380)(c.ptr, rm.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_eq(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_eq")
-        var result = self._Z3_mk_fpa_eq(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](381)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_fma(self, c: Z3_context, rm: Z3_ast, t1: Z3_ast, t2: Z3_ast, t3: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_fma")
-        var result = self._Z3_mk_fpa_fma(c.ptr, rm.ptr, t1.ptr, t2.ptr, t3.ptr)
+        var result = self._fn[Ptr](382)(c.ptr, rm.ptr, t1.ptr, t2.ptr, t3.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_fp(self, c: Z3_context, sgn: Z3_ast, exp: Z3_ast, sig: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_fp")
-        var result = self._Z3_mk_fpa_fp(c.ptr, sgn.ptr, exp.ptr, sig.ptr)
+        var result = self._fn[Ptr](383)(c.ptr, sgn.ptr, exp.ptr, sig.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_geq(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_geq")
-        var result = self._Z3_mk_fpa_geq(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](384)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_gt(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_gt")
-        var result = self._Z3_mk_fpa_gt(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](385)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_inf(self, c: Z3_context, s: Z3_sort, negative: Bool) raises -> Z3_ast:
         trace("Z3_mk_fpa_inf")
-        var result = self._Z3_mk_fpa_inf(c.ptr, s.ptr, UInt8(1) if negative else UInt8(0))
+        var result = self._fn[Ptr](386)(c.ptr, s.ptr, UInt8(1) if negative else UInt8(0))
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_is_infinite(self, c: Z3_context, t: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_is_infinite")
-        var result = self._Z3_mk_fpa_is_infinite(c.ptr, t.ptr)
+        var result = self._fn[Ptr](387)(c.ptr, t.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_is_nan(self, c: Z3_context, t: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_is_nan")
-        var result = self._Z3_mk_fpa_is_nan(c.ptr, t.ptr)
+        var result = self._fn[Ptr](388)(c.ptr, t.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_is_negative(self, c: Z3_context, t: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_is_negative")
-        var result = self._Z3_mk_fpa_is_negative(c.ptr, t.ptr)
+        var result = self._fn[Ptr](389)(c.ptr, t.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_is_normal(self, c: Z3_context, t: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_is_normal")
-        var result = self._Z3_mk_fpa_is_normal(c.ptr, t.ptr)
+        var result = self._fn[Ptr](390)(c.ptr, t.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_is_positive(self, c: Z3_context, t: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_is_positive")
-        var result = self._Z3_mk_fpa_is_positive(c.ptr, t.ptr)
+        var result = self._fn[Ptr](391)(c.ptr, t.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_is_subnormal(self, c: Z3_context, t: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_is_subnormal")
-        var result = self._Z3_mk_fpa_is_subnormal(c.ptr, t.ptr)
+        var result = self._fn[Ptr](392)(c.ptr, t.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_is_zero(self, c: Z3_context, t: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_is_zero")
-        var result = self._Z3_mk_fpa_is_zero(c.ptr, t.ptr)
+        var result = self._fn[Ptr](393)(c.ptr, t.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_leq(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_leq")
-        var result = self._Z3_mk_fpa_leq(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](394)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_lt(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_lt")
-        var result = self._Z3_mk_fpa_lt(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](395)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_max(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_max")
-        var result = self._Z3_mk_fpa_max(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](396)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_min(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_min")
-        var result = self._Z3_mk_fpa_min(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](397)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_mul(self, c: Z3_context, rm: Z3_ast, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_mul")
-        var result = self._Z3_mk_fpa_mul(c.ptr, rm.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](398)(c.ptr, rm.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_nan(self, c: Z3_context, s: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_fpa_nan")
-        var result = self._Z3_mk_fpa_nan(c.ptr, s.ptr)
+        var result = self._fn[Ptr](399)(c.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_neg(self, c: Z3_context, t: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_neg")
-        var result = self._Z3_mk_fpa_neg(c.ptr, t.ptr)
+        var result = self._fn[Ptr](400)(c.ptr, t.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_numeral_double(self, c: Z3_context, v: Float64, ty: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_fpa_numeral_double")
-        var result = self._Z3_mk_fpa_numeral_double(c.ptr, v, ty.ptr)
+        var result = self._fn[Ptr](401)(c.ptr, v, ty.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_numeral_float(self, c: Z3_context, v: Float32, ty: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_fpa_numeral_float")
-        var result = self._Z3_mk_fpa_numeral_float(c.ptr, v, ty.ptr)
+        var result = self._fn[Ptr](402)(c.ptr, v, ty.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_numeral_int(self, c: Z3_context, v: Int32, ty: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_fpa_numeral_int")
-        var result = self._Z3_mk_fpa_numeral_int(c.ptr, v, ty.ptr)
+        var result = self._fn[Ptr](403)(c.ptr, v, ty.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_numeral_int64_uint64(self, c: Z3_context, sgn: Bool, exp: Int64, sig: UInt64, ty: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_fpa_numeral_int64_uint64")
-        var result = self._Z3_mk_fpa_numeral_int64_uint64(c.ptr, UInt8(1) if sgn else UInt8(0), exp, sig, ty.ptr)
+        var result = self._fn[Ptr](404)(c.ptr, UInt8(1) if sgn else UInt8(0), exp, sig, ty.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_numeral_int_uint(self, c: Z3_context, sgn: Bool, exp: Int32, sig: UInt32, ty: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_fpa_numeral_int_uint")
-        var result = self._Z3_mk_fpa_numeral_int_uint(c.ptr, UInt8(1) if sgn else UInt8(0), exp, sig, ty.ptr)
+        var result = self._fn[Ptr](405)(c.ptr, UInt8(1) if sgn else UInt8(0), exp, sig, ty.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_rem(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_rem")
-        var result = self._Z3_mk_fpa_rem(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](406)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_rna(self, c: Z3_context) raises -> Z3_ast:
         trace("Z3_mk_fpa_rna")
-        var result = self._Z3_mk_fpa_rna(c.ptr)
+        var result = self._fn[Ptr](407)(c.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_rne(self, c: Z3_context) raises -> Z3_ast:
         trace("Z3_mk_fpa_rne")
-        var result = self._Z3_mk_fpa_rne(c.ptr)
+        var result = self._fn[Ptr](408)(c.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_round_nearest_ties_to_away(self, c: Z3_context) raises -> Z3_ast:
         trace("Z3_mk_fpa_round_nearest_ties_to_away")
-        var result = self._Z3_mk_fpa_round_nearest_ties_to_away(c.ptr)
+        var result = self._fn[Ptr](409)(c.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_round_nearest_ties_to_even(self, c: Z3_context) raises -> Z3_ast:
         trace("Z3_mk_fpa_round_nearest_ties_to_even")
-        var result = self._Z3_mk_fpa_round_nearest_ties_to_even(c.ptr)
+        var result = self._fn[Ptr](410)(c.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_round_to_integral(self, c: Z3_context, rm: Z3_ast, t: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_round_to_integral")
-        var result = self._Z3_mk_fpa_round_to_integral(c.ptr, rm.ptr, t.ptr)
+        var result = self._fn[Ptr](411)(c.ptr, rm.ptr, t.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_round_toward_negative(self, c: Z3_context) raises -> Z3_ast:
         trace("Z3_mk_fpa_round_toward_negative")
-        var result = self._Z3_mk_fpa_round_toward_negative(c.ptr)
+        var result = self._fn[Ptr](412)(c.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_round_toward_positive(self, c: Z3_context) raises -> Z3_ast:
         trace("Z3_mk_fpa_round_toward_positive")
-        var result = self._Z3_mk_fpa_round_toward_positive(c.ptr)
+        var result = self._fn[Ptr](413)(c.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_round_toward_zero(self, c: Z3_context) raises -> Z3_ast:
         trace("Z3_mk_fpa_round_toward_zero")
-        var result = self._Z3_mk_fpa_round_toward_zero(c.ptr)
+        var result = self._fn[Ptr](414)(c.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_rounding_mode_sort(self, c: Z3_context) raises -> Z3_sort:
         trace("Z3_mk_fpa_rounding_mode_sort")
-        var result = self._Z3_mk_fpa_rounding_mode_sort(c.ptr)
+        var result = self._fn[Ptr](415)(c.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_fpa_rtn(self, c: Z3_context) raises -> Z3_ast:
         trace("Z3_mk_fpa_rtn")
-        var result = self._Z3_mk_fpa_rtn(c.ptr)
+        var result = self._fn[Ptr](416)(c.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_rtp(self, c: Z3_context) raises -> Z3_ast:
         trace("Z3_mk_fpa_rtp")
-        var result = self._Z3_mk_fpa_rtp(c.ptr)
+        var result = self._fn[Ptr](417)(c.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_rtz(self, c: Z3_context) raises -> Z3_ast:
         trace("Z3_mk_fpa_rtz")
-        var result = self._Z3_mk_fpa_rtz(c.ptr)
+        var result = self._fn[Ptr](418)(c.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_sort(self, c: Z3_context, ebits: UInt32, sbits: UInt32) raises -> Z3_sort:
         trace("Z3_mk_fpa_sort")
-        var result = self._Z3_mk_fpa_sort(c.ptr, ebits, sbits)
+        var result = self._fn[Ptr](419)(c.ptr, ebits, sbits)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_fpa_sort_128(self, c: Z3_context) raises -> Z3_sort:
         trace("Z3_mk_fpa_sort_128")
-        var result = self._Z3_mk_fpa_sort_128(c.ptr)
+        var result = self._fn[Ptr](420)(c.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_fpa_sort_16(self, c: Z3_context) raises -> Z3_sort:
         trace("Z3_mk_fpa_sort_16")
-        var result = self._Z3_mk_fpa_sort_16(c.ptr)
+        var result = self._fn[Ptr](421)(c.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_fpa_sort_32(self, c: Z3_context) raises -> Z3_sort:
         trace("Z3_mk_fpa_sort_32")
-        var result = self._Z3_mk_fpa_sort_32(c.ptr)
+        var result = self._fn[Ptr](422)(c.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_fpa_sort_64(self, c: Z3_context) raises -> Z3_sort:
         trace("Z3_mk_fpa_sort_64")
-        var result = self._Z3_mk_fpa_sort_64(c.ptr)
+        var result = self._fn[Ptr](423)(c.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_fpa_sort_double(self, c: Z3_context) raises -> Z3_sort:
         trace("Z3_mk_fpa_sort_double")
-        var result = self._Z3_mk_fpa_sort_double(c.ptr)
+        var result = self._fn[Ptr](424)(c.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_fpa_sort_half(self, c: Z3_context) raises -> Z3_sort:
         trace("Z3_mk_fpa_sort_half")
-        var result = self._Z3_mk_fpa_sort_half(c.ptr)
+        var result = self._fn[Ptr](425)(c.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_fpa_sort_quadruple(self, c: Z3_context) raises -> Z3_sort:
         trace("Z3_mk_fpa_sort_quadruple")
-        var result = self._Z3_mk_fpa_sort_quadruple(c.ptr)
+        var result = self._fn[Ptr](426)(c.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_fpa_sort_single(self, c: Z3_context) raises -> Z3_sort:
         trace("Z3_mk_fpa_sort_single")
-        var result = self._Z3_mk_fpa_sort_single(c.ptr)
+        var result = self._fn[Ptr](427)(c.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_fpa_sqrt(self, c: Z3_context, rm: Z3_ast, t: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_sqrt")
-        var result = self._Z3_mk_fpa_sqrt(c.ptr, rm.ptr, t.ptr)
+        var result = self._fn[Ptr](428)(c.ptr, rm.ptr, t.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_sub(self, c: Z3_context, rm: Z3_ast, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_sub")
-        var result = self._Z3_mk_fpa_sub(c.ptr, rm.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](429)(c.ptr, rm.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_to_fp_bv(self, c: Z3_context, bv: Z3_ast, s: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_fpa_to_fp_bv")
-        var result = self._Z3_mk_fpa_to_fp_bv(c.ptr, bv.ptr, s.ptr)
+        var result = self._fn[Ptr](430)(c.ptr, bv.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_to_fp_float(self, c: Z3_context, rm: Z3_ast, t: Z3_ast, s: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_fpa_to_fp_float")
-        var result = self._Z3_mk_fpa_to_fp_float(c.ptr, rm.ptr, t.ptr, s.ptr)
+        var result = self._fn[Ptr](431)(c.ptr, rm.ptr, t.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_to_fp_int_real(self, c: Z3_context, rm: Z3_ast, exp: Z3_ast, sig: Z3_ast, s: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_fpa_to_fp_int_real")
-        var result = self._Z3_mk_fpa_to_fp_int_real(c.ptr, rm.ptr, exp.ptr, sig.ptr, s.ptr)
+        var result = self._fn[Ptr](432)(c.ptr, rm.ptr, exp.ptr, sig.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_to_fp_real(self, c: Z3_context, rm: Z3_ast, t: Z3_ast, s: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_fpa_to_fp_real")
-        var result = self._Z3_mk_fpa_to_fp_real(c.ptr, rm.ptr, t.ptr, s.ptr)
+        var result = self._fn[Ptr](433)(c.ptr, rm.ptr, t.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_to_fp_signed(self, c: Z3_context, rm: Z3_ast, t: Z3_ast, s: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_fpa_to_fp_signed")
-        var result = self._Z3_mk_fpa_to_fp_signed(c.ptr, rm.ptr, t.ptr, s.ptr)
+        var result = self._fn[Ptr](434)(c.ptr, rm.ptr, t.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_to_fp_unsigned(self, c: Z3_context, rm: Z3_ast, t: Z3_ast, s: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_fpa_to_fp_unsigned")
-        var result = self._Z3_mk_fpa_to_fp_unsigned(c.ptr, rm.ptr, t.ptr, s.ptr)
+        var result = self._fn[Ptr](435)(c.ptr, rm.ptr, t.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_to_ieee_bv(self, c: Z3_context, t: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_to_ieee_bv")
-        var result = self._Z3_mk_fpa_to_ieee_bv(c.ptr, t.ptr)
+        var result = self._fn[Ptr](436)(c.ptr, t.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_to_real(self, c: Z3_context, t: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_fpa_to_real")
-        var result = self._Z3_mk_fpa_to_real(c.ptr, t.ptr)
+        var result = self._fn[Ptr](437)(c.ptr, t.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_to_sbv(self, c: Z3_context, rm: Z3_ast, t: Z3_ast, sz: UInt32) raises -> Z3_ast:
         trace("Z3_mk_fpa_to_sbv")
-        var result = self._Z3_mk_fpa_to_sbv(c.ptr, rm.ptr, t.ptr, sz)
+        var result = self._fn[Ptr](438)(c.ptr, rm.ptr, t.ptr, sz)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_to_ubv(self, c: Z3_context, rm: Z3_ast, t: Z3_ast, sz: UInt32) raises -> Z3_ast:
         trace("Z3_mk_fpa_to_ubv")
-        var result = self._Z3_mk_fpa_to_ubv(c.ptr, rm.ptr, t.ptr, sz)
+        var result = self._fn[Ptr](439)(c.ptr, rm.ptr, t.ptr, sz)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fpa_zero(self, c: Z3_context, s: Z3_sort, negative: Bool) raises -> Z3_ast:
         trace("Z3_mk_fpa_zero")
-        var result = self._Z3_mk_fpa_zero(c.ptr, s.ptr, UInt8(1) if negative else UInt8(0))
+        var result = self._fn[Ptr](440)(c.ptr, s.ptr, UInt8(1) if negative else UInt8(0))
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fresh_const(self, c: Z3_context, prefix: Pointer[Int8, _], ty: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_fresh_const")
-        var result = self._Z3_mk_fresh_const(c.ptr, prefix, ty.ptr)
+        var result = self._fn[Ptr](441)(c.ptr, prefix, ty.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_fresh_func_decl(self, c: Z3_context, prefix: Pointer[Int8, _], domain_size: UInt32, domain: Pointer[Z3_sort, _], range: Z3_sort) raises -> Z3_func_decl:
         trace("Z3_mk_fresh_func_decl")
-        var result = self._Z3_mk_fresh_func_decl(c.ptr, prefix, domain_size, domain, range.ptr)
+        var result = self._fn[Ptr](442)(c.ptr, prefix, domain_size, domain, range.ptr)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_mk_full_set(self, c: Z3_context, domain: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_full_set")
-        var result = self._Z3_mk_full_set(c.ptr, domain.ptr)
+        var result = self._fn[Ptr](443)(c.ptr, domain.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_func_decl(self, c: Z3_context, s: Z3_symbol, domain_size: UInt32, domain: Pointer[Z3_sort, _], range: Z3_sort) raises -> Z3_func_decl:
         trace("Z3_mk_func_decl")
-        var result = self._Z3_mk_func_decl(c.ptr, s.ptr, domain_size, domain, range.ptr)
+        var result = self._fn[Ptr](444)(c.ptr, s.ptr, domain_size, domain, range.ptr)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_mk_ge(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_ge")
-        var result = self._Z3_mk_ge(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](445)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_goal(self, c: Z3_context, models: Bool, unsat_cores: Bool, proofs: Bool) raises -> Z3_goal:
         trace("Z3_mk_goal")
-        var result = self._Z3_mk_goal(c.ptr, UInt8(1) if models else UInt8(0), UInt8(1) if unsat_cores else UInt8(0), UInt8(1) if proofs else UInt8(0))
+        var result = self._fn[Ptr](446)(c.ptr, UInt8(1) if models else UInt8(0), UInt8(1) if unsat_cores else UInt8(0), UInt8(1) if proofs else UInt8(0))
         self._check(c)
         return Z3_goal(result)
 
     def Z3_mk_gt(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_gt")
-        var result = self._Z3_mk_gt(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](447)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_iff(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_iff")
-        var result = self._Z3_mk_iff(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](448)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_imag_part(self, c: Z3_context, z: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_imag_part")
-        var result = self._Z3_mk_imag_part(c.ptr, z.ptr)
+        var result = self._fn[Ptr](449)(c.ptr, z.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_implies(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_implies")
-        var result = self._Z3_mk_implies(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](450)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_int(self, c: Z3_context, v: Int32, ty: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_int")
-        var result = self._Z3_mk_int(c.ptr, v, ty.ptr)
+        var result = self._fn[Ptr](451)(c.ptr, v, ty.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_int2bv(self, c: Z3_context, n: UInt32, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_int2bv")
-        var result = self._Z3_mk_int2bv(c.ptr, n, t1.ptr)
+        var result = self._fn[Ptr](452)(c.ptr, n, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_int2real(self, c: Z3_context, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_int2real")
-        var result = self._Z3_mk_int2real(c.ptr, t1.ptr)
+        var result = self._fn[Ptr](453)(c.ptr, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_int64(self, c: Z3_context, v: Int64, ty: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_int64")
-        var result = self._Z3_mk_int64(c.ptr, v, ty.ptr)
+        var result = self._fn[Ptr](454)(c.ptr, v, ty.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_int_sort(self, c: Z3_context) raises -> Z3_sort:
         trace("Z3_mk_int_sort")
-        var result = self._Z3_mk_int_sort(c.ptr)
+        var result = self._fn[Ptr](455)(c.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_int_symbol(self, c: Z3_context, i: Int32) raises -> Z3_symbol:
         trace("Z3_mk_int_symbol")
-        var result = self._Z3_mk_int_symbol(c.ptr, i)
+        var result = self._fn[Ptr](456)(c.ptr, i)
         self._check(c)
         return Z3_symbol(result)
 
     def Z3_mk_int_to_str(self, c: Z3_context, s: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_int_to_str")
-        var result = self._Z3_mk_int_to_str(c.ptr, s.ptr)
+        var result = self._fn[Ptr](457)(c.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_is_int(self, c: Z3_context, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_is_int")
-        var result = self._Z3_mk_is_int(c.ptr, t1.ptr)
+        var result = self._fn[Ptr](458)(c.ptr, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_ite(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast, t3: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_ite")
-        var result = self._Z3_mk_ite(c.ptr, t1.ptr, t2.ptr, t3.ptr)
+        var result = self._fn[Ptr](459)(c.ptr, t1.ptr, t2.ptr, t3.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_lambda(self, c: Z3_context, num_decls: UInt32, sorts: Pointer[Z3_sort, _], decl_names: Pointer[Z3_symbol, _], body: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_lambda")
-        var result = self._Z3_mk_lambda(c.ptr, num_decls, sorts, decl_names, body.ptr)
+        var result = self._fn[Ptr](460)(c.ptr, num_decls, sorts, decl_names, body.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_lambda_const(self, c: Z3_context, num_bound: UInt32, bound: Pointer[Z3_app, _], body: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_lambda_const")
-        var result = self._Z3_mk_lambda_const(c.ptr, num_bound, bound, body.ptr)
+        var result = self._fn[Ptr](461)(c.ptr, num_bound, bound, body.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_le(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_le")
-        var result = self._Z3_mk_le(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](462)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_linear_order(self, c: Z3_context, a: Z3_sort, id: UInt32) raises -> Z3_func_decl:
         trace("Z3_mk_linear_order")
-        var result = self._Z3_mk_linear_order(c.ptr, a.ptr, id)
+        var result = self._fn[Ptr](463)(c.ptr, a.ptr, id)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_mk_list_sort(self, c: Z3_context, name: Z3_symbol, elem_sort: Z3_sort, nil_decl: Pointer[mut=True, Z3_func_decl, _], is_nil_decl: Pointer[mut=True, Z3_func_decl, _], cons_decl: Pointer[mut=True, Z3_func_decl, _], is_cons_decl: Pointer[mut=True, Z3_func_decl, _], head_decl: Pointer[mut=True, Z3_func_decl, _], tail_decl: Pointer[mut=True, Z3_func_decl, _]) raises -> Z3_sort:
         trace("Z3_mk_list_sort")
-        var result = self._Z3_mk_list_sort(c.ptr, name.ptr, elem_sort.ptr, nil_decl, is_nil_decl, cons_decl, is_cons_decl, head_decl, tail_decl)
+        var result = self._fn[Ptr](464)(c.ptr, name.ptr, elem_sort.ptr, nil_decl, is_nil_decl, cons_decl, is_cons_decl, head_decl, tail_decl)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_lstring(self, c: Z3_context, len: UInt32, s: Pointer[Int8, _]) raises -> Z3_ast:
         trace("Z3_mk_lstring")
-        var result = self._Z3_mk_lstring(c.ptr, len, s)
+        var result = self._fn[Ptr](465)(c.ptr, len, s)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_lt(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_lt")
-        var result = self._Z3_mk_lt(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](466)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_map(self, c: Z3_context, f: Z3_func_decl, n: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_map")
-        var result = self._Z3_mk_map(c.ptr, f.ptr, n, args)
+        var result = self._fn[Ptr](467)(c.ptr, f.ptr, n, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_mod(self, c: Z3_context, arg1: Z3_ast, arg2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_mod")
-        var result = self._Z3_mk_mod(c.ptr, arg1.ptr, arg2.ptr)
+        var result = self._fn[Ptr](468)(c.ptr, arg1.ptr, arg2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_model(self, c: Z3_context) raises -> Z3_model:
         trace("Z3_mk_model")
-        var result = self._Z3_mk_model(c.ptr)
+        var result = self._fn[Ptr](469)(c.ptr)
         self._check(c)
         return Z3_model(result)
 
     def Z3_mk_mul(self, c: Z3_context, num_args: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_mul")
-        var result = self._Z3_mk_mul(c.ptr, num_args, args)
+        var result = self._fn[Ptr](470)(c.ptr, num_args, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_not(self, c: Z3_context, a: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_not")
-        var result = self._Z3_mk_not(c.ptr, a.ptr)
+        var result = self._fn[Ptr](471)(c.ptr, a.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_numeral(self, c: Z3_context, numeral: Pointer[Int8, _], ty: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_numeral")
-        var result = self._Z3_mk_numeral(c.ptr, numeral, ty.ptr)
+        var result = self._fn[Ptr](472)(c.ptr, numeral, ty.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_optimize(self, c: Z3_context) raises -> Z3_optimize:
         trace("Z3_mk_optimize")
-        var result = self._Z3_mk_optimize(c.ptr)
+        var result = self._fn[Ptr](473)(c.ptr)
         self._check(c)
         return Z3_optimize(result)
 
     def Z3_mk_or(self, c: Z3_context, num_args: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_or")
-        var result = self._Z3_mk_or(c.ptr, num_args, args)
+        var result = self._fn[Ptr](474)(c.ptr, num_args, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_params(self, c: Z3_context) raises -> Z3_params:
         trace("Z3_mk_params")
-        var result = self._Z3_mk_params(c.ptr)
+        var result = self._fn[Ptr](475)(c.ptr)
         self._check(c)
         return Z3_params(result)
 
     def Z3_mk_parser_context(self, c: Z3_context) raises -> Z3_parser_context:
         trace("Z3_mk_parser_context")
-        var result = self._Z3_mk_parser_context(c.ptr)
+        var result = self._fn[Ptr](476)(c.ptr)
         self._check(c)
         return Z3_parser_context(result)
 
     def Z3_mk_partial_order(self, c: Z3_context, a: Z3_sort, id: UInt32) raises -> Z3_func_decl:
         trace("Z3_mk_partial_order")
-        var result = self._Z3_mk_partial_order(c.ptr, a.ptr, id)
+        var result = self._fn[Ptr](477)(c.ptr, a.ptr, id)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_mk_pattern(self, c: Z3_context, num_patterns: UInt32, terms: Pointer[Z3_ast, _]) raises -> Z3_pattern:
         trace("Z3_mk_pattern")
-        var result = self._Z3_mk_pattern(c.ptr, num_patterns, terms)
+        var result = self._fn[Ptr](478)(c.ptr, num_patterns, terms)
         self._check(c)
         return Z3_pattern(result)
 
     def Z3_mk_pbeq(self, c: Z3_context, num_args: UInt32, args: Pointer[Z3_ast, _], coeffs: Pointer[Int32, _], k: Int32) raises -> Z3_ast:
         trace("Z3_mk_pbeq")
-        var result = self._Z3_mk_pbeq(c.ptr, num_args, args, coeffs, k)
+        var result = self._fn[Ptr](479)(c.ptr, num_args, args, coeffs, k)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_pbge(self, c: Z3_context, num_args: UInt32, args: Pointer[Z3_ast, _], coeffs: Pointer[Int32, _], k: Int32) raises -> Z3_ast:
         trace("Z3_mk_pbge")
-        var result = self._Z3_mk_pbge(c.ptr, num_args, args, coeffs, k)
+        var result = self._fn[Ptr](480)(c.ptr, num_args, args, coeffs, k)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_pble(self, c: Z3_context, num_args: UInt32, args: Pointer[Z3_ast, _], coeffs: Pointer[Int32, _], k: Int32) raises -> Z3_ast:
         trace("Z3_mk_pble")
-        var result = self._Z3_mk_pble(c.ptr, num_args, args, coeffs, k)
+        var result = self._fn[Ptr](481)(c.ptr, num_args, args, coeffs, k)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_piecewise_linear_order(self, c: Z3_context, a: Z3_sort, id: UInt32) raises -> Z3_func_decl:
         trace("Z3_mk_piecewise_linear_order")
-        var result = self._Z3_mk_piecewise_linear_order(c.ptr, a.ptr, id)
+        var result = self._fn[Ptr](482)(c.ptr, a.ptr, id)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_mk_polymorphic_datatype(self, c: Z3_context, name: Z3_symbol, num_parameters: UInt32, parameters: Pointer[mut=True, Z3_sort, _], num_constructors: UInt32, constructors: Pointer[mut=True, Z3_constructor, _]) raises -> Z3_sort:
         trace("Z3_mk_polymorphic_datatype")
-        var result = self._Z3_mk_polymorphic_datatype(c.ptr, name.ptr, num_parameters, parameters, num_constructors, constructors)
+        var result = self._fn[Ptr](483)(c.ptr, name.ptr, num_parameters, parameters, num_constructors, constructors)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_power(self, c: Z3_context, arg1: Z3_ast, arg2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_power")
-        var result = self._Z3_mk_power(c.ptr, arg1.ptr, arg2.ptr)
+        var result = self._fn[Ptr](484)(c.ptr, arg1.ptr, arg2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_probe(self, c: Z3_context, name: Pointer[Int8, _]) raises -> Z3_probe:
         trace("Z3_mk_probe")
-        var result = self._Z3_mk_probe(c.ptr, name)
+        var result = self._fn[Ptr](485)(c.ptr, name)
         self._check(c)
         return Z3_probe(result)
 
     def Z3_mk_quantifier(self, c: Z3_context, is_forall: Bool, weight: UInt32, num_patterns: UInt32, patterns: Pointer[Z3_pattern, _], num_decls: UInt32, sorts: Pointer[Z3_sort, _], decl_names: Pointer[Z3_symbol, _], body: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_quantifier")
-        var result = self._Z3_mk_quantifier(c.ptr, UInt8(1) if is_forall else UInt8(0), weight, num_patterns, patterns, num_decls, sorts, decl_names, body.ptr)
+        var result = self._fn[Ptr](486)(c.ptr, UInt8(1) if is_forall else UInt8(0), weight, num_patterns, patterns, num_decls, sorts, decl_names, body.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_quantifier_const(self, c: Z3_context, is_forall: Bool, weight: UInt32, num_bound: UInt32, bound: Pointer[Z3_app, _], num_patterns: UInt32, patterns: Pointer[Z3_pattern, _], body: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_quantifier_const")
-        var result = self._Z3_mk_quantifier_const(c.ptr, UInt8(1) if is_forall else UInt8(0), weight, num_bound, bound, num_patterns, patterns, body.ptr)
+        var result = self._fn[Ptr](487)(c.ptr, UInt8(1) if is_forall else UInt8(0), weight, num_bound, bound, num_patterns, patterns, body.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_quantifier_const_ex(self, c: Z3_context, is_forall: Bool, weight: UInt32, quantifier_id: Z3_symbol, skolem_id: Z3_symbol, num_bound: UInt32, bound: Pointer[Z3_app, _], num_patterns: UInt32, patterns: Pointer[Z3_pattern, _], num_no_patterns: UInt32, no_patterns: Pointer[Z3_ast, _], body: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_quantifier_const_ex")
-        var result = self._Z3_mk_quantifier_const_ex(c.ptr, UInt8(1) if is_forall else UInt8(0), weight, quantifier_id.ptr, skolem_id.ptr, num_bound, bound, num_patterns, patterns, num_no_patterns, no_patterns, body.ptr)
+        var result = self._fn[Ptr](488)(c.ptr, UInt8(1) if is_forall else UInt8(0), weight, quantifier_id.ptr, skolem_id.ptr, num_bound, bound, num_patterns, patterns, num_no_patterns, no_patterns, body.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_quantifier_ex(self, c: Z3_context, is_forall: Bool, weight: UInt32, quantifier_id: Z3_symbol, skolem_id: Z3_symbol, num_patterns: UInt32, patterns: Pointer[Z3_pattern, _], num_no_patterns: UInt32, no_patterns: Pointer[Z3_ast, _], num_decls: UInt32, sorts: Pointer[Z3_sort, _], decl_names: Pointer[Z3_symbol, _], body: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_quantifier_ex")
-        var result = self._Z3_mk_quantifier_ex(c.ptr, UInt8(1) if is_forall else UInt8(0), weight, quantifier_id.ptr, skolem_id.ptr, num_patterns, patterns, num_no_patterns, no_patterns, num_decls, sorts, decl_names, body.ptr)
+        var result = self._fn[Ptr](489)(c.ptr, UInt8(1) if is_forall else UInt8(0), weight, quantifier_id.ptr, skolem_id.ptr, num_patterns, patterns, num_no_patterns, no_patterns, num_decls, sorts, decl_names, body.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_re_allchar(self, c: Z3_context, regex_sort: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_re_allchar")
-        var result = self._Z3_mk_re_allchar(c.ptr, regex_sort.ptr)
+        var result = self._fn[Ptr](490)(c.ptr, regex_sort.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_re_complement(self, c: Z3_context, re: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_re_complement")
-        var result = self._Z3_mk_re_complement(c.ptr, re.ptr)
+        var result = self._fn[Ptr](491)(c.ptr, re.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_re_concat(self, c: Z3_context, n: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_re_concat")
-        var result = self._Z3_mk_re_concat(c.ptr, n, args)
+        var result = self._fn[Ptr](492)(c.ptr, n, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_re_diff(self, c: Z3_context, re1: Z3_ast, re2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_re_diff")
-        var result = self._Z3_mk_re_diff(c.ptr, re1.ptr, re2.ptr)
+        var result = self._fn[Ptr](493)(c.ptr, re1.ptr, re2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_re_empty(self, c: Z3_context, re: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_re_empty")
-        var result = self._Z3_mk_re_empty(c.ptr, re.ptr)
+        var result = self._fn[Ptr](494)(c.ptr, re.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_re_full(self, c: Z3_context, re: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_re_full")
-        var result = self._Z3_mk_re_full(c.ptr, re.ptr)
+        var result = self._fn[Ptr](495)(c.ptr, re.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_re_intersect(self, c: Z3_context, n: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_re_intersect")
-        var result = self._Z3_mk_re_intersect(c.ptr, n, args)
+        var result = self._fn[Ptr](496)(c.ptr, n, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_re_loop(self, c: Z3_context, r: Z3_ast, lo: UInt32, hi: UInt32) raises -> Z3_ast:
         trace("Z3_mk_re_loop")
-        var result = self._Z3_mk_re_loop(c.ptr, r.ptr, lo, hi)
+        var result = self._fn[Ptr](497)(c.ptr, r.ptr, lo, hi)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_re_option(self, c: Z3_context, re: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_re_option")
-        var result = self._Z3_mk_re_option(c.ptr, re.ptr)
+        var result = self._fn[Ptr](498)(c.ptr, re.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_re_plus(self, c: Z3_context, re: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_re_plus")
-        var result = self._Z3_mk_re_plus(c.ptr, re.ptr)
+        var result = self._fn[Ptr](499)(c.ptr, re.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_re_power(self, c: Z3_context, re: Z3_ast, n: UInt32) raises -> Z3_ast:
         trace("Z3_mk_re_power")
-        var result = self._Z3_mk_re_power(c.ptr, re.ptr, n)
+        var result = self._fn[Ptr](500)(c.ptr, re.ptr, n)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_re_range(self, c: Z3_context, lo: Z3_ast, hi: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_re_range")
-        var result = self._Z3_mk_re_range(c.ptr, lo.ptr, hi.ptr)
+        var result = self._fn[Ptr](501)(c.ptr, lo.ptr, hi.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_re_sort(self, c: Z3_context, seq: Z3_sort) raises -> Z3_sort:
         trace("Z3_mk_re_sort")
-        var result = self._Z3_mk_re_sort(c.ptr, seq.ptr)
+        var result = self._fn[Ptr](502)(c.ptr, seq.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_re_star(self, c: Z3_context, re: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_re_star")
-        var result = self._Z3_mk_re_star(c.ptr, re.ptr)
+        var result = self._fn[Ptr](503)(c.ptr, re.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_re_union(self, c: Z3_context, n: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_re_union")
-        var result = self._Z3_mk_re_union(c.ptr, n, args)
+        var result = self._fn[Ptr](504)(c.ptr, n, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_real(self, c: Z3_context, num: Int32, den: Int32) raises -> Z3_ast:
         trace("Z3_mk_real")
-        var result = self._Z3_mk_real(c.ptr, num, den)
+        var result = self._fn[Ptr](505)(c.ptr, num, den)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_real2int(self, c: Z3_context, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_real2int")
-        var result = self._Z3_mk_real2int(c.ptr, t1.ptr)
+        var result = self._fn[Ptr](506)(c.ptr, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_real_int64(self, c: Z3_context, num: Int64, den: Int64) raises -> Z3_ast:
         trace("Z3_mk_real_int64")
-        var result = self._Z3_mk_real_int64(c.ptr, num, den)
+        var result = self._fn[Ptr](507)(c.ptr, num, den)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_real_part(self, c: Z3_context, z: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_real_part")
-        var result = self._Z3_mk_real_part(c.ptr, z.ptr)
+        var result = self._fn[Ptr](508)(c.ptr, z.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_real_sort(self, c: Z3_context) raises -> Z3_sort:
         trace("Z3_mk_real_sort")
-        var result = self._Z3_mk_real_sort(c.ptr)
+        var result = self._fn[Ptr](509)(c.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_rec_func_decl(self, c: Z3_context, s: Z3_symbol, domain_size: UInt32, domain: Pointer[Z3_sort, _], range: Z3_sort) raises -> Z3_func_decl:
         trace("Z3_mk_rec_func_decl")
-        var result = self._Z3_mk_rec_func_decl(c.ptr, s.ptr, domain_size, domain, range.ptr)
+        var result = self._fn[Ptr](510)(c.ptr, s.ptr, domain_size, domain, range.ptr)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_mk_rem(self, c: Z3_context, arg1: Z3_ast, arg2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_rem")
-        var result = self._Z3_mk_rem(c.ptr, arg1.ptr, arg2.ptr)
+        var result = self._fn[Ptr](511)(c.ptr, arg1.ptr, arg2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_repeat(self, c: Z3_context, i: UInt32, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_repeat")
-        var result = self._Z3_mk_repeat(c.ptr, i, t1.ptr)
+        var result = self._fn[Ptr](512)(c.ptr, i, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_rotate_left(self, c: Z3_context, i: UInt32, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_rotate_left")
-        var result = self._Z3_mk_rotate_left(c.ptr, i, t1.ptr)
+        var result = self._fn[Ptr](513)(c.ptr, i, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_rotate_right(self, c: Z3_context, i: UInt32, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_rotate_right")
-        var result = self._Z3_mk_rotate_right(c.ptr, i, t1.ptr)
+        var result = self._fn[Ptr](514)(c.ptr, i, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_sbv_to_str(self, c: Z3_context, s: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_sbv_to_str")
-        var result = self._Z3_mk_sbv_to_str(c.ptr, s.ptr)
+        var result = self._fn[Ptr](515)(c.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_select(self, c: Z3_context, a: Z3_ast, i: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_select")
-        var result = self._Z3_mk_select(c.ptr, a.ptr, i.ptr)
+        var result = self._fn[Ptr](516)(c.ptr, a.ptr, i.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_select_n(self, c: Z3_context, a: Z3_ast, n: UInt32, idxs: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_select_n")
-        var result = self._Z3_mk_select_n(c.ptr, a.ptr, n, idxs)
+        var result = self._fn[Ptr](517)(c.ptr, a.ptr, n, idxs)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_at(self, c: Z3_context, s: Z3_ast, index: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_at")
-        var result = self._Z3_mk_seq_at(c.ptr, s.ptr, index.ptr)
+        var result = self._fn[Ptr](518)(c.ptr, s.ptr, index.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_concat(self, c: Z3_context, n: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_seq_concat")
-        var result = self._Z3_mk_seq_concat(c.ptr, n, args)
+        var result = self._fn[Ptr](519)(c.ptr, n, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_contains(self, c: Z3_context, container: Z3_ast, containee: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_contains")
-        var result = self._Z3_mk_seq_contains(c.ptr, container.ptr, containee.ptr)
+        var result = self._fn[Ptr](520)(c.ptr, container.ptr, containee.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_empty(self, c: Z3_context, seq: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_seq_empty")
-        var result = self._Z3_mk_seq_empty(c.ptr, seq.ptr)
+        var result = self._fn[Ptr](521)(c.ptr, seq.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_extract(self, c: Z3_context, s: Z3_ast, offset: Z3_ast, length: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_extract")
-        var result = self._Z3_mk_seq_extract(c.ptr, s.ptr, offset.ptr, length.ptr)
+        var result = self._fn[Ptr](522)(c.ptr, s.ptr, offset.ptr, length.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_foldl(self, c: Z3_context, f: Z3_ast, a: Z3_ast, s: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_foldl")
-        var result = self._Z3_mk_seq_foldl(c.ptr, f.ptr, a.ptr, s.ptr)
+        var result = self._fn[Ptr](523)(c.ptr, f.ptr, a.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_foldli(self, c: Z3_context, f: Z3_ast, i: Z3_ast, a: Z3_ast, s: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_foldli")
-        var result = self._Z3_mk_seq_foldli(c.ptr, f.ptr, i.ptr, a.ptr, s.ptr)
+        var result = self._fn[Ptr](524)(c.ptr, f.ptr, i.ptr, a.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_in_re(self, c: Z3_context, seq: Z3_ast, re: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_in_re")
-        var result = self._Z3_mk_seq_in_re(c.ptr, seq.ptr, re.ptr)
+        var result = self._fn[Ptr](525)(c.ptr, seq.ptr, re.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_index(self, c: Z3_context, s: Z3_ast, substr: Z3_ast, offset: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_index")
-        var result = self._Z3_mk_seq_index(c.ptr, s.ptr, substr.ptr, offset.ptr)
+        var result = self._fn[Ptr](526)(c.ptr, s.ptr, substr.ptr, offset.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_last_index(self, c: Z3_context, s: Z3_ast, substr: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_last_index")
-        var result = self._Z3_mk_seq_last_index(c.ptr, s.ptr, substr.ptr)
+        var result = self._fn[Ptr](527)(c.ptr, s.ptr, substr.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_length(self, c: Z3_context, s: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_length")
-        var result = self._Z3_mk_seq_length(c.ptr, s.ptr)
+        var result = self._fn[Ptr](528)(c.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_map(self, c: Z3_context, f: Z3_ast, s: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_map")
-        var result = self._Z3_mk_seq_map(c.ptr, f.ptr, s.ptr)
+        var result = self._fn[Ptr](529)(c.ptr, f.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_mapi(self, c: Z3_context, f: Z3_ast, i: Z3_ast, s: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_mapi")
-        var result = self._Z3_mk_seq_mapi(c.ptr, f.ptr, i.ptr, s.ptr)
+        var result = self._fn[Ptr](530)(c.ptr, f.ptr, i.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_nth(self, c: Z3_context, s: Z3_ast, index: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_nth")
-        var result = self._Z3_mk_seq_nth(c.ptr, s.ptr, index.ptr)
+        var result = self._fn[Ptr](531)(c.ptr, s.ptr, index.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_power(self, c: Z3_context, s: Z3_ast, n: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_power")
-        var result = self._Z3_mk_seq_power(c.ptr, s.ptr, n.ptr)
+        var result = self._fn[Ptr](532)(c.ptr, s.ptr, n.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_prefix(self, c: Z3_context, prefix: Z3_ast, s: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_prefix")
-        var result = self._Z3_mk_seq_prefix(c.ptr, prefix.ptr, s.ptr)
+        var result = self._fn[Ptr](533)(c.ptr, prefix.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_replace(self, c: Z3_context, s: Z3_ast, src: Z3_ast, dst: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_replace")
-        var result = self._Z3_mk_seq_replace(c.ptr, s.ptr, src.ptr, dst.ptr)
+        var result = self._fn[Ptr](534)(c.ptr, s.ptr, src.ptr, dst.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_replace_all(self, c: Z3_context, s: Z3_ast, src: Z3_ast, dst: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_replace_all")
-        var result = self._Z3_mk_seq_replace_all(c.ptr, s.ptr, src.ptr, dst.ptr)
+        var result = self._fn[Ptr](535)(c.ptr, s.ptr, src.ptr, dst.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_replace_re(self, c: Z3_context, s: Z3_ast, re: Z3_ast, dst: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_replace_re")
-        var result = self._Z3_mk_seq_replace_re(c.ptr, s.ptr, re.ptr, dst.ptr)
+        var result = self._fn[Ptr](536)(c.ptr, s.ptr, re.ptr, dst.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_replace_re_all(self, c: Z3_context, s: Z3_ast, re: Z3_ast, dst: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_replace_re_all")
-        var result = self._Z3_mk_seq_replace_re_all(c.ptr, s.ptr, re.ptr, dst.ptr)
+        var result = self._fn[Ptr](537)(c.ptr, s.ptr, re.ptr, dst.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_sort(self, c: Z3_context, s: Z3_sort) raises -> Z3_sort:
         trace("Z3_mk_seq_sort")
-        var result = self._Z3_mk_seq_sort(c.ptr, s.ptr)
+        var result = self._fn[Ptr](538)(c.ptr, s.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_seq_suffix(self, c: Z3_context, suffix: Z3_ast, s: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_suffix")
-        var result = self._Z3_mk_seq_suffix(c.ptr, suffix.ptr, s.ptr)
+        var result = self._fn[Ptr](539)(c.ptr, suffix.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_to_re(self, c: Z3_context, seq: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_to_re")
-        var result = self._Z3_mk_seq_to_re(c.ptr, seq.ptr)
+        var result = self._fn[Ptr](540)(c.ptr, seq.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_seq_unit(self, c: Z3_context, a: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_seq_unit")
-        var result = self._Z3_mk_seq_unit(c.ptr, a.ptr)
+        var result = self._fn[Ptr](541)(c.ptr, a.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_set_add(self, c: Z3_context, set: Z3_ast, elem: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_set_add")
-        var result = self._Z3_mk_set_add(c.ptr, set.ptr, elem.ptr)
+        var result = self._fn[Ptr](542)(c.ptr, set.ptr, elem.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_set_complement(self, c: Z3_context, arg: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_set_complement")
-        var result = self._Z3_mk_set_complement(c.ptr, arg.ptr)
+        var result = self._fn[Ptr](543)(c.ptr, arg.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_set_del(self, c: Z3_context, set: Z3_ast, elem: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_set_del")
-        var result = self._Z3_mk_set_del(c.ptr, set.ptr, elem.ptr)
+        var result = self._fn[Ptr](544)(c.ptr, set.ptr, elem.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_set_difference(self, c: Z3_context, arg1: Z3_ast, arg2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_set_difference")
-        var result = self._Z3_mk_set_difference(c.ptr, arg1.ptr, arg2.ptr)
+        var result = self._fn[Ptr](545)(c.ptr, arg1.ptr, arg2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_set_intersect(self, c: Z3_context, num_args: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_set_intersect")
-        var result = self._Z3_mk_set_intersect(c.ptr, num_args, args)
+        var result = self._fn[Ptr](546)(c.ptr, num_args, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_set_member(self, c: Z3_context, elem: Z3_ast, set: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_set_member")
-        var result = self._Z3_mk_set_member(c.ptr, elem.ptr, set.ptr)
+        var result = self._fn[Ptr](547)(c.ptr, elem.ptr, set.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_set_sort(self, c: Z3_context, ty: Z3_sort) raises -> Z3_sort:
         trace("Z3_mk_set_sort")
-        var result = self._Z3_mk_set_sort(c.ptr, ty.ptr)
+        var result = self._fn[Ptr](548)(c.ptr, ty.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_set_subset(self, c: Z3_context, arg1: Z3_ast, arg2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_set_subset")
-        var result = self._Z3_mk_set_subset(c.ptr, arg1.ptr, arg2.ptr)
+        var result = self._fn[Ptr](549)(c.ptr, arg1.ptr, arg2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_set_union(self, c: Z3_context, num_args: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_set_union")
-        var result = self._Z3_mk_set_union(c.ptr, num_args, args)
+        var result = self._fn[Ptr](550)(c.ptr, num_args, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_sign_ext(self, c: Z3_context, i: UInt32, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_sign_ext")
-        var result = self._Z3_mk_sign_ext(c.ptr, i, t1.ptr)
+        var result = self._fn[Ptr](551)(c.ptr, i, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_simple_solver(self, c: Z3_context) raises -> Z3_solver:
         trace("Z3_mk_simple_solver")
-        var result = self._Z3_mk_simple_solver(c.ptr)
+        var result = self._fn[Ptr](552)(c.ptr)
         self._check(c)
         return Z3_solver(result)
 
     def Z3_mk_simplifier(self, c: Z3_context, name: Pointer[Int8, _]) raises -> Z3_simplifier:
         trace("Z3_mk_simplifier")
-        var result = self._Z3_mk_simplifier(c.ptr, name)
+        var result = self._fn[Ptr](553)(c.ptr, name)
         self._check(c)
         return Z3_simplifier(result)
 
     def Z3_mk_solver(self, c: Z3_context) raises -> Z3_solver:
         trace("Z3_mk_solver")
-        var result = self._Z3_mk_solver(c.ptr)
+        var result = self._fn[Ptr](554)(c.ptr)
         self._check(c)
         return Z3_solver(result)
 
     def Z3_mk_solver_for_logic(self, c: Z3_context, logic: Z3_symbol) raises -> Z3_solver:
         trace("Z3_mk_solver_for_logic")
-        var result = self._Z3_mk_solver_for_logic(c.ptr, logic.ptr)
+        var result = self._fn[Ptr](555)(c.ptr, logic.ptr)
         self._check(c)
         return Z3_solver(result)
 
     def Z3_mk_solver_from_tactic(self, c: Z3_context, t: Z3_tactic) raises -> Z3_solver:
         trace("Z3_mk_solver_from_tactic")
-        var result = self._Z3_mk_solver_from_tactic(c.ptr, t.ptr)
+        var result = self._fn[Ptr](556)(c.ptr, t.ptr)
         self._check(c)
         return Z3_solver(result)
 
     def Z3_mk_store(self, c: Z3_context, a: Z3_ast, i: Z3_ast, v: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_store")
-        var result = self._Z3_mk_store(c.ptr, a.ptr, i.ptr, v.ptr)
+        var result = self._fn[Ptr](557)(c.ptr, a.ptr, i.ptr, v.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_store_n(self, c: Z3_context, a: Z3_ast, n: UInt32, idxs: Pointer[Z3_ast, _], v: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_store_n")
-        var result = self._Z3_mk_store_n(c.ptr, a.ptr, n, idxs, v.ptr)
+        var result = self._fn[Ptr](558)(c.ptr, a.ptr, n, idxs, v.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_str_le(self, c: Z3_context, prefix: Z3_ast, s: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_str_le")
-        var result = self._Z3_mk_str_le(c.ptr, prefix.ptr, s.ptr)
+        var result = self._fn[Ptr](559)(c.ptr, prefix.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_str_lt(self, c: Z3_context, prefix: Z3_ast, s: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_str_lt")
-        var result = self._Z3_mk_str_lt(c.ptr, prefix.ptr, s.ptr)
+        var result = self._fn[Ptr](560)(c.ptr, prefix.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_str_to_int(self, c: Z3_context, s: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_str_to_int")
-        var result = self._Z3_mk_str_to_int(c.ptr, s.ptr)
+        var result = self._fn[Ptr](561)(c.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_string(self, c: Z3_context, s: Pointer[Int8, _]) raises -> Z3_ast:
         trace("Z3_mk_string")
-        var result = self._Z3_mk_string(c.ptr, s)
+        var result = self._fn[Ptr](562)(c.ptr, s)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_string_from_code(self, c: Z3_context, a: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_string_from_code")
-        var result = self._Z3_mk_string_from_code(c.ptr, a.ptr)
+        var result = self._fn[Ptr](563)(c.ptr, a.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_string_sort(self, c: Z3_context) raises -> Z3_sort:
         trace("Z3_mk_string_sort")
-        var result = self._Z3_mk_string_sort(c.ptr)
+        var result = self._fn[Ptr](564)(c.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_string_symbol(self, c: Z3_context, s: Pointer[Int8, _]) raises -> Z3_symbol:
         trace("Z3_mk_string_symbol")
-        var result = self._Z3_mk_string_symbol(c.ptr, s)
+        var result = self._fn[Ptr](565)(c.ptr, s)
         self._check(c)
         return Z3_symbol(result)
 
     def Z3_mk_string_to_code(self, c: Z3_context, a: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_string_to_code")
-        var result = self._Z3_mk_string_to_code(c.ptr, a.ptr)
+        var result = self._fn[Ptr](566)(c.ptr, a.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_sub(self, c: Z3_context, num_args: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_mk_sub")
-        var result = self._Z3_mk_sub(c.ptr, num_args, args)
+        var result = self._fn[Ptr](567)(c.ptr, num_args, args)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_tactic(self, c: Z3_context, name: Pointer[Int8, _]) raises -> Z3_tactic:
         trace("Z3_mk_tactic")
-        var result = self._Z3_mk_tactic(c.ptr, name)
+        var result = self._fn[Ptr](568)(c.ptr, name)
         self._check(c)
         return Z3_tactic(result)
 
     def Z3_mk_transitive_closure(self, c: Z3_context, f: Z3_func_decl) raises -> Z3_func_decl:
         trace("Z3_mk_transitive_closure")
-        var result = self._Z3_mk_transitive_closure(c.ptr, f.ptr)
+        var result = self._fn[Ptr](569)(c.ptr, f.ptr)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_mk_tree_order(self, c: Z3_context, a: Z3_sort, id: UInt32) raises -> Z3_func_decl:
         trace("Z3_mk_tree_order")
-        var result = self._Z3_mk_tree_order(c.ptr, a.ptr, id)
+        var result = self._fn[Ptr](570)(c.ptr, a.ptr, id)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_mk_true(self, c: Z3_context) raises -> Z3_ast:
         trace("Z3_mk_true")
-        var result = self._Z3_mk_true(c.ptr)
+        var result = self._fn[Ptr](571)(c.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_tuple_sort(self, c: Z3_context, mk_tuple_name: Z3_symbol, num_fields: UInt32, field_names: Pointer[Z3_symbol, _], field_sorts: Pointer[Z3_sort, _], mk_tuple_decl: Pointer[mut=True, Z3_func_decl, _], proj_decl: Pointer[mut=True, Z3_func_decl, _]) raises -> Z3_sort:
         trace("Z3_mk_tuple_sort")
-        var result = self._Z3_mk_tuple_sort(c.ptr, mk_tuple_name.ptr, num_fields, field_names, field_sorts, mk_tuple_decl, proj_decl)
+        var result = self._fn[Ptr](572)(c.ptr, mk_tuple_name.ptr, num_fields, field_names, field_sorts, mk_tuple_decl, proj_decl)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_type_variable(self, c: Z3_context, s: Z3_symbol) raises -> Z3_sort:
         trace("Z3_mk_type_variable")
-        var result = self._Z3_mk_type_variable(c.ptr, s.ptr)
+        var result = self._fn[Ptr](573)(c.ptr, s.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_u32string(self, c: Z3_context, len: UInt32, chars: Pointer[UInt32, _]) raises -> Z3_ast:
         trace("Z3_mk_u32string")
-        var result = self._Z3_mk_u32string(c.ptr, len, chars)
+        var result = self._fn[Ptr](574)(c.ptr, len, chars)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_ubv_to_str(self, c: Z3_context, s: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_ubv_to_str")
-        var result = self._Z3_mk_ubv_to_str(c.ptr, s.ptr)
+        var result = self._fn[Ptr](575)(c.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_unary_minus(self, c: Z3_context, arg: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_unary_minus")
-        var result = self._Z3_mk_unary_minus(c.ptr, arg.ptr)
+        var result = self._fn[Ptr](576)(c.ptr, arg.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_uninterpreted_sort(self, c: Z3_context, s: Z3_symbol) raises -> Z3_sort:
         trace("Z3_mk_uninterpreted_sort")
-        var result = self._Z3_mk_uninterpreted_sort(c.ptr, s.ptr)
+        var result = self._fn[Ptr](577)(c.ptr, s.ptr)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_mk_unsigned_int(self, c: Z3_context, v: UInt32, ty: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_unsigned_int")
-        var result = self._Z3_mk_unsigned_int(c.ptr, v, ty.ptr)
+        var result = self._fn[Ptr](578)(c.ptr, v, ty.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_unsigned_int64(self, c: Z3_context, v: UInt64, ty: Z3_sort) raises -> Z3_ast:
         trace("Z3_mk_unsigned_int64")
-        var result = self._Z3_mk_unsigned_int64(c.ptr, v, ty.ptr)
+        var result = self._fn[Ptr](579)(c.ptr, v, ty.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_xor(self, c: Z3_context, t1: Z3_ast, t2: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_xor")
-        var result = self._Z3_mk_xor(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](580)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_mk_zero_ext(self, c: Z3_context, i: UInt32, t1: Z3_ast) raises -> Z3_ast:
         trace("Z3_mk_zero_ext")
-        var result = self._Z3_mk_zero_ext(c.ptr, i, t1.ptr)
+        var result = self._fn[Ptr](581)(c.ptr, i, t1.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_model_dec_ref(self, c: Z3_context, m: Z3_model):
         trace("Z3_model_dec_ref")
-        self._Z3_model_dec_ref(c.ptr, m.ptr)
+        self._fn[NoneType](582)(c.ptr, m.ptr)
 
     def Z3_model_eval(self, c: Z3_context, m: Z3_model, t: Z3_ast, model_completion: Bool, v: Pointer[mut=True, Z3_ast, _]) raises -> Bool:
         trace("Z3_model_eval")
-        var result = self._Z3_model_eval(c.ptr, m.ptr, t.ptr, UInt8(1) if model_completion else UInt8(0), v)
+        var result = self._fn[UInt8](583)(c.ptr, m.ptr, t.ptr, UInt8(1) if model_completion else UInt8(0), v)
         self._check(c)
         return result != 0
 
     def Z3_model_extrapolate(self, c: Z3_context, m: Z3_model, fml: Z3_ast) raises -> Z3_ast:
         trace("Z3_model_extrapolate")
-        var result = self._Z3_model_extrapolate(c.ptr, m.ptr, fml.ptr)
+        var result = self._fn[Ptr](584)(c.ptr, m.ptr, fml.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_model_get_const_decl(self, c: Z3_context, m: Z3_model, i: UInt32) raises -> Z3_func_decl:
         trace("Z3_model_get_const_decl")
-        var result = self._Z3_model_get_const_decl(c.ptr, m.ptr, i)
+        var result = self._fn[Ptr](585)(c.ptr, m.ptr, i)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_model_get_const_interp(self, c: Z3_context, m: Z3_model, a: Z3_func_decl) raises -> Z3_ast:
         trace("Z3_model_get_const_interp")
-        var result = self._Z3_model_get_const_interp(c.ptr, m.ptr, a.ptr)
+        var result = self._fn[Ptr](586)(c.ptr, m.ptr, a.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_model_get_func_decl(self, c: Z3_context, m: Z3_model, i: UInt32) raises -> Z3_func_decl:
         trace("Z3_model_get_func_decl")
-        var result = self._Z3_model_get_func_decl(c.ptr, m.ptr, i)
+        var result = self._fn[Ptr](587)(c.ptr, m.ptr, i)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_model_get_func_interp(self, c: Z3_context, m: Z3_model, f: Z3_func_decl) raises -> Z3_func_interp:
         trace("Z3_model_get_func_interp")
-        var result = self._Z3_model_get_func_interp(c.ptr, m.ptr, f.ptr)
+        var result = self._fn[Ptr](588)(c.ptr, m.ptr, f.ptr)
         self._check(c)
         return Z3_func_interp(result)
 
     def Z3_model_get_num_consts(self, c: Z3_context, m: Z3_model) raises -> UInt32:
         trace("Z3_model_get_num_consts")
-        var result = self._Z3_model_get_num_consts(c.ptr, m.ptr)
+        var result = self._fn[UInt32](589)(c.ptr, m.ptr)
         self._check(c)
         return result
 
     def Z3_model_get_num_funcs(self, c: Z3_context, m: Z3_model) raises -> UInt32:
         trace("Z3_model_get_num_funcs")
-        var result = self._Z3_model_get_num_funcs(c.ptr, m.ptr)
+        var result = self._fn[UInt32](590)(c.ptr, m.ptr)
         self._check(c)
         return result
 
     def Z3_model_get_num_sorts(self, c: Z3_context, m: Z3_model) raises -> UInt32:
         trace("Z3_model_get_num_sorts")
-        var result = self._Z3_model_get_num_sorts(c.ptr, m.ptr)
+        var result = self._fn[UInt32](591)(c.ptr, m.ptr)
         self._check(c)
         return result
 
     def Z3_model_get_sort(self, c: Z3_context, m: Z3_model, i: UInt32) raises -> Z3_sort:
         trace("Z3_model_get_sort")
-        var result = self._Z3_model_get_sort(c.ptr, m.ptr, i)
+        var result = self._fn[Ptr](592)(c.ptr, m.ptr, i)
         self._check(c)
         return Z3_sort(result)
 
     def Z3_model_get_sort_universe(self, c: Z3_context, m: Z3_model, s: Z3_sort) raises -> Z3_ast_vector:
         trace("Z3_model_get_sort_universe")
-        var result = self._Z3_model_get_sort_universe(c.ptr, m.ptr, s.ptr)
+        var result = self._fn[Ptr](593)(c.ptr, m.ptr, s.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_model_has_interp(self, c: Z3_context, m: Z3_model, a: Z3_func_decl) raises -> Bool:
         trace("Z3_model_has_interp")
-        var result = self._Z3_model_has_interp(c.ptr, m.ptr, a.ptr)
+        var result = self._fn[UInt8](594)(c.ptr, m.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_model_inc_ref(self, c: Z3_context, m: Z3_model) raises:
         trace("Z3_model_inc_ref")
-        self._Z3_model_inc_ref(c.ptr, m.ptr)
+        self._fn[NoneType](595)(c.ptr, m.ptr)
         self._check(c)
 
     def Z3_model_to_string(self, c: Z3_context, m: Z3_model) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_model_to_string")
-        var result = self._Z3_model_to_string(c.ptr, m.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](596)(c.ptr, m.ptr)
         self._check(c)
         return result
 
     def Z3_model_translate(self, c: Z3_context, m: Z3_model, dst: Z3_context) raises -> Z3_model:
         trace("Z3_model_translate")
-        var result = self._Z3_model_translate(c.ptr, m.ptr, dst.ptr)
+        var result = self._fn[Ptr](597)(c.ptr, m.ptr, dst.ptr)
         self._check(c)
         return Z3_model(result)
 
     def Z3_open_log(self, filename: Pointer[Int8, _]) -> Bool:
         trace("Z3_open_log")
-        var result = self._Z3_open_log(filename)
+        var result = self._fn[UInt8](598)(filename)
         return result != 0
 
     def Z3_optimize_assert(self, c: Z3_context, o: Z3_optimize, a: Z3_ast) raises:
         trace("Z3_optimize_assert")
-        self._Z3_optimize_assert(c.ptr, o.ptr, a.ptr)
+        self._fn[NoneType](599)(c.ptr, o.ptr, a.ptr)
         self._check(c)
 
     def Z3_optimize_assert_and_track(self, c: Z3_context, o: Z3_optimize, a: Z3_ast, t: Z3_ast) raises:
         trace("Z3_optimize_assert_and_track")
-        self._Z3_optimize_assert_and_track(c.ptr, o.ptr, a.ptr, t.ptr)
+        self._fn[NoneType](600)(c.ptr, o.ptr, a.ptr, t.ptr)
         self._check(c)
 
     def Z3_optimize_assert_soft(self, c: Z3_context, o: Z3_optimize, a: Z3_ast, weight: Pointer[Int8, _], id: Z3_symbol) raises -> UInt32:
         trace("Z3_optimize_assert_soft")
-        var result = self._Z3_optimize_assert_soft(c.ptr, o.ptr, a.ptr, weight, id.ptr)
+        var result = self._fn[UInt32](601)(c.ptr, o.ptr, a.ptr, weight, id.ptr)
         self._check(c)
         return result
 
     def Z3_optimize_check(self, c: Z3_context, o: Z3_optimize, num_assumptions: UInt32, assumptions: Pointer[Z3_ast, _]) raises -> Lbool:
         trace("Z3_optimize_check")
-        var result = self._Z3_optimize_check(c.ptr, o.ptr, num_assumptions, assumptions)
+        var result = self._fn[Int32](602)(c.ptr, o.ptr, num_assumptions, assumptions)
         self._check(c)
         return Lbool(result)
 
     def Z3_optimize_dec_ref(self, c: Z3_context, d: Z3_optimize):
         trace("Z3_optimize_dec_ref")
-        self._Z3_optimize_dec_ref(c.ptr, d.ptr)
+        self._fn[NoneType](603)(c.ptr, d.ptr)
 
     def Z3_optimize_from_file(self, c: Z3_context, o: Z3_optimize, s: Pointer[Int8, _]) raises:
         trace("Z3_optimize_from_file")
-        self._Z3_optimize_from_file(c.ptr, o.ptr, s)
+        self._fn[NoneType](604)(c.ptr, o.ptr, s)
         self._check(c)
 
     def Z3_optimize_from_string(self, c: Z3_context, o: Z3_optimize, s: Pointer[Int8, _]) raises:
         trace("Z3_optimize_from_string")
-        self._Z3_optimize_from_string(c.ptr, o.ptr, s)
+        self._fn[NoneType](605)(c.ptr, o.ptr, s)
         self._check(c)
 
     def Z3_optimize_get_assertions(self, c: Z3_context, o: Z3_optimize) raises -> Z3_ast_vector:
         trace("Z3_optimize_get_assertions")
-        var result = self._Z3_optimize_get_assertions(c.ptr, o.ptr)
+        var result = self._fn[Ptr](606)(c.ptr, o.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_optimize_get_help(self, c: Z3_context, t: Z3_optimize) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_optimize_get_help")
-        var result = self._Z3_optimize_get_help(c.ptr, t.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](607)(c.ptr, t.ptr)
         self._check(c)
         return result
 
     def Z3_optimize_get_lower(self, c: Z3_context, o: Z3_optimize, idx: UInt32) raises -> Z3_ast:
         trace("Z3_optimize_get_lower")
-        var result = self._Z3_optimize_get_lower(c.ptr, o.ptr, idx)
+        var result = self._fn[Ptr](608)(c.ptr, o.ptr, idx)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_optimize_get_lower_as_vector(self, c: Z3_context, o: Z3_optimize, idx: UInt32) raises -> Z3_ast_vector:
         trace("Z3_optimize_get_lower_as_vector")
-        var result = self._Z3_optimize_get_lower_as_vector(c.ptr, o.ptr, idx)
+        var result = self._fn[Ptr](609)(c.ptr, o.ptr, idx)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_optimize_get_model(self, c: Z3_context, o: Z3_optimize) raises -> Z3_model:
         trace("Z3_optimize_get_model")
-        var result = self._Z3_optimize_get_model(c.ptr, o.ptr)
+        var result = self._fn[Ptr](610)(c.ptr, o.ptr)
         self._check(c)
         return Z3_model(result)
 
     def Z3_optimize_get_objectives(self, c: Z3_context, o: Z3_optimize) raises -> Z3_ast_vector:
         trace("Z3_optimize_get_objectives")
-        var result = self._Z3_optimize_get_objectives(c.ptr, o.ptr)
+        var result = self._fn[Ptr](611)(c.ptr, o.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_optimize_get_param_descrs(self, c: Z3_context, o: Z3_optimize) raises -> Z3_param_descrs:
         trace("Z3_optimize_get_param_descrs")
-        var result = self._Z3_optimize_get_param_descrs(c.ptr, o.ptr)
+        var result = self._fn[Ptr](612)(c.ptr, o.ptr)
         self._check(c)
         return Z3_param_descrs(result)
 
     def Z3_optimize_get_reason_unknown(self, c: Z3_context, d: Z3_optimize) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_optimize_get_reason_unknown")
-        var result = self._Z3_optimize_get_reason_unknown(c.ptr, d.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](613)(c.ptr, d.ptr)
         self._check(c)
         return result
 
     def Z3_optimize_get_statistics(self, c: Z3_context, d: Z3_optimize) raises -> Z3_stats:
         trace("Z3_optimize_get_statistics")
-        var result = self._Z3_optimize_get_statistics(c.ptr, d.ptr)
+        var result = self._fn[Ptr](614)(c.ptr, d.ptr)
         self._check(c)
         return Z3_stats(result)
 
     def Z3_optimize_get_unsat_core(self, c: Z3_context, o: Z3_optimize) raises -> Z3_ast_vector:
         trace("Z3_optimize_get_unsat_core")
-        var result = self._Z3_optimize_get_unsat_core(c.ptr, o.ptr)
+        var result = self._fn[Ptr](615)(c.ptr, o.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_optimize_get_upper(self, c: Z3_context, o: Z3_optimize, idx: UInt32) raises -> Z3_ast:
         trace("Z3_optimize_get_upper")
-        var result = self._Z3_optimize_get_upper(c.ptr, o.ptr, idx)
+        var result = self._fn[Ptr](616)(c.ptr, o.ptr, idx)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_optimize_get_upper_as_vector(self, c: Z3_context, o: Z3_optimize, idx: UInt32) raises -> Z3_ast_vector:
         trace("Z3_optimize_get_upper_as_vector")
-        var result = self._Z3_optimize_get_upper_as_vector(c.ptr, o.ptr, idx)
+        var result = self._fn[Ptr](617)(c.ptr, o.ptr, idx)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_optimize_inc_ref(self, c: Z3_context, d: Z3_optimize) raises:
         trace("Z3_optimize_inc_ref")
-        self._Z3_optimize_inc_ref(c.ptr, d.ptr)
+        self._fn[NoneType](618)(c.ptr, d.ptr)
         self._check(c)
 
     def Z3_optimize_maximize(self, c: Z3_context, o: Z3_optimize, t: Z3_ast) raises -> UInt32:
         trace("Z3_optimize_maximize")
-        var result = self._Z3_optimize_maximize(c.ptr, o.ptr, t.ptr)
+        var result = self._fn[UInt32](619)(c.ptr, o.ptr, t.ptr)
         self._check(c)
         return result
 
     def Z3_optimize_minimize(self, c: Z3_context, o: Z3_optimize, t: Z3_ast) raises -> UInt32:
         trace("Z3_optimize_minimize")
-        var result = self._Z3_optimize_minimize(c.ptr, o.ptr, t.ptr)
+        var result = self._fn[UInt32](620)(c.ptr, o.ptr, t.ptr)
         self._check(c)
         return result
 
     def Z3_optimize_pop(self, c: Z3_context, d: Z3_optimize) raises:
         trace("Z3_optimize_pop")
-        self._Z3_optimize_pop(c.ptr, d.ptr)
+        self._fn[NoneType](621)(c.ptr, d.ptr)
         self._check(c)
 
     def Z3_optimize_push(self, c: Z3_context, d: Z3_optimize) raises:
         trace("Z3_optimize_push")
-        self._Z3_optimize_push(c.ptr, d.ptr)
+        self._fn[NoneType](622)(c.ptr, d.ptr)
         self._check(c)
 
     def Z3_optimize_register_model_eh(self, c: Z3_context, o: Z3_optimize, m: Z3_model, ctx: Pointer[mut=True, NoneType, _], model_eh: Ptr) raises:
         trace("Z3_optimize_register_model_eh")
-        self._Z3_optimize_register_model_eh(c.ptr, o.ptr, m.ptr, ctx, model_eh)
+        self._fn[NoneType](623)(c.ptr, o.ptr, m.ptr, ctx, model_eh)
         self._check(c)
 
     def Z3_optimize_set_initial_value(self, c: Z3_context, o: Z3_optimize, v: Z3_ast, val: Z3_ast) raises:
         trace("Z3_optimize_set_initial_value")
-        self._Z3_optimize_set_initial_value(c.ptr, o.ptr, v.ptr, val.ptr)
+        self._fn[NoneType](624)(c.ptr, o.ptr, v.ptr, val.ptr)
         self._check(c)
 
     def Z3_optimize_set_params(self, c: Z3_context, o: Z3_optimize, p: Z3_params) raises:
         trace("Z3_optimize_set_params")
-        self._Z3_optimize_set_params(c.ptr, o.ptr, p.ptr)
+        self._fn[NoneType](625)(c.ptr, o.ptr, p.ptr)
         self._check(c)
 
     def Z3_optimize_to_string(self, c: Z3_context, o: Z3_optimize) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_optimize_to_string")
-        var result = self._Z3_optimize_to_string(c.ptr, o.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](626)(c.ptr, o.ptr)
         self._check(c)
         return result
 
     def Z3_optimize_translate(self, c: Z3_context, o: Z3_optimize, target: Z3_context) raises -> Z3_optimize:
         trace("Z3_optimize_translate")
-        var result = self._Z3_optimize_translate(c.ptr, o.ptr, target.ptr)
+        var result = self._fn[Ptr](627)(c.ptr, o.ptr, target.ptr)
         self._check(c)
         return Z3_optimize(result)
 
     def Z3_param_descrs_dec_ref(self, c: Z3_context, p: Z3_param_descrs):
         trace("Z3_param_descrs_dec_ref")
-        self._Z3_param_descrs_dec_ref(c.ptr, p.ptr)
+        self._fn[NoneType](628)(c.ptr, p.ptr)
 
     def Z3_param_descrs_get_documentation(self, c: Z3_context, p: Z3_param_descrs, s: Z3_symbol) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_param_descrs_get_documentation")
-        var result = self._Z3_param_descrs_get_documentation(c.ptr, p.ptr, s.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](629)(c.ptr, p.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_param_descrs_get_kind(self, c: Z3_context, p: Z3_param_descrs, n: Z3_symbol) raises -> ParamKind:
         trace("Z3_param_descrs_get_kind")
-        var result = self._Z3_param_descrs_get_kind(c.ptr, p.ptr, n.ptr)
+        var result = self._fn[Int32](630)(c.ptr, p.ptr, n.ptr)
         self._check(c)
         return ParamKind(result)
 
     def Z3_param_descrs_get_name(self, c: Z3_context, p: Z3_param_descrs, i: UInt32) raises -> Z3_symbol:
         trace("Z3_param_descrs_get_name")
-        var result = self._Z3_param_descrs_get_name(c.ptr, p.ptr, i)
+        var result = self._fn[Ptr](631)(c.ptr, p.ptr, i)
         self._check(c)
         return Z3_symbol(result)
 
     def Z3_param_descrs_inc_ref(self, c: Z3_context, p: Z3_param_descrs) raises:
         trace("Z3_param_descrs_inc_ref")
-        self._Z3_param_descrs_inc_ref(c.ptr, p.ptr)
+        self._fn[NoneType](632)(c.ptr, p.ptr)
         self._check(c)
 
     def Z3_param_descrs_size(self, c: Z3_context, p: Z3_param_descrs) raises -> UInt32:
         trace("Z3_param_descrs_size")
-        var result = self._Z3_param_descrs_size(c.ptr, p.ptr)
+        var result = self._fn[UInt32](633)(c.ptr, p.ptr)
         self._check(c)
         return result
 
     def Z3_param_descrs_to_string(self, c: Z3_context, p: Z3_param_descrs) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_param_descrs_to_string")
-        var result = self._Z3_param_descrs_to_string(c.ptr, p.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](634)(c.ptr, p.ptr)
         self._check(c)
         return result
 
     def Z3_params_dec_ref(self, c: Z3_context, p: Z3_params):
         trace("Z3_params_dec_ref")
-        self._Z3_params_dec_ref(c.ptr, p.ptr)
+        self._fn[NoneType](635)(c.ptr, p.ptr)
 
     def Z3_params_inc_ref(self, c: Z3_context, p: Z3_params) raises:
         trace("Z3_params_inc_ref")
-        self._Z3_params_inc_ref(c.ptr, p.ptr)
+        self._fn[NoneType](636)(c.ptr, p.ptr)
         self._check(c)
 
     def Z3_params_set_bool(self, c: Z3_context, p: Z3_params, k: Z3_symbol, v: Bool) raises:
         trace("Z3_params_set_bool")
-        self._Z3_params_set_bool(c.ptr, p.ptr, k.ptr, UInt8(1) if v else UInt8(0))
+        self._fn[NoneType](637)(c.ptr, p.ptr, k.ptr, UInt8(1) if v else UInt8(0))
         self._check(c)
 
     def Z3_params_set_double(self, c: Z3_context, p: Z3_params, k: Z3_symbol, v: Float64) raises:
         trace("Z3_params_set_double")
-        self._Z3_params_set_double(c.ptr, p.ptr, k.ptr, v)
+        self._fn[NoneType](638)(c.ptr, p.ptr, k.ptr, v)
         self._check(c)
 
     def Z3_params_set_symbol(self, c: Z3_context, p: Z3_params, k: Z3_symbol, v: Z3_symbol) raises:
         trace("Z3_params_set_symbol")
-        self._Z3_params_set_symbol(c.ptr, p.ptr, k.ptr, v.ptr)
+        self._fn[NoneType](639)(c.ptr, p.ptr, k.ptr, v.ptr)
         self._check(c)
 
     def Z3_params_set_uint(self, c: Z3_context, p: Z3_params, k: Z3_symbol, v: UInt32) raises:
         trace("Z3_params_set_uint")
-        self._Z3_params_set_uint(c.ptr, p.ptr, k.ptr, v)
+        self._fn[NoneType](640)(c.ptr, p.ptr, k.ptr, v)
         self._check(c)
 
     def Z3_params_to_string(self, c: Z3_context, p: Z3_params) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_params_to_string")
-        var result = self._Z3_params_to_string(c.ptr, p.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](641)(c.ptr, p.ptr)
         self._check(c)
         return result
 
     def Z3_params_validate(self, c: Z3_context, p: Z3_params, d: Z3_param_descrs) raises:
         trace("Z3_params_validate")
-        self._Z3_params_validate(c.ptr, p.ptr, d.ptr)
+        self._fn[NoneType](642)(c.ptr, p.ptr, d.ptr)
         self._check(c)
 
     def Z3_parse_smtlib2_file(self, c: Z3_context, file_name: Pointer[Int8, _], num_sorts: UInt32, sort_names: Pointer[Z3_symbol, _], sorts: Pointer[Z3_sort, _], num_decls: UInt32, decl_names: Pointer[Z3_symbol, _], decls: Pointer[Z3_func_decl, _]) raises -> Z3_ast_vector:
         trace("Z3_parse_smtlib2_file")
-        var result = self._Z3_parse_smtlib2_file(c.ptr, file_name, num_sorts, sort_names, sorts, num_decls, decl_names, decls)
+        var result = self._fn[Ptr](643)(c.ptr, file_name, num_sorts, sort_names, sorts, num_decls, decl_names, decls)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_parse_smtlib2_string(self, c: Z3_context, str: Pointer[Int8, _], num_sorts: UInt32, sort_names: Pointer[Z3_symbol, _], sorts: Pointer[Z3_sort, _], num_decls: UInt32, decl_names: Pointer[Z3_symbol, _], decls: Pointer[Z3_func_decl, _]) raises -> Z3_ast_vector:
         trace("Z3_parse_smtlib2_string")
-        var result = self._Z3_parse_smtlib2_string(c.ptr, str, num_sorts, sort_names, sorts, num_decls, decl_names, decls)
+        var result = self._fn[Ptr](644)(c.ptr, str, num_sorts, sort_names, sorts, num_decls, decl_names, decls)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_parser_context_add_decl(self, c: Z3_context, pc: Z3_parser_context, f: Z3_func_decl) raises:
         trace("Z3_parser_context_add_decl")
-        self._Z3_parser_context_add_decl(c.ptr, pc.ptr, f.ptr)
+        self._fn[NoneType](645)(c.ptr, pc.ptr, f.ptr)
         self._check(c)
 
     def Z3_parser_context_add_sort(self, c: Z3_context, pc: Z3_parser_context, s: Z3_sort) raises:
         trace("Z3_parser_context_add_sort")
-        self._Z3_parser_context_add_sort(c.ptr, pc.ptr, s.ptr)
+        self._fn[NoneType](646)(c.ptr, pc.ptr, s.ptr)
         self._check(c)
 
     def Z3_parser_context_dec_ref(self, c: Z3_context, pc: Z3_parser_context):
         trace("Z3_parser_context_dec_ref")
-        self._Z3_parser_context_dec_ref(c.ptr, pc.ptr)
+        self._fn[NoneType](647)(c.ptr, pc.ptr)
 
     def Z3_parser_context_from_string(self, c: Z3_context, pc: Z3_parser_context, s: Pointer[Int8, _]) raises -> Z3_ast_vector:
         trace("Z3_parser_context_from_string")
-        var result = self._Z3_parser_context_from_string(c.ptr, pc.ptr, s)
+        var result = self._fn[Ptr](648)(c.ptr, pc.ptr, s)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_parser_context_inc_ref(self, c: Z3_context, pc: Z3_parser_context) raises:
         trace("Z3_parser_context_inc_ref")
-        self._Z3_parser_context_inc_ref(c.ptr, pc.ptr)
+        self._fn[NoneType](649)(c.ptr, pc.ptr)
         self._check(c)
 
     def Z3_pattern_to_ast(self, c: Z3_context, p: Z3_pattern) raises -> Z3_ast:
         trace("Z3_pattern_to_ast")
-        var result = self._Z3_pattern_to_ast(c.ptr, p.ptr)
+        var result = self._fn[Ptr](650)(c.ptr, p.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_pattern_to_string(self, c: Z3_context, p: Z3_pattern) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_pattern_to_string")
-        var result = self._Z3_pattern_to_string(c.ptr, p.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](651)(c.ptr, p.ptr)
         self._check(c)
         return result
 
     def Z3_polynomial_subresultants(self, c: Z3_context, p: Z3_ast, q: Z3_ast, x: Z3_ast) raises -> Z3_ast_vector:
         trace("Z3_polynomial_subresultants")
-        var result = self._Z3_polynomial_subresultants(c.ptr, p.ptr, q.ptr, x.ptr)
+        var result = self._fn[Ptr](652)(c.ptr, p.ptr, q.ptr, x.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_probe_and(self, x: Z3_context, p1: Z3_probe, p2: Z3_probe) raises -> Z3_probe:
         trace("Z3_probe_and")
-        var result = self._Z3_probe_and(x.ptr, p1.ptr, p2.ptr)
+        var result = self._fn[Ptr](653)(x.ptr, p1.ptr, p2.ptr)
         self._check(x)
         return Z3_probe(result)
 
     def Z3_probe_apply(self, c: Z3_context, p: Z3_probe, g: Z3_goal) raises -> Float64:
         trace("Z3_probe_apply")
-        var result = self._Z3_probe_apply(c.ptr, p.ptr, g.ptr)
+        var result = self._fn[Float64](654)(c.ptr, p.ptr, g.ptr)
         self._check(c)
         return result
 
     def Z3_probe_const(self, x: Z3_context, val: Float64) raises -> Z3_probe:
         trace("Z3_probe_const")
-        var result = self._Z3_probe_const(x.ptr, val)
+        var result = self._fn[Ptr](655)(x.ptr, val)
         self._check(x)
         return Z3_probe(result)
 
     def Z3_probe_dec_ref(self, c: Z3_context, p: Z3_probe):
         trace("Z3_probe_dec_ref")
-        self._Z3_probe_dec_ref(c.ptr, p.ptr)
+        self._fn[NoneType](656)(c.ptr, p.ptr)
 
     def Z3_probe_eq(self, x: Z3_context, p1: Z3_probe, p2: Z3_probe) raises -> Z3_probe:
         trace("Z3_probe_eq")
-        var result = self._Z3_probe_eq(x.ptr, p1.ptr, p2.ptr)
+        var result = self._fn[Ptr](657)(x.ptr, p1.ptr, p2.ptr)
         self._check(x)
         return Z3_probe(result)
 
     def Z3_probe_ge(self, x: Z3_context, p1: Z3_probe, p2: Z3_probe) raises -> Z3_probe:
         trace("Z3_probe_ge")
-        var result = self._Z3_probe_ge(x.ptr, p1.ptr, p2.ptr)
+        var result = self._fn[Ptr](658)(x.ptr, p1.ptr, p2.ptr)
         self._check(x)
         return Z3_probe(result)
 
     def Z3_probe_get_descr(self, c: Z3_context, name: Pointer[Int8, _]) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_probe_get_descr")
-        var result = self._Z3_probe_get_descr(c.ptr, name)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](659)(c.ptr, name)
         self._check(c)
         return result
 
     def Z3_probe_gt(self, x: Z3_context, p1: Z3_probe, p2: Z3_probe) raises -> Z3_probe:
         trace("Z3_probe_gt")
-        var result = self._Z3_probe_gt(x.ptr, p1.ptr, p2.ptr)
+        var result = self._fn[Ptr](660)(x.ptr, p1.ptr, p2.ptr)
         self._check(x)
         return Z3_probe(result)
 
     def Z3_probe_inc_ref(self, c: Z3_context, p: Z3_probe) raises:
         trace("Z3_probe_inc_ref")
-        self._Z3_probe_inc_ref(c.ptr, p.ptr)
+        self._fn[NoneType](661)(c.ptr, p.ptr)
         self._check(c)
 
     def Z3_probe_le(self, x: Z3_context, p1: Z3_probe, p2: Z3_probe) raises -> Z3_probe:
         trace("Z3_probe_le")
-        var result = self._Z3_probe_le(x.ptr, p1.ptr, p2.ptr)
+        var result = self._fn[Ptr](662)(x.ptr, p1.ptr, p2.ptr)
         self._check(x)
         return Z3_probe(result)
 
     def Z3_probe_lt(self, x: Z3_context, p1: Z3_probe, p2: Z3_probe) raises -> Z3_probe:
         trace("Z3_probe_lt")
-        var result = self._Z3_probe_lt(x.ptr, p1.ptr, p2.ptr)
+        var result = self._fn[Ptr](663)(x.ptr, p1.ptr, p2.ptr)
         self._check(x)
         return Z3_probe(result)
 
     def Z3_probe_not(self, x: Z3_context, p: Z3_probe) raises -> Z3_probe:
         trace("Z3_probe_not")
-        var result = self._Z3_probe_not(x.ptr, p.ptr)
+        var result = self._fn[Ptr](664)(x.ptr, p.ptr)
         self._check(x)
         return Z3_probe(result)
 
     def Z3_probe_or(self, x: Z3_context, p1: Z3_probe, p2: Z3_probe) raises -> Z3_probe:
         trace("Z3_probe_or")
-        var result = self._Z3_probe_or(x.ptr, p1.ptr, p2.ptr)
+        var result = self._fn[Ptr](665)(x.ptr, p1.ptr, p2.ptr)
         self._check(x)
         return Z3_probe(result)
 
     def Z3_qe_lite(self, c: Z3_context, vars: Z3_ast_vector, body: Z3_ast) raises -> Z3_ast:
         trace("Z3_qe_lite")
-        var result = self._Z3_qe_lite(c.ptr, vars.ptr, body.ptr)
+        var result = self._fn[Ptr](666)(c.ptr, vars.ptr, body.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_qe_model_project(self, c: Z3_context, m: Z3_model, num_bounds: UInt32, bound: Pointer[Z3_app, _], body: Z3_ast) raises -> Z3_ast:
         trace("Z3_qe_model_project")
-        var result = self._Z3_qe_model_project(c.ptr, m.ptr, num_bounds, bound, body.ptr)
+        var result = self._fn[Ptr](667)(c.ptr, m.ptr, num_bounds, bound, body.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_qe_model_project_skolem(self, c: Z3_context, m: Z3_model, num_bounds: UInt32, bound: Pointer[Z3_app, _], body: Z3_ast, map: Z3_ast_map) raises -> Z3_ast:
         trace("Z3_qe_model_project_skolem")
-        var result = self._Z3_qe_model_project_skolem(c.ptr, m.ptr, num_bounds, bound, body.ptr, map.ptr)
+        var result = self._fn[Ptr](668)(c.ptr, m.ptr, num_bounds, bound, body.ptr, map.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_qe_model_project_with_witness(self, c: Z3_context, m: Z3_model, num_bounds: UInt32, bound: Pointer[Z3_app, _], body: Z3_ast, map: Z3_ast_map) raises -> Z3_ast:
         trace("Z3_qe_model_project_with_witness")
-        var result = self._Z3_qe_model_project_with_witness(c.ptr, m.ptr, num_bounds, bound, body.ptr, map.ptr)
+        var result = self._fn[Ptr](669)(c.ptr, m.ptr, num_bounds, bound, body.ptr, map.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_query_constructor(self, c: Z3_context, constr: Z3_constructor, num_fields: UInt32, constructor: Pointer[mut=True, Z3_func_decl, _], tester: Pointer[mut=True, Z3_func_decl, _], accessors: Pointer[mut=True, Z3_func_decl, _]) raises:
         trace("Z3_query_constructor")
-        self._Z3_query_constructor(c.ptr, constr.ptr, num_fields, constructor, tester, accessors)
+        self._fn[NoneType](670)(c.ptr, constr.ptr, num_fields, constructor, tester, accessors)
         self._check(c)
 
     def Z3_rcf_add(self, c: Z3_context, a: Z3_rcf_num, b: Z3_rcf_num) raises -> Z3_rcf_num:
         trace("Z3_rcf_add")
-        var result = self._Z3_rcf_add(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[Ptr](671)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return Z3_rcf_num(result)
 
     def Z3_rcf_coefficient(self, c: Z3_context, a: Z3_rcf_num, i: UInt32) raises -> Z3_rcf_num:
         trace("Z3_rcf_coefficient")
-        var result = self._Z3_rcf_coefficient(c.ptr, a.ptr, i)
+        var result = self._fn[Ptr](672)(c.ptr, a.ptr, i)
         self._check(c)
         return Z3_rcf_num(result)
 
     def Z3_rcf_del(self, c: Z3_context, a: Z3_rcf_num):
         trace("Z3_rcf_del")
-        self._Z3_rcf_del(c.ptr, a.ptr)
+        self._fn[NoneType](673)(c.ptr, a.ptr)
 
     def Z3_rcf_div(self, c: Z3_context, a: Z3_rcf_num, b: Z3_rcf_num) raises -> Z3_rcf_num:
         trace("Z3_rcf_div")
-        var result = self._Z3_rcf_div(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[Ptr](674)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return Z3_rcf_num(result)
 
     def Z3_rcf_eq(self, c: Z3_context, a: Z3_rcf_num, b: Z3_rcf_num) raises -> Bool:
         trace("Z3_rcf_eq")
-        var result = self._Z3_rcf_eq(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[UInt8](675)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return result != 0
 
     def Z3_rcf_extension_index(self, c: Z3_context, a: Z3_rcf_num) raises -> UInt32:
         trace("Z3_rcf_extension_index")
-        var result = self._Z3_rcf_extension_index(c.ptr, a.ptr)
+        var result = self._fn[UInt32](676)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_rcf_ge(self, c: Z3_context, a: Z3_rcf_num, b: Z3_rcf_num) raises -> Bool:
         trace("Z3_rcf_ge")
-        var result = self._Z3_rcf_ge(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[UInt8](677)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return result != 0
 
     def Z3_rcf_get_numerator_denominator(self, c: Z3_context, a: Z3_rcf_num, n: Pointer[mut=True, Z3_rcf_num, _], d: Pointer[mut=True, Z3_rcf_num, _]) raises:
         trace("Z3_rcf_get_numerator_denominator")
-        self._Z3_rcf_get_numerator_denominator(c.ptr, a.ptr, n, d)
+        self._fn[NoneType](678)(c.ptr, a.ptr, n, d)
         self._check(c)
 
     def Z3_rcf_gt(self, c: Z3_context, a: Z3_rcf_num, b: Z3_rcf_num) raises -> Bool:
         trace("Z3_rcf_gt")
-        var result = self._Z3_rcf_gt(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[UInt8](679)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return result != 0
 
     def Z3_rcf_infinitesimal_name(self, c: Z3_context, a: Z3_rcf_num) raises -> Z3_symbol:
         trace("Z3_rcf_infinitesimal_name")
-        var result = self._Z3_rcf_infinitesimal_name(c.ptr, a.ptr)
+        var result = self._fn[Ptr](680)(c.ptr, a.ptr)
         self._check(c)
         return Z3_symbol(result)
 
     def Z3_rcf_interval(self, c: Z3_context, a: Z3_rcf_num, lower_is_inf: Pointer[mut=True, UInt8, _], lower_is_open: Pointer[mut=True, UInt8, _], lower: Pointer[mut=True, Z3_rcf_num, _], upper_is_inf: Pointer[mut=True, UInt8, _], upper_is_open: Pointer[mut=True, UInt8, _], upper: Pointer[mut=True, Z3_rcf_num, _]) raises -> Int32:
         trace("Z3_rcf_interval")
-        var result = self._Z3_rcf_interval(c.ptr, a.ptr, lower_is_inf, lower_is_open, lower, upper_is_inf, upper_is_open, upper)
+        var result = self._fn[Int32](681)(c.ptr, a.ptr, lower_is_inf, lower_is_open, lower, upper_is_inf, upper_is_open, upper)
         self._check(c)
         return result
 
     def Z3_rcf_inv(self, c: Z3_context, a: Z3_rcf_num) raises -> Z3_rcf_num:
         trace("Z3_rcf_inv")
-        var result = self._Z3_rcf_inv(c.ptr, a.ptr)
+        var result = self._fn[Ptr](682)(c.ptr, a.ptr)
         self._check(c)
         return Z3_rcf_num(result)
 
     def Z3_rcf_is_algebraic(self, c: Z3_context, a: Z3_rcf_num) raises -> Bool:
         trace("Z3_rcf_is_algebraic")
-        var result = self._Z3_rcf_is_algebraic(c.ptr, a.ptr)
+        var result = self._fn[UInt8](683)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_rcf_is_infinitesimal(self, c: Z3_context, a: Z3_rcf_num) raises -> Bool:
         trace("Z3_rcf_is_infinitesimal")
-        var result = self._Z3_rcf_is_infinitesimal(c.ptr, a.ptr)
+        var result = self._fn[UInt8](684)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_rcf_is_rational(self, c: Z3_context, a: Z3_rcf_num) raises -> Bool:
         trace("Z3_rcf_is_rational")
-        var result = self._Z3_rcf_is_rational(c.ptr, a.ptr)
+        var result = self._fn[UInt8](685)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_rcf_is_transcendental(self, c: Z3_context, a: Z3_rcf_num) raises -> Bool:
         trace("Z3_rcf_is_transcendental")
-        var result = self._Z3_rcf_is_transcendental(c.ptr, a.ptr)
+        var result = self._fn[UInt8](686)(c.ptr, a.ptr)
         self._check(c)
         return result != 0
 
     def Z3_rcf_le(self, c: Z3_context, a: Z3_rcf_num, b: Z3_rcf_num) raises -> Bool:
         trace("Z3_rcf_le")
-        var result = self._Z3_rcf_le(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[UInt8](687)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return result != 0
 
     def Z3_rcf_lt(self, c: Z3_context, a: Z3_rcf_num, b: Z3_rcf_num) raises -> Bool:
         trace("Z3_rcf_lt")
-        var result = self._Z3_rcf_lt(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[UInt8](688)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return result != 0
 
     def Z3_rcf_mk_e(self, c: Z3_context) raises -> Z3_rcf_num:
         trace("Z3_rcf_mk_e")
-        var result = self._Z3_rcf_mk_e(c.ptr)
+        var result = self._fn[Ptr](689)(c.ptr)
         self._check(c)
         return Z3_rcf_num(result)
 
     def Z3_rcf_mk_infinitesimal(self, c: Z3_context) raises -> Z3_rcf_num:
         trace("Z3_rcf_mk_infinitesimal")
-        var result = self._Z3_rcf_mk_infinitesimal(c.ptr)
+        var result = self._fn[Ptr](690)(c.ptr)
         self._check(c)
         return Z3_rcf_num(result)
 
     def Z3_rcf_mk_pi(self, c: Z3_context) raises -> Z3_rcf_num:
         trace("Z3_rcf_mk_pi")
-        var result = self._Z3_rcf_mk_pi(c.ptr)
+        var result = self._fn[Ptr](691)(c.ptr)
         self._check(c)
         return Z3_rcf_num(result)
 
     def Z3_rcf_mk_rational(self, c: Z3_context, val: Pointer[Int8, _]) raises -> Z3_rcf_num:
         trace("Z3_rcf_mk_rational")
-        var result = self._Z3_rcf_mk_rational(c.ptr, val)
+        var result = self._fn[Ptr](692)(c.ptr, val)
         self._check(c)
         return Z3_rcf_num(result)
 
     def Z3_rcf_mk_roots(self, c: Z3_context, n: UInt32, a: Pointer[Z3_rcf_num, _], roots: Pointer[mut=True, Z3_rcf_num, _]) raises -> UInt32:
         trace("Z3_rcf_mk_roots")
-        var result = self._Z3_rcf_mk_roots(c.ptr, n, a, roots)
+        var result = self._fn[UInt32](693)(c.ptr, n, a, roots)
         self._check(c)
         return result
 
     def Z3_rcf_mk_small_int(self, c: Z3_context, val: Int32) raises -> Z3_rcf_num:
         trace("Z3_rcf_mk_small_int")
-        var result = self._Z3_rcf_mk_small_int(c.ptr, val)
+        var result = self._fn[Ptr](694)(c.ptr, val)
         self._check(c)
         return Z3_rcf_num(result)
 
     def Z3_rcf_mul(self, c: Z3_context, a: Z3_rcf_num, b: Z3_rcf_num) raises -> Z3_rcf_num:
         trace("Z3_rcf_mul")
-        var result = self._Z3_rcf_mul(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[Ptr](695)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return Z3_rcf_num(result)
 
     def Z3_rcf_neg(self, c: Z3_context, a: Z3_rcf_num) raises -> Z3_rcf_num:
         trace("Z3_rcf_neg")
-        var result = self._Z3_rcf_neg(c.ptr, a.ptr)
+        var result = self._fn[Ptr](696)(c.ptr, a.ptr)
         self._check(c)
         return Z3_rcf_num(result)
 
     def Z3_rcf_neq(self, c: Z3_context, a: Z3_rcf_num, b: Z3_rcf_num) raises -> Bool:
         trace("Z3_rcf_neq")
-        var result = self._Z3_rcf_neq(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[UInt8](697)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return result != 0
 
     def Z3_rcf_num_coefficients(self, c: Z3_context, a: Z3_rcf_num) raises -> UInt32:
         trace("Z3_rcf_num_coefficients")
-        var result = self._Z3_rcf_num_coefficients(c.ptr, a.ptr)
+        var result = self._fn[UInt32](698)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_rcf_num_sign_condition_coefficients(self, c: Z3_context, a: Z3_rcf_num, i: UInt32) raises -> UInt32:
         trace("Z3_rcf_num_sign_condition_coefficients")
-        var result = self._Z3_rcf_num_sign_condition_coefficients(c.ptr, a.ptr, i)
+        var result = self._fn[UInt32](699)(c.ptr, a.ptr, i)
         self._check(c)
         return result
 
     def Z3_rcf_num_sign_conditions(self, c: Z3_context, a: Z3_rcf_num) raises -> UInt32:
         trace("Z3_rcf_num_sign_conditions")
-        var result = self._Z3_rcf_num_sign_conditions(c.ptr, a.ptr)
+        var result = self._fn[UInt32](700)(c.ptr, a.ptr)
         self._check(c)
         return result
 
     def Z3_rcf_num_to_decimal_string(self, c: Z3_context, a: Z3_rcf_num, prec: UInt32) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_rcf_num_to_decimal_string")
-        var result = self._Z3_rcf_num_to_decimal_string(c.ptr, a.ptr, prec)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](701)(c.ptr, a.ptr, prec)
         self._check(c)
         return result
 
     def Z3_rcf_num_to_string(self, c: Z3_context, a: Z3_rcf_num, compact: Bool, html: Bool) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_rcf_num_to_string")
-        var result = self._Z3_rcf_num_to_string(c.ptr, a.ptr, UInt8(1) if compact else UInt8(0), UInt8(1) if html else UInt8(0))
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](702)(c.ptr, a.ptr, UInt8(1) if compact else UInt8(0), UInt8(1) if html else UInt8(0))
         self._check(c)
         return result
 
     def Z3_rcf_power(self, c: Z3_context, a: Z3_rcf_num, k: UInt32) raises -> Z3_rcf_num:
         trace("Z3_rcf_power")
-        var result = self._Z3_rcf_power(c.ptr, a.ptr, k)
+        var result = self._fn[Ptr](703)(c.ptr, a.ptr, k)
         self._check(c)
         return Z3_rcf_num(result)
 
     def Z3_rcf_sign_condition_coefficient(self, c: Z3_context, a: Z3_rcf_num, i: UInt32, j: UInt32) raises -> Z3_rcf_num:
         trace("Z3_rcf_sign_condition_coefficient")
-        var result = self._Z3_rcf_sign_condition_coefficient(c.ptr, a.ptr, i, j)
+        var result = self._fn[Ptr](704)(c.ptr, a.ptr, i, j)
         self._check(c)
         return Z3_rcf_num(result)
 
     def Z3_rcf_sign_condition_sign(self, c: Z3_context, a: Z3_rcf_num, i: UInt32) raises -> Int32:
         trace("Z3_rcf_sign_condition_sign")
-        var result = self._Z3_rcf_sign_condition_sign(c.ptr, a.ptr, i)
+        var result = self._fn[Int32](705)(c.ptr, a.ptr, i)
         self._check(c)
         return result
 
     def Z3_rcf_sub(self, c: Z3_context, a: Z3_rcf_num, b: Z3_rcf_num) raises -> Z3_rcf_num:
         trace("Z3_rcf_sub")
-        var result = self._Z3_rcf_sub(c.ptr, a.ptr, b.ptr)
+        var result = self._fn[Ptr](706)(c.ptr, a.ptr, b.ptr)
         self._check(c)
         return Z3_rcf_num(result)
 
     def Z3_rcf_transcendental_name(self, c: Z3_context, a: Z3_rcf_num) raises -> Z3_symbol:
         trace("Z3_rcf_transcendental_name")
-        var result = self._Z3_rcf_transcendental_name(c.ptr, a.ptr)
+        var result = self._fn[Ptr](707)(c.ptr, a.ptr)
         self._check(c)
         return Z3_symbol(result)
 
     def Z3_reset_memory(self):
         trace("Z3_reset_memory")
-        self._Z3_reset_memory()
+        self._fn[NoneType](708)()
 
     def Z3_set_ast_print_mode(self, c: Z3_context, mode: AstPrintMode) raises:
         trace("Z3_set_ast_print_mode")
-        self._Z3_set_ast_print_mode(c.ptr, mode.value)
+        self._fn[NoneType](709)(c.ptr, mode.value)
         self._check(c)
 
     def Z3_set_error(self, c: Z3_context, e: ErrorCode):
         trace("Z3_set_error")
-        self._Z3_set_error(c.ptr, e.value)
+        self._fn[NoneType](710)(c.ptr, e.value)
 
     def Z3_set_error_handler(self, c: Z3_context, h: Ptr):
         trace("Z3_set_error_handler")
-        self._Z3_set_error_handler(c.ptr, h)
+        self._fn[NoneType](711)(c.ptr, h)
 
     def Z3_set_param_value(self, c: Z3_config, param_id: Pointer[Int8, _], param_value: Pointer[Int8, _]):
         trace("Z3_set_param_value")
-        self._Z3_set_param_value(c.ptr, param_id, param_value)
+        self._fn[NoneType](712)(c.ptr, param_id, param_value)
 
     def Z3_set_proof_check_callback(self, c: Z3_context, user_context: Pointer[mut=True, NoneType, _], callback: Ptr) raises:
         trace("Z3_set_proof_check_callback")
-        self._Z3_set_proof_check_callback(c.ptr, user_context, callback)
+        self._fn[NoneType](713)(c.ptr, user_context, callback)
         self._check(c)
 
     def Z3_simplifier_and_then(self, c: Z3_context, t1: Z3_simplifier, t2: Z3_simplifier) raises -> Z3_simplifier:
         trace("Z3_simplifier_and_then")
-        var result = self._Z3_simplifier_and_then(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](714)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_simplifier(result)
 
     def Z3_simplifier_dec_ref(self, c: Z3_context, g: Z3_simplifier):
         trace("Z3_simplifier_dec_ref")
-        self._Z3_simplifier_dec_ref(c.ptr, g.ptr)
+        self._fn[NoneType](715)(c.ptr, g.ptr)
 
     def Z3_simplifier_get_descr(self, c: Z3_context, name: Pointer[Int8, _]) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_simplifier_get_descr")
-        var result = self._Z3_simplifier_get_descr(c.ptr, name)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](716)(c.ptr, name)
         self._check(c)
         return result
 
     def Z3_simplifier_get_help(self, c: Z3_context, t: Z3_simplifier) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_simplifier_get_help")
-        var result = self._Z3_simplifier_get_help(c.ptr, t.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](717)(c.ptr, t.ptr)
         self._check(c)
         return result
 
     def Z3_simplifier_get_param_descrs(self, c: Z3_context, t: Z3_simplifier) raises -> Z3_param_descrs:
         trace("Z3_simplifier_get_param_descrs")
-        var result = self._Z3_simplifier_get_param_descrs(c.ptr, t.ptr)
+        var result = self._fn[Ptr](718)(c.ptr, t.ptr)
         self._check(c)
         return Z3_param_descrs(result)
 
     def Z3_simplifier_inc_ref(self, c: Z3_context, t: Z3_simplifier) raises:
         trace("Z3_simplifier_inc_ref")
-        self._Z3_simplifier_inc_ref(c.ptr, t.ptr)
+        self._fn[NoneType](719)(c.ptr, t.ptr)
         self._check(c)
 
     def Z3_simplifier_using_params(self, c: Z3_context, t: Z3_simplifier, p: Z3_params) raises -> Z3_simplifier:
         trace("Z3_simplifier_using_params")
-        var result = self._Z3_simplifier_using_params(c.ptr, t.ptr, p.ptr)
+        var result = self._fn[Ptr](720)(c.ptr, t.ptr, p.ptr)
         self._check(c)
         return Z3_simplifier(result)
 
     def Z3_simplify(self, c: Z3_context, a: Z3_ast) raises -> Z3_ast:
         trace("Z3_simplify")
-        var result = self._Z3_simplify(c.ptr, a.ptr)
+        var result = self._fn[Ptr](721)(c.ptr, a.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_simplify_ex(self, c: Z3_context, a: Z3_ast, p: Z3_params) raises -> Z3_ast:
         trace("Z3_simplify_ex")
-        var result = self._Z3_simplify_ex(c.ptr, a.ptr, p.ptr)
+        var result = self._fn[Ptr](722)(c.ptr, a.ptr, p.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_simplify_get_help(self, c: Z3_context) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_simplify_get_help")
-        var result = self._Z3_simplify_get_help(c.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](723)(c.ptr)
         self._check(c)
         return result
 
     def Z3_simplify_get_param_descrs(self, c: Z3_context) raises -> Z3_param_descrs:
         trace("Z3_simplify_get_param_descrs")
-        var result = self._Z3_simplify_get_param_descrs(c.ptr)
+        var result = self._fn[Ptr](724)(c.ptr)
         self._check(c)
         return Z3_param_descrs(result)
 
     def Z3_solver_add_simplifier(self, c: Z3_context, solver: Z3_solver, simplifier: Z3_simplifier) raises -> Z3_solver:
         trace("Z3_solver_add_simplifier")
-        var result = self._Z3_solver_add_simplifier(c.ptr, solver.ptr, simplifier.ptr)
+        var result = self._fn[Ptr](725)(c.ptr, solver.ptr, simplifier.ptr)
         self._check(c)
         return Z3_solver(result)
 
     def Z3_solver_assert(self, c: Z3_context, s: Z3_solver, a: Z3_ast) raises:
         trace("Z3_solver_assert")
-        self._Z3_solver_assert(c.ptr, s.ptr, a.ptr)
+        self._fn[NoneType](726)(c.ptr, s.ptr, a.ptr)
         self._check(c)
 
     def Z3_solver_assert_and_track(self, c: Z3_context, s: Z3_solver, a: Z3_ast, p: Z3_ast) raises:
         trace("Z3_solver_assert_and_track")
-        self._Z3_solver_assert_and_track(c.ptr, s.ptr, a.ptr, p.ptr)
+        self._fn[NoneType](727)(c.ptr, s.ptr, a.ptr, p.ptr)
         self._check(c)
 
     def Z3_solver_check(self, c: Z3_context, s: Z3_solver) raises -> Lbool:
         trace("Z3_solver_check")
-        var result = self._Z3_solver_check(c.ptr, s.ptr)
+        var result = self._fn[Int32](728)(c.ptr, s.ptr)
         self._check(c)
         return Lbool(result)
 
     def Z3_solver_check_assumptions(self, c: Z3_context, s: Z3_solver, num_assumptions: UInt32, assumptions: Pointer[Z3_ast, _]) raises -> Lbool:
         trace("Z3_solver_check_assumptions")
-        var result = self._Z3_solver_check_assumptions(c.ptr, s.ptr, num_assumptions, assumptions)
+        var result = self._fn[Int32](729)(c.ptr, s.ptr, num_assumptions, assumptions)
         self._check(c)
         return Lbool(result)
 
     def Z3_solver_congruence_explain(self, c: Z3_context, s: Z3_solver, a: Z3_ast, b: Z3_ast) raises -> Z3_ast:
         trace("Z3_solver_congruence_explain")
-        var result = self._Z3_solver_congruence_explain(c.ptr, s.ptr, a.ptr, b.ptr)
+        var result = self._fn[Ptr](730)(c.ptr, s.ptr, a.ptr, b.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_solver_congruence_next(self, c: Z3_context, s: Z3_solver, a: Z3_ast) raises -> Z3_ast:
         trace("Z3_solver_congruence_next")
-        var result = self._Z3_solver_congruence_next(c.ptr, s.ptr, a.ptr)
+        var result = self._fn[Ptr](731)(c.ptr, s.ptr, a.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_solver_congruence_root(self, c: Z3_context, s: Z3_solver, a: Z3_ast) raises -> Z3_ast:
         trace("Z3_solver_congruence_root")
-        var result = self._Z3_solver_congruence_root(c.ptr, s.ptr, a.ptr)
+        var result = self._fn[Ptr](732)(c.ptr, s.ptr, a.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_solver_cube(self, c: Z3_context, s: Z3_solver, vars: Z3_ast_vector, backtrack_level: UInt32) raises -> Z3_ast_vector:
         trace("Z3_solver_cube")
-        var result = self._Z3_solver_cube(c.ptr, s.ptr, vars.ptr, backtrack_level)
+        var result = self._fn[Ptr](733)(c.ptr, s.ptr, vars.ptr, backtrack_level)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_solver_dec_ref(self, c: Z3_context, s: Z3_solver):
         trace("Z3_solver_dec_ref")
-        self._Z3_solver_dec_ref(c.ptr, s.ptr)
+        self._fn[NoneType](734)(c.ptr, s.ptr)
 
     def Z3_solver_from_file(self, c: Z3_context, s: Z3_solver, file_name: Pointer[Int8, _]) raises:
         trace("Z3_solver_from_file")
-        self._Z3_solver_from_file(c.ptr, s.ptr, file_name)
+        self._fn[NoneType](735)(c.ptr, s.ptr, file_name)
         self._check(c)
 
     def Z3_solver_from_string(self, c: Z3_context, s: Z3_solver, str: Pointer[Int8, _]) raises:
         trace("Z3_solver_from_string")
-        self._Z3_solver_from_string(c.ptr, s.ptr, str)
+        self._fn[NoneType](736)(c.ptr, s.ptr, str)
         self._check(c)
 
     def Z3_solver_get_assertions(self, c: Z3_context, s: Z3_solver) raises -> Z3_ast_vector:
         trace("Z3_solver_get_assertions")
-        var result = self._Z3_solver_get_assertions(c.ptr, s.ptr)
+        var result = self._fn[Ptr](737)(c.ptr, s.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_solver_get_consequences(self, c: Z3_context, s: Z3_solver, assumptions: Z3_ast_vector, variables: Z3_ast_vector, consequences: Z3_ast_vector) raises -> Lbool:
         trace("Z3_solver_get_consequences")
-        var result = self._Z3_solver_get_consequences(c.ptr, s.ptr, assumptions.ptr, variables.ptr, consequences.ptr)
+        var result = self._fn[Int32](738)(c.ptr, s.ptr, assumptions.ptr, variables.ptr, consequences.ptr)
         self._check(c)
         return Lbool(result)
 
     def Z3_solver_get_help(self, c: Z3_context, s: Z3_solver) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_solver_get_help")
-        var result = self._Z3_solver_get_help(c.ptr, s.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](739)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_solver_get_levels(self, c: Z3_context, s: Z3_solver, literals: Z3_ast_vector, sz: UInt32, levels: Pointer[mut=True, UInt32, _]) raises:
         trace("Z3_solver_get_levels")
-        self._Z3_solver_get_levels(c.ptr, s.ptr, literals.ptr, sz, levels)
+        self._fn[NoneType](740)(c.ptr, s.ptr, literals.ptr, sz, levels)
         self._check(c)
 
     def Z3_solver_get_model(self, c: Z3_context, s: Z3_solver) raises -> Z3_model:
         trace("Z3_solver_get_model")
-        var result = self._Z3_solver_get_model(c.ptr, s.ptr)
+        var result = self._fn[Ptr](741)(c.ptr, s.ptr)
         self._check(c)
         return Z3_model(result)
 
     def Z3_solver_get_non_units(self, c: Z3_context, s: Z3_solver) raises -> Z3_ast_vector:
         trace("Z3_solver_get_non_units")
-        var result = self._Z3_solver_get_non_units(c.ptr, s.ptr)
+        var result = self._fn[Ptr](742)(c.ptr, s.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_solver_get_num_scopes(self, c: Z3_context, s: Z3_solver) raises -> UInt32:
         trace("Z3_solver_get_num_scopes")
-        var result = self._Z3_solver_get_num_scopes(c.ptr, s.ptr)
+        var result = self._fn[UInt32](743)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_solver_get_param_descrs(self, c: Z3_context, s: Z3_solver) raises -> Z3_param_descrs:
         trace("Z3_solver_get_param_descrs")
-        var result = self._Z3_solver_get_param_descrs(c.ptr, s.ptr)
+        var result = self._fn[Ptr](744)(c.ptr, s.ptr)
         self._check(c)
         return Z3_param_descrs(result)
 
     def Z3_solver_get_proof(self, c: Z3_context, s: Z3_solver) raises -> Z3_ast:
         trace("Z3_solver_get_proof")
-        var result = self._Z3_solver_get_proof(c.ptr, s.ptr)
+        var result = self._fn[Ptr](745)(c.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_solver_get_reason_unknown(self, c: Z3_context, s: Z3_solver) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_solver_get_reason_unknown")
-        var result = self._Z3_solver_get_reason_unknown(c.ptr, s.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](746)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_solver_get_statistics(self, c: Z3_context, s: Z3_solver) raises -> Z3_stats:
         trace("Z3_solver_get_statistics")
-        var result = self._Z3_solver_get_statistics(c.ptr, s.ptr)
+        var result = self._fn[Ptr](747)(c.ptr, s.ptr)
         self._check(c)
         return Z3_stats(result)
 
     def Z3_solver_get_trail(self, c: Z3_context, s: Z3_solver) raises -> Z3_ast_vector:
         trace("Z3_solver_get_trail")
-        var result = self._Z3_solver_get_trail(c.ptr, s.ptr)
+        var result = self._fn[Ptr](748)(c.ptr, s.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_solver_get_units(self, c: Z3_context, s: Z3_solver) raises -> Z3_ast_vector:
         trace("Z3_solver_get_units")
-        var result = self._Z3_solver_get_units(c.ptr, s.ptr)
+        var result = self._fn[Ptr](749)(c.ptr, s.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_solver_get_unsat_core(self, c: Z3_context, s: Z3_solver) raises -> Z3_ast_vector:
         trace("Z3_solver_get_unsat_core")
-        var result = self._Z3_solver_get_unsat_core(c.ptr, s.ptr)
+        var result = self._fn[Ptr](750)(c.ptr, s.ptr)
         self._check(c)
         return Z3_ast_vector(result)
 
     def Z3_solver_import_model_converter(self, ctx: Z3_context, src: Z3_solver, dst: Z3_solver) raises:
         trace("Z3_solver_import_model_converter")
-        self._Z3_solver_import_model_converter(ctx.ptr, src.ptr, dst.ptr)
+        self._fn[NoneType](751)(ctx.ptr, src.ptr, dst.ptr)
         self._check(ctx)
 
     def Z3_solver_inc_ref(self, c: Z3_context, s: Z3_solver) raises:
         trace("Z3_solver_inc_ref")
-        self._Z3_solver_inc_ref(c.ptr, s.ptr)
+        self._fn[NoneType](752)(c.ptr, s.ptr)
         self._check(c)
 
     def Z3_solver_interrupt(self, c: Z3_context, s: Z3_solver) raises:
         trace("Z3_solver_interrupt")
-        self._Z3_solver_interrupt(c.ptr, s.ptr)
+        self._fn[NoneType](753)(c.ptr, s.ptr)
         self._check(c)
 
     def Z3_solver_next_split(self, c: Z3_context, cb: Z3_solver_callback, t: Z3_ast, idx: UInt32, phase: Lbool) raises -> Bool:
         trace("Z3_solver_next_split")
-        var result = self._Z3_solver_next_split(c.ptr, cb.ptr, t.ptr, idx, phase.value)
+        var result = self._fn[UInt8](754)(c.ptr, cb.ptr, t.ptr, idx, phase.value)
         self._check(c)
         return result != 0
 
     def Z3_solver_pop(self, c: Z3_context, s: Z3_solver, n: UInt32) raises:
         trace("Z3_solver_pop")
-        self._Z3_solver_pop(c.ptr, s.ptr, n)
+        self._fn[NoneType](755)(c.ptr, s.ptr, n)
         self._check(c)
 
     def Z3_solver_propagate_consequence(self, c: Z3_context, cb: Z3_solver_callback, num_fixed: UInt32, fixed: Pointer[Z3_ast, _], num_eqs: UInt32, eq_lhs: Pointer[Z3_ast, _], eq_rhs: Pointer[Z3_ast, _], conseq: Z3_ast) raises -> Bool:
         trace("Z3_solver_propagate_consequence")
-        var result = self._Z3_solver_propagate_consequence(c.ptr, cb.ptr, num_fixed, fixed, num_eqs, eq_lhs, eq_rhs, conseq.ptr)
+        var result = self._fn[UInt8](756)(c.ptr, cb.ptr, num_fixed, fixed, num_eqs, eq_lhs, eq_rhs, conseq.ptr)
         self._check(c)
         return result != 0
 
     def Z3_solver_propagate_created(self, c: Z3_context, s: Z3_solver, created_eh: Ptr) raises:
         trace("Z3_solver_propagate_created")
-        self._Z3_solver_propagate_created(c.ptr, s.ptr, created_eh)
+        self._fn[NoneType](757)(c.ptr, s.ptr, created_eh)
         self._check(c)
 
     def Z3_solver_propagate_decide(self, c: Z3_context, s: Z3_solver, decide_eh: Ptr) raises:
         trace("Z3_solver_propagate_decide")
-        self._Z3_solver_propagate_decide(c.ptr, s.ptr, decide_eh)
+        self._fn[NoneType](758)(c.ptr, s.ptr, decide_eh)
         self._check(c)
 
     def Z3_solver_propagate_declare(self, c: Z3_context, name: Z3_symbol, n: UInt32, domain: Pointer[mut=True, Z3_sort, _], range: Z3_sort) raises -> Z3_func_decl:
         trace("Z3_solver_propagate_declare")
-        var result = self._Z3_solver_propagate_declare(c.ptr, name.ptr, n, domain, range.ptr)
+        var result = self._fn[Ptr](759)(c.ptr, name.ptr, n, domain, range.ptr)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_solver_propagate_diseq(self, c: Z3_context, s: Z3_solver, eq_eh: Ptr) raises:
         trace("Z3_solver_propagate_diseq")
-        self._Z3_solver_propagate_diseq(c.ptr, s.ptr, eq_eh)
+        self._fn[NoneType](760)(c.ptr, s.ptr, eq_eh)
         self._check(c)
 
     def Z3_solver_propagate_eq(self, c: Z3_context, s: Z3_solver, eq_eh: Ptr) raises:
         trace("Z3_solver_propagate_eq")
-        self._Z3_solver_propagate_eq(c.ptr, s.ptr, eq_eh)
+        self._fn[NoneType](761)(c.ptr, s.ptr, eq_eh)
         self._check(c)
 
     def Z3_solver_propagate_final(self, c: Z3_context, s: Z3_solver, final_eh: Ptr) raises:
         trace("Z3_solver_propagate_final")
-        self._Z3_solver_propagate_final(c.ptr, s.ptr, final_eh)
+        self._fn[NoneType](762)(c.ptr, s.ptr, final_eh)
         self._check(c)
 
     def Z3_solver_propagate_fixed(self, c: Z3_context, s: Z3_solver, fixed_eh: Ptr) raises:
         trace("Z3_solver_propagate_fixed")
-        self._Z3_solver_propagate_fixed(c.ptr, s.ptr, fixed_eh)
+        self._fn[NoneType](763)(c.ptr, s.ptr, fixed_eh)
         self._check(c)
 
     def Z3_solver_propagate_init(self, c: Z3_context, s: Z3_solver, user_context: Pointer[mut=True, NoneType, _], push_eh: Ptr, pop_eh: Ptr, fresh_eh: Ptr) raises:
         trace("Z3_solver_propagate_init")
-        self._Z3_solver_propagate_init(c.ptr, s.ptr, user_context, push_eh, pop_eh, fresh_eh)
+        self._fn[NoneType](764)(c.ptr, s.ptr, user_context, push_eh, pop_eh, fresh_eh)
         self._check(c)
 
     def Z3_solver_propagate_on_binding(self, c: Z3_context, s: Z3_solver, on_binding_eh: Ptr) raises:
         trace("Z3_solver_propagate_on_binding")
-        self._Z3_solver_propagate_on_binding(c.ptr, s.ptr, on_binding_eh)
+        self._fn[NoneType](765)(c.ptr, s.ptr, on_binding_eh)
         self._check(c)
 
     def Z3_solver_propagate_register(self, c: Z3_context, s: Z3_solver, e: Z3_ast) raises:
         trace("Z3_solver_propagate_register")
-        self._Z3_solver_propagate_register(c.ptr, s.ptr, e.ptr)
+        self._fn[NoneType](766)(c.ptr, s.ptr, e.ptr)
         self._check(c)
 
     def Z3_solver_propagate_register_cb(self, c: Z3_context, cb: Z3_solver_callback, e: Z3_ast) raises:
         trace("Z3_solver_propagate_register_cb")
-        self._Z3_solver_propagate_register_cb(c.ptr, cb.ptr, e.ptr)
+        self._fn[NoneType](767)(c.ptr, cb.ptr, e.ptr)
         self._check(c)
 
     def Z3_solver_push(self, c: Z3_context, s: Z3_solver) raises:
         trace("Z3_solver_push")
-        self._Z3_solver_push(c.ptr, s.ptr)
+        self._fn[NoneType](768)(c.ptr, s.ptr)
         self._check(c)
 
     def Z3_solver_register_on_clause(self, c: Z3_context, s: Z3_solver, user_context: Pointer[mut=True, NoneType, _], on_clause_eh: Ptr) raises:
         trace("Z3_solver_register_on_clause")
-        self._Z3_solver_register_on_clause(c.ptr, s.ptr, user_context, on_clause_eh)
+        self._fn[NoneType](769)(c.ptr, s.ptr, user_context, on_clause_eh)
         self._check(c)
 
     def Z3_solver_reset(self, c: Z3_context, s: Z3_solver) raises:
         trace("Z3_solver_reset")
-        self._Z3_solver_reset(c.ptr, s.ptr)
+        self._fn[NoneType](770)(c.ptr, s.ptr)
         self._check(c)
 
     def Z3_solver_set_initial_value(self, c: Z3_context, s: Z3_solver, v: Z3_ast, val: Z3_ast) raises:
         trace("Z3_solver_set_initial_value")
-        self._Z3_solver_set_initial_value(c.ptr, s.ptr, v.ptr, val.ptr)
+        self._fn[NoneType](771)(c.ptr, s.ptr, v.ptr, val.ptr)
         self._check(c)
 
     def Z3_solver_set_params(self, c: Z3_context, s: Z3_solver, p: Z3_params) raises:
         trace("Z3_solver_set_params")
-        self._Z3_solver_set_params(c.ptr, s.ptr, p.ptr)
+        self._fn[NoneType](772)(c.ptr, s.ptr, p.ptr)
         self._check(c)
 
     def Z3_solver_solve_for(self, c: Z3_context, s: Z3_solver, variables: Z3_ast_vector, terms: Z3_ast_vector, guards: Z3_ast_vector) raises:
         trace("Z3_solver_solve_for")
-        self._Z3_solver_solve_for(c.ptr, s.ptr, variables.ptr, terms.ptr, guards.ptr)
+        self._fn[NoneType](773)(c.ptr, s.ptr, variables.ptr, terms.ptr, guards.ptr)
         self._check(c)
 
     def Z3_solver_to_dimacs_string(self, c: Z3_context, s: Z3_solver, include_names: Bool) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_solver_to_dimacs_string")
-        var result = self._Z3_solver_to_dimacs_string(c.ptr, s.ptr, UInt8(1) if include_names else UInt8(0))
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](774)(c.ptr, s.ptr, UInt8(1) if include_names else UInt8(0))
         self._check(c)
         return result
 
     def Z3_solver_to_string(self, c: Z3_context, s: Z3_solver) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_solver_to_string")
-        var result = self._Z3_solver_to_string(c.ptr, s.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](775)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_solver_translate(self, source: Z3_context, s: Z3_solver, target: Z3_context) raises -> Z3_solver:
         trace("Z3_solver_translate")
-        var result = self._Z3_solver_translate(source.ptr, s.ptr, target.ptr)
+        var result = self._fn[Ptr](776)(source.ptr, s.ptr, target.ptr)
         self._check(source)
         return Z3_solver(result)
 
     def Z3_sort_to_ast(self, c: Z3_context, s: Z3_sort) raises -> Z3_ast:
         trace("Z3_sort_to_ast")
-        var result = self._Z3_sort_to_ast(c.ptr, s.ptr)
+        var result = self._fn[Ptr](777)(c.ptr, s.ptr)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_sort_to_string(self, c: Z3_context, s: Z3_sort) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_sort_to_string")
-        var result = self._Z3_sort_to_string(c.ptr, s.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](778)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_stats_dec_ref(self, c: Z3_context, s: Z3_stats):
         trace("Z3_stats_dec_ref")
-        self._Z3_stats_dec_ref(c.ptr, s.ptr)
+        self._fn[NoneType](779)(c.ptr, s.ptr)
 
     def Z3_stats_get_double_value(self, c: Z3_context, s: Z3_stats, idx: UInt32) raises -> Float64:
         trace("Z3_stats_get_double_value")
-        var result = self._Z3_stats_get_double_value(c.ptr, s.ptr, idx)
+        var result = self._fn[Float64](780)(c.ptr, s.ptr, idx)
         self._check(c)
         return result
 
     def Z3_stats_get_key(self, c: Z3_context, s: Z3_stats, idx: UInt32) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_stats_get_key")
-        var result = self._Z3_stats_get_key(c.ptr, s.ptr, idx)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](781)(c.ptr, s.ptr, idx)
         self._check(c)
         return result
 
     def Z3_stats_get_uint_value(self, c: Z3_context, s: Z3_stats, idx: UInt32) raises -> UInt32:
         trace("Z3_stats_get_uint_value")
-        var result = self._Z3_stats_get_uint_value(c.ptr, s.ptr, idx)
+        var result = self._fn[UInt32](782)(c.ptr, s.ptr, idx)
         self._check(c)
         return result
 
     def Z3_stats_inc_ref(self, c: Z3_context, s: Z3_stats) raises:
         trace("Z3_stats_inc_ref")
-        self._Z3_stats_inc_ref(c.ptr, s.ptr)
+        self._fn[NoneType](783)(c.ptr, s.ptr)
         self._check(c)
 
     def Z3_stats_is_double(self, c: Z3_context, s: Z3_stats, idx: UInt32) raises -> Bool:
         trace("Z3_stats_is_double")
-        var result = self._Z3_stats_is_double(c.ptr, s.ptr, idx)
+        var result = self._fn[UInt8](784)(c.ptr, s.ptr, idx)
         self._check(c)
         return result != 0
 
     def Z3_stats_is_uint(self, c: Z3_context, s: Z3_stats, idx: UInt32) raises -> Bool:
         trace("Z3_stats_is_uint")
-        var result = self._Z3_stats_is_uint(c.ptr, s.ptr, idx)
+        var result = self._fn[UInt8](785)(c.ptr, s.ptr, idx)
         self._check(c)
         return result != 0
 
     def Z3_stats_size(self, c: Z3_context, s: Z3_stats) raises -> UInt32:
         trace("Z3_stats_size")
-        var result = self._Z3_stats_size(c.ptr, s.ptr)
+        var result = self._fn[UInt32](786)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_stats_to_string(self, c: Z3_context, s: Z3_stats) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_stats_to_string")
-        var result = self._Z3_stats_to_string(c.ptr, s.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](787)(c.ptr, s.ptr)
         self._check(c)
         return result
 
     def Z3_substitute(self, c: Z3_context, a: Z3_ast, num_exprs: UInt32, from_: Pointer[Z3_ast, _], to: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_substitute")
-        var result = self._Z3_substitute(c.ptr, a.ptr, num_exprs, from_, to)
+        var result = self._fn[Ptr](788)(c.ptr, a.ptr, num_exprs, from_, to)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_substitute_funs(self, c: Z3_context, a: Z3_ast, num_funs: UInt32, from_: Pointer[Z3_func_decl, _], to: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_substitute_funs")
-        var result = self._Z3_substitute_funs(c.ptr, a.ptr, num_funs, from_, to)
+        var result = self._fn[Ptr](789)(c.ptr, a.ptr, num_funs, from_, to)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_substitute_vars(self, c: Z3_context, a: Z3_ast, num_exprs: UInt32, to: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_substitute_vars")
-        var result = self._Z3_substitute_vars(c.ptr, a.ptr, num_exprs, to)
+        var result = self._fn[Ptr](790)(c.ptr, a.ptr, num_exprs, to)
         self._check(c)
         return Z3_ast(result)
 
     def Z3_tactic_and_then(self, c: Z3_context, t1: Z3_tactic, t2: Z3_tactic) raises -> Z3_tactic:
         trace("Z3_tactic_and_then")
-        var result = self._Z3_tactic_and_then(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](791)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_tactic(result)
 
     def Z3_tactic_apply(self, c: Z3_context, t: Z3_tactic, g: Z3_goal) raises -> Z3_apply_result:
         trace("Z3_tactic_apply")
-        var result = self._Z3_tactic_apply(c.ptr, t.ptr, g.ptr)
+        var result = self._fn[Ptr](792)(c.ptr, t.ptr, g.ptr)
         self._check(c)
         return Z3_apply_result(result)
 
     def Z3_tactic_apply_ex(self, c: Z3_context, t: Z3_tactic, g: Z3_goal, p: Z3_params) raises -> Z3_apply_result:
         trace("Z3_tactic_apply_ex")
-        var result = self._Z3_tactic_apply_ex(c.ptr, t.ptr, g.ptr, p.ptr)
+        var result = self._fn[Ptr](793)(c.ptr, t.ptr, g.ptr, p.ptr)
         self._check(c)
         return Z3_apply_result(result)
 
     def Z3_tactic_cond(self, c: Z3_context, p: Z3_probe, t1: Z3_tactic, t2: Z3_tactic) raises -> Z3_tactic:
         trace("Z3_tactic_cond")
-        var result = self._Z3_tactic_cond(c.ptr, p.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](794)(c.ptr, p.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_tactic(result)
 
     def Z3_tactic_dec_ref(self, c: Z3_context, g: Z3_tactic):
         trace("Z3_tactic_dec_ref")
-        self._Z3_tactic_dec_ref(c.ptr, g.ptr)
+        self._fn[NoneType](795)(c.ptr, g.ptr)
 
     def Z3_tactic_fail(self, c: Z3_context) raises -> Z3_tactic:
         trace("Z3_tactic_fail")
-        var result = self._Z3_tactic_fail(c.ptr)
+        var result = self._fn[Ptr](796)(c.ptr)
         self._check(c)
         return Z3_tactic(result)
 
     def Z3_tactic_fail_if(self, c: Z3_context, p: Z3_probe) raises -> Z3_tactic:
         trace("Z3_tactic_fail_if")
-        var result = self._Z3_tactic_fail_if(c.ptr, p.ptr)
+        var result = self._fn[Ptr](797)(c.ptr, p.ptr)
         self._check(c)
         return Z3_tactic(result)
 
     def Z3_tactic_fail_if_not_decided(self, c: Z3_context) raises -> Z3_tactic:
         trace("Z3_tactic_fail_if_not_decided")
-        var result = self._Z3_tactic_fail_if_not_decided(c.ptr)
+        var result = self._fn[Ptr](798)(c.ptr)
         self._check(c)
         return Z3_tactic(result)
 
     def Z3_tactic_get_descr(self, c: Z3_context, name: Pointer[Int8, _]) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_tactic_get_descr")
-        var result = self._Z3_tactic_get_descr(c.ptr, name)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](799)(c.ptr, name)
         self._check(c)
         return result
 
     def Z3_tactic_get_help(self, c: Z3_context, t: Z3_tactic) raises -> Pointer[Int8, MutUntrackedOrigin]:
         trace("Z3_tactic_get_help")
-        var result = self._Z3_tactic_get_help(c.ptr, t.ptr)
+        var result = self._fn[Pointer[Int8, MutUntrackedOrigin]](800)(c.ptr, t.ptr)
         self._check(c)
         return result
 
     def Z3_tactic_get_param_descrs(self, c: Z3_context, t: Z3_tactic) raises -> Z3_param_descrs:
         trace("Z3_tactic_get_param_descrs")
-        var result = self._Z3_tactic_get_param_descrs(c.ptr, t.ptr)
+        var result = self._fn[Ptr](801)(c.ptr, t.ptr)
         self._check(c)
         return Z3_param_descrs(result)
 
     def Z3_tactic_inc_ref(self, c: Z3_context, t: Z3_tactic) raises:
         trace("Z3_tactic_inc_ref")
-        self._Z3_tactic_inc_ref(c.ptr, t.ptr)
+        self._fn[NoneType](802)(c.ptr, t.ptr)
         self._check(c)
 
     def Z3_tactic_or_else(self, c: Z3_context, t1: Z3_tactic, t2: Z3_tactic) raises -> Z3_tactic:
         trace("Z3_tactic_or_else")
-        var result = self._Z3_tactic_or_else(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](803)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_tactic(result)
 
     def Z3_tactic_par_and_then(self, c: Z3_context, t1: Z3_tactic, t2: Z3_tactic) raises -> Z3_tactic:
         trace("Z3_tactic_par_and_then")
-        var result = self._Z3_tactic_par_and_then(c.ptr, t1.ptr, t2.ptr)
+        var result = self._fn[Ptr](804)(c.ptr, t1.ptr, t2.ptr)
         self._check(c)
         return Z3_tactic(result)
 
     def Z3_tactic_par_or(self, c: Z3_context, num: UInt32, ts: Pointer[Z3_tactic, _]) raises -> Z3_tactic:
         trace("Z3_tactic_par_or")
-        var result = self._Z3_tactic_par_or(c.ptr, num, ts)
+        var result = self._fn[Ptr](805)(c.ptr, num, ts)
         self._check(c)
         return Z3_tactic(result)
 
     def Z3_tactic_repeat(self, c: Z3_context, t: Z3_tactic, max: UInt32) raises -> Z3_tactic:
         trace("Z3_tactic_repeat")
-        var result = self._Z3_tactic_repeat(c.ptr, t.ptr, max)
+        var result = self._fn[Ptr](806)(c.ptr, t.ptr, max)
         self._check(c)
         return Z3_tactic(result)
 
     def Z3_tactic_skip(self, c: Z3_context) raises -> Z3_tactic:
         trace("Z3_tactic_skip")
-        var result = self._Z3_tactic_skip(c.ptr)
+        var result = self._fn[Ptr](807)(c.ptr)
         self._check(c)
         return Z3_tactic(result)
 
     def Z3_tactic_try_for(self, c: Z3_context, t: Z3_tactic, ms: UInt32) raises -> Z3_tactic:
         trace("Z3_tactic_try_for")
-        var result = self._Z3_tactic_try_for(c.ptr, t.ptr, ms)
+        var result = self._fn[Ptr](808)(c.ptr, t.ptr, ms)
         self._check(c)
         return Z3_tactic(result)
 
     def Z3_tactic_using_params(self, c: Z3_context, t: Z3_tactic, p: Z3_params) raises -> Z3_tactic:
         trace("Z3_tactic_using_params")
-        var result = self._Z3_tactic_using_params(c.ptr, t.ptr, p.ptr)
+        var result = self._fn[Ptr](809)(c.ptr, t.ptr, p.ptr)
         self._check(c)
         return Z3_tactic(result)
 
     def Z3_tactic_when(self, c: Z3_context, p: Z3_probe, t: Z3_tactic) raises -> Z3_tactic:
         trace("Z3_tactic_when")
-        var result = self._Z3_tactic_when(c.ptr, p.ptr, t.ptr)
+        var result = self._fn[Ptr](810)(c.ptr, p.ptr, t.ptr)
         self._check(c)
         return Z3_tactic(result)
 
     def Z3_to_app(self, c: Z3_context, a: Z3_ast) raises -> Z3_app:
         trace("Z3_to_app")
-        var result = self._Z3_to_app(c.ptr, a.ptr)
+        var result = self._fn[Ptr](811)(c.ptr, a.ptr)
         self._check(c)
         return Z3_app(result)
 
     def Z3_to_func_decl(self, c: Z3_context, a: Z3_ast) raises -> Z3_func_decl:
         trace("Z3_to_func_decl")
-        var result = self._Z3_to_func_decl(c.ptr, a.ptr)
+        var result = self._fn[Ptr](812)(c.ptr, a.ptr)
         self._check(c)
         return Z3_func_decl(result)
 
     def Z3_toggle_warning_messages(self, enabled: Bool):
         trace("Z3_toggle_warning_messages")
-        self._Z3_toggle_warning_messages(UInt8(1) if enabled else UInt8(0))
+        self._fn[NoneType](813)(UInt8(1) if enabled else UInt8(0))
 
     def Z3_translate(self, source: Z3_context, a: Z3_ast, target: Z3_context) raises -> Z3_ast:
         trace("Z3_translate")
-        var result = self._Z3_translate(source.ptr, a.ptr, target.ptr)
+        var result = self._fn[Ptr](814)(source.ptr, a.ptr, target.ptr)
         self._check(source)
         return Z3_ast(result)
 
     def Z3_update_param_value(self, c: Z3_context, param_id: Pointer[Int8, _], param_value: Pointer[Int8, _]) raises:
         trace("Z3_update_param_value")
-        self._Z3_update_param_value(c.ptr, param_id, param_value)
+        self._fn[NoneType](815)(c.ptr, param_id, param_value)
         self._check(c)
 
     def Z3_update_term(self, c: Z3_context, a: Z3_ast, num_args: UInt32, args: Pointer[Z3_ast, _]) raises -> Z3_ast:
         trace("Z3_update_term")
-        var result = self._Z3_update_term(c.ptr, a.ptr, num_args, args)
+        var result = self._fn[Ptr](816)(c.ptr, a.ptr, num_args, args)
         self._check(c)
         return Z3_ast(result)
 

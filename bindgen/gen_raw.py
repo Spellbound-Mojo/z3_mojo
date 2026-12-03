@@ -5,8 +5,8 @@ Design (matching cvc5_mojo):
     `Z3_solver`, `Z3_model`, `Z3_rcf_num`, ...), so mixing handle kinds is a
     compile-time error.
   * One process-wide singleton `CApi` (stored via `std.ffi._get_global`) that
-    loads `libz3` once and resolves every Z3 C API symbol once into a cached
-    `_DLCallable` field.
+    loads `libz3` once and resolves every Z3 C API symbol once into a compact
+    `_DLCallable` table.
   * One typed method per Z3 C API function, with C-compiler-verified ABI types:
     - C `bool` crosses as `UInt8` (0/1) for C ABI zero-extension safety.
     - Functions taking `Z3_context` as param 0 automatically check
@@ -203,6 +203,11 @@ def emit(snap, ov):
     out += [
         "",
         "",
+        f"comptime _RawFn = _DLCallable[NoneType, {ORIGIN}]",
+        f"comptime _FN_COUNT: Int = {len(bound)}",
+        f'comptime _FN_NAMES: StaticString = "' + "\\n".join(name for name, *_ in bound) + '"',
+        "",
+        "",
         "struct CApi(Movable):",
         f'    """The loaded Z3 {version} shared library with all {len(bound)} C API functions resolved once.',
         "",
@@ -210,32 +215,39 @@ def emit(snap, ov):
         '    """',
         "",
         "    var _libz3: OwnedDLHandle",
-    ]
-    for name, ret_t, ret_cross, _, _, _ in bound:
-        call_ret = CALLABLE_RESULT.get(ret_cross, ret_t)
-        out.append(f"    var _{name}: _DLCallable[{call_ret}, {ORIGIN}]")
-
-    out += [
+        "    var _fns: List[_RawFn]",
         "",
         "    def __init__(out self) raises:",
         "        self._libz3 = OwnedDLHandle(library_path())",
+        "        self._fns = List[_RawFn](capacity=_FN_COUNT)",
+        '        for part in _FN_NAMES.split("\\n"):',
+        "            var name = String(part)",
+        "            var fn_ptr = self._libz3.get_function[NoneType](name)",
+        "            self._fns.append(rebind[_RawFn](fn_ptr))",
+        "",
+        "    @always_inline",
+        f"    def _fn[Ret: RegisterPassable](self, idx: Int) -> _DLCallable[Ret, {ORIGIN}]:",
+        f"        return rebind[_DLCallable[Ret, {ORIGIN}]](self._fns.unsafe_ptr()[unsafe_offset=idx])",
     ]
-    for name, ret_t, ret_cross, _, _, _ in bound:
-        call_ret = CALLABLE_RESULT.get(ret_cross, ret_t)
-        out.append(
-            f'        self._{name} = rebind[_DLCallable[{call_ret}, {ORIGIN}]](self._libz3.get_function[{call_ret}]("{name}"))'
-        )
+
+    name_to_idx_ret = {
+        name: (idx, CALLABLE_RESULT.get(ret_cross, ret_t))
+        for idx, (name, ret_t, ret_cross, _, _, _) in enumerate(bound)
+    }
+    err_code_idx, err_code_ret = name_to_idx_ret["Z3_get_error_code"]
+    err_msg_idx, err_msg_ret = name_to_idx_ret["Z3_get_error_msg"]
 
     out += [
         "",
         "    def _check(self, c: Z3_context) raises:",
-        "        var code = self._Z3_get_error_code(c.ptr)",
+        f"        var code = self._fn[{err_code_ret}]({err_code_idx})(c.ptr)",
         "        if code != ErrorCode.OK.value:",
-        "            var msg = self._Z3_get_error_msg(c.ptr, code)",
+        f"            var msg = self._fn[{err_msg_ret}]({err_msg_idx})(c.ptr, code)",
         '            raise Error("z3: " + to_string(msg))',
     ]
 
-    for name, ret_t, ret_cross, params, check_ctx, _ in bound:
+    for idx, (name, ret_t, ret_cross, params, check_ctx, _) in enumerate(bound):
+        call_ret = CALLABLE_RESULT.get(ret_cross, ret_t)
         sig_params = ", ".join(["self"] + [f"{pn}: {pt}" for pn, pt, _ in params])
         ret_ann = "" if ret_cross == "void" else f" -> {ret_t}"
         raises_kw = " raises" if check_ctx else ""
@@ -254,7 +266,7 @@ def emit(snap, ov):
                 call_args.append(f"UInt8(1) if {pn} else UInt8(0)")
             else:
                 call_args.append(pn)
-        call_expr = f"self._{name}({', '.join(call_args)})"
+        call_expr = f"self._fn[{call_ret}]({idx})({', '.join(call_args)})"
         if ret_cross == "void":
             out.append(f"        {call_expr}")
             if check_ctx:

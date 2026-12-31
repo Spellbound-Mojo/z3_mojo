@@ -3,29 +3,29 @@
 # Single source of truth: every bindgen step reads this file, and
 # `pixi run bump` rewrites it when Z3 publishes a new release.
 # Do not edit by hand.
-version = "5.3.3"
-tag = "z3-5.3.3"
-commit = "430d19e697e2ec9bad79ff210d41b4a7a5fcfa3e"
+version = "5.5.0"
+tag = "z3-5.5.0"
+commit = "a73b5d76aeb833b3e5a7cc4be0d5d4a300994b6c"
 
 # Official prebuilt shared libraries, selected and hashed from the release.
 [binary.linux-64]
-url = "https://github.com/Z3Prover/z3/releases/download/z3-5.3.3/z3-5.3.3-x64-glibc-2.39.zip"
-sha256 = "d56f60b06f432f33de5810f7f1a384a339131f361e2d54d08ea83eea14326880"
-root = "z3-5.3.3-x64-glibc-2.39"
+url = "https://github.com/Z3Prover/z3/releases/download/z3-5.5.0/z3-5.5.0-x64-glibc-2.43.zip"
+sha256 = "fad139a681b8cbf5bb3a26e910238235b4a7a6e4dff592e76dc15321f128740e"
+root = "z3-5.5.0-x64-glibc-2.43"
 
 [binary.linux-aarch64]
-url = "https://github.com/Z3Prover/z3/releases/download/z3-5.3.3/z3-5.3.3-arm64-glibc-2.38.zip"
-sha256 = "d4586e12af2609499e07d615ac578256125b19f396f0d6ca358fe7b22988bcec"
-root = "z3-5.3.3-arm64-glibc-2.38"
+url = "https://github.com/Z3Prover/z3/releases/download/z3-5.5.0/z3-5.5.0-arm64-glibc-2.38.zip"
+sha256 = "ea6cab8160d549d7e558f82f3ab0465ce2abb5d3acb53b2b846c44c02f1b9461"
+root = "z3-5.5.0-arm64-glibc-2.38"
 
 [binary.osx-arm64]
-url = "https://github.com/Z3Prover/z3/releases/download/z3-5.3.3/z3-5.3.3-arm64-osx-13.3.zip"
-sha256 = "6957e6c75266d7ca8fa77030e86e83d78624567dcdf34cc11f4192fdc6f93c6b"
-root = "z3-5.3.3-arm64-osx-13.3"
+url = "https://github.com/Z3Prover/z3/releases/download/z3-5.5.0/z3-5.5.0-arm64-osx-13.3.zip"
+sha256 = "ee0afc8a316653cf3b81a6aeb715d69fe910b761465d2e9f0d8d42de2e6bc44b"
+root = "z3-5.5.0-arm64-osx-13.3"
 
 # Source archive of the same tag. Only the files listed in
 # bindgen/fetch.py:SOURCE_PATHS are extracted.
 [source]
-url = "https://github.com/Z3Prover/z3/archive/refs/tags/z3-5.3.3.tar.gz"
-sha256 = "f8373e6a753da6e336f0955fca65c7a56346f3de68a56fd353acb4abf33d4823"
-root = "z3-z3-5.3.3"
+url = "https://github.com/Z3Prover/z3/archive/refs/tags/z3-5.5.0.tar.gz"
+sha256 = "9de78863789c12a2ff50e6498634aee51590b022593cddbf03c5b645c53c9ff2"
+root = "z3-z3-5.5.0"

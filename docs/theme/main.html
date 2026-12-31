@@ -52,7 +52,13 @@
 </div>
 {% if page and page.toc %}
 <aside class="page-toc" aria-label="On this page"><strong>On this page</strong><ul>
-{% for item in page.toc %}{% for child in item.children %}<li><a href="{{ child.url }}">{{ child.title }}</a>{% if child.children %}<ul>{% for leaf in child.children %}<li><a href="{{ leaf.url }}">{{ leaf.title }}</a></li>{% endfor %}</ul>{% endif %}</li>{% endfor %}{% endfor %}
+{% for item in page.toc %}{% for child in item.children %}
+  <li><a href="{{ child.url }}">{{ child.title }}</a>
+  {% if child.children and not page.file.src_uri.startswith('reference/') %}
+    <ul>{% for leaf in child.children %}<li><a href="{{ leaf.url }}">{{ leaf.title }}</a></li>{% endfor %}</ul>
+  {% endif %}
+  </li>
+{% endfor %}{% endfor %}
 </ul></aside>{% endif %}
 </div>
 <script>const base_url = {{ base_url | tojson }};</script>

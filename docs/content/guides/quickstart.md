@@ -25,9 +25,12 @@ if s.check() == sat:
 `>>`, `<`, `<=`, `>`, `>=`, and `arr[i]`, coercing `Int`, `apn_mojo.Integer`,
 `apn_mojo.Rational`, `Bool`, and `String` literals to the AST's sort. Because
 `==` on `Ast` is Mojo `Equatable` structural equality (`Bool`), use `Eq(a, b)`
-or `a.eq(b)` (and `Ne(a, b)` / `a.ne(b)`) for Z3 equality formulas, and place
-the `Ast` on the left side of `<`, `<=`, `>`, `>=` (write `x > 0` rather than
-`0 < x`).
+or `a.eq(b)` (and `Ne(a, b)` / `a.ne(b)`) for Z3 equality formulas.
+With Mojo 1.3, `0 < x` and `x > 0` build the same constraint.
+
+In Z3 5.5.0, the operand sorts determine how powers work. For example,
+`IntVal(2, ctx) ** -1` simplifies to the integer zero. Use
+`RealVal(2, ctx) ** -1` for the exact rational `1/2`.
 
 ## Nonlinear real arithmetic (`QF_NRA` and `qfnra-nlsat`)
 
@@ -127,6 +130,16 @@ var ar = Tactic("simplify", ctx).apply(g)
 var subgoal0 = ar.subgoal(0)
 ```
 
+By default, a sequence of tactics can stop at the first satisfiable
+subgoal. To keep all satisfiable and undecided subgoals for a single
+application, pass the option directly to `apply_ex`.
+
+```mojo
+var options = Params.create(ctx)
+options.set_bool("keep_sat_subgoals", True)
+var results = tac.apply_ex(g, options)
+```
+
 ## Optimization (`Optimize`)
 
 ```mojo
@@ -161,7 +174,7 @@ assert_true((roots[1] * roots[1]).eq(ctx.mk_rcf_int(2)))
 ## Theories supported out of the box
 
 Both Pythonic free functions and 1-to-1 `Context.mk_*` methods are available for
-all Z3 5.3.3 theories:
+all Z3 5.5.0 theories:
 
 - **IEEE-754 floating point:** `Float16Sort`..`Float128Sort` (`FloatHalf`,
   `FloatSingle`, `FloatDouble`, `FloatQuadruple`), `FPSort`, `RNE`..`RTZ`,

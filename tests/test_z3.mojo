@@ -12,7 +12,7 @@ from z3_mojo import (
 def test_version_and_rational_models() raises:
     var ctx = Context()
     var ver = ctx.version()
-    assert_true(ver.startswith("5.3.3"))
+    assert_true(ver.startswith("5.5.0."))
     print("  [PASS] Z3 version:", ver)
 
     var s = Solver.for_logic(ctx, "QF_NRA")
@@ -35,6 +35,18 @@ def test_version_and_rational_models() raises:
     assert_true(Bool(m2))
     assert_equal(m2.value().get_integer(k).value(), big_i)
     print("  [PASS] Exact big-integer apn_mojo.Integer & Rational round-trip")
+
+
+def test_exact_numeral_extraction() raises:
+    var ctx = Context()
+    var fraction = ctx.mk_real_frac(-7, 3)
+    var decimal = ctx.mk_numeral("-0.125", ctx.real_sort())
+    assert_equal(fraction.as_rational().value(), Rational(-7, 3))
+    assert_equal(decimal.as_rational().value(), Rational(-1, 8))
+    assert_false(Bool(fraction.as_integer()))
+    assert_false(Bool(decimal.as_integer()))
+    assert_false(Bool(ctx.mk_real_const("x").as_rational()))
+    assert_equal(ctx.mk_int(-42).as_integer().value(), Integer(-42))
 
 
 def test_arthan1c_and_nlsat() raises:
@@ -170,6 +182,19 @@ def test_tactics_and_goals() raises:
     assert_equal(ar.num_subgoals(), 1)
     assert_equal(ar.subgoal(0).size(), 0)
     print("  [PASS] Tactic composition (`and_then`, `with_params`, `Goal`, `ApplyResult`)")
+
+
+def test_keep_sat_subgoals_is_local_to_apply_ex() raises:
+    var ctx = Context()
+    var goal = Goal.create(ctx)
+    goal.assert_formula(ctx.mk_or(ctx.mk_bool_const("p"), ctx.mk_bool_const("q")))
+    var tactic = Tactic.create(ctx, "split-clause").and_then(Tactic.create(ctx, "smt"))
+    var options = Params.create(ctx)
+    options.set_bool("keep_sat_subgoals", True)
+    assert_equal(tactic.apply(goal).num_subgoals(), 1)
+    assert_equal(tactic.apply_ex(goal, options).num_subgoals(), 2)
+    assert_equal(tactic.apply(goal).num_subgoals(), 1)
+    assert_equal(goal.size(), 1)
 
 
 def test_optimize() raises:
@@ -337,7 +362,8 @@ def test_datatypes_algebraic_poly_and_fixedpoint() raises:
     # Global version & Config -> Context.from_config
     var ver_t = get_version()
     assert_equal(Int(ver_t[0]), 5)
-    assert_equal(Int(ver_t[1]), 3)
+    assert_equal(Int(ver_t[1]), 5)
+    assert_equal(Int(ver_t[2]), 0)
     global_param_set("timeout", "5000")
     assert_equal(global_param_get("timeout").value(), "5000")
     global_param_set("timeout", "4294967295")

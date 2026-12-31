@@ -388,6 +388,9 @@ def test_real_arithmetic_and_operators() raises:
     var x = Real("x", ctx)
     var y = RealVar("y", ctx)
 
+    assert_equal(0 < x, x > 0)
+    assert_equal(1 >= y, y <= 1)
+
     # x^2 < 0 is unsat over reals
     s.push()
     s.add(x * x < 0)
@@ -421,6 +424,17 @@ def test_real_arithmetic_and_operators() raises:
     var m2 = s.model()
     assert_equal(m2.get_rational(z).value(), Rational(7, 1))
     s.pop()
+
+
+def test_integer_and_real_power_semantics() raises:
+    var ctx = Context()
+    var int_power = IntVal(2, ctx) ** -1
+    var real_power = RealVal(2, ctx) ** -1
+    assert_true(int_power.is_int())
+    assert_true(real_power.is_real())
+    assert_equal(int_power.simplify().as_integer().value(), Integer(0))
+    assert_equal(real_power.simplify().as_rational().value(), Rational(1, 2))
+    assert_equal((IntVal(0, ctx) ** 0).simplify().as_integer().value(), Integer(1))
 
 
 def test_int_arithmetic_and_aggregates() raises:

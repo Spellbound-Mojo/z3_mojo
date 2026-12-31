@@ -59,9 +59,8 @@ Three Mojo habits to remember right from the start:
 
 1. **Use `Eq(a, b)` and `Ne(a, b)` for Z3 equalities.** In Mojo, `a == b` is
    `Equatable` structural AST identity returning `Bool`, not a Z3 formula.
-2. **Put the `Ast` on the left of `<`, `<=`, `>`, `>=`.** Arithmetic operators
-   coerce literals on either side (`2 * x + 1`), while comparison operators
-   dispatch on the left operand (`d > 1`, not `1 < d`).
+2. **Write comparisons in either direction.** With Mojo 1.3, `d > 1` and
+   `1 < d` give you the same Z3 constraint.
 3. **Single `Int`/`Bool`/`String` variables are `IntVar`, `BoolVar`, `StringVar`.**
    This avoids shadowing Mojo's built-in `Int`, `Bool`, and `String` types.
 

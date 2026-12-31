@@ -1,6 +1,6 @@
 # User propagators and callbacks
 
-`z3_mojo` provides safe Mojo 1.2 trait wrappers for Z3's three solver and
+`z3_mojo` provides safe Mojo 1.3 trait wrappers for Z3's three solver and
 optimizer callback APIs:
 
 1. **User Propagator (`UserPropagator`)**: plug a custom theory solver, domain

@@ -9,7 +9,7 @@ from z3_mojo.enums import ErrorCode, Lbool, SortKind, AstKind
 def test_raw_version_and_error_translation() raises:
     var api = c_api()
     var ver = to_string(api[].Z3_get_full_version())
-    assert_true(ver.startswith("5.3.3"))
+    assert_true(ver.startswith("5.5.0."))
     print("  [PASS] Raw Z3 version:", ver)
 
     var cfg = api[].Z3_mk_config()

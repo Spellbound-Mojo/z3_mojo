@@ -1,4 +1,4 @@
-"""Safe Mojo 1.2 helpers for Z3 User Propagator, Clause (`OnClause`), and Optimize model callbacks.
+"""Safe Mojo helpers for Z3 User Propagator, Clause (`OnClause`), and Optimize model callbacks.
 
 Callbacks are bound safely to the lifetime of their `Solver` or `Optimize` handle:
 callback state is heap-pinned for as long as the solver/optimizer lives, Mojo errors

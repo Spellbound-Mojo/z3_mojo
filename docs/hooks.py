@@ -1,4 +1,4 @@
-"""Expose release metadata from pixi.toml and z3-version.toml to the docs theme."""
+"""Expose release metadata and verified examples to the documentation site."""
 from pathlib import Path
 import re
 import tomllib
@@ -13,3 +13,12 @@ def on_config(config):
     config.extra["mojo"] = mojo[1] if mojo else pixi["dependencies"]["mojo"]
     config.extra["z3"] = tomllib.loads((ROOT / "z3-version.toml").read_text())["version"]
     return config
+
+
+def on_page_markdown(markdown, **kwargs):
+    """Keep the landing page in sync with the example run by docs-test."""
+    marker = "<!-- example: quickstart.mojo -->"
+    if marker in markdown:
+        example = (ROOT / "docs/examples/quickstart.mojo").read_text(encoding="utf-8")
+        return markdown.replace(marker, f"```mojo\n{example.rstrip()}\n```")
+    return markdown

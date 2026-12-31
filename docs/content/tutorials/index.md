@@ -18,7 +18,7 @@ Every snippet in these tutorials comes from a complete, runnable file under
 ## Prerequisites
 
 Make sure you have completed [Installation](../start/installation.md) and fetched
-the pinned Z3 5.3.3 libraries (`pixi run fetch`). You can run any tutorial
+the pinned Z3 5.5.0 libraries (`pixi run fetch`). You can run any tutorial
 program from the repository root with:
 
 ```sh

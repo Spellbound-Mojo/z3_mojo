@@ -2,13 +2,13 @@
 
 Resolves the release tag and commit, downloads the binary and source
 archives, computes their sha256, and rewrites z3-version.toml,
-recipes/z3_mojo/recipe.yaml, and the PyPI pin of the oracle environment
+recipe/recipe.yaml, and the PyPI pin of the oracle environment
 in pixi.toml. Run `pixi run generate` afterwards and review
 `pixi run api-diff`.
 
 Usage:
     python -m bindgen.bump                     # latest Z3 release
-    python -m bindgen.bump 5.3.3               # a specific version
+    python -m bindgen.bump 5.5.0               # a specific version
     python -m bindgen.bump --refresh-binaries  # refresh builds of the current release
 
 Prints `bumped <old> -> <new>` or `up to date <version>`. Set GITHUB_TOKEN
@@ -25,7 +25,7 @@ import urllib.request
 from . import config
 
 REPO = "Z3Prover/z3"
-RECIPE = config.ROOT / "recipes" / "z3_mojo" / "recipe.yaml"
+RECIPE = config.ROOT / "recipe" / "recipe.yaml"
 
 # Match official Z3 prebuilt release zips for our three conda platforms,
 # tolerating upstream glibc / macOS SDK minor-version bumps.

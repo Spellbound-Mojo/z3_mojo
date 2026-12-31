@@ -1,5 +1,24 @@
 # Release notes
 
+## 5.5.0.0 (unreleased)
+
+This release pairs [Z3 5.5.0](https://github.com/Z3Prover/z3/releases/tag/z3-5.5.0)
+with Mojo 1.3.0 and APN Mojo 1.0.3. Rebuild your Mojo code with the new
+compiler. Both import paths remain available, with 769 safe bindings and
+all 817 C functions.
+
+- **Powers.** When both operands are integers, Z3 now returns an integer.
+  For example, `IntVal(2, ctx) ** -1` simplifies to zero. Use
+  `RealVal(2, ctx) ** -1` for an exact result of `1/2`.
+- **Tactics.** To keep every satisfiable and undecided subgoal, set
+  `keep_sat_subgoals` on the parameters passed to `Tactic.apply_ex`.
+  The option applies only to that call.
+- **Comparisons.** Mojo 1.3 accepts integer literals on either side of
+  ordered comparisons. You can write `0 < x` or `x > 0`.
+- **Installation.** The native packages for Mojo Forge require glibc 2.43+
+  on Linux x86-64, glibc 2.38+ on Linux ARM64, or macOS 15+ on Apple
+  Silicon. See the [installation guide](start/installation.md).
+
 ## 5.3.3.0
 
 First public release, targeting **Mojo 1.2.0**, **Z3 5.3.3**, and **APN Mojo 1.0.2**.

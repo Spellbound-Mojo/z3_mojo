@@ -53,10 +53,9 @@ calls to `z3_mojo`. Both the Pythonic helpers (`Real`, `And`, `x * x < 0`,
    return `Bool`, so `a == b` compares AST identity (making `assert_equal` work
    as expected). Build Z3 equality and disequality formulas with `Eq(a, b)` /
    `a.eq(b)` and `Ne(a, b)` / `a.ne(b)`.
-4. **Put the `Ast` on the left of `<`, `<=`, `>`, `>=`.** Arithmetic and
-   bitwise operators work with literals on either side (`2 * x + 1`, `10 - x`),
-   but Mojo 1.2 dispatches comparison operators on the left operand only. Write
-   `x > 0` instead of `0 < x`.
+4. **Use integer literals on either side of comparisons.** Mojo 1.3 can
+   call the reflected comparison on an `Ast`. Both `0 < x` and `x > 0`
+   build the same Z3 constraint.
 
 ## Three Z3 quirks worth knowing
 

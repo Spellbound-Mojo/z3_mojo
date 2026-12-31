@@ -1,6 +1,6 @@
 """Stage the snapshot's native `libz3` shared library and license notices.
 
-Used by `recipes/z3_mojo/recipe.yaml` and by local packaging unit tests.
+Used by `recipe/recipe.yaml` and by local packaging unit tests.
 Verifies the release binary SHA-256 against `api/z3-api.json` before copying.
 
 Usage:

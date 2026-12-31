@@ -6,7 +6,7 @@ solver directly in process through `libz3`. You build expressions on a
 query satisfiability, exact models, unsat cores, tactics, or real-closed-field
 numbers.
 
-The bindings are generated from a single pinned Z3 release (currently Z3 5.3.3)
+The bindings are generated from a single pinned Z3 release (currently Z3 5.5.0)
 and checked against the C headers, all three target platform libraries, and the
 official Python `z3-solver` package.
 
@@ -16,20 +16,7 @@ After [setting up a checkout](start/installation.md), run
 `docs/examples/quickstart.mojo` from the repository root. It checks whether the
 square of a real number can be negative:
 
-```mojo
-from std.testing import assert_equal
-from z3_mojo import Context, Real, Solver, unsat
-
-def main() raises:
-    var ctx = Context()
-    var solver = Solver.from_tactic(ctx, "qfnra-nlsat")
-    var x = Real("x", ctx)
-    var neg_sq = x * x < 0
-    solver.add(neg_sq)
-    var res = solver.check()
-    assert_equal(res, unsat)
-    print(neg_sq, "is", res)
-```
+<!-- example: quickstart.mojo -->
 
 A `Context` owns sorts, symbols, and expressions. A `Solver` holds assertions
 and checks them. Every value keeps its `Context` alive until Mojo destroys it,
@@ -43,7 +30,7 @@ and any API error Z3 reports raises a Mojo `Error`.
 | Safe C-API wrappers | `from z3_mojo import ...` | All 769 safe `Context` and handle methods covering all 29 Z3 handle types (618 generated, 151 hand-written) and all 10 enums (370 entries). See the [coverage report](reference/coverage.md). |
 | Low-level C API | `from z3_mojo.c import c_api, ...` | All 817 exported `Z3_*` C functions across Z3's nine headers, verified with `cc -Werror`, plus raw `Z3_*` handle types (including raw C callbacks and `Z3_mk_context_rc`). |
 | Exact numbers | `apn_mojo` + `RcfNum` | Arbitrary-precision `apn_mojo.Integer` and `apn_mojo.Rational`, plus `RcfNum` for algebraic roots, `pi`, `e`, and infinitesimals. |
-| Platforms | Pixi / conda | Linux x86-64, Linux ARM64, and macOS Apple Silicon (Mojo 1.2.0, Z3 5.3.3). |
+| Platforms | Pixi / conda | Linux x86-64, Linux ARM64, and macOS Apple Silicon (Mojo 1.3.0, Z3 5.5.0). |
 
 ## Find your starting point
 

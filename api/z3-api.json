@@ -1,8 +1,8 @@
 {
   "z3": {
-    "version": "5.3.3",
-    "tag": "z3-5.3.3",
-    "commit": "430d19e697e2ec9bad79ff210d41b4a7a5fcfa3e"
+    "version": "5.5.0",
+    "tag": "z3-5.5.0",
+    "commit": "a73b5d76aeb833b3e5a7cc4be0d5d4a300994b6c"
   },
   "c_functions": {
     "Z3_add_const_interp": {
@@ -18832,7 +18832,7 @@
       "def_api": "def_API('Z3_mk_power', AST, (_in(CONTEXT), _in(AST), _in(AST)))",
       "doc": {
         "summary": "Create an AST node representing `arg1 ^ arg2`.",
-        "details": "The arguments must have int or real type."
+        "details": "If both arguments are integers, the result is an integer and denotes SMT-LIB integer exponentiation `(** arg1 arg2)`, including `(** 0 0) = 1`. Negative integer exponents yield zero unless the base is 1 or -1, in which case the usual parity-dependent value is returned. Otherwise the arguments are coerced to reals and real exponentiation is used. Real powers with exponent zero are also 1, including `0.0 ^ 0.0`. Zero to any nonzero real exponent is zero. For a negative real base, a reduced rational exponent p/q with odd positive q has the usual real value (including reciprocals for negative p); all other real exponents yield zero. Positive real bases have ordinary real powers. Thus real `2.0 ^ -1.0 = 1/2`, unlike integer `(** 2 -1) = 0`.\n\nThe arguments must have int or real type."
       },
       "library": "libz3",
       "public_binding": {
@@ -30484,7 +30484,7 @@
       "deprecated": false,
       "def_api": "def_API('Z3_tactic_and_then', TACTIC, (_in(CONTEXT), _in(TACTIC), _in(TACTIC)))",
       "doc": {
-        "summary": "Return a tactic that applies `t1` to a given goal and `t2` to every subgoal produced by `t1`."
+        "summary": "Return a tactic that applies `t1` to a given goal and `t2` to the subgoals produced by `t1`. By default, the tactic stops at the first subgoal decided satisfiable. See `Z3_tactic_apply_ex` for retaining all satisfiable and undecided subgoals when applying a tactic."
       },
       "library": "libz3",
       "public_binding": {
@@ -30564,6 +30564,7 @@
       "def_api": "def_API('Z3_tactic_apply_ex', APPLY_RESULT, (_in(CONTEXT), _in(TACTIC), _in(GOAL), _in(PARAMS)))",
       "doc": {
         "summary": "Apply tactic `t` to the goal `g` using the parameter set `p`.",
+        "details": "Set the Boolean application parameter `keep_sat_subgoals` to true to retain all satisfiable and undecided subgoals instead of stopping at the first satisfiable subgoal. The default is false. This setting applies only to this invocation and does not affect solvers or the input goal. It is not a tactic parameter and cannot be supplied to `Z3_tactic_using_params`.",
         "see_also": [
           "Z3_tactic_apply"
         ]
@@ -30968,7 +30969,7 @@
       "deprecated": false,
       "def_api": "def_API('Z3_tactic_repeat', TACTIC, (_in(CONTEXT), _in(TACTIC), _in(UINT)))",
       "doc": {
-        "summary": "Return a tactic that keeps applying `t` until the goal is not modified anymore or the maximum number of iterations `max` is reached."
+        "summary": "Return a tactic that keeps applying `t` until the goal is not modified anymore or the maximum number of iterations `max` is reached. By default, the tactic stops at the first subgoal decided satisfiable. See `Z3_tactic_apply_ex` for retaining all satisfiable and undecided subgoals when applying a tactic."
       },
       "library": "libz3",
       "public_binding": {
@@ -32455,8 +32456,8 @@
   "native_libraries": {
     "linux-64": {
       "libz3.so": {
-        "sha256": "4d83373fbbb02f28bc5fe974246113f5940723d16ecb2c449d07d6a4fba92f16",
-        "size": 41768640,
+        "sha256": "d6a74fed8a9d508ff39e8e5e9df7030cadc91b25e8bcc62a2cdf33faed0c08dc",
+        "size": 48245568,
         "aliases": [],
         "soname": [
           "libz3.so"
@@ -32472,6 +32473,7 @@
         "runpath": [],
         "symbol_versions": [
           "CXXABI_1.3",
+          "CXXABI_1.3.15",
           "CXXABI_1.3.2",
           "CXXABI_1.3.5",
           "CXXABI_1.3.9",
@@ -32501,14 +32503,15 @@
           "GLIBC_2.33",
           "GLIBC_2.34",
           "GLIBC_2.38",
-          "GLIBC_2.4"
+          "GLIBC_2.4",
+          "GLIBC_2.43"
         ]
       }
     },
     "linux-aarch64": {
       "libz3.so": {
-        "sha256": "6276560e7c749f4d72c7856a9747cc01f21c1f31529caa575356db319e47102a",
-        "size": 36913392,
+        "sha256": "c6ed1d3e6b7bcb29a110a9cc8106f92fc8030d9f18b6cfaa723eb2cb56473df7",
+        "size": 38281824,
         "aliases": [],
         "soname": [
           "libz3.so"
@@ -32553,8 +32556,8 @@
     },
     "osx-arm64": {
       "libz3.dylib": {
-        "sha256": "a24ed85970d2ba11f22e3c06dfe91c9d6a2ed51a47a4fee37734a4f5cb1178a0",
-        "size": 32337928,
+        "sha256": "bdf43dca68775ce44a684209ae9e591eb4d82e2237770a6557adc65e01d512f0",
+        "size": 33864680,
         "aliases": [],
         "soname": [
           "@rpath/libz3.dylib"

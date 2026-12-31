@@ -1,12 +1,12 @@
 # Z3 Mojo
 
-In-process Mojo 1.2 bindings for the [Z3](https://github.com/Z3Prover/z3) SMT
+In-process Mojo 1.3 bindings for the [Z3](https://github.com/Z3Prover/z3) SMT
 solver, built directly on `libz3`. No shelling out to a `z3` binary, no
 serializing formulas to SMT-LIB2 text and parsing answers back, and no losing
 precision on big integers or rationals.
 
-![Mojo 1.2.0](https://img.shields.io/badge/Mojo-1.2.0-orange)
-![Z3 5.3.3](https://img.shields.io/badge/Z3-5.3.3-blue)
+![Mojo 1.3.0](https://img.shields.io/badge/Mojo-1.3.0-orange)
+![Z3 5.5.0](https://img.shields.io/badge/Z3-5.5.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20Apple%20Silicon-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0%20with%20LLVM%20exceptions-green)
 
@@ -38,7 +38,7 @@ and lets you mix them freely:
 
 ### 1. Pythonic API (`from z3_mojo import ...`)
 
-Most users start here. It mirrors `z3-solver` 5.3.3 closely:
+Most users start here. It mirrors `z3-solver` 5.5.0 closely:
 
 - Familiar classes (`Solver`, `Optimize`, `Model`, `Goal`, `Tactic`, `Probe`,
   `Fixedpoint`, `Datatype`) with the method names you expect (`add`, `check()
@@ -77,37 +77,31 @@ api[].Z3_del_context(ctx)
 
 ## Getting started
 
-Release **5.3.3.0** targets **Mojo 1.2.0**, **Z3 5.3.3**, and **APN Mojo 1.0.2**
-on Linux (`linux-64`, `linux-aarch64`) and macOS 15+ Apple Silicon (`osx-arm64`).
+**z3_mojo 5.5.0.0** targets **Mojo 1.3.0**, **Z3 5.5.0**, and **APN Mojo 1.0.3**.
+The bundled libraries require glibc 2.43+ on Linux x86-64, glibc 2.38+ on
+Linux ARM64, or macOS 15+ on Apple Silicon.
 
-### From a checkout (recommended right now)
+### From a checkout
 
-Channel publication to `modular-community` is pending; until then, clone and
-run directly with [Pixi](https://pixi.sh/):
+Use [Pixi](https://pixi.sh/) to run the quickstart from this checkout.
 
 ```sh
 git clone https://github.com/Spellbound-Mojo/z3_mojo.git
 cd z3_mojo
-pixi install --all
+pixi install --locked
 pixi run fetch
 pixi run mojo run -I src docs/examples/quickstart.mojo
 ```
 
-`pixi run fetch` downloads the pinned Z3 5.3.3 libraries and headers and
+`pixi run fetch` downloads the pinned Z3 5.5.0 libraries and headers and
 verifies their SHA-256 hashes.
 
-### Installing via Pixi (once published)
+### Installing from Mojo Forge (once published)
 
-```sh
-pixi init solver-project --platform linux-64 --platform linux-aarch64 \
-  --platform osx-arm64 -c https://conda.modular.com/max \
-  -c https://repo.prefix.dev/modular-community -c conda-forge
-cd solver-project
-pixi add "mojo==1.2.0" "z3_mojo==5.3.3.0"
-```
-
-The package bundles the matching `libz3` beside `z3_mojo` and installs
-`apn_mojo`, so no `-I` flags or library paths are needed.
+Use the [Pixi manifest](docs/content/start/installation.md) to declare
+your platform and install `z3_mojo==5.5.0.0` from [Mojo Forge](https://forge.mojolang.org).
+The package bundles the matching `libz3` and installs `apn_mojo`, so you
+can import `z3_mojo` without `-I` flags or library paths.
 
 ## Documentation
 
@@ -137,7 +131,7 @@ Everything is generated from a single pinned Z3 release in `z3-version.toml`.
 The generator in `bindgen/` parses Z3's nine headers, checks every prototype
 and type size against `z3.h` with `cc -Werror`, checks symbol exports across
 all three platforms with LLVM tools, and differential tests compare `z3_mojo`
-results directly against official Python `z3-solver==5.3.3.0`.
+results directly against official Python `z3-solver==5.5.0.0`.
 
 Common development tasks:
 
@@ -146,7 +140,7 @@ pixi run generate              # regenerate enums, snapshot, raw, api, and refer
 pixi run check-api             # verify every Z3 C function and override is accounted for
 pixi run test                  # run bindgen, raw C, core Mojo, Pythonic, and callback tests
 pixi run docs-test             # compile and run every example in docs/examples/
-pixi run -e oracle oracle-test # differential tests against Python z3-solver 5.3.3.0
+pixi run -e oracle oracle-test # differential tests against Python z3-solver 5.5.0.0
 pixi run -e docs docs-check    # strict MkDocs build + link, anchor, and search audit
 pixi run package               # precompile build/z3_mojo.mojoc with --Werror
 ```

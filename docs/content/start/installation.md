@@ -1,36 +1,56 @@
 # Installation
 
-`z3_mojo` targets **Mojo 1.2.0**, **Z3 5.3.3**, and **APN Mojo 1.0.2** on:
+`z3_mojo` 5.5.0.0 targets **Mojo 1.3.0**, **Z3 5.5.0**, and **APN Mojo 1.0.3**.
+Check the native library requirements before installing.
 
-- Linux x86-64 (`linux-64`)
-- Linux ARM64 (`linux-aarch64`)
+- Linux x86-64 (`linux-64`, glibc 2.43+)
+- Linux ARM64 (`linux-aarch64`, glibc 2.38+)
 - macOS Apple Silicon (`osx-arm64`, macOS 15+)
 
-## Install with Pixi
+On Linux, run `getconf GNU_LIBC_VERSION` to check your system. If you
+use Mojo 1.2.0, keep the previous `v5.3.3.0` checkout and its lockfile.
 
-Once published to the `modular-community` channel:
+## Install with Pixi from Mojo Forge
+
+Until 5.5.0.0 is published, [run from a checkout](#work-from-a-checkout).
+Once available, use this `pixi.toml` in a new project. The platform entries
+tell Pixi which system libraries the native solver needs.
+
+```toml
+[workspace]
+name = "my-solver-project"
+channels = ["https://conda.modular.com/max", "conda-forge", "https://forge.mojolang.org"]
+platforms = [
+    { subdir = "linux-64", glibc = "2.43" },
+    { subdir = "linux-aarch64", glibc = "2.38" },
+    { subdir = "osx-arm64", macos = "15.0" },
+]
+
+[dependencies]
+mojo = "==1.3.0"
+z3_mojo = "==5.5.0.0"
+```
+
+Save the [quickstart](https://github.com/Spellbound-Mojo/z3_mojo/blob/main/docs/examples/quickstart.mojo)
+as `quickstart.mojo` beside the manifest. If your system lacks a C compiler
+for linking, add one with `pixi add c-compiler`.
 
 ```sh
-pixi init my-solver-project \
-  --platform linux-64 --platform linux-aarch64 --platform osx-arm64 \
-  -c https://conda.modular.com/max \
-  -c https://repo.prefix.dev/modular-community \
-  -c conda-forge
-cd my-solver-project
-pixi add "mojo==1.2.0" "z3_mojo==5.3.3.0"
+pixi install
+pixi run mojo run --Werror quickstart.mojo
 ```
 
 The package places the precompiled module at
 `${CONDA_PREFIX}/lib/mojo/z3_mojo.mojoc` (so `from z3_mojo import ...` works
 without `-I`), bundles the matching `libz3` under
-`${CONDA_PREFIX}/lib/z3_mojo/lib/`, and pulls in `apn_mojo==1.0.2`.
+`${CONDA_PREFIX}/lib/z3_mojo/lib/`, and pulls in `apn_mojo==1.0.3`.
 
 ## Work from a checkout
 
 ```sh
 git clone https://github.com/Spellbound-Mojo/z3_mojo.git
 cd z3_mojo
-pixi install --all
+pixi install --locked
 pixi run fetch
 pixi run test
 pixi run docs-test

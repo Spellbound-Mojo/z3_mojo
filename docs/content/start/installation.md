@@ -12,8 +12,8 @@ use Mojo 1.2.0, keep the previous `v5.3.3.0` checkout and its lockfile.
 
 ## Install with Pixi from Mojo Forge
 
-Until 5.5.0.0 is published, [run from a checkout](#work-from-a-checkout).
-Once available, use this `pixi.toml` in a new project. The platform entries
+To install [z3_mojo 5.5.0.0](https://prefix.dev/channels/mojo-forge/packages/z3_mojo),
+use this `pixi.toml` in a new project. The platform entries
 tell Pixi which system libraries the native solver needs.
 
 ```toml

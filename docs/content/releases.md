@@ -1,6 +1,6 @@
 # Release notes
 
-## 5.5.0.0 (unreleased)
+## 5.5.0.0
 
 This release pairs [Z3 5.5.0](https://github.com/Z3Prover/z3/releases/tag/z3-5.5.0)
 with Mojo 1.3.0 and APN Mojo 1.0.3. Rebuild your Mojo code with the new

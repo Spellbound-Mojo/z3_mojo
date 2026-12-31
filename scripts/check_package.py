@@ -7,10 +7,28 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
+import time
 import tomllib
 
 from bindgen import config
+
+
+def install_candidate(project, env, *, forge):
+    """Allow a new Forge build to reach the index before testing the install."""
+    delays = (10, 20, 40, 60, 0) if forge else (0,)
+    for delay in delays:
+        result = subprocess.run(
+            ["pixi", "install"], cwd=project, env=env, stderr=subprocess.PIPE, text=True
+        )
+        sys.stderr.write(result.stderr)
+        if result.returncode == 0:
+            return
+        if not delay or "No candidates were found for z3_mojo " not in result.stderr:
+            result.check_returncode()
+        print(f"Waiting {delay}s for z3_mojo to appear in the Forge index.", flush=True)
+        time.sleep(delay)
 
 
 def main():
@@ -39,7 +57,7 @@ def main():
             f'mojo = "{manifest["dependencies"]["mojo"]}"\nz3_mojo = "=={version}"\n'
             + ('c-compiler = "*"\n' if not shutil.which("cc") else "")
         )
-        subprocess.run(["pixi", "install"], cwd=project, env=env, check=True)
+        install_candidate(project, env, forge=args.forge)
         records = json.loads(subprocess.check_output(
             ["pixi", "list", "--locked", "--json", "^z3_mojo$"], cwd=project, env=env
         ))

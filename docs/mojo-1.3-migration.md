@@ -45,30 +45,36 @@ pixi run --locked -e oracle oracle-test
 pixi run --locked -e docs docs-check
 ```
 
-Use an empty local channel and Python 3.11 or later. This check passed on
-Linux x86-64. The script installs the candidate outside the checkout,
+Use an empty local channel. Pixi supplies Python 3.13 for the verifier,
+including on macOS machines with an older system Python.
+The script installs the candidate outside the checkout,
 checks its source, version, libraries and notices, then runs the quickstart,
 low-level C example and all 39 Mojo tests without a library override.
 
 ```sh
 pixi publish --clean --target-channel .cache/pkg-build
-python3 -m scripts.check_package
+pixi exec --spec python=3.13 python -m scripts.check_package
 ```
 
 ## Publish to Mojo Forge
 
-- [ ] Confirm the `z3_mojo` name and trusted publisher in
-  [Forge administration](https://prefix.dev/channels/mojo-forge) for
-  `Spellbound-Mojo/z3_mojo` and workflow `publish.yml`. Leave the environment
-  blank. Only the publish job in this workflow needs `id-token: write`.
-- [ ] After CI and docs pass on main, dispatch `publish.yml` manually.
-  Confirm successful installation and runtime tests on Linux x86-64,
-  Linux ARM64 and Apple Silicon. Manual runs perform no uploads.
-- [ ] Tag the verified main commit `v5.5.0.0`. A matching tag push reruns
-  verification on all platforms and then publishes the three native builds
-  to `https://prefix.dev/mojo-forge` with OIDC and attestations.
-- [ ] Confirm `python3 -m scripts.check_package --forge` passes on all three
-  runners using `https://forge.mojolang.org`. Update the availability text in
-  the installation guide, README and release notes. Create the GitHub release
-  with requirements, behavior changes and verification results. Use a new
-  binding revision for corrections to a published build.
+- [x] Claim `z3_mojo` for `Spellbound-Mojo/z3_mojo` on Mojo Forge.
+- [x] Confirm [main CI](https://github.com/Spellbound-Mojo/z3_mojo/actions/runs/53050056516)
+  and [documentation deployment](https://github.com/Spellbound-Mojo/z3_mojo/actions/runs/53050056530)
+  passed for `42fd9f4`.
+- [x] Verify clean installs, both examples and 39 tests on Linux x86-64,
+  Linux ARM64 and Apple Silicon in the [manual workflow](https://github.com/Spellbound-Mojo/z3_mojo/actions/runs/53050068606).
+  An independent Apple Silicon run also passed.
+- [x] Push `v5.5.0.0` at `42fd9f4` and repeat all three verification jobs
+  in the [tag workflow](https://github.com/Spellbound-Mojo/z3_mojo/actions/runs/53050365306).
+- [x] Publish three [native builds](https://prefix.dev/channels/mojo-forge/packages/z3_mojo)
+  using the `publish.yml` trusted publisher. Each artifact has an attestation.
+- [x] Install from `https://forge.mojolang.org` on all three platforms.
+  The examples and all 39 tests passed on each public build.
+- [x] Update the installation guide and README, and publish the
+  [GitHub release](https://github.com/Spellbound-Mojo/z3_mojo/releases/tag/v5.5.0.0).
+
+For future releases, allow time for uploaded packages to reach the public
+index. To repeat the live check, run
+`pixi exec --spec python=3.13 python -m scripts.check_package --forge`.
+Use a new binding revision for corrections to a published build.

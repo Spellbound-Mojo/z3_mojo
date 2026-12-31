@@ -96,10 +96,10 @@ pixi run mojo run -I src docs/examples/quickstart.mojo
 `pixi run fetch` downloads the pinned Z3 5.5.0 libraries and headers and
 verifies their SHA-256 hashes.
 
-### Installing from Mojo Forge (once published)
+### Installing from Mojo Forge
 
 Use the [Pixi manifest](docs/content/start/installation.md) to declare
-your platform and install `z3_mojo==5.5.0.0` from [Mojo Forge](https://forge.mojolang.org).
+your platform and install `z3_mojo==5.5.0.0` from [Mojo Forge](https://prefix.dev/channels/mojo-forge/packages/z3_mojo).
 The package bundles the matching `libz3` and installs `apn_mojo`, so you
 can import `z3_mojo` without `-I` flags or library paths.
 
